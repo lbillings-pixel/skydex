@@ -1,0 +1,502 @@
+{
+ "n_tracks": 188,
+ "n_confirmed": 187,
+ "status_confirmed": {
+  "unmatched": 133,
+  "known": 50,
+  "known, orbit offset": 3,
+  "possibly known": 1
+ },
+ "tier": {
+  "pixel-confirmed": 187,
+  "rejected: static feature": 1
+ },
+ "control_time_shuffle_objects": {
+  "shuf1": 0,
+  "shuf2": 1,
+  "shuf3": 1
+ },
+ "refused_tracklet_control": {
+  "refused_tracklets_n_ge_8": 1125,
+  "sampled": 287,
+  "sample_passing_pixel_rule": 26,
+  "sample_failing": 261,
+  "passing_speed_median": 17.678506041344868,
+  "passing_rms_gt_0p20": 12,
+  "passing_speed_ge_25": 7,
+  "failing_static_frac_median": 5.74064775619173,
+  "failing_static_frac_gt_5": 169,
+  "failing_static_frac_gt_2": 244,
+  "failing_static_frac_gt_1": 249,
+  "passing_static_frac_median": 0.11981206617645575
+ },
+ "n_images": 409,
+ "pixel_controls": {
+  "control_capsules": 183375,
+  "control_capsules_frac_beyond_5sigma": 0.07136196319018405,
+  "control_capsules_frac_beyond_3sigma": 0.09033946830265849,
+  "control_tracks": 1498,
+  "control_tracks_passing": 2,
+  "noise_scale_r2": {
+   "f106": 1.3375698061228087,
+   "f146": 1.286951097774721,
+   "f158": 1.3401370203342773
+  },
+  "noise_scale_r4": {
+   "f106": 1.7460428533049304,
+   "f146": 1.6471724628878974,
+   "f158": 1.761050424064637
+  },
+  "r2_to_r4_scale": {
+   "f106": 1.0525045770308372,
+   "f146": 1.1153738572195708,
+   "f158": 1.130615405250433
+  },
+  "n_pairs": 23053,
+  "n_epoch_measurements": 3103
+ },
+ "n_orphans": 417330,
+ "n_tracklets": 5302,
+ "n_tracklets_not_in_objects": 4872,
+ "n_unmatched_V_lt_24": 13,
+ "known_recovery": {
+  "epoch_h": 6.9,
+  "predicted": 52,
+  "matched_within_5arcsec": 44,
+  "matched_at_offset": 2,
+  "missed": [
+   [
+    "(2010 TW75)",
+    22.0,
+    32.8
+   ],
+   [
+    "(2012 QD71)",
+    22.3,
+    44.9
+   ],
+   [
+    "(2019 OZ37)",
+    22.9,
+    40.1
+   ],
+   [
+    "(2019 QY133)",
+    22.9,
+    34.6
+   ],
+   [
+    "(2019 RB43)",
+    22.5,
+    33.9
+   ],
+   [
+    "(2020 KO54)",
+    26.3,
+    1.0
+   ]
+  ],
+  "slow_predicted": 46,
+  "slow_found": 45,
+  "slow_found_faintest_V": 24.1,
+  "fast_predicted": 6,
+  "fast_found": 1,
+  "fast_found_V": [
+   20.1
+  ]
+ },
+ "pa_hist_45deg_bins": [
+  13,
+  116,
+  58,
+  1,
+  0,
+  0,
+  0,
+  0
+ ],
+ "mag_mean_unmatched_confirmed": {
+  "0": 22.26,
+  "0.1": 23.89,
+  "0.5": 25.03,
+  "0.9": 25.83,
+  "1": 26.41
+ },
+ "mag_mean_known": {
+  "0": 19.09,
+  "0.1": 20.52,
+  "0.5": 22.09,
+  "0.9": 23.35,
+  "1": 23.93
+ },
+ "mag_mean_hist_unmatched": {
+  "19-20": 0,
+  "20-21": 0,
+  "21-22": 0,
+  "22-23": 3,
+  "23-24": 15,
+  "24-25": 45,
+  "25-26": 65,
+  "26-27": 5,
+  "27-28": 0
+ },
+ "mag_mean_hist_known": {
+  "19-20": 4,
+  "20-21": 10,
+  "21-22": 11,
+  "22-23": 21,
+  "23-24": 8,
+  "24-25": 0,
+  "25-26": 0,
+  "26-27": 0,
+  "27-28": 0
+ },
+ "single_block_unmatched": 36,
+ "status_by_tier": {
+  "pixel-confirmed": {
+   "known": 50,
+   "known, orbit offset": 3,
+   "possibly known": 1,
+   "unmatched": 133
+  },
+  "rejected: static feature": {
+   "known": 0,
+   "known, orbit offset": 0,
+   "possibly known": 0,
+   "unmatched": 1
+  }
+ },
+ "blocks_by_tier": {
+  "pixel-confirmed": {
+   "0": 28,
+   "01": 25,
+   "012": 97,
+   "02": 3,
+   "12": 20,
+   "2": 14
+  },
+  "rejected: static feature": {
+   "0": 0,
+   "01": 0,
+   "012": 0,
+   "02": 0,
+   "12": 0,
+   "2": 1
+  }
+ },
+ "unmatched_confirmed": 133,
+ "unmatched_catalogue_only": 1,
+ "unmatched_confirmed_blocks": {
+  "012": 61,
+  "0": 27,
+  "01": 22,
+  "12": 12,
+  "2": 9,
+  "02": 2
+ },
+ "unmatched_confirmed_multiblock": 97,
+ "duplicate_known_names": [],
+ "n_det": {
+  "0": 8.0,
+  "0.1": 15.0,
+  "0.5": 69.0,
+  "0.9": 106.0,
+  "1": 120.0
+ },
+ "span_h": {
+  "0": 0.6,
+  "0.1": 1.89,
+  "0.5": 12.22,
+  "0.9": 13.77,
+  "1": 13.77
+ },
+ "span_h_unmatched": {
+  "0": 0.77,
+  "0.1": 1.82,
+  "0.5": 9.81,
+  "0.9": 13.77,
+  "1": 13.77
+ },
+ "n_det_unmatched": {
+  "0": 8.0,
+  "0.1": 15.0,
+  "0.5": 56.0,
+  "0.9": 100.6,
+  "1": 120.0
+ },
+ "rate_all": {
+  "0": 1.28,
+  "0.1": 6.32,
+  "0.5": 11.61,
+  "0.9": 18.83,
+  "1": 36.12
+ },
+ "rate_known": {
+  "0": 4.89,
+  "0.1": 8.63,
+  "0.5": 13.6,
+  "0.9": 25.47,
+  "1": 36.12
+ },
+ "rate_unmatched_confirmed": {
+  "0": 1.28,
+  "0.1": 5.43,
+  "0.5": 11.11,
+  "0.9": 16.38,
+  "1": 22.99
+ },
+ "pa_range_all": [
+  9.2,
+  171.3
+ ],
+ "fit_rms": {
+  "0.5": 0.09,
+  "0.9": 0.16,
+  "1": 0.3
+ },
+ "pix_Z_unmatched_confirmed": {
+  "0": 5.83,
+  "0.1": 10.88,
+  "0.5": 24.3,
+  "0.9": 76.11,
+  "1": 283.6
+ },
+ "pix_epochs": {
+  "0": 2.0,
+  "0.1": 8.0,
+  "0.5": 15.0,
+  "0.9": 28.0,
+  "1": 34.0
+ },
+ "pix_no_epochs": 0,
+ "pix_nonmember": {
+  "n": 152,
+  "Z_ge3": 152,
+  "Z_ge2": 152,
+  "Z_lt0": 0,
+  "Z": {
+   "0": 3.18,
+   "0.1": 5.36,
+   "0.5": 13.02,
+   "0.9": 87.52,
+   "1": 678.12
+  }
+ },
+ "phot_flag_all": {
+  "consistent": 134,
+  "one filter": 47,
+  "varies between blocks": 6,
+  "none": 1
+ },
+ "phot_flag_unmatched_confirmed": {
+  "consistent": 88,
+  "one filter": 41,
+  "varies between blocks": 4
+ },
+ "V_minus_mag_known": {
+  "f146": {
+   "offset": 0.1472656300111943,
+   "scatter": 0.19521721266111064,
+   "n": 37
+  },
+  "f106": {
+   "offset": 0.2703190755191063,
+   "scatter": 0.1796250296515826,
+   "n": 44
+  },
+  "f158": {
+   "offset": 0.12143970478532395,
+   "scatter": 0.22528602982499854,
+   "n": 45
+  }
+ },
+ "V_est_unmatched_confirmed": {
+  "0": 22.44,
+  "0.1": 24.03,
+  "0.5": 25.21,
+  "0.9": 26.01,
+  "1": 26.56
+ },
+ "V_est_known": {
+  "0": 19.25,
+  "0.1": 20.68,
+  "0.5": 22.29,
+  "0.9": 23.53,
+  "1": 24.14
+ },
+ "V_jpl_known": {
+  "0": 19.1,
+  "0.1": 20.66,
+  "0.5": 22.2,
+  "0.9": 23.34,
+  "1": 24.1
+ },
+ "V_est_hist_unmatched_confirmed": {
+  "19-20": 0,
+  "20-21": 0,
+  "21-22": 0,
+  "22-23": 3,
+  "23-24": 10,
+  "24-25": 44,
+  "25-26": 62,
+  "26-27": 14,
+  "27-28": 0
+ },
+ "V_est_hist_known": {
+  "19-20": 4,
+  "20-21": 4,
+  "21-22": 16,
+  "22-23": 19,
+  "23-24": 9,
+  "24-25": 2,
+  "25-26": 0,
+  "26-27": 0,
+  "27-28": 0
+ },
+ "mag_f146_unmatched_confirmed": {
+  "0": 22.28,
+  "0.1": 23.97,
+  "0.5": 25.06,
+  "0.9": 25.95,
+  "1": 26.41
+ },
+ "mag_f158_unmatched_confirmed": {
+  "0": 22.28,
+  "0.1": 23.52,
+  "0.5": 24.57,
+  "0.9": 25.39,
+  "1": 25.78
+ },
+ "mag_f106_unmatched_confirmed": {
+  "0": 22.22,
+  "0.1": 23.64,
+  "0.5": 24.73,
+  "0.9": 25.69,
+  "1": 25.96
+ },
+ "color_f106_minus_f158": {
+  "0.16": -0.25,
+  "0.5": -0.08,
+  "0.84": 0.08
+ },
+ "color_f146_minus_f158": {
+  "0.16": -0.18,
+  "0.5": -0.03,
+  "0.84": 0.06
+ },
+ "cat_bias_by_trail": {
+  "(0, 5]": 1.25,
+  "(5, 8]": 1.48,
+  "(8, 12]": 1.88,
+  "(12, 20]": 3.05,
+  "(20, 40]": 6.52
+ },
+ "known_sep": {
+  "0.5": 0.07,
+  "0.9": 0.2,
+  "1": 2.48
+ },
+ "known_dv": {
+  "0.5": 0.02,
+  "0.9": 0.06,
+  "1": 0.34
+ },
+ "known_classes": {
+  "MB>Middle": 18,
+  "MB>Inner": 17,
+  "MB>Outer": 14,
+  "Hungaria": 1
+ },
+ "known_helio_au": {
+  "0": 1.99,
+  "0.5": 2.63,
+  "1": 3.52
+ },
+ "known_geo_au": {
+  "0": 1.36,
+  "0.5": 2.07,
+  "1": 2.99
+ },
+ "timing_check": {
+  "n": 47,
+  "along_med_arcsec": 0.05085998457382707,
+  "along_scatter": 0.060805047034275486,
+  "cross_med_arcsec": -0.013010748693992246,
+  "cross_scatter": 0.05749673850915243,
+  "implied_time_offset_s": 14.475556786801775
+ },
+ "timing_check_jpl": {
+  "n": 40,
+  "along_med_arcsec": 0.02951492934773281,
+  "along_scatter": 0.07277345305827176,
+  "cross_med_arcsec": -0.034302414779190694,
+  "cross_scatter": 0.03504728658436493,
+  "implied_time_offset_s": 7.871211234932175
+ },
+ "block_gap_first_to_last_h": 10.7,
+ "offset_matches": [
+  [
+   "K0044",
+   "(2020 BS153)",
+   25.03,
+   0.01
+  ],
+  [
+   "K0058",
+   "(2021 RB235)",
+   45.87,
+   0.02
+  ],
+  [
+   "K0187",
+   "(2022 QE120)",
+   18.98,
+   0.68
+  ],
+  [
+   "K0188",
+   "(2021 QK52)",
+   18.65,
+   0.06
+  ]
+ ],
+ "nonmember_test": {
+  "all": {
+   "n": 187,
+   "with_2_epochs": 152,
+   "Z_ge3": 152,
+   "Z_ge5": 141,
+   "no_undetected_exposure": 18,
+   "lowest_Z": 3.18
+  },
+  "unmatched": {
+   "n": 133,
+   "with_2_epochs": 124,
+   "Z_ge3": 124,
+   "Z_ge5": 113,
+   "no_undetected_exposure": 4,
+   "lowest_Z": 3.18
+  },
+  "unmatched_single_block": {
+   "n": 36,
+   "with_2_epochs": 29,
+   "Z_ge3": 29,
+   "Z_ge5": 23,
+   "no_undetected_exposure": 2,
+   "lowest_Z": 3.25
+  },
+  "unmatched_multi_block": {
+   "n": 97,
+   "with_2_epochs": 95,
+   "Z_ge3": 95,
+   "Z_ge5": 90,
+   "no_undetected_exposure": 2,
+   "lowest_Z": 3.18
+  }
+ },
+ "hide_middle": {
+  "n": 97,
+  "max_m_arcsec": 1.1320498846920037,
+  "n_below_1": 96
+ }
+}
