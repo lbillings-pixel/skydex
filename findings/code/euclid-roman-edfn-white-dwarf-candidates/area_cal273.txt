@@ -1,0 +1,3 @@
+Euclid tile cells: 8371 (0.258 deg2); with Roman (>=2 nights): 3014 (0.093 deg2)
+  high-motion area (Roman & >=5 windows & span >= 1 yr): 0.082 deg2
+  standard area (Roman & >= 8 stacks): 0.093 deg2

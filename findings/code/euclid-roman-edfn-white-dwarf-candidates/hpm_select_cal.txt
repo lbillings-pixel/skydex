@@ -1,0 +1,5 @@
+eu/cal/hpm_real.parquet: tracks 10681 -> selected 0
+eu/cal/hpm_ctl_30_0.parquet: tracks 7505 -> selected 1
+eu/cal/hpm_ctl_0_30.parquet: tracks 7350 -> selected 0
+eu/cal/hpm_ctl_-30_0.parquet: tracks 7319 -> selected 0
+eu/cal/hpm_ctl_0_-30.parquet: tracks 7543 -> selected 0

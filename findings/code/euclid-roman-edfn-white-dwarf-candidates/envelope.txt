@@ -1,0 +1,23 @@
+VIS-J vs BP-RP (unsaturated Gaia stars, bin medians): 0.43:+0.08, 0.67:+0.11, 0.88:+0.28, 1.12:+0.55, 1.37:+0.85, 1.63:+1.09, 1.88:+1.27, 2.12:+1.36, 2.33:+1.50, 2.60:+1.61, 2.83:+1.82
+reference stars (parallax/error > 5, M_G < 10): 673
+reference stars with VIS-J < 0.5: 263; of these with BP-RP > 1.5 (red in Gaia): 38; with VIS < 18.5: 262
+ phot_g_mean_mag  bp_rp   MG  mvis    vj     H
+           17.44   2.62 9.95 17.13 -1.68 16.29
+           16.33   1.75 8.30 16.15 -0.19 15.07
+           17.66   2.57 9.89 17.36 -0.89 15.01
+           15.52   0.61 4.01 17.36 -0.76 14.86
+           17.46   2.49 9.91 17.38 -1.12 14.69
+           17.26   1.04 6.90 17.24  0.35 14.46
+           16.93   1.85 8.24 16.72 -1.39 14.34
+           16.29   2.53 9.92 16.20  0.01 14.30
+           16.36   1.72 7.75 16.19 -1.71 14.22
+           17.93   2.20 8.42 17.69  0.18 14.03
+           17.64   2.48 9.66 17.39 -1.20 13.99
+           18.13   1.19 7.47 18.06  0.47 13.78
+colour-consistent reference stars: 48 of 673
+   VIS-J -1.0 to +0.0: all n  49 H max 15.07 | colour-consistent n   0 H max   nan (BP-RP nan-nan)
+   VIS-J +0.0 to +0.5: all n 138 H max 14.46 | colour-consistent n   1 H max 11.55 (BP-RP 1.12-1.12)
+   VIS-J +0.5 to +1.0: all n 138 H max 16.16 | colour-consistent n   8 H max 14.30 (BP-RP 1.36-1.92)
+   VIS-J +1.0 to +1.5: all n 137 H max 16.20 | colour-consistent n  32 H max 16.07 (BP-RP 1.31-2.63)
+   VIS-J +1.5 to +2.0: all n  24 H max 16.87 | colour-consistent n   7 H max 16.29 (BP-RP 2.17-2.77)
+   VIS-J +2.0 to +3.0: all n  58 H max 19.08 | colour-consistent n   0 H max   nan (BP-RP nan-nan)

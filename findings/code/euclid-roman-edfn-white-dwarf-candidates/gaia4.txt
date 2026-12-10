@@ -1,0 +1,31 @@
+eu/cal: DR4 sources in cone 5190 (G max 22.00); movers 96; matched within 1" 45; with DR4 PM 42
+eu/cal273: DR4 sources in cone 5317 (G max 22.02); movers 67; matched within 1" 39; with DR4 PM 37
+all movers with DR4 PM: 79; ours - DR4 median -0.95 +0.70; robust scatter 2.76 2.55; max |diff| 22.1; worst axis > 3 sigma (ours+DR4 errors): 1
+movers without a DR3 PM: 90; with a DR4 PM: 6; matched to a DR4 source without PM: 5
+the 12 blue candidates:
+     ra    dec   mvis  vis_j    pm5x    pm5y  seff  d4_source_id  d4_sep  d4_phot_g_mean_mag  d4_bp_rp  d4_pmra  d4_pmdec  d4_pmra_error  d4_pmdec_error  d4_parallax  d4_parallax_error d4_unreliable_astrometry  d4_classprob_dsc_combmod_quasar
+267.799 64.355 21.599 -0.555 -19.532  23.305 4.157           NaN     NaN                 NaN       NaN      NaN       NaN            NaN             NaN          NaN                NaN                      NaN                              NaN
+268.810 64.678 21.623 -0.225  17.581  46.774 3.504           NaN     NaN                 NaN       NaN      NaN       NaN            NaN             NaN          NaN                NaN                      NaN                              NaN
+269.499 64.593 21.687 -0.185 -11.832  27.492 4.064           NaN     NaN                 NaN       NaN      NaN       NaN            NaN             NaN          NaN                NaN                      NaN                              NaN
+267.889 64.365 22.096  0.223 -37.834  24.593 4.351           NaN     NaN                 NaN       NaN      NaN       NaN            NaN             NaN          NaN                NaN                      NaN                              NaN
+268.268 64.742 22.441  0.188  -0.710 -49.215 3.489           NaN     NaN                 NaN       NaN      NaN       NaN            NaN             NaN          NaN                NaN                      NaN                              NaN
+267.551 64.722 22.508 -0.315   1.746  22.192 3.514           NaN     NaN                 NaN       NaN      NaN       NaN            NaN             NaN          NaN                NaN                      NaN                              NaN
+268.111 64.696 22.609  0.239   6.937 -41.229 3.498           NaN     NaN                 NaN       NaN      NaN       NaN            NaN             NaN          NaN                NaN                      NaN                              NaN
+268.495 64.706 22.824 -0.265 -24.012  -9.008 3.563           NaN     NaN                 NaN       NaN      NaN       NaN            NaN             NaN          NaN                NaN                      NaN                              NaN
+268.778 64.652 22.834 -0.596 -17.551  39.123 3.639           NaN     NaN                 NaN       NaN      NaN       NaN            NaN             NaN          NaN                NaN                      NaN                              NaN
+267.889 64.616 23.444  0.325  -6.644 -23.032 3.519           NaN     NaN                 NaN       NaN      NaN       NaN            NaN             NaN          NaN                NaN                      NaN                              NaN
+268.246 64.590 24.600  0.307 -23.761  18.905 3.701           NaN     NaN                 NaN       NaN      NaN       NaN            NaN             NaN          NaN                NaN                      NaN                              NaN
+267.751 64.566 24.967  0.025 -11.410 -22.635 3.757           NaN     NaN                 NaN       NaN      NaN       NaN            NaN             NaN          NaN                NaN                      NaN                              NaN
+movers without a DR3 PM that have a DR4 PM:
+     tile     ra   dec  mvis  vis_j   pm5x   pm5y  seff  d4_phot_g_mean_mag  d4_pmra  d4_pmdec  d4_pmra_error  d4_pmdec_error  d4_parallax  d4_parallax_error  d4_ruwe d4_unreliable_astrometry
+   eu/cal 268.03 64.54 20.73   0.99 -12.92  24.54  3.48               20.99   -11.35     23.19           0.63            0.86        -0.86               1.20     0.95                     True
+   eu/cal 268.50 64.58 20.70   1.61 -11.08  24.17  3.44               21.04    -9.28     23.83           0.63            1.38         2.96               1.32     0.99                     True
+eu/cal273 269.08 64.70 20.63   2.17 -24.89  32.62  3.59               21.00   -25.81     30.55           0.69            0.61         2.30               1.05     1.03                     True
+eu/cal273 269.58 64.64 20.51   1.88  16.91 -31.60  3.86               20.96    19.88    -35.98           0.57            0.62         5.41               1.12     1.10                     True
+eu/cal273 268.79 64.64 20.58   1.44 -11.95  19.36  3.61               20.91   -10.08     17.61           0.61            0.68         1.28               1.12     1.01                     True
+eu/cal273 268.64 64.58 22.46   1.71 -14.63  15.56  3.82               19.54    -0.71     -1.59           0.09            0.11         0.00               0.15     0.96                    False
+movers whose PM disagrees with DR4 by > 3 sigma on an axis:
+     tile     ra   dec  mvis   pm5x  pm5y  seff  rchi5  g_pmra  g_pmdec  d4_pmra  d4_pmdec  d4_pmra_error  d4_pmdec_error  d4_ruwe d4_unreliable_astrometry  d4_sep
+eu/cal273 268.64 64.58 22.46 -14.63 15.56  3.82   2.86     NaN      NaN    -0.71     -1.59           0.09            0.11     0.96                    False    0.92
+completeness check eu/cal: Gaia DR3 sources in the same 0.45 deg cone: 4903
+completeness check eu/cal273: Gaia DR3 sources in the same 0.45 deg cone: 4534

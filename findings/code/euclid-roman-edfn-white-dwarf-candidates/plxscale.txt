@@ -1,0 +1,6 @@
+zero-point bins (VIS-J centre: median ours-Gaia): +0.20: -1.39, +0.65: -0.94, +0.92: +0.03, +1.28: +1.47, +1.61: +3.06, +2.17: +3.63
+stars n 54 (Gaia parallax 1.0-5.9 mas, VIS-J +0.8..+2.2)
+fit: ours_corrected = 1.149 (+- 0.202) x Gaia -0.50 (+- 0.49) mas; chi2/dof inflation 1.13
+   Gaia parallax 1-2 mas: n  22  median Gaia 1.53  median ours corrected +1.55
+   Gaia parallax 2-4 mas: n  29  median Gaia 2.64  median ours corrected +2.42
+   Gaia parallax 4-20 mas: n   2  median Gaia 4.94  median ours corrected +5.64

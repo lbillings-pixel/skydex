@@ -1,0 +1,9 @@
+error inflation k = 1.32 (from 444 Gaia stars G 18-21); galaxy floor by VIS mag: {18: 5.8, 19: 5.8, 20: 5.8, 21: 5.8, 22: 6.8, 23: 7.2, 24: 8.5, 25: 9.7, 26: 11.7}
+VIS bin      targets: n  selected (rate)      galaxy control: n  selected (rate)     AGN control: n  selected
+VIS 17-20:     376    26 (0.0691)           5     0 (0.0000)         0   0
+VIS 20-21:     213    15 (0.0704)          27     0 (0.0000)         1   0
+VIS 21-22:     306    15 (0.0490)         120     0 (0.0000)         2   0
+VIS 22-23:     385     6 (0.0156)         370     0 (0.0000)         4   0
+VIS 23-24:     368     2 (0.0054)         856     1 (0.0012)         1   0
+VIS 24-25.5:     339     3 (0.0088)        4643     3 (0.0006)         0   0
+selected targets: 67 -> std_final.csv

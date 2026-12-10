@@ -1,0 +1,29 @@
+reference stack 102158272_4A0806 VIS detections 91513 epoch 60544.1323
+euclid 102158272_15016: 1408 galaxies, rms 10.6 mas
+euclid 102158272_1ECAE6: 2041 galaxies, rms 11.2 mas
+euclid 102158272_1FC49: 1560 galaxies, rms 10.9 mas
+euclid 102158272_2A82DB: 5442 galaxies, rms 12.4 mas
+euclid 102158272_2FB9A0: 2150 galaxies, rms 10.8 mas
+euclid 102158272_38F35C: 2188 galaxies, rms 11.6 mas
+euclid 102158272_3FB1BA: 1545 galaxies, rms 10.9 mas
+euclid 102158272_49463F: 1847 galaxies, rms 10.7 mas
+euclid 102158272_5EF498: 5291 galaxies, rms 12.3 mas
+euclid 102158272_6AEFF8: 5358 galaxies, rms 11.8 mas
+euclid 102158272_7E0183: 5476 galaxies, rms 11.9 mas
+euclid 102158272_80B696: 2064 galaxies, rms 11.1 mas
+euclid 102158272_8A4AF7: 1920 galaxies, rms 11.1 mas
+euclid 102158272_8ADAF9: 2025 galaxies, rms 10.9 mas
+euclid 102158272_8FB4D6: 2371 galaxies, rms 10.8 mas
+euclid 102158272_95890A: 2039 galaxies, rms 11.2 mas
+euclid 102158272_A2EC76: 2233 galaxies, rms 11.8 mas
+euclid 102158272_AB12F8: 1350 galaxies, rms 11.1 mas
+euclid 102158272_B28CE6: 5404 galaxies, rms 12.0 mas
+euclid 102158272_BC1889: 5292 galaxies, rms 11.7 mas
+euclid 102158272_CA9800: 5350 galaxies, rms 11.9 mas
+euclid 102158272_D0C562: 1798 galaxies, rms 11.1 mas
+euclid 102158272_F512F3: 2226 galaxies, rms 11.2 mas
+euclid 102158272_F6612C: 5195 galaxies, rms 11.9 mas
+euclid 102158272_F8EBBC: 5348 galaxies, rms 12.4 mas
+roman frames calibrated 468; galaxies per frame median 74; rms mas median 17.4 (p90 20.0); initial WCS shift median 13 mas
+{'f062': 11.1, 'f146': 17.6, 'f184': 16.9}
+detections 2582848

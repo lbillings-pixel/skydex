@@ -1,0 +1,28 @@
+eu/cal: LS compact non-Gaia sources 14715; targets matched within 1.5": 2430
+eu/cal273: LS compact non-Gaia sources 7490; targets matched within 1.5": 1106
+null set (non-selected, |PM| < 2 sigma_eff, no Gaia): n 2280; median offset LS - ours +11, +6 mas (subtracted)
+   null VIS 19-21: n   81  robust scatter per axis 21, 29 mas  (median LS formal 6)
+   null VIS 21-22: n  584  robust scatter per axis 21, 31 mas  (median LS formal 11)
+   null VIS 22-23: n  736  robust scatter per axis 34, 41 mas  (median LS formal 26)
+   null VIS 23-24: n  744  robust scatter per axis 64, 66 mas  (median LS formal 62)
+   null VIS 24-25.5: n  135  robust scatter per axis 97, 111 mas  (median LS formal 91)
+selected movers matched: 80; with Gaia (LS non-Gaia-fixed match only): 1
+red movers without Gaia (validation): n 69; median implied dt 6.8 yr (robust scatter 1.1); along > 3 null-sigma: 62; median perp/null-sigma 0.59; |perp| > 3 null-sigma: 0
+   LS mid-epochs 2017.9-2018.1 (median span 1.0 yr); baseline to Euclid 6.6-6.8 yr; measured / predicted offset: median 1.01 (robust scatter 0.16, n 69)
+the blue candidates: n 10; median implied dt 6.0 yr (robust scatter 0.8); along > 3 null-sigma: 8; median perp/null-sigma 0.46; |perp| > 3 null-sigma: 1
+   LS mid-epochs 2017.9-2017.9 (median span 1.0 yr); baseline to Euclid 6.7-6.7 yr; measured / predicted offset: median 0.89 (robust scatter 0.11, n 9)
+the blue candidates (offsets in mas, LS minus ours, null offset removed):
+     tile     ra   dec      mvis  ls_r ls_type    pm  along  perp  nsig     dt    ls_t  dt_pred  ratio
+   eu/cal 267.80 64.36 21.600000 21.46     PSF 30.41  198.0 -22.0  28.0   6.51 2017.90     6.74   0.97
+eu/cal273 268.81 64.68 21.620001 21.45     PSF 49.97  296.0   9.0  28.0   5.92 2017.92     6.72   0.88
+eu/cal273 269.50 64.59 21.690001 21.61     PSF 29.93  153.0   9.0  28.0   5.12 2017.90     6.74   0.76
+   eu/cal 267.89 64.37 22.100000 22.06     PSF 45.12  294.0 -20.0  32.0   6.52 2017.90     6.74   0.97
+   eu/cal 268.27 64.74 22.440001 22.51     PSF 49.22  296.0   7.0  37.0   6.01 2017.90     6.74   0.89
+   eu/cal 268.11 64.70 22.610001 22.64     PSF 41.81  270.0  13.0  40.0   6.47 2017.90     6.74   0.96
+   eu/cal 268.49 64.71 22.820000 22.80     PSF 25.65  126.0 -26.0  44.0   4.93 2017.90     6.74   0.73
+eu/cal273 268.78 64.65 22.830000 22.87     PSF 42.88  253.0  -3.0  44.0   5.89 2017.90     6.74   0.87
+   eu/cal 267.89 64.62 23.440001 23.63     PSF 23.97  193.0 122.0  60.0   8.05 2017.90     6.74   1.20
+   eu/cal 267.75 64.57 24.969999 23.54     REX 25.35 -847.0 642.0 117.0 -33.43 2017.90     6.74  -4.96
+blue candidates without a compact LS match within 1.5" (nearest LS source of any type within 3"):
+   eu/cal 268.246416 +64.589631 VIS 24.60: no LS source within 3"
+   eu/cal 267.550799 +64.721939 VIS 22.51: nearest LS EXP r 21.60 at 0.64"

@@ -1,0 +1,3 @@
+own floor: {18: 5.8, 19: 5.8, 20: 5.8, 21: 5.8, 22: 6.8, 23: 7.2, 24: 8.5, 25: 9.7, 26: 11.7} -> selected 67, of which VIS < 21: 41
+floor of the other tile: {18: 8.8, 19: 8.8, 20: 8.8, 21: 5.4, 22: 6.5, 23: 7.0, 24: 8.0, 25: 9.3, 26: 12.0} -> selected 48, of which VIS < 21: 21
+galaxies per VIS bin used for the floor: {18: 1, 19: 4, 20: 27, 21: 120, 22: 370}

@@ -1,0 +1,21 @@
+A. parallax (ours - Gaia), Gaia stars G 19-21, RUWE < 1.4, by VIS-J:
+   VIS-J -1.0 to +0.5: n  235  median -1.39  error of median 0.10 mas
+   VIS-J +0.5 to +0.8: n  112  median -0.94  error of median 0.19 mas
+   VIS-J +0.8 to +1.0: n  102  median +0.03  error of median 0.17 mas
+   VIS-J +1.0 to +1.5: n  397  median +1.47  error of median 0.11 mas
+   VIS-J +1.5 to +2.0: n  177  median +3.06  error of median 0.13 mas
+   VIS-J +2.0 to +4.0: n   23  median +3.63  error of median 0.91 mas
+B. H_VIS envelope of non-degenerate Gaia stars (parallax/error > 5, M_G < 10) vs movers, by VIS-J:
+   VIS-J -1.0 to +0.0: Gaia normal stars n  48  H_VIS max 15.07 (p95 14.48)   movers n   7  H_VIS range 15.63-21.00
+   VIS-J +0.0 to +0.5: Gaia normal stars n 138  H_VIS max 14.46 (p95 13.47)   movers n   8  H_VIS range 13.99-22.01
+   VIS-J +0.5 to +1.0: Gaia normal stars n 137  H_VIS max 16.16 (p95 14.22)   movers n  16  H_VIS range 15.47-19.92
+   VIS-J +1.0 to +1.5: Gaia normal stars n 136  H_VIS max 16.20 (p95 15.45)   movers n  60  H_VIS range 14.00-21.23
+   VIS-J +1.5 to +2.0: Gaia normal stars n  23  H_VIS max 16.87 (p95 16.25)   movers n  55  H_VIS range 15.38-22.17
+   VIS-J +2.0 to +3.0: Gaia normal stars n  52  H_VIS max 19.08 (p95 16.38)   movers n  17  H_VIS range 17.14-22.35
+C. Euclid-only significance of selected movers:
+     tile  n  euclid_only_5sig  euclid_only_3sig
+   eu/cal 96                67                96
+eu/cal273 67                47                67
+D. parallax zero-point(VIS-J) = -2.04 +2.28 x (VIS-J)  [Gaia stars n 564]
+   selected blue movers (both tiles)        n   12  colour-corrected weighted mean parallax +2.63 +- 0.64 mas
+   non-selected blue targets (control)      n  447  colour-corrected weighted mean parallax -0.03 +- 0.12 mas

@@ -1,0 +1,29 @@
+# NOTE: plx_c / splx_e / plx_sig columns below use one global parallax zero-point; superseded by eu_plxtests.py (colour-dependent zero-point). Not used on the page.
+k = 1.31; parallax zero-point +0.28 mas, inflation 2.00
+1. blue point-like targets by VIS bin: n, selected, and for NON-selected: median PM/seff (x,y), core width (MAD) of PM/seff (x,y)
+   VIS 20-21: n   79  selected   0  non-selected z median -1.09 -0.08  core width 0.58 0.75
+   VIS 21-22: n   93  selected   1  non-selected z median -0.82 -0.03  core width 0.56 0.55
+   VIS 22-23: n   85  selected   5  non-selected z median -0.86 +0.15  core width 0.76 0.61
+   VIS 23-24: n   59  selected   1  non-selected z median -0.48 +0.18  core width 0.69 0.73
+   VIS 24-25.5: n   67  selected   2  non-selected z median -0.76 +0.13  core width 0.69 0.81
+2. parallax stacks (VIS 21-25.5):
+   selected blue movers                       n     9  weighted mean parallax +0.15 +- 0.73 mas   (median +0.30)
+   non-selected blue targets (control)        n   295  weighted mean parallax -1.89 +- 0.14 mas   (median -1.72)
+   selected red movers (VIS-J > 1)            n    40  weighted mean parallax +2.76 +- 0.34 mas   (median +2.58)
+   non-selected red targets                   n  1984  weighted mean parallax +2.28 +- 0.06 mas   (median +2.41)
+3. bound test (M_min: faintest absolute VIS magnitude allowing v_tan <= 600 km/s at the 3-sigma PM lower limit):
+   blue (VIS-J < 0.5)     n  10  M_min range 5.2 - 10.5  (n with M_min > 10: 2)
+   intermediate (0.5-1)   n   7  M_min range 4.7 - 9.0  (n with M_min > 10: 0)
+   red (VIS-J > 1)        n  79  M_min range 3.2 - 10.0  (n with M_min > 10: 1)
+4. Roman nearest-neighbour distance among selected: n with rnn < 1": 0  min rnn 1.16
+           ex      ey       mvis    vj     p5  seff  mu_low  M_min  plx_c  splx_e   rnn  rchi5
+57677 -226.08 -978.34  19.709999  0.35  28.82  4.30   15.91   5.21  -0.30    3.03  4.48   0.56
+59690 -390.39 -951.99  21.600000 -0.55  30.41  4.16   17.94   7.36  -1.24    3.13  5.42   0.20
+64806 -250.16 -917.01  22.100000  0.22  45.12  4.35   32.07   9.11   3.19    3.34  1.18   0.87
+65122  335.32  439.15  22.440001  0.19  49.22  3.49   38.75   9.87  -0.27    1.80  5.47   0.74
+53498 -767.39  370.00  22.510000 -0.32  22.26  3.51   11.72   7.34   0.51    1.90  1.48   1.43
+63770   93.13  271.90  22.610001  0.24  41.81  3.50   31.31   9.58   1.50    1.87  4.20   0.50
+56293  684.46  311.52  22.820000 -0.27  25.65  3.56   14.96   8.19  -0.80    1.89  5.00   0.70
+55640 -249.09  -14.30  23.440001  0.32  23.97  3.52   13.42   8.57   1.28    1.94  3.40   0.54
+62311  303.41 -108.86  24.600000  0.31  30.36  3.70   19.26  10.51   0.30    2.52  2.44   0.96
+56298 -461.83 -191.91  24.969999  0.03  25.35  3.76   14.08  10.20  -4.45    2.92  1.16   1.10

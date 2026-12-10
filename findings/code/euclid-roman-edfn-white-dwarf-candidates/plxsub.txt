@@ -1,0 +1,4 @@
+flat blue zero-point -1.40 mas
+all 12: n 12  stacked parallax +1.88 +- 0.64 mas
+motion confirmed by the Legacy Surveys: n 8  stacked parallax +2.32 +- 0.79 mas
+not confirmed (untestable or < 3 sigma): n 4  stacked parallax +1.01 +- 1.10 mas

@@ -1,0 +1,107 @@
+== eu_cal
+euclid 102158273_CC3B32: 1184 galaxies, rms 11.0 mas
+euclid 102158273_D6BDFF: 5091 galaxies, rms 12.1 mas
+euclid 102158273_D6F692: 1316 galaxies, rms 10.8 mas
+euclid 102158273_E46E40: 1452 galaxies, rms 11.7 mas
+euclid 102158273_F82211: 4907 galaxies, rms 12.0 mas
+roman frames calibrated 102; galaxies per frame median 66; rms mas median 17.2 (p90 20.8); initial WCS shift median 9 mas
+{'f146': 17.0, 'f184': 18.7}
+detections 566950
+== eu_pm
+Roman objects with >=3 detections: 36590; median detections 5
+paired objects with fits: 23844
+galaxies VIS 20-21: n 27  median pm (x,y) -1.78 -2.22 mas/yr; robust scatter 9.98 10.15; median formal 2.50
+galaxies VIS 21-22: n 121  median pm (x,y) +0.40 -1.41 mas/yr; robust scatter 6.31 4.77; median formal 2.28
+galaxies VIS 22-23: n 372  median pm (x,y) +0.61 -0.20 mas/yr; robust scatter 7.01 6.53; median formal 2.36
+galaxies VIS 23-24: n 861  median pm (x,y) -0.08 -0.25 mas/yr; robust scatter 7.19 6.84; median formal 2.64
+galaxies VIS 24-25: n 2400  median pm (x,y) -0.01 -0.19 mas/yr; robust scatter 8.54 8.28; median formal 3.31
+== eu_plx
+five-parameter fits: 23689; median formal parallax error 4.76 mas (Euclid-only 5.64)
+== eu_gaia
+Gaia stars with PM in the catalogue area matched: 650 (Gaia rows with PM 12152)
+G 15-17: n   78  median d(pmra*,pmdec) -0.10 -1.88 mas/yr  robust scatter 6.47 5.06  our formal 3.91  Gaia err 0.05  robust z-scatter 1.50 1.26  Euclid-only vs Gaia scatter 6.67 5.54
+G 17-18: n   76  median d(pmra*,pmdec) -0.45 -1.33 mas/yr  robust scatter 3.01 2.96  our formal 2.06  Gaia err 0.10  robust z-scatter 1.61 1.56  Euclid-only vs Gaia scatter 3.62 3.89
+G 18-19: n  104  median d(pmra*,pmdec) -0.64 -0.44 mas/yr  robust scatter 2.37 2.61  our formal 1.72  Gaia err 0.17  robust z-scatter 1.41 1.36  Euclid-only vs Gaia scatter 3.15 3.22
+G 19-20: n  160  median d(pmra*,pmdec) +0.14 -0.03 mas/yr  robust scatter 2.81 2.18  our formal 1.78  Gaia err 0.33  robust z-scatter 1.49 1.25  Euclid-only vs Gaia scatter 3.50 2.95
+G 20-21: n  182  median d(pmra*,pmdec) +0.44 -0.11 mas/yr  robust scatter 3.09 2.74  our formal 1.67  Gaia err 0.75  robust z-scatter 1.41 1.33  Euclid-only vs Gaia scatter 3.95 3.05
+== eu_hpm real
+searched 3938 Roman point-like objects (shift 0.0,0.0); tracks with >=4 Euclid stacks: 2689
+  v >= 0.00"/yr: 2689 tracks; passing Amendment-1 criteria: 5 (n_win>=6: 4)
+  v >= 0.05"/yr: 331 tracks; passing Amendment-1 criteria: 5 (n_win>=6: 4)
+  v >= 0.10"/yr: 310 tracks; passing Amendment-1 criteria: 5 (n_win>=6: 4)
+  v >= 0.20"/yr: 291 tracks; passing Amendment-1 criteria: 4 (n_win>=6: 3)
+  v >= 0.50"/yr: 255 tracks; passing Amendment-1 criteria: 1 (n_win>=6: 0)
+== eu_hpm control 30 0
+  v >= 0.50"/yr: 1525 tracks; passing Amendment-1 criteria: 4 (n_win>=6: 0)
+== eu_hpm control 0 30
+  v >= 0.50"/yr: 1440 tracks; passing Amendment-1 criteria: 5 (n_win>=6: 1)
+== eu_hpm control -30 0
+  v >= 0.50"/yr: 1392 tracks; passing Amendment-1 criteria: 1 (n_win>=6: 0)
+== eu_hpm control 0 -30
+  v >= 0.50"/yr: 1530 tracks; passing Amendment-1 criteria: 3 (n_win>=6: 0)
+== select
+eu/cal273/hpm_real.parquet: tracks 2689 -> selected 0
+eu/cal273/hpm_ctl_30_0.parquet: tracks 1851 -> selected 0
+eu/cal273/hpm_ctl_0_30.parquet: tracks 1763 -> selected 0
+eu/cal273/hpm_ctl_-30_0.parquet: tracks 1741 -> selected 0
+eu/cal273/hpm_ctl_0_-30.parquet: tracks 1886 -> selected 0
+== agn
+CatWISE AGN-colour sources: 2026; matched to Euclid point-like VIS-detected objects with fits: 8
+  of these with VIS-J > 2 (possible brown dwarfs, not AGN): 2
+VIS 18-21: AGN n 1 (too few)
+VIS 21-22: AGN n 2 (too few)
+VIS 22-23: AGN n 4 (too few)
+VIS 23-25.5: AGN n 1 (too few)
+ALL AGN: pass rule 0/8 = 0.000; with rchi<3 0
+== area
+Euclid tile cells: 8371 (0.258 deg2); with Roman (>=2 nights): 3014 (0.093 deg2)
+  high-motion area (Roman & >=5 windows & span >= 1 yr): 0.082 deg2
+  standard area (Roman & >= 8 stacks): 0.093 deg2
+== hpm recall
+injected 1500 movers from a pool of 1814; VIS mag range 16.2-25.4
+  v >= 0.50"/yr: 264 tracks; passing Amendment-1 criteria: 189 (n_win>=6: 183)
+injected 1500; selected 312; recovered with correct velocity 312
+recall by |v| ("/yr):
+              mean  size
+vbin                    
+(0.05, 0.1]  0.000   285
+(0.1, 0.15]  0.000   161
+(0.15, 0.2]  0.078   116
+(0.2, 0.3]   0.282   170
+(0.3, 0.5]   0.335   206
+(0.5, 1.0]   0.298   285
+(1.0, 2.0]   0.365   277
+recall by VIS mag for |v| >= 0.3"/yr:
+           mean  size
+mbin                 
+(17, 21]  0.221   195
+(21, 23]  0.335   278
+(23, 24]  0.350   140
+(24, 25]  0.443   140
+(25, 26]  0.571    14
+== std injection
+injected 1500 movers from a pool of 1814; VIS mag range 16.2-25.4
+five-parameter fits: 23481; median formal parallax error 4.74 mas (Euclid-only 5.62)
+== std recall
+injected 1500; paired 1291; recovered 861
+by |v| (mas/yr): paired fraction, recall
+            paired  recall    n
+vbin                           
+(10, 20]     1.000   0.082  293
+(20, 30]     1.000   0.636  176
+(30, 50]     0.995   0.844  211
+(50, 80]     0.978   0.888  178
+(80, 120]    0.982   0.893  169
+(120, 200]   0.977   0.856  216
+(200, 300]   0.384   0.333  159
+(300, 400]   0.000   0.000   98
+by VIS mag, |v| 50-200 mas/yr:
+          paired  recall    n
+mbin                         
+(17, 20]   0.956   0.857   91
+(20, 21]   0.982   0.964   56
+(21, 22]   0.989   0.895   95
+(22, 23]   0.973   0.830  112
+(23, 24]   0.981   0.886  105
+(24, 26]   1.000   0.882  102
+== done

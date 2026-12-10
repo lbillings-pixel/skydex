@@ -1,0 +1,23 @@
+1. zero-point models and stacks (VIS 21-25.5, VIS-J < 0.5):
+   [plx] Gaia stars with VIS-J < 0: n 33, median offset -2.07; bluest bin centre VIS-J +0.20
+   a_linear     movers +2.63 +- 0.64 mas (n 12)  |  ctl VIS-J -2.00..+0.00: +0.94+-0.28 (n 85)  ctl VIS-J +0.00..+0.25: -0.14+-0.18 (n 168)  ctl VIS-J +0.25..+0.50: -0.32+-0.18 (n 194)
+   b_flat_blue  movers +1.88 +- 0.64 mas (n 12)  |  ctl VIS-J -2.00..+0.00: -0.35+-0.28 (n 85)  ctl VIS-J +0.00..+0.25: -0.45+-0.18 (n 168)  ctl VIS-J +0.25..+0.50: -0.10+-0.18 (n 194)
+   c_piecewise  movers +1.84 +- 0.64 mas (n 12)  |  ctl VIS-J -2.00..+0.00: -0.36+-0.28 (n 85)  ctl VIS-J +0.00..+0.25: -0.47+-0.18 (n 168)  ctl VIS-J +0.25..+0.50: -0.29+-0.18 (n 194)
+2. matched-subset null (model b_flat_blue and c_piecewise):
+   b_flat_blue  movers +1.88; matched control subsets: mean -0.21, sd 0.40; fraction >= movers 0.0000
+   c_piecewise  movers +1.84; matched control subsets: mean -0.31, sd 0.40; fraction >= movers 0.0000
+3. per tile and Euclid-only (model b_flat_blue):
+   eu/cal       movers n 9: +1.84 +- 0.73
+   eu/cal273    movers n 3: +2.02 +- 1.33
+   [plxe] Gaia stars with VIS-J < 0: n 33, median offset -2.02; bluest bin centre VIS-J +0.20
+   Euclid-only parallax, movers: +1.92 +- 0.63 (n 12)
+   Euclid-only parallax, control: -0.26 +- 0.12 (n 447)
+4. injections at 20-30 mas/yr (all colours; zero-point model a/b by colour not applied - difference only):
+   selected     n  204  raw stacked parallax +0.59 +- 0.17  median VIS-J 1.16
+   not selected n  148  raw stacked parallax +0.82 +- 0.22  median VIS-J 1.14
+5. Gaia white dwarfs in our catalogue (parallax/error > 5, M_G > 10, BP-RP < 1.0; VIS < 19 is saturated in Euclid):
+      phot_g_mean_mag  bp_rp  parallax    M_G       mvis    vj  M_VIS
+1076            17.34  -0.04      7.36  11.67  17.799999 -0.78  12.13
+   movers' M_VIS at stacked parallax (a_linear, 2.63 mas): VIS 22-23.5 -> 14.9; range over movers 13.7..17.1
+   movers' M_VIS at stacked parallax (b_flat_blue, 1.88 mas): VIS 22-23.5 -> 14.1; range over movers 13.0..16.3
+   movers' M_VIS at stacked parallax (c_piecewise, 1.84 mas): VIS 22-23.5 -> 14.1; range over movers 12.9..16.3

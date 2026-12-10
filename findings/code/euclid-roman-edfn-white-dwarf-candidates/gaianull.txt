@@ -1,0 +1,11 @@
+eu/cal: Gaia-matched targets 1089 (VIS 16.5-24.3); residual |PM|/sigma_eff >= 5: 22; pass the full rule: 0
+   VIS 15-19: n  434  >=5 sigma   7  pass rule 0
+   VIS 19-20: n  357  >=5 sigma   5  pass rule 0
+   VIS 20-21: n  287  >=5 sigma   2  pass rule 0
+   VIS 21-23: n    7  >=5 sigma   4  pass rule 0
+eu/cal273: Gaia-matched targets 518 (VIS 16.2-22.3); residual |PM|/sigma_eff >= 5: 3; pass the full rule: 0
+   VIS 15-19: n  198  >=5 sigma   1  pass rule 0
+   VIS 19-20: n  183  >=5 sigma   2  pass rule 0
+   VIS 20-21: n  133  >=5 sigma   0  pass rule 0
+   VIS 21-23: n    4  >=5 sigma   0  pass rule 0
+total: 0 of 1607 stationary-equivalent point sources pass (95% upper limit on the rate 0.0019 if none)

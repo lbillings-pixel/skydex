@@ -1,0 +1,11 @@
+target rid 43038 at (93.143, 271.814); Roman clusters within 0.6":
+            rx       ry  rn  rnights    rnn     m_f146     m_f184    sep
+rid                                                                     
+43038   93.143  271.814  50       10  4.196  22.476000  22.694000  0.000
+123212  92.818  271.633   5        4  3.960  22.379999  22.688999  0.372
+Roman detections within 0.6": 57 in 57 exposures; exposures with detections in BOTH clusters: 0
+         n     t_min     t_max    filters  nn_med
+c                                                
+43038   52  61337.07  61380.61  f146,f184    4.21
+123212   5  61340.28  61355.97  f146,f184    3.96
+cluster used for the fit: rid 43038

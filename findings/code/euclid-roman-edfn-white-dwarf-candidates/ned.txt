@@ -1,0 +1,15 @@
+n 11694
+n_with_z 2058
+268.268292 +64.741826: 0 NED objects within 3"
+267.889386 +64.365188: 0 NED objects within 3"
+268.110524 +64.695515: 0 NED objects within 3"
+267.799439 +64.355347: 0 NED objects within 3"
+268.246416 +64.589631: 0 NED objects within 3"
+268.494986 +64.705865: 0 NED objects within 3"
+267.751285 +64.566390: 0 NED objects within 3"
+267.888592 +64.615941: 0 NED objects within 3"
+267.550799 +64.721939: 0 NED objects within 3"
+268.810215 +64.678330: 0 NED objects within 3"
+268.777804 +64.652105: 0 NED objects within 3"
+269.499170 +64.593402: 0 NED objects within 3"
+total matches: 0 for 12 positions
