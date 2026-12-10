@@ -1,0 +1,55 @@
+v112: feature 623 px; radius 2.55" (1.61-3.28); angle -43 deg (window offsets 15-63 of 80)
+  WARNING: mask touches the window at r_min
+  F158: feature     46.0 +-   0.6   far side above profile    -2.8 +-   0.6
+  F106: feature     36.8 +-   0.6   far side above profile    -0.5 +-   0.6
+  F087: feature     37.9 +-   0.6   far side above profile    -2.3 +-   0.6
+  colour F087-F158: feature 0.21  galaxy(<1") 0.76  (catalogue 0.70)
+  feature F158 ~22.7 mag (approximate cal 68 nJy/unit)
+  shape: length 1.73", axis ratio 1.2, angle from tangential 70 deg
+  sagitta 0.169" +- 0.125" (bulges toward the galaxy); circle about the galaxy would give 0.151"
+  curvature verdict: inconclusive (expected bow < 3 x error)
+
+v204: feature 375 px; radius 1.54" (1.07-2.05); angle 64 deg (window offsets 31-103 of 110)
+  mask clear of the window edges
+  F158: feature     16.4 +-   0.4   far side above profile    -5.5 +-   0.4
+  F106: feature     14.3 +-   0.4   far side above profile    -3.7 +-   0.4
+  F087: feature     14.4 +-   0.4   far side above profile    -3.7 +-   0.4
+  colour F087-F158: feature 0.14  galaxy(<1") 1.02  (catalogue 1.01)
+  feature F158 ~23.8 mag (approximate cal 68 nJy/unit)
+  shape: length 1.77", axis ratio 2.8, angle from tangential 15 deg
+  sagitta 0.008" +- 0.020" (wraps round the galaxy); circle about the galaxy would give 0.271"
+  curvature verdict: straighter than an arc about the galaxy
+
+v395: feature 273 px; radius 0.75" (0.40-1.15); angle 141 deg (window offsets 1-120 of 120)
+  WARNING: mask touches the window at r_min, ang_min, ang_max
+  F158: feature     26.9 +-   0.4   far side above profile   -85.3 +-   0.4
+  F106: feature     26.7 +-   0.5   far side above profile   -46.1 +-   0.5
+  F087: feature     20.7 +-   0.4   far side above profile   -26.7 +-   0.4
+  colour F087-F158: feature 0.28  galaxy(<1") 1.34  (catalogue 1.29)
+  feature F158 ~23.2 mag (approximate cal 68 nJy/unit)
+  shape: length 1.27", axis ratio 2.0, angle from tangential 1 deg
+  sagitta 0.088" +- 0.037" (wraps round the galaxy); circle about the galaxy would give 0.376"
+  curvature verdict: straighter than an arc about the galaxy
+
+v112: feature 729 px; radius 1.88" (1.00-2.90); angle -70 deg (window offsets 0-130 of 130)
+  WARNING: mask touches the window at r_min, ang_min, ang_max
+  F158: feature     63.3 +-   0.6   far side above profile   -37.2 +-   0.6
+  F106: feature     51.8 +-   0.6   far side above profile   -28.6 +-   0.6
+  F087: feature     60.8 +-   0.6   far side above profile   -34.9 +-   0.6
+  colour F087-F158: feature 0.04  galaxy(<1") 0.76  (catalogue 0.70)
+  feature F158 ~22.3 mag (approximate cal 68 nJy/unit)
+  shape: length 3.41", axis ratio 5.3, angle from tangential 32 deg
+  sagitta 0.181" +- 0.047" (wraps round the galaxy); circle about the galaxy would give 1.254"
+  curvature verdict: straighter than an arc about the galaxy
+
+v395: feature 441 px; radius 0.70" (0.25-1.15); angle 134 deg (window offsets 3-240 of 240)
+  WARNING: mask touches the window at r_min, ang_min, ang_max
+  F158: feature     56.0 +-   0.6   far side above profile     nan +-   0.6
+  F106: feature     55.2 +-   0.6   far side above profile     nan +-   0.6
+  F087: feature     42.1 +-   0.5   far side above profile     nan +-   0.5
+  colour F087-F158: feature 0.31  galaxy(<1") 1.34  (catalogue 1.29)
+  feature F158 ~22.4 mag (approximate cal 68 nJy/unit)
+  shape: length 1.53", axis ratio 1.9, angle from tangential 7 deg
+  sagitta 0.324" +- 0.055" (wraps round the galaxy); circle about the galaxy would give 0.818"
+  curvature verdict: straighter than an arc about the galaxy
+

@@ -1,0 +1,12 @@
+J/ApJS/232/15      Diehl+2017 (DES)                     1089 entries; program-1020 fields with an entry within 1 deg of the field centre: none; entries inside a searched cell: 0
+J/ApJS/243/17      Jacobs+2019 (DES)                    1254 entries; program-1020 fields with an entry within 1 deg of the field centre: ['325m42', '327m50', '329m42', '330m46', '331m50']; entries inside a searched cell: 1
+     {'table': 'J/ApJS/243/17/table5', 'label': '246082708', 'ra': 329.0754583, 'dec': -47.9528806, 'cells': '327m50x33y72;327m50x34y72', 'round': '23', 'nearest_target_sep': np.float64(24.74), 'target_k': '', 'target_m158': nan}
+J/ApJ/894/78       Huang+2020 (DECaLS)                   341 entries; program-1020 fields with an entry within 1 deg of the field centre: ['239p06']; entries inside a searched cell: 0
+J/ApJ/909/27       Huang+2021 (DESI Legacy Surveys)     1312 entries; program-1020 fields with an entry within 1 deg of the field centre: ['228m03', '325m42', '326m46', '329m42']; entries inside a searched cell: 0
+J/A+A/668/A73      Rojas+2022 (DES)                      943 entries; program-1020 fields with an entry within 1 deg of the field centre: ['329m42']; entries inside a searched cell: 0
+J/ApJS/259/27      O'Donnell+2022 (DES)                  648 entries; program-1020 fields with an entry within 1 deg of the field centre: ['325m42']; entries inside a searched cell: 0
+J/ApJ/954/68       Zaborowski+2023 (DELVE)              1689 entries; program-1020 fields with an entry within 1 deg of the field centre: none; entries inside a searched cell: 0
+J/MNRAS/484/5330   Jacobs+2019b (DES)                     84 entries; program-1020 fields with an entry within 1 deg of the field centre: none; entries inside a searched cell: 0
+
+hits inside searched cells: 1; on a target (< 1.5"): 0
+A/B/C-graded reals (both rounds): 96; within 3" of any catalogue entry: 0

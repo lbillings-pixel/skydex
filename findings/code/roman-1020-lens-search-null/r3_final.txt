@@ -1,0 +1,57 @@
+round 3: kept 6488 rows = 6435 unique galaxies; passing 394 rows = 389 unique
+rounds 2+3: kept 13882 rows = 13717 unique galaxies; round-3 kept galaxies also kept in round 2: 102
+view list: 433 panels, 428 distinct galaxies; panels sharing a galaxy: 10
+view_id kind              k grade
+   w002 real  887940_268908     C
+   w067 real  887939_268908     N
+   w036 real 1213875_-31037     N
+   w264 real 1213875_-31036     N
+   w154 real  887972_268805     N
+   w042 real  887971_268805     N
+   w298 real  886020_269233     N
+   w045 real  886019_269233     N
+   w260 real  887171_268484     C
+   w102 real  887170_268484     N
+galaxies viewed as reals in both rounds: 18
+ rnd view_id              k grade
+   2    v006  887564_269812     B
+   3    w325  887565_269812     B
+   3    w206  889115_270133     C
+   2    v008  889116_270133     N
+   2    v011  895874_270292     N
+   3    w061  895873_270292     C
+   2    v039  894214_269322     N
+   3    w382  894215_269322     N
+   2    v185  891130_269080     N
+   2    v052  891131_269080     N
+   2    v072 1213328_-30469     N
+   3    w075 1213328_-30470     N
+   2    v089  890924_270496     N
+   3    w069  890924_270495     N
+   3    w327  890661_269639     N
+   2    v114  890660_269639     N
+   3    w337  889632_269054     N
+   2    v167  889631_269054     N
+   3    w279   506359_96984     N
+   2    v184   506358_96984     N
+   2    v248 1211949_-30152     N
+   3    w226 1211948_-30152     N
+   2    v251  889727_270121     N
+   3    w397  889728_270121     N
+   3    w356  892446_270469     N
+   2    v374  892445_270469     N
+   3    w067  887939_268908     N
+   3    w002  887940_268908     C
+   3    w036 1213875_-31037     N
+   3    w264 1213875_-31036     N
+   3    w042  887971_268805     N
+   3    w154  887972_268805     N
+   3    w045  886019_269233     N
+   3    w298  886020_269233     N
+   3    w260  887171_268484     C
+   3    w102  887170_268484     N
+score recall (hosts not passing alone): all 0.236, arcs <23.5 0.436, >=23.5 0.091
+eye recall A/B on viewed injections: all 0.44 (17/39), <23.5 0.55, >=23.5 0.00 (n=8)
+combined (upper bound; viewing not effectively blind): all 0.103, arcs <23.5 0.239, >=23.5 0.000
+nominal area: 677 cells x 0.00605 = 4.10 deg2 (cells overlap; same convention as round 2's 1.57)
+rough expectation: 7.9 grade-A/B lenses per deg2 (Euclid Q1) x 4.10 = 32 before target-list and recall losses; x combined recall 0.10 = 3.3 (order of magnitude; ignores target-list losses, so an upper figure)

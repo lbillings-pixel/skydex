@@ -1,0 +1,27 @@
+filters ['f062', 'f087', 'f106', 'f129', 'f158', 'f184', 'f213'] | F158 identical to the 3-band stamp: True
+calibration: stamp aperture sums (data x 73.7 nJy/unit) vs catalogue fixed-aperture fluxes of the host
+   f062: match 0.09", aper08 4176, aper16 5931 nJy; stamp/aper16 if radius 16 px 0.843, if 1.6" 1.319; stamp/aper08 if 8 px 0.597, if 0.8" 1.067
+   f087: match 0.03", aper08 10461, aper16 14775 nJy; stamp/aper16 if radius 16 px 0.799, if 1.6" 1.130; stamp/aper08 if 8 px 0.642, if 0.8" 1.035
+   f106: match 0.02", aper08 17832, aper16 24698 nJy; stamp/aper16 if radius 16 px 0.804, if 1.6" 1.094; stamp/aper08 if 8 px 0.671, if 0.8" 1.028
+   f129: match 0.01", aper08 21067, aper16 27660 nJy; stamp/aper16 if radius 16 px 0.841, if 1.6" 1.101; stamp/aper08 if 8 px 0.703, if 0.8" 1.032
+   f158: match 0.00", aper08 30270, aper16 38625 nJy; stamp/aper16 if radius 16 px 0.859, if 1.6" 1.085; stamp/aper08 if 8 px 0.725, if 0.8" 1.034
+   f184: match 0.01", aper08 38833, aper16 50215 nJy; stamp/aper16 if radius 16 px 0.843, if 1.6" 1.073; stamp/aper08 if 8 px 0.731, if 0.8" 1.031
+   f213: match 0.03", aper08 44089, aper16 56192 nJy; stamp/aper16 if radius 16 px 0.856, if 1.6" 1.068; stamp/aper08 if 8 px 0.735, if 0.8" 1.031
+   stamp/aper16 (16 px reading) across bands: 0.799-0.859; a common offset does not change colours, a band-to-band spread does
+
+AB magnitudes (nJy -> AB) and colours relative to F158 (m_band - m_F158); arc/hook from the model residual
+region                            f062            f087            f106            f129            f158            f184            f213
+arc (grow 2px, 4 rot)   24.62(+1.12+-0.11)  23.91(+0.41+-0.08)  23.59(+0.09+-0.08)  23.64(+0.14+-0.07)           23.50  23.34(-0.17+-0.08)  23.59(+0.09+-0.18)
+hook (grow 2px, 2 rot)  23.75(+1.13+-0.06)  23.19(+0.57+-0.05)  22.91(+0.29+-0.05)  22.74(+0.12+-0.04)           22.62  22.67(+0.05+-0.05)  22.49(-0.13+-0.06)
+arc (grow 5px, 4 rot)   24.51(+1.09+-0.16)  23.84(+0.42+-0.11)  23.38(-0.03+-0.14)  23.51(+0.09+-0.09)           23.42  23.12(-0.30+-0.08)  23.28(-0.13+-0.18)
+hook (grow 5px, 2 rot)  23.62(+1.10+-0.07)  23.09(+0.58+-0.06)  22.81(+0.29+-0.06)  22.65(+0.13+-0.05)           22.52  22.49(-0.03+-0.05)  22.32(-0.20+-0.07)
+outskirts               25.22(+1.68+-0.39)  24.82(+1.28+-0.36)  23.99(+0.44+-0.21)  23.45(-0.09+-0.15)           23.55  23.16(-0.39+-0.15)  23.06(-0.49+-0.20)
+galaxy r<0.5"           22.80(+2.33)       21.73(+1.26)       21.12(+0.65)       20.89(+0.42)                20.47  20.19(-0.28)       20.04(-0.43)     
+galaxy r<1"             22.03(+2.00)       21.13(+1.10)       20.57(+0.53)       20.41(+0.38)                20.04  19.77(-0.27)       19.63(-0.40)     
+
+PSF/aperture floor: max |colour(grow 2) - colour(grow 5)| for the arc = 0.22 mag
+arc minus comparison, per colour (m_band - m_F158), in units of the combined error (floor added in quadrature):
+   vs hook          f062: -0.01 (-0.0sig)  f087: -0.16 (-0.7sig)  f106: -0.20 (-0.8sig)  f129: +0.02 (+0.1sig)  f184: -0.21 (-0.9sig)  f213: +0.22 (+0.8sig)
+   vs outskirts     f062: -0.56 (-1.2sig)  f087: -0.87 (-2.0sig)  f106: -0.35 (-1.1sig)  f129: +0.23 (+0.9sig)  f184: +0.22 (+0.8sig)  f213: +0.57 (+1.6sig)
+   vs galaxy r<1"   f062: -0.88 (-3.6sig)  f087: -0.69 (-3.0sig)  f106: -0.45 (-1.9sig)  f129: -0.24 (-1.0sig)  f184: +0.10 (+0.4sig)  f213: +0.49 (+1.7sig)
+wrote o3/w175_sed.png

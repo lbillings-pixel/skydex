@@ -1,0 +1,13 @@
+galaxy shape (F158, r<0.8"): axis ratio 0.84, PA 19 deg (array frame)
+test 1: arc azimuths 75-114 deg, inner edge 1.40"; gap region 131 px: mean residual S/N 1.24 (control at the same radii elsewhere 0.34 +- 0.48)
+   arc (clipped): 127 px, summed residual S/N 41
+   hook: 266 px, summed residual S/N 56
+ring check, annulus 1.34-1.74": mean summed-residual S/N per pixel by azimuth bin (* = contains arc/hook)
+   -180  -0.2 | -150   2.9 | -120   1.4 |  -90   0.6 |  -60  -0.3 |  -30  -1.2 |   +0   0.1 |  +30   2.9 |  +60* 11.8 |  +90* 12.4 | +120  -0.1 | +150  -0.5
+test 2 [clipped, AR 2.0]: counter-image inside 0.1", untestable
+test 2 [clipped mask, arc F158 17.6, r 1.54", AR 3.0 (measured)]: beta 0.51", theta_E 1.03", counter-image at r 0.52" PA 274: predicted F158 6.0, measured -2.9 +- 5.0 (19 control apertures); predicted/limit 1.2 sigma
+test 2 [clipped mask, arc F158 17.6, r 1.54", AR 4.0]: beta 0.39", theta_E 1.16", counter-image at r 0.77" PA 274: predicted F158 8.8, measured 0.6 +- 2.3 (19 control apertures); predicted/limit 3.8 sigma
+test 2 [wide, AR 2.0]: counter-image inside 0.1", untestable
+test 2 [wide mask, arc F158 55.2, r 1.80", AR 2.9 (measured)]: beta 0.62", theta_E 1.18", counter-image at r 0.56" PA 274: predicted F158 17.2, measured -2.2 +- 4.7 (19 control apertures); predicted/limit 3.7 sigma
+test 2 [wide mask, arc F158 55.2, r 1.80", AR 4.0]: beta 0.45", theta_E 1.35", counter-image at r 0.90" PA 274: predicted F158 27.6, measured 1.0 +- 1.4 (19 control apertures); predicted/limit 19.4 sigma
+wrote o3/w175_resid.png o3/w175_regions.npz
