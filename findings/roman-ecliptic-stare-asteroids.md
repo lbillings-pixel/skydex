@@ -675,8 +675,22 @@ reproduce:
     label: List the public Roman bucket
   - path: findings/code/roman-ecliptic-stare-asteroids/exposures.py
     label: Read exposure headers
+  - path: findings/code/roman-ecliptic-stare-asteroids/itf_field.py
+    label: 'Added 2026-12-10: extract MPC Isolated Tracklet File observations near the field'
+  - path: findings/code/roman-ecliptic-stare-asteroids/itf_match.py
+    label: 'Added 2026-12-10: match every track to every ITF tracklet over Roman-observatory distance'
+  - path: findings/code/roman-ecliptic-stare-asteroids/itf_k0087.py
+    label: 'Added 2026-12-10: K0087 vs Pan-STARRS tracklet P22qzt7, with chance rates'
+  - path: findings/code/roman-ecliptic-stare-asteroids/k_mpcheck3.py
+    label: 'Added 2026-12-10: MPChecker objects missing from the JPL list, projected into Roman''s view'
+  - path: findings/code/roman-ecliptic-stare-asteroids/itf_field.csv
+    label: 'Added 2026-12-10: the 4 ITF tracklets near the field (MPC 80-column fields)'
+  - path: findings/code/roman-ecliptic-stare-asteroids/itf_k0087.txt
+    label: 'Added 2026-12-10: output of itf_k0087.py (every K0087/P22qzt7 number quoted)'
+  - path: findings/code/roman-ecliptic-stare-asteroids/mpcheck_missing_onfield.csv
+    label: 'Added 2026-12-10: output of k_mpcheck3.py'
   repo: null
-  data_inputs: 'Public Roman data at s3://stpubdata/roman/public/1083/ (anonymous): L4 *_cat.parquet for all 2,160 detector-exposures of the three visits (7.8 GB) and {S[''n_images'']} L2 *_cal.asdf images (about 82 GB; the exposure and detector of each is in README.md); JPL SB Identification, JPL Horizons and IMCCE SkyBoT web services.'
+  data_inputs: 'Public Roman data at s3://stpubdata/roman/public/1083/ (anonymous): L4 *_cat.parquet for all 2,160 detector-exposures of the three visits (7.8 GB) and 409 L2 *_cal.asdf images (about 82 GB; the exposure and detector of each is in README.md); JPL SB Identification, JPL Horizons and IMCCE SkyBoT web services; the MPC Isolated Tracklet File (itf.txt.gz, downloaded 2026-12-10) and MPChecker.'
 credit:
   observed_by: NASA Nancy Grace Roman Space Telescope, Wide Field Instrument, commissioning program 1083 (CAR-916, PI Hedges)
   measured_by: Roman Science Operations Center pipeline at STScI (L2 images, L4 source catalogues); linking, known-object matching and difference-image photometry by Claude (Anthropic)
@@ -691,8 +705,10 @@ known_check:
   - JPL Small-Body Identification API, two-pass, observer placed at Roman's heliocentric position (JPL Horizons, spacecraft -211), three epochs (2026-09-30 16:23, 23:14 and 2026-10-01 06:08 UTC), box +/-0.8 x 0.6 deg, no magnitude limit
   - IMCCE SkyBoT cone search, 1 deg radius, geocentric, same three epochs, each position shifted by the Earth-to-Roman parallax (SkyBoT does not accept Roman as an observer)
   - Velocity-led search of the same JPL lists for known objects up to 20 arcmin from their predicted place
-  - 'NOT checked: MPC MPChecker, the MPC orbit catalogue and the MPC isolated-tracklet file; no search of other telescopes'' archives for the same objects'
-  result: 50 tracks match a known asteroid within 5 arcsec and 1 arcsec/h (median separation 0.07 arcsec); 3 match a known short-arc asteroid in motion but 19-46 arcsec from its predicted place; 1 is a possible match; 133 have no known object within 60 arcsec moving at a similar rate.
+  - 'Added 2026-12-10: MPC Isolated Tracklet File (downloaded 2026-12-10), every observation within about 4 deg of the field from 2026-09-15 to 10-15, compared with every track for Roman-observatory distances 0.2-8 au, including the observing site''s position: 4 tracklets, all Pan-STARRS (F52) on 2026-10-01; no observations from Roman (code 289) anywhere in the file'
+  - 'Added 2026-12-10: MPC MPChecker, 50 arcmin radius, 2026-09-30.97 UT, code 289 (MPChecker returns geocentric positions for it, so each object was projected into Roman''s view for distances 1.2-5 au): of the objects not in the JPL list, three can fall on the footprint; one is 2021 QS12 (already matched, via SkyBoT) and two are lost objects with 3- and 4-day arcs (2018 BM128, 2014 HM323), each similar in motion to several unmatched tracks'
+  - 'NOT checked: no search of other telescopes'' archives for the same objects. Lost objects with short arcs cannot be excluded by position, so the two above are examples, not a complete list'
+  result: 50 tracks match a known asteroid within 5 arcsec and 1 arcsec/h (median separation 0.07 arcsec); 3 match a known short-arc asteroid in motion but 19-46 arcsec from its predicted place; 1 is a possible match; 133 have no known object within 60 arcsec moving at a similar rate. One of the 133, K0087, is the unlinked Pan-STARRS tracklet P22qzt7 in the MPC Isolated Tracklet File (an independent detection, not a known orbit).
 reported_to: not yet
 ---
 
@@ -709,6 +725,7 @@ Roman stared at one ecliptic field (latitude 0°, 114° from the Sun) for 13.8 h
 - **Pixel control on refused tracklets.** The same rule applied to a random sample of tracklets (300 drawn, 287 measured on two or more epochs) that the linker made but the acceptance rule refused fails 261 of them. In 169 of those the reference exposures, taken when the tracklet says the object was elsewhere, show flux at the same place above 5σ (244 above 2σ): something that does not move. The 26 that pass look like real movers the acceptance rule was too strict for (see Left out).
 - **Prediction test.** A stricter check uses only exposures in which the catalogue did not detect the object, so the track alone predicts where to look. 152 of 187 objects have at least two such exposures measured, and all 152 show flux there above 3σ (lowest 3.2σ; 141 above 5σ). For the unmatched objects this is 124 of 133 (29 of the 36 single-block ones). The other 9 unmatched objects had fewer than two such exposures to test. Of the exposures used here, 110 were downloaded after the first run specifically for this test, for the 50 unmatched objects that had fewer than two.
 - **Hide the middle.** For the 97 objects seen in all three blocks, the first and last block (10.7 h apart) were joined ignoring the middle one. 96 agree within 1″ and the other within 1.1″.
+- **Independent detection of K0087 (added 2026-12-10).** The MPC's Isolated Tracklet File holds four tracklets within about 4° of the field in the month around the stare, all from Pan-STARRS (F52) on 2026-10-01 between 05:54 and 06:46 UTC. One of them, P22qzt7 (w = 22.2), is K0087 (V = 22.4), the brightest unmatched object and the one in the cutouts. With the Earth-to-Roman parallax and the observatory's position included, its three positions lie 0.49, 0.62 and 0.82″ from K0087's track for a distance of 1.79 AU from Roman. Its motion agrees too: 19.63″/h at position angle 85.1°, against 19.91″/h at 85.6°. It is the only track-tracklet pair of 4 × 187 that agrees in rate within 0.5″/h and direction within 2°, and 0 of 3,000 randomly shifted copies of the tracklets give such a match (rms under 1″ with rate and direction). The other three tracklets match no track. This tests the positions, times and parallax handling end to end. K0087 has no orbit and stays in the 133; it is the only unmatched object clearly bright enough for Pan-STARRS (next: K0078, V = 22.9).
 
 ## Measured
 
@@ -730,7 +747,7 @@ Roman stared at one ecliptic field (latitude 0°, 114° from the Sun) for 13.8 h
 ## Confidence
 
 - That the 187 tracks are real moving sources: high, and computed. The shuffled-time control predicts about 0.7 chance track among 188; one was found and rejected in the pixels. We expect at most about one false track among the remaining 187.
-- That the 133 are not known objects: this is "no match in two catalogues", not "new". Short-arc known asteroids can be off their predicted place by more than the 60″ searched; three were found that way at 19-46″. The MPC's own checker and unidentified-observations file were not searched.
+- That the 133 are not known objects: this is "no match in two catalogues", not "new". Short-arc known asteroids can be off their predicted place by more than the 60″ searched; three were found that way at 19-46″. MPChecker adds no well-determined object, but lost objects with arcs of a few days cannot be excluded by position: two of them (2018 BM128 and 2014 HM323) could be on the field. One unmatched object, K0087, was also recorded by Pan-STARRS as an unlinked tracklet.
 - The 36 single-block objects (arcs of 0.8-4 h) rest on one filter and fewer detections. All pass the pixel rule and 29 pass the prediction test, but they are the weakest part of the list.
 - Magnitudes: the statistical errors in the catalogue are from empty-sky scatter. A systematic of about 0.1 mag from the aperture scaling is a judgment call. The V scale carries the 0.2 mag scatter of the known-object comparison.
 
@@ -746,15 +763,15 @@ Roman stared at one ecliptic field (latitude 0°, 114° from the Sun) for 13.8 h
 
 ## Open questions
 
-- Do any of the 133 appear in the MPC's isolated-tracklet file or in other deep imaging of this field within a few days of 2026-09-30? That is the only way to turn a 14-hour arc into an orbit. At V = 25-26.6 most are beyond ground-based surveys; the 13 brighter than V = 24 are the ones worth trying.
-- Does the MPC accept single-night tracklets from Roman? That needs an observatory code and the spacecraft's position with each observation.
+- Do any of the 133 appear in other deep imaging of this field within a few days of 2026-09-30? That is the only way to turn a 14-hour arc into an orbit. The MPC's isolated-tracklet file gives one (K0087, above). At V = 25-26.6 most are beyond ground-based surveys; the 13 brighter than V = 24 are the ones worth trying.
+- May observations measured by a third party from public Roman data be reported to the MPC under Roman's observatory code (289)? The MPC documents found do not say, and the MPC's records hold no code-289 observations yet.
 - A second pass that accepts tracklets on the pixel test instead of the fit scatter should recover the fast movers; how many of those are unknown?
 - An independent linker run on the same catalogues should reproduce the 187 tracks.
 
 ## Reproduce
 
-Code, the full catalogue and every detection are in `findings/code/roman-ecliptic-stare-asteroids/`; `README.md` there gives the order of the stages and the commands. Inputs are the public Roman products for program 1083 (three visits), fetched anonymously over HTTPS, plus the JPL and IMCCE web services queried on 2026-12-09/10. `summary.json`, written by `k_final2.py`, holds the numbers quoted above, with these exceptions: the 17.6 million source count is printed by `k_orphans.py`; the cutout times come from the exposure table; "six of eight" is from looking at the cutouts; and the counts of exposures added after the first run (13 tracks, 110 exposures for 50 objects, 300 tracklets drawn) are from the download log described in the README.
+Code, the full catalogue and every detection are in `findings/code/roman-ecliptic-stare-asteroids/`; `README.md` there gives the order of the stages and the commands. Inputs are the public Roman products for program 1083 (three visits), fetched anonymously over HTTPS, plus the JPL and IMCCE web services queried on 2026-12-09/10. `summary.json`, written by `k_final2.py`, holds the numbers quoted above, with these exceptions: the 17.6 million source count is printed by `k_orphans.py`; the cutout times come from the exposure table; "six of eight" is from looking at the cutouts; and the counts of exposures added after the first run (13 tracks, 110 exposures for 50 objects, 300 tracklets drawn) are from the download log described in the README. The numbers added on 2026-12-10 (ITF, MPChecker, K0087) come from the scripts and outputs under "Checks added 2026-12-10" in the README, not from `summary.json`.
 
 ## Corrections
 
-None yet.
+- 2026-12-10: `data_inputs` showed an unfilled placeholder in place of the number of L2 images (409); fixed. Added the MPC Isolated Tracklet File and MPChecker checks to the known-object check, with the independent Pan-STARRS detection of K0087 (Evidence) and the lost-object caveat (Confidence); updated Open questions to match. Scripts and outputs for these checks are in the code folder (README, "Checks added 2026-12-10"). The count of 133 is unchanged.

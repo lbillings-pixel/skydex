@@ -1,0 +1,8 @@
+K0087 vs P22qzt7, geocentric: best D 1.791 au, separations [2.89 2.95 2.91]"
+K0087 vs P22qzt7, topocentric (F52 site): best D 1.791 au, separations [0.49 0.62 0.82]"
+K0081 (known) vs P22qzt7 topocentric: D 1.433, separations [7.23 5.57 6.11]"
+P22qzt7: rate 19.63"/h PA 85.1  |  K0087 Roman: rate 19.91"/h PA 85.6
+chance: 11 of 300 shifted copies of the 4 tracklets give any track within 5" rms (position only, rate not required)
+track-tracklet pairs agreeing in rate (0.5"/h) and direction (2 deg), whatever the position: [('P22qzt7', 'K0087')]
+chance with the full criterion: 0 of 3000 random shifts give a match (rms < 1" plus rate and direction)
+unmatched objects brighter than V 23.0 (Pan-STARRS w limit ~22.5): {'K0087': {'V_est': 22.4, 'rate_arcsec_h': 19.91}, 'K0078': {'V_est': 22.9, 'rate_arcsec_h': 15.96}}

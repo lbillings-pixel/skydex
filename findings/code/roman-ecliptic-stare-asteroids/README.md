@@ -88,6 +88,26 @@ writes the table `k/k_exposures.csv` that maps it to visit and exposure number.
   the stationary sources.
 - Commissioning data taken before final focus; L4 catalogue parameters not tuned for flight data.
 
+## Checks added 2026-12-10
+
+Run from the same working folder as the stages above, after `k_final2.py` (they read `k/out2/`).
+
+```
+# MPC Isolated Tracklet File: https://www.minorplanetcenter.net/iau/ITF/itf.txt.gz (130 MB, not redistributed here)
+python itf_field.py itf.txt.gz k/itf_field.csv   # observations within about 4 deg of the field, 2026-09-15..10-15; counts code-289 lines
+python itf_match.py                              # every track vs every tracklet over Roman-observatory distance 0.2-8 au -> k/itf_match.csv
+python itf_k0087.py > k/itf_k0087.txt            # K0087 vs P22qzt7 with the F52 site position, plus chance rates
+# MPChecker (https://minorplanetcenter.net/cgi-bin/mpcheck.cgi): 2026-09-30.97 UT, centre 20 13 22 -19 55 48, radius 50',
+# observatory 289, saved as HTML. For code 289 MPChecker returns geocentric positions (checked identical to code 500).
+python k_mpcheck3.py mpcheck_wide.html           # objects not in k/jpl_roman.csv (written by k_known.py) projected into Roman's view
+```
+
+- `itf_field.csv`: the four tracklets found, all Pan-STARRS (F52) on 2026-10-01; the ITF held no code-289 lines.
+- `itf_k0087.txt`: the K0087 = P22qzt7 match (residuals, distance, rate and direction, chance rates).
+- `mpcheck_missing_onfield.csv`: 2021 QS12 (already matched as K0101) and two lost objects, 2018 BM128 and 2014 HM323,
+  that could fall on the footprint; their positions mean little with 3- and 4-day arcs, so other lost objects could too.
+- The Pan-STARRS site is taken as lon -156.25694, lat 20.70721, height 3060 m (approximate).
+
 ## L2 images used (filter, exposure number within the visit: detectors)
 
 ```
