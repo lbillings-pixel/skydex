@@ -99,7 +99,7 @@ python itf_match.py                              # every track vs every tracklet
 python itf_k0087.py > k/itf_k0087.txt            # K0087 vs P22qzt7 with the F52 site position, plus chance rates
 # MPChecker (https://minorplanetcenter.net/cgi-bin/mpcheck.cgi): 2026-09-30.97 UT, centre 20 13 22 -19 55 48, radius 50',
 # observatory 289, saved as HTML. For code 289 MPChecker returns geocentric positions (checked identical to code 500).
-python k_mpcheck3.py mpcheck_wide.html           # objects not in k/jpl_roman.csv (written by k_known.py) projected into Roman's view
+python k_mpcheck3.py mpcheck_wide.html           # objects not in k/jpl_roman.csv (written by k_match.py) projected into Roman's view
 ```
 
 - `itf_field.csv`: the four tracklets found, all Pan-STARRS (F52) on 2026-10-01; the ITF held no code-289 lines.

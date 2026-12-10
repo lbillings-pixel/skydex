@@ -134,7 +134,7 @@ meta = {
             "JPL Small-Body Identification API, two-pass, observer placed at Roman's heliocentric position (JPL Horizons, spacecraft -211), three epochs (2026-09-30 16:23, 23:14 and 2026-10-01 06:08 UTC), box +/-0.8 x 0.6 deg, no magnitude limit",
             "IMCCE SkyBoT cone search, 1 deg radius, geocentric, same three epochs, each position shifted by the Earth-to-Roman parallax (SkyBoT does not accept Roman as an observer)",
             "Velocity-led search of the same JPL lists for known objects up to 20 arcmin from their predicted place",
-            "Added 2026-12-10: MPC Isolated Tracklet File (downloaded 2026-12-10), every observation within about 4 deg of the field from 2026-09-15 to 10-15, compared with every track for Roman-observatory distances 0.2-8 au, including the observing site's position: 4 tracklets, all Pan-STARRS (F52) on 2026-10-01; no observations from Roman (code 289) anywhere in the file",
+            "Added 2026-12-10: MPC Isolated Tracklet File (downloaded 2026-12-10), every observation within about 4 deg of the field from 2026-09-15 to 10-15, compared with every track for Roman-observatory distances 0.2-8 au (from the geocentre; the observing site's position was added for the K0087 match): 4 tracklets, all Pan-STARRS (F52) on 2026-10-01; no observations from Roman (code 289) anywhere in the file",
             "Added 2026-12-10: MPC MPChecker, 50 arcmin radius, 2026-09-30.97 UT, code 289 (MPChecker returns geocentric positions for it, so each object was projected into Roman's view for distances 1.2-5 au): of the objects not in the JPL list, three can fall on the footprint; one is 2021 QS12 (already matched, via SkyBoT) and two are lost objects with 3- and 4-day arcs (2018 BM128, 2014 HM323), each similar in motion to several unmatched tracks",
             "NOT checked: no search of other telescopes' archives for the same objects. Lost objects with short arcs cannot be excluded by position, so the two above are examples, not a complete list",
         ],
@@ -211,6 +211,7 @@ Code, the full catalogue and every detection are in `{code}/`; `README.md` there
 ## Corrections
 
 - 2026-12-10: `data_inputs` showed an unfilled placeholder in place of the number of L2 images ({S['n_images']}); fixed. Added the MPC Isolated Tracklet File and MPChecker checks to the known-object check, with the independent Pan-STARRS detection of K0087 (Evidence) and the lost-object caveat (Confidence); updated Open questions to match. Scripts and outputs for these checks are in the code folder (README, "Checks added 2026-12-10"). The count of {N} is unchanged.
+- 2026-12-10 (second update): `known_check` said the comparison of every track with the ITF tracklets included the observing site's position; only the K0087 match did, and the all-track comparison was made from the geocentre. The code README named `k_known.py` as the writer of `k/jpl_roman.csv`; it is `k_match.py`. No number changed.
 """
 os.makedirs(os.path.join(root, code), exist_ok=True)
 os.makedirs(os.path.join(root, assets), exist_ok=True)
