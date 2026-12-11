@@ -2,8 +2,8 @@
 id: roman-pfac-t-dwarf-candidates
 name: "26 T-dwarf candidates in the Roman PFAC deep field"
 batch_count: 26
-short_description: "26 T-dwarf candidates in Roman's PFAC deep field; the brightest (~213 pc) is a spectroscopically confirmed T6"
-claim: "In 0.40 deg2 of the Roman PFAC deep field (program 1084, romancal 1.2.0 cells), a colour selection frozen before any candidate was viewed finds 26 photometric T-dwarf candidates, 24 of them with data in all five bands (F129 22.04-26.05). The 9 with F158 < 25 have the half-light radii of point sources and fit T-dwarf templates better than every physically plausible galaxy model tried (chi2 worse by >= 18) and every quasar model (>= 109), giving photometric types T4-T6 at about 213-861 pc. The brightest, 41y66_311, is a spectroscopically confirmed T6 dwarf (Roman prism spectrum, T6 +- 1): under rules fixed before its spectrum was seen, the SpeX T6 standard fits best in each of two independent visits (programs 1088 and 1084), better than every M, L, galaxy and quasar template by delta-chi2 >= 1191. The other 25 candidates' spectra have not been extracted."
+short_description: "26 T-dwarf candidates in Roman's PFAC field; the brightest is a confirmed T6, the next two have T5 and T7 prism spectra"
+claim: "In 0.40 deg2 of the Roman PFAC deep field (program 1084, romancal 1.2.0 cells), a colour selection frozen before any candidate was viewed finds 26 photometric T-dwarf candidates, 24 of them with data in all five bands (F129 22.04-26.05). The 9 with F158 < 25 have the half-light radii of point sources and fit T-dwarf templates better than every physically plausible galaxy model tried (chi2 worse by >= 18) and every quasar model (>= 109), giving photometric types T4-T6 at about 213-861 pc. The brightest, 41y66_311, is a spectroscopically confirmed T6 dwarf (Roman prism spectrum, T6 +- 1): under rules fixed before its spectrum was seen, the SpeX T6 standard fits best in each of two independent visits (programs 1088 and 1084), better than every M, L, galaxy and quasar template by delta-chi2 >= 1191. Two more tier-A candidates, 39y69_515 and 42y67_764, pass the same test, frozen again before their spectra were seen: the best standards are T5 and T7, a T standard fits best in each visit, and every non-T template is worse by delta-chi2 >= 303 in each visit. The other 23 candidates' spectra have not been extracted."
 claim_type: new discovery
 kind: brown-dwarf-candidates
 moving: false
@@ -52,10 +52,10 @@ summary_rows:
     value: "none listed"
     dim: "SIMBAD, Gaia DR3, CatWISE2020, 5 ultracool-dwarf catalogues (positive controls pass); VizieR all-catalogue 26/26 answered"
   - label: spectra
-    value: "41y66_311: T6 +- 1"
-    dim: "Roman prism, 2 visits; T6 best in each, delta-chi2 >= 1191 vs every non-T template; the other 25 not extracted"
+    value: "41y66_311 T6, 39y69_515 T5, 42y67_764 T7 (+- 1)"
+    dim: "Roman prism, 2 visits each; a T standard best in each visit, delta-chi2 >= 303 vs every non-T template; the other 23 not extracted"
 viewer_data:
-  export_pill: "Roman PFAC deep field · 26 T-dwarf candidates · 41y66_311: T6 prism spectrum"
+  export_pill: "Roman PFAC deep field · 26 T-dwarf candidates · 41y66_311: confirmed T6 · 39y69_515: T5 · 42y67_764: T7 (prism)"
   plot:
     mode: scatter
     x_label: "F087 - F129 (AB mag): steepness of the red optical slope"
@@ -1264,6 +1264,210 @@ reproduce:
       label: "Output (spectrum): spec311_fm_p1088w17_field_model.json"
     - path: findings/code/roman-pfac-t-dwarf-candidates/spec311_fm_p1088w17_widths.csv
       label: "Output (spectrum): spec311_fm_p1088w17_widths.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/s10_pf_spec_classify.py
+      label: "Script (S10 spectra): s10_pf_spec_classify.py"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/s10_pf_spec_controls.py
+      label: "Script (S10 spectra): s10_pf_spec_controls.py"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/s10_pf_spec_extract.py
+      label: "Script (S10 spectra): s10_pf_spec_extract.py"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/s10_pf_spec_field.py
+      label: "Script (S10 spectra): s10_pf_spec_field.py"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/s10_pf_spec_fm.py
+      label: "Script (S10 spectra): s10_pf_spec_fm.py"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/s10_pf_spec_hull.py
+      label: "Script (S10 spectra): s10_pf_spec_hull.py"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/s10_pf_spec_inject.py
+      label: "Script (S10 spectra): s10_pf_spec_inject.py"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/s10_pf_spec_pseudo.py
+      label: "Script (S10 spectra): s10_pf_spec_pseudo.py"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/s10_pf_spec_tb0.py
+      label: "Script (S10 spectra): s10_pf_spec_tb0.py"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/s10_pf_spec_unblind2.py
+      label: "Script (S10 spectra): s10_pf_spec_unblind2.py"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/s10_pf_spec_width.py
+      label: "Script (S10 spectra): s10_pf_spec_width.py"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/s10_types2.py
+      label: "Script (S10 spectra): s10_types2.py"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/s10_plot2.py
+      label: "Script (S10 spectra): s10_plot2.py"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/s10_prereg2.py
+      label: "Script (S10 spectra): s10_prereg2.py"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/s10_s9check.py
+      label: "Script (S10 spectra): s10_s9check.py"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/s10_explist2.py
+      label: "Script (S10 spectra): s10_explist2.py"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_SHA256SUMS.txt
+      label: "Output (S10 spectra): spec_s10_SHA256SUMS.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_prereg.txt
+      label: "Output (S10 spectra): spec_s10_prereg.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_regression311.txt
+      label: "Output (S10 spectra): spec_s10_regression311.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fluxrule.txt
+      label: "Output (S10 spectra): spec_s10_fluxrule.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_tb0.txt
+      label: "Output (S10 spectra): spec_s10_tb0.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_masked.txt
+      label: "Output (S10 spectra): spec_s10_515_masked.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_explist.txt
+      label: "Output (S10 spectra): spec_s10_explist.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_neighbour.txt
+      label: "Output (S10 spectra): spec_s10_764_neighbour.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_run_field.sh
+      label: "Output (S10 spectra): spec_s10_run_field.sh"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_run_field2.sh
+      label: "Output (S10 spectra): spec_s10_run_field2.sh"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_run_field3.sh
+      label: "Output (S10 spectra): spec_s10_run_field3.sh"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_run_inject.sh
+      label: "Output (S10 spectra): spec_s10_run_inject.sh"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_run_pseudo.sh
+      label: "Output (S10 spectra): spec_s10_run_pseudo.sh"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_run_tiles.sh
+      label: "Output (S10 spectra): spec_s10_run_tiles.sh"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_unblind_log.txt
+      label: "Output (S10 spectra): spec_s10_515_unblind_log.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_unblind_dryrun_log.txt
+      label: "Output (S10 spectra): spec_s10_515_unblind_dryrun_log.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_unblind_freeze_log.txt
+      label: "Output (S10 spectra): spec_s10_515_unblind_freeze_log.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_unblind_config.json
+      label: "Output (S10 spectra): spec_s10_515_unblind_config.json"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_result.json
+      label: "Output (S10 spectra): spec_s10_515_result.json"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_roll1088.csv
+      label: "Output (S10 spectra): spec_s10_515_roll1088.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_roll1084.csv
+      label: "Output (S10 spectra): spec_s10_515_roll1084.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_snr.txt
+      label: "Output (S10 spectra): spec_s10_515_snr.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_types.txt
+      label: "Output (S10 spectra): spec_s10_515_types.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_ctrl.txt
+      label: "Output (S10 spectra): spec_s10_515_ctrl.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_ctrl_synth.csv
+      label: "Output (S10 spectra): spec_s10_515_ctrl_synth.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_ctrl_classify.csv
+      label: "Output (S10 spectra): spec_s10_515_ctrl_classify.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_ctrl_selfcheck.csv
+      label: "Output (S10 spectra): spec_s10_515_ctrl_selfcheck.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_pseudo.csv
+      label: "Output (S10 spectra): spec_s10_515_pseudo.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_inject_summary.csv
+      label: "Output (S10 spectra): spec_s10_515_inject_summary.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_inject_summary_dim.csv
+      label: "Output (S10 spectra): spec_s10_515_inject_summary_dim.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_inject_positions.csv
+      label: "Output (S10 spectra): spec_s10_515_inject_positions.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_s9check.txt
+      label: "Output (S10 spectra): spec_s10_515_s9check.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_target_score.txt
+      label: "Output (S10 spectra): spec_s10_515_target_score.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_specs.txt
+      label: "Output (S10 spectra): spec_s10_515_specs.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_specs_all.txt
+      label: "Output (S10 spectra): spec_s10_515_specs_all.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_hull.txt
+      label: "Output (S10 spectra): spec_s10_515_hull.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_preflight.txt
+      label: "Output (S10 spectra): spec_s10_515_preflight.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_strip.txt
+      label: "Output (S10 spectra): spec_s10_515_strip.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_unblind_log.txt
+      label: "Output (S10 spectra): spec_s10_764_unblind_log.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_unblind_dryrun_log.txt
+      label: "Output (S10 spectra): spec_s10_764_unblind_dryrun_log.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_unblind_freeze_log.txt
+      label: "Output (S10 spectra): spec_s10_764_unblind_freeze_log.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_unblind_config.json
+      label: "Output (S10 spectra): spec_s10_764_unblind_config.json"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_result.json
+      label: "Output (S10 spectra): spec_s10_764_result.json"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_roll1088.csv
+      label: "Output (S10 spectra): spec_s10_764_roll1088.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_roll1084.csv
+      label: "Output (S10 spectra): spec_s10_764_roll1084.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_snr.txt
+      label: "Output (S10 spectra): spec_s10_764_snr.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_types.txt
+      label: "Output (S10 spectra): spec_s10_764_types.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_ctrl.txt
+      label: "Output (S10 spectra): spec_s10_764_ctrl.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_ctrl_synth.csv
+      label: "Output (S10 spectra): spec_s10_764_ctrl_synth.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_ctrl_classify.csv
+      label: "Output (S10 spectra): spec_s10_764_ctrl_classify.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_ctrl_selfcheck.csv
+      label: "Output (S10 spectra): spec_s10_764_ctrl_selfcheck.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_pseudo.csv
+      label: "Output (S10 spectra): spec_s10_764_pseudo.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_inject_summary.csv
+      label: "Output (S10 spectra): spec_s10_764_inject_summary.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_inject_summary_dim.csv
+      label: "Output (S10 spectra): spec_s10_764_inject_summary_dim.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_inject_positions.csv
+      label: "Output (S10 spectra): spec_s10_764_inject_positions.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_s9check.txt
+      label: "Output (S10 spectra): spec_s10_764_s9check.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_target_score.txt
+      label: "Output (S10 spectra): spec_s10_764_target_score.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_specs.txt
+      label: "Output (S10 spectra): spec_s10_764_specs.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_specs_all.txt
+      label: "Output (S10 spectra): spec_s10_764_specs_all.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_hull.txt
+      label: "Output (S10 spectra): spec_s10_764_hull.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_preflight.txt
+      label: "Output (S10 spectra): spec_s10_764_preflight.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_strip.txt
+      label: "Output (S10 spectra): spec_s10_764_strip.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1084w02_field_model.json
+      label: "Output (S10 spectra): spec_s10_fm_p1084w02_field_model.json"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1084w02_widths.csv
+      label: "Output (S10 spectra): spec_s10_fm_p1084w02_widths.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1084w02_width.txt
+      label: "Output (S10 spectra): spec_s10_fm_p1084w02_width.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1084w04_field_model.json
+      label: "Output (S10 spectra): spec_s10_fm_p1084w04_field_model.json"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1084w04_widths.csv
+      label: "Output (S10 spectra): spec_s10_fm_p1084w04_widths.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1084w04_width.txt
+      label: "Output (S10 spectra): spec_s10_fm_p1084w04_width.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1084w12t_field_model.json
+      label: "Output (S10 spectra): spec_s10_fm_p1084w12t_field_model.json"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1084w12t_widths.csv
+      label: "Output (S10 spectra): spec_s10_fm_p1084w12t_widths.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1084w12t_width.txt
+      label: "Output (S10 spectra): spec_s10_fm_p1084w12t_width.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1088w12g07x_field_model.json
+      label: "Output (S10 spectra): spec_s10_fm_p1088w12g07x_field_model.json"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1088w12g07x_widths.csv
+      label: "Output (S10 spectra): spec_s10_fm_p1088w12g07x_widths.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1088w12g07x_width.txt
+      label: "Output (S10 spectra): spec_s10_fm_p1088w12g07x_width.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1088w12g10_field_model.json
+      label: "Output (S10 spectra): spec_s10_fm_p1088w12g10_field_model.json"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1088w12g10_widths.csv
+      label: "Output (S10 spectra): spec_s10_fm_p1088w12g10_widths.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1088w12g10_width.txt
+      label: "Output (S10 spectra): spec_s10_fm_p1088w12g10_width.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1088w17g02_field_model.json
+      label: "Output (S10 spectra): spec_s10_fm_p1088w17g02_field_model.json"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1088w17g02_widths.csv
+      label: "Output (S10 spectra): spec_s10_fm_p1088w17g02_widths.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1088w17g02_width.txt
+      label: "Output (S10 spectra): spec_s10_fm_p1088w17g02_width.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1088w17g04_field_model.json
+      label: "Output (S10 spectra): spec_s10_fm_p1088w17g04_field_model.json"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1088w17g04_widths.csv
+      label: "Output (S10 spectra): spec_s10_fm_p1088w17g04_widths.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1088w17g04_width.txt
+      label: "Output (S10 spectra): spec_s10_fm_p1088w17g04_width.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1088w18g10_field_model.json
+      label: "Output (S10 spectra): spec_s10_fm_p1088w18g10_field_model.json"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1088w18g10_widths.csv
+      label: "Output (S10 spectra): spec_s10_fm_p1088w18g10_widths.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1088w18g10_width.txt
+      label: "Output (S10 spectra): spec_s10_fm_p1088w18g10_width.txt"
   repo: null
   data_inputs: "Roman WFI program 1084 L4 per-visit skycell catalogues (columns read by HTTP range) and L3 per-visit skycell coadds (101 x 101 px stamps read by HTTP range) from the STScI open-data bucket (https://stpubdata.s3.amazonaws.com/roman/public/1084/); L2 WCS headers of programs 1084 and 1088 (exposure list and grism coverage only); SPLAT (github.com/aburgasser/splat) Roman WFI filter curves and SpeX prism spectra; SIMBAD and VizieR (CfA mirrors), Gaia DR3 (ESA TAP), CatWISE2020 (IRSA TAP). About 4.5 GB of catalogue columns, not kept in the repo."
 credit:
@@ -1300,7 +1504,7 @@ reported_to: "not yet"
   | F158 | 49 | 9 |
   | F184 | 12 | 8 |
 
-- Later exposures are not used: 8 F087 (2026-12-06), 16 F158 (2026-12-07) and 16 prism (2026-12-06). When the data were listed (2026-12-10 UTC) they had L2 images and, for F087 and F158, 432 per-exposure catalogues, but no skycell catalogues or coadds. The prism exposures were later used only for the spectrum of 41y66_311 (below).
+- Later exposures are not used: 8 F087 (2026-12-06), 16 F158 (2026-12-07) and 16 prism (2026-12-06). When the data were listed (2026-12-10 UTC) they had L2 images and, for F087 and F158, 432 per-exposure catalogues, but no skycell catalogues or coadds. The prism exposures were later used only for the spectra of 41y66_311, 39y69_515 and 42y67_764 (below).
 - The search used the public per-visit skycell catalogues (L4) and coadds (L3) of the 111 skycells processed with romancal 1.2.0: 0.4034 deg2 with detections in all five bands, holding 1,605,560 sources.
 - The other 80 skycells, processed with romancal 1.0.x (0.28 deg2), measure the same compact sources 0.11-0.25 mag differently per band. They were set aside before any selection was run.
 
@@ -1410,6 +1614,24 @@ Next, each candidate's own four colours were fitted with the same errors, the sa
   | The same T5 dimmed to 41y66_311's predicted S/N or below (S/N 3.5-7.0 in program 1088, 9.0-13.2 in 1084) | T at 3/3 (best T5, delta-chi2 +1053 to +2611); with T5 removed from the templates, T at 3/3 (best T6) |
   | Nulls added to the pixels: SpeX M5, L5, a flat spectrum, nothing (24), plus L5 dimmed (3) | 0 called T; the largest null delta-chi2 (non-T minus T) is -2.8 |
 
+**Prism spectra of 39y69_515 and 42y67_764 (added 2026-12-11).**
+- **Why these two.** They are the next-brightest tier-A candidates (F129 23.08 and 23.09, against 22.04 for 41y66_311), and the plan named them as the next two to extract.
+- **Rules, frozen again before either trace was seen** (PLAN.md amendment S10). The method and every threshold are those of 41y66_311 (delta-chi2 25; contamination test 0.75-1.40 and reduced chi2 <= 4.0). S10 adds what the new detectors needed: trace models for them (on one program-1084 detector the blue edge drifts with position, so that model has a linear term), a refit of neighbours that are bright in F158 but faint in F129, and a visit counts only if >= 75% of its 950-1750 nm bins are usable (both visits of both targets: 1.00 / 1.00 and 1.00 / 0.95). The S/N used by the rule was predicted from blank apertures before unblinding: 12.2 / 8.6 for 39y69_515 and 16.1 / 5.6 for 42y67_764 (programs 1084 / 1088).
+- **Data.** The target's undispersed position falls on a detector in 6 program-1088 and 6 program-1084 exposures for 39y69_515, and 12 and 6 for 42y67_764. The rules kept 3 (190 s each) and 4 (699 s each) for 39y69_515, and 1 and 4 for 42y67_764; `spec_s10_explist.txt` gives the reason for each one left out (pipeline flag, trace off the array, a trace-model group failing the geometry rule, the star-width and star-flux rules). For 42y67_764, four program-1088 exposures on a second detector were dropped after their tiles had been fitted, but before unblinding: the target lies outside the stars that calibrate that trace model and each tile had only one check star (PLAN.md S10). So 42y67_764's program-1088 spectrum is 1 of 12 covering exposures.
+- **One run each.** Each target was unblinded once by `s10_pf_spec_unblind2.py`. Both runs logged the sha256 of PLAN.md: the attached PLAN.md cut before its "### SPECTRA RESULT (S10)" heading (the first 82,817 bytes) reproduces it (4a1ae33ba7ebab4f...), and the scripts, configs and inputs match the logged hashes (`spec_s10_prereg.txt`).
+- **Controls**, run before unblinding with all 26 candidates blanked:
+
+  | Control | 39y69_515 | 42y67_764 |
+  |---|---|---|
+  | Flux scale: field sources on the same exposures, synthetic F106 / F129 / F158 vs catalogue | median ratio 0.96-1.05 per visit and band (pass 0.90-1.10) | median ratio 0.93-1.05 per visit and band (pass 0.90-1.10) |
+  | False positives: field sources with F129 21-24 | 0 of 52 called T | 0 of 15 called T |
+  | Trace alignment of the brighter field sources, program 1084 / 1088 (pass <= 0.75 rows, <= 0.5 px) | median 0.45 / 0.51 rows along, 0.03 / 0.04 px across | median 0.30 / 0.36 rows along, 0.03 / 0.02 px across |
+  | SpeX T5 added to the pixels at 6 nearby positions, at the target's F129 | T at 6/6 (4 of the 6 with both visits usable) | T at 6/6 (6 of the 6 with both visits usable) |
+  | The same T5 dimmed to the target's predicted S/N | T at 3/3 (2 of 3 with both visits usable; delta-chi2 >= +348); with T5 removed from the templates, T at 3/3 (best T6) | T at 3/3 (3 of 3 with both visits usable; delta-chi2 >= +1668); with T5 removed from the templates, T at 3/3 (best T6) |
+  | Nulls added to the pixels: SpeX M5, L5, flat, nothing, and L5 dimmed | 0 of 27 called T; largest null delta-chi2 +0.5 | 0 of 27 called T; largest null delta-chi2 +0.3 |
+
+  A dry run of the unblinding script on an injected, dimmed T5 (no candidate pixels) returned "T" for 42y67_764's field. For 39y69_515's field it returned "inconclusive (contaminated)": the contamination test compares the synthetic fluxes with 39y69_515's own catalogue fluxes, which the dimmed template does not match by construction; against the injected template's own fluxes it passes (`spec_s10_515_s9check.txt`).
+
 ## Measured
 
 Forced 0.2" aperture photometry (AB; F129 and the colours are forced, F158 is the catalogue mean used for the tiers). Errors are 1 sigma. r50 is the median F158 half-light radius over 12-44 visits, with its standard error. The last column is the number of program-1088 grism exposures covering the position.
@@ -1462,6 +1684,39 @@ The cutout shows 41y66_311 in the deepest single visit of each band, all five fr
 
 ![Roman prism spectrum of 41y66_311 with the SpeX T6 standard](https://raw.githubusercontent.com/macrogrants/skydex/main/findings/assets/roman-pfac-t-dwarf-candidates/spec311.webp)
 
+**Prism spectrum of 39y69_515** (`spec_s10_515_roll1088.csv`, `spec_s10_515_roll1084.csv`; 950-1750 nm):
+
+| | program 1088 | program 1084 | both visits |
+|---|---|---|---|
+| best template | SpeX T6 | SpeX T5 | SpeX T5 |
+| delta-chi2, best non-T minus best T | +460 (M7) | +714 (M7) | +1330 (M7) |
+| reduced chi2 of the best T | 1.80 | 5.52 | 3.58 |
+| bins | 62 | 57 | 119 |
+| exposures | 3 x 190 s | 4 x 699 s | |
+| S/N at 1250 nm: predicted (used by the rule) / measured after unblinding | 8.6 / 7.8 | 12.2 / 12.3 | |
+| synthetic / catalogue flux, F106 / F129 / F158 | 1.04 / 1.10 / 1.03 | 1.03 / 1.10 / 1.05 | |
+
+- Relative to T5 (both visits, rescaled): T3 +545, T4 +333, T6 +7, T7 +66, T8 +305, T9 +632; M9 +1522, L9 +1500; best galaxy +2630, best quasar +1521 (`spec_s10_515_types.txt`, computed after unblinding). With T5 removed, the rule still returns T (best T6).
+
+![Roman prism spectrum of 39y69_515 with the SpeX T5 standard](https://raw.githubusercontent.com/macrogrants/skydex/main/findings/assets/roman-pfac-t-dwarf-candidates/spec515.webp)
+
+**Prism spectrum of 42y67_764** (`spec_s10_764_roll1088.csv`, `spec_s10_764_roll1084.csv`; 950-1750 nm):
+
+| | program 1088 | program 1084 | both visits |
+|---|---|---|---|
+| best template | SpeX T6 | SpeX T7 | SpeX T7 |
+| delta-chi2, best non-T minus best T | +303 (L4) | +3148 (M7) | +3668 (M7) |
+| reduced chi2 of the best T | 1.30 | 1.93 | 1.76 |
+| bins | 58 | 61 | 119 |
+| exposures | 1 x 190 s | 4 x 699 s | |
+| S/N at 1250 nm: predicted (used by the rule) / measured after unblinding | 5.6 / 4.8 | 16.1 / 16.9 | |
+| synthetic / catalogue flux, F106 / F129 / F158 | 0.78 / 1.15 / 1.21 | 0.93 / 0.97 / 0.86 | |
+
+- Relative to T7 (both visits, rescaled): T3 +1760, T4 +1109, T5 +223, T6 +54, T8 +216, T9 +717; M9 +4038, L9 +4146; best galaxy +5120, best quasar +4160 (`spec_s10_764_types.txt`, computed after unblinding). With T7 removed, the rule still returns T (best T6).
+
+![Roman prism spectrum of 42y67_764 with the SpeX T7 standard](https://raw.githubusercontent.com/macrogrants/skydex/main/findings/assets/roman-pfac-t-dwarf-candidates/spec764.webp)
+
+
 ## Inferred
 
 Photometric types and distances, assuming single field T dwarfs:
@@ -1502,6 +1757,7 @@ The table also gives the chi2 excess of the best plausible galaxy, the best gala
 | C | 34y64_3321 | T7 (T5-T7) | 1.6 | 922 | 745-1857 | 505 |  | -1.0 | -1.0 | +18.4 | no F087 pixels (outside the single F087 visit's footprint): four-band candidate |
 
 - For 41y66_311 the prism type (T6) agrees with the photometric type (T6); its distance is from the photometric type and is unchanged.
+- For 39y69_515 and 42y67_764 the prism types (T5 and T7, +- 1) are within one subtype of the photometric types (T6 and T6); their distances are from the photometric types and are unchanged.
 - Tier A spans T4-T6, at 213-861 pc (ranges 126-1065) and 138-473 pc above the plane.
 - At these heights some could belong to the thick disk. Position alone does not decide this, and no population is claimed.
 - Low-metallicity T subdwarfs have different colours and absolute magnitudes. The library holds only 5 subdwarf spectra, and without K-band (F213) data subdwarfs cannot be told apart here. Unresolved equal-mass binaries would be up to sqrt(2) farther.
@@ -1518,9 +1774,9 @@ The table also gives the chi2 excess of the best plausible galaxy, the best gala
 - the split-half test;
 - the colour margins;
 - the known-object checks with their positive controls;
-- the prism extraction of 41y66_311, its controls and its classification.
+- the prism extraction of 41y66_311, its controls and its classification, and of 39y69_515 and 42y67_764.
 
-**Judgment:** that tier A are T dwarfs. 41y66_311 is a spectroscopically confirmed T6 dwarf: its Roman prism spectrum shows the methane and water bands directly. That rests on one reduction of one dataset (two visits), with no distance or proper motion yet. The other 8 rest on photometry: every alternative we could test fails, but their spectra have not been extracted. One spectrum that matches its photometric type supports the selection; it is not a measured success rate. The "plausible galaxy" restriction is also a judgment. By tier:
+**Judgment:** that tier A are T dwarfs. 41y66_311 is a spectroscopically confirmed T6 dwarf: its Roman prism spectrum shows the methane and water bands directly. That rests on one reduction of one dataset (two visits), with no distance or proper motion yet. 39y69_515 and 42y67_764 also pass the pre-registered prism test (T5 and T7); their spectra are noisier, and for 42y67_764 one visit is a single exposure. The other 6 rest on photometry: every alternative we could test fails, but their spectra have not been extracted. Three spectra that all match their photometric types (within one subtype) support the selection; they are not a measured success rate. The "plausible galaxy" restriction is also a judgment. By tier:
 - **Tier A (9):** the strongest.
   - Each has the half-light radius of a point source at magnitudes where the stellar ridge is distinct. P(point) is 0.44-0.95 (lowest 32y66_1495), from a model chosen after inspection.
   - The colours sit well inside the cuts.
@@ -1551,18 +1807,24 @@ All of these are listed in left_out.csv.
   - injection of fake T dwarfs into the pixels: recall is modelled at catalogue level;
   - a known T dwarf as a positive control: none lies in the field.
 - **For the spectrum of 41y66_311:**
-  - the spectra of the other 25 candidates; the plan extracts 311 first and the others after it, and the next two it names (515 and 764) have not been run. Also all grism exposures (45 cover 41y66_311), which the pilot judged contamination-limited (PLAN.md, "SPECTRA PILOT RESULTS");
+  - the spectra of the other 23 candidates (515 and 764, the next two the plan names, are in the Evidence and Measured sections). Also all grism exposures (45 cover 41y66_311), which the pilot judged contamination-limited (PLAN.md, "SPECTRA PILOT RESULTS");
   - 10 of the 12 program-1088 prism exposures (`spec311_explist.txt`): 0 flagged SUSPECT by the pipeline, 6 on two pointings where 41y66_311 lies outside the stars that calibrate the trace model, and 3 that failed the star-width or star-flux rules;
   - changes made after some control results but before unblinding, each dated in PLAN.md (S6-S9): a bug fix in the tile star check (41y66_311's tiles had no check stars, so it never applied to them), injection positions matched to the trace's contamination, the injection test at its S/N, and the contamination test;
   - not modelled: the outer wings of bright neighbours' point-spread function (they spoiled one field source's spectrum in one visit; the two-visit rule caught it). At blank positions the program-1088 noise is underestimated by up to 3.4x in chi2 (zero-flux chi2 up to 193 over 57 bins) (`spec311_inject_summary.csv`);
   - after unblinding, the program-1088 blank-aperture noise changed from 749 to 606 nJy per bin, once the apertures nearest the trace were read for the first time. This is unexplained; that visit's own delta-chi2 is +1192.
+- **For the spectra of 39y69_515 and 42y67_764:**
+  - 42y67_764's program-1088 spectrum is a single 190 s exposure. Its measured S/N at 1250 nm after unblinding is 4.8, below the rule's per-visit threshold of 5; the rule used the S/N predicted before unblinding (5.6), as for 41y66_311. That visit alone gives delta-chi2 +303; program 1084 alone gives +3148. Its spectral indices in that visit are noisy and are not used.
+  - 39y69_515's program-1084 reduced chi2 is 5.52 (both visits 3.58, against the limit of 4.0): the J-band peak near 1.27 um stands above the T5 and T6 standards. This was not investigated further.
+  - for 39y69_515, at 2 of the 6 injection positions every program-1084 tile failed the tile checks, so the T5 injection there tested program 1088 only.
+  - not modelled: a source 1.4" from 42y67_764 detected only on 2026-10-10 (5 visit-band detections), and in none of the 37 detections of 42y67_764 on later dates, 2026-10-14 to 2026-12-01 (`spec_s10_764_neighbour.txt`); the prism visits are 2026-10-17 and 2026-12-06. Also a red neighbour of 42y67_764 that the F158 rule selected for refitting on the program-1088 exposure was not refitted (either its trace misses the tile or its trace S/N is below 10).
+  - changes made while the targets were blinded but after some control results, each dated in PLAN.md (S10): trace models refitted per pointing group, the blue-edge drift term, the per-visit coverage rule and the refit of F158-bright neighbours.
 
 ## Open questions
 
-- **Spectra of the other 25 candidates.**
+- **Spectra of the other 23 candidates.**
   - Program 1088 took 45 grism and 12 prism exposures (190 s each) at this pointing on 2026-10-17. They cover 25 of the 26 candidates and all 9 of tier A; 41y66_311 falls on 45 grism exposures (8,560 s) and 12 prism exposures.
   - Program 1084 itself took 16 prism exposures of 699 s on 2026-12-06, at 8 pointings across the field; their L2 calibrated files are public (288 detector files). They put 26 of the 26 candidates (all 9 of tier A) on a detector (`spec_cov.csv`; undispersed position, so not every trace is usable).
-  - The trace models and the extraction built for 41y66_311 could be run on the other tier-A candidates. A methane spectrum, or emission lines, would confirm or refute each one directly.
+  - The trace models and the extraction built for 41y66_311 have since been run on 39y69_515 and 42y67_764 (above); they could be run on the other 6 tier-A candidates. A methane spectrum, or emission lines, would confirm or refute each one directly.
 - **The 2026-12-06 F087 exposures** are 294 s each, against 874-3074 s per skycell in the 2026-10-14 visit. Scaling the noise of 41y66_311's deepest F087 visit (16 nJy in 2562 s), one exposure reaches F087 ~26.5 (2 sigma). For the tier-C candidates (F129 25.32 and 25.90) that could reveal a galaxy-like F087 - F129 below 1.1 or 0.6, but not confirm the T-dwarf colour (>= 1.9156). Whether they cover the tier-C positions has not been computed.
 - **Later Roman visits** could give proper motions, once the frame systematics above are solved.
 - **The 80 romancal 1.0.x skycells** could be searched with their own calibration.
@@ -1578,9 +1840,11 @@ Scripts are under `findings/code/roman-pfac-t-dwarf-candidates/`. Run them from 
 6. **Checks:** `pf_splithalf.py`, `pf_margins.py`, `pf_contam_sed.py`, `pf_contam_sed_prior.py`, `pf_contam_lines.py`, `pf_f087rate.py`, `pf_pm.py`, `pf_pm_parallax.py`, `pf_known.py`, `pf_known_hits.py`, `pf_known_complete.py`, `pf_ucd.py`, `pf_g1088.py`.
 7. **Figures and this page:** `pf_sheet.py`, `pf_montage.py`, `pf_cutout.py`, `pf_entry.py`.
 8. **Prism spectrum of 41y66_311** (PLAN.md "SPECTRA"; frozen hashes in `spec311_SHA256SUMS`): `pf_spec_cov.py` (coverage), `fetch_cal.py` (data, dq and err blocks of the L2 files), pilot `pf_spec_geom.py`, `pf_spec_wave.py`, `pf_spec_edges.py`, `pf_spec_mdwarf.py`, `pf_spec_snr.py`, `pf_spec_noise.py`; then `pf_spec_preflight.py`, `pf_spec_strip.py`, `pf_spec_field.py` (trace models), `pf_spec_width.py` (exposure quality), `pf_spec_fm.py` (forward model per tile), `pf_spec_extract.py`, `pf_spec_classify.py`, `pf_spec_pseudo.py` and `pf_spec_controls.py` (field-source controls), `pf_spec_inject.py` (injections), `pf_spec_unblind.py` (the single unblinding run), and for this page `pf_spec_explist.py`, `pf_spec_prereg.py`, `pf_spec_s9.py`, `pf_spec_types.py`, `pf_spec_plot.py`.
+9. **Prism spectra of 39y69_515 and 42y67_764** (PLAN.md S10; frozen hashes in `spec_s10_SHA256SUMS.txt`): the `s10_*.py` scripts are the frozen S10 versions of the tools above (run as `tools/<name without s10_>`; `s10_pf_spec_tb0.py` and `s10_pf_spec_hull.py` are new), with `s10_pf_spec_unblind2.py` (the single unblinding run per target, configs `spec_s10_*_unblind_config.json`), and for this page `s10_types2.py`, `s10_plot2.py`, `s10_prereg2.py`, `s10_explist2.py` and `s10_s9check.py`; the shell scripts `spec_s10_run_*.sh` give the environment settings and options used for the trace models, tiles, field-source controls and injections.
 
 The printed outputs of every check are attached. Inputs not produced by these scripts: `pfac_transients.csv` (positions from three Skydex PFAC transient entries), `stage1_edgefix.csv` (one edge source mapped to its overlapping skycell; PLAN.md), the program-1088 L2 `*_wcs.asdf` files that `pf_g1088.py` reads (from the same bucket; not attached), and the SPLAT filter curves and spectra.
 
 ## Corrections
 
 - 2026-12-11: added the Roman prism spectrum of 41y66_311 (T6 +- 1 in each of two visits; Evidence, Measured, Left out). It was extracted under rules fixed and hashed before the spectrum was seen. The claim, the summary rows, the figure, the judgment and the open questions now say so, and 41y66_311 is now called a spectroscopically confirmed T6 dwarf rather than a candidate; the photometric selection and every other number are unchanged. The other 25 candidates' spectra remain unextracted.
+- 2026-12-11: added the Roman prism spectra of 39y69_515 (T5) and 42y67_764 (T7), extracted under rules frozen and hashed before either spectrum was seen (PLAN.md S10; Evidence, Measured, Inferred, Left out). The claim, the short description, the spectra row, the judgment and the open questions now say so; the photometric selection and every other number are unchanged. The other 23 candidates' spectra remain unextracted.

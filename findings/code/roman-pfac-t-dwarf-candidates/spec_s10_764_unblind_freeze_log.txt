@@ -1,0 +1,57 @@
+code: tools match pf/spec2/frozen_code SHA256SUMS; pf_spec_unblind2.py sha256 b3f9249f41b6ddd6e58d031ddb100ef5c0e0d5f6fd7ef6f15c76e983634fc842
+config pf/spec2/t764/unblind_config.json c477e4874e02811c2d495151db6993dab63c623351c7683596ad8ca7c77a852b {"target": "261p72x42y67_764", "specs": "pf/spec2/specs_764_final.txt", "blinded_tiles": "pf/spec2/t764/tiles", "frozen_tiles": "pf/spec2/t764/tiles_frozen", "out": "pf/spec2/t764/unblind", "snr": {"1084": 16.1, "1088": 5.6}, "dchi": 25.0, "blank_chi0": {"1084": [67, 108], "1088": [37, 118]}, "flux_lim": [0.75, 1.4], "redchi_max": 4.0, "frozen_code": "pf/spec2/frozen_code", "widths": "pf/spec2/fm_p*_widths.csv"}
+input pf/spec2/specs_764_final.txt 6e78542371efb3e7aa627764d09f50e29652cbf1ff1824838e6003de8d4ea582
+input pf/candidates_final.csv b87b12b4a23448f7c167c63e175066a9f1b790f6049957b954f1a5c2c9514e27
+input pf/PLAN.md 03cf29880828364d410c60871c97ac7b819e1144495f0baa07f016f9430e6d65
+input pf/spec2/fm_p1084w12t_field_model.json dc357af9145629c21340a656e1885972b7f4ddb377053fa6d004b04c5292cf38
+input pf/spec2/fm_p1088w18g10_field_model.json d3cb1527ca9886590e774f1791b3ad0fa71af2d0340ff1e755fd2b9711ba4c77
+input pf/spec2\fm_p1084w02_widths.csv 33e29b47b2f2a6b161b59b75b958642afcf65306d59d49be92cc038d93cd5ea4
+input pf/spec2\fm_p1084w04_widths.csv cbb7849ca464c7888c55cdd74e7985af2158328de26e537a5976d2f04ddd758b
+input pf/spec2\fm_p1084w12t_widths.csv 9cc5036d6482f359d3225c018ce67b5919e394bfe2e3fe7dadf336a2e9c4d29c
+input pf/spec2\fm_p1088w12g07x_widths.csv 34f4e8b107b95ddc6e6463a83bde889250abb49bc4a717c55470e4216d0926d3
+input pf/spec2\fm_p1088w12g10_widths.csv 4f5a5618ce47fed2352e99f3e06a9ca9cca9b13fd85e08871d47fdede9c741f4
+input pf/spec2\fm_p1088w17g02_widths.csv 605e345ba90b15878183d6c45592912fa98586d30011d4f10fe036ef2543b6c5
+input pf/spec2\fm_p1088w17g04_widths.csv d9dec9005b03c8f94bf205a6776ad1e0e8511138b82bffc0358bd1d7fe914167
+input pf/spec2\fm_p1088w18g10_widths.csv cae8fb442860ec79d1c4dd2c5df6817ba889e1da904ae931427784405ebe00aa
+FREEZE RUN: all 26 candidates blinded -> pf/spec2/t764/tiles_frozen
+  sigma_PSF fixed to the stars' median 0.8520555053347479
+r0108801001001012001_0012_wfi18_prism: target 261p72x42y67_764 x0 679.8 y0 2751.7; tile x 251-852 y 2402-3103; 253 sources reach the tile (19 <= 23, 39 <= 24); blinded px 5560
+  pass 1: sig 0.852 dx +0.122 dt -0.196 dk +0.0000
+  pass 2: sig 0.852 dx +0.163 dt -0.244 dk +0.0000
+  0 sources F<=24 mostly masked -> kept at s x SED; refit 29 sources F<=24 (trace S/N >= 10) on 118296 px: flux ratio to s x catalogue SED median 1.880, 5-95% 0.95-5.08; 0 at zero; bg [ 0.8067 -0.0069  0.0151]
+  star check (F129 <= 21): 2 stars; median |dx| 0.11 px, median |dt| 0.22 rows
+  TILE PASS []; s 0.6111; reduced chi2 (fit pixels) 2.80
+  sigma_PSF fixed to the stars' median 0.7178720040237906
+r0108414002001001002_0001_wfi12_prism: target 261p72x42y67_764 x0 1162.0 y0 3384.0; tile x 829-1430 y 3034-3735; 240 sources reach the tile (19 <= 23, 37 <= 24); blinded px 5580
+  pass 1: sig 0.718 dx +0.003 dt -0.116 dk +0.0002
+  pass 2: sig 0.718 dx +0.004 dt -0.137 dk +0.0004
+  0 sources F<=24 mostly masked -> kept at s x SED; refit 38 sources F<=24 (trace S/N >= 10) on 116052 px: flux ratio to s x catalogue SED median 2.307, 5-95% 0.95-7.77; 0 at zero; bg [ 7.563e-01  5.000e-04 -1.390e-02]
+  star check (F129 <= 21): 2 stars; median |dx| 0.03 px, median |dt| 0.26 rows
+  TILE PASS []; s 0.6442; reduced chi2 (fit pixels) 3.36
+  sigma_PSF fixed to the stars' median 0.7208042102922787
+r0108414002001001002_0002_wfi12_prism: target 261p72x42y67_764 x0 1162.2 y0 3384.8; tile x 829-1430 y 3035-3736; 241 sources reach the tile (19 <= 23, 37 <= 24); blinded px 5580
+  pass 1: sig 0.721 dx +0.012 dt -0.049 dk +0.0002
+  pass 2: sig 0.721 dx +0.015 dt -0.038 dk +0.0003
+  0 sources F<=24 mostly masked -> kept at s x SED; refit 38 sources F<=24 (trace S/N >= 10) on 116317 px: flux ratio to s x catalogue SED median 2.343, 5-95% 1.02-8.13; 0 at zero; bg [ 0.756   0.001  -0.0141]
+  star check (F129 <= 21): 2 stars; median |dx| 0.04 px, median |dt| 0.24 rows
+  TILE PASS []; s 0.6377; reduced chi2 (fit pixels) 3.18
+  sigma_PSF fixed to the stars' median 0.6918408543951791
+r0108414002001001003_0001_wfi12_prism: target 261p72x42y67_764 x0 461.2 y0 2172.7; tile x 120-721 y 1823-2524; 237 sources reach the tile (19 <= 23, 37 <= 24); blinded px 5620
+  pass 1: sig 0.692 dx -0.054 dt -0.077 dk +0.0002
+  pass 2: sig 0.692 dx -0.075 dt -0.070 dk +0.0004
+  0 sources F<=24 mostly masked -> kept at s x SED; refit 37 sources F<=24 (trace S/N >= 10) on 116401 px: flux ratio to s x catalogue SED median 2.360, 5-95% 0.97-7.10; 0 at zero; bg [ 0.7376 -0.0105 -0.0178]
+  star check (F129 <= 21): 2 stars; median |dx| 0.03 px, median |dt| 0.23 rows
+  TILE PASS []; s 0.6342; reduced chi2 (fit pixels) 3.42
+  sigma_PSF fixed to the stars' median 0.7037964951178518
+r0108414002001001003_0002_wfi12_prism: target 261p72x42y67_764 x0 461.4 y0 2173.5; tile x 120-721 y 1823-2524; 238 sources reach the tile (19 <= 23, 37 <= 24); blinded px 5640
+  pass 1: sig 0.704 dx -0.050 dt -0.051 dk +0.0003
+  pass 2: sig 0.704 dx -0.068 dt -0.045 dk +0.0005
+  0 sources F<=24 mostly masked -> kept at s x SED; refit 38 sources F<=24 (trace S/N >= 10) on 116785 px: flux ratio to s x catalogue SED median 2.358, 5-95% 1.02-7.50; 0 at zero; bg [ 0.7366 -0.0093 -0.0141]
+  star check (F129 <= 21): 2 stars; median |dx| 0.03 px, median |dt| 0.21 rows
+  TILE PASS []; s 0.6365; reduced chi2 (fit pixels) 3.38
+par of all 5 tiles identical to pf/spec2/t764/tiles; used 5
+  roll 1084: 4 exposures; 1250-nm bin: predicted 1998 nJy, blank noise 124 nJy -> S/N 16.1; masked rows 0; median |bg bias| 264 nJy
+  roll 1088: 1 exposures; 1250-nm bin: predicted 1972 nJy, blank noise 353 nJy -> S/N 5.6; masked rows 0; median |bg bias| 568 nJy
+  both rolls in quadrature: S/N 17.0
+  step-3 S/N roll 1084: 16.10 vs pre-registered 16.1 -> reproduced
+  step-3 S/N roll 1088: 5.59 vs pre-registered 5.6 -> reproduced

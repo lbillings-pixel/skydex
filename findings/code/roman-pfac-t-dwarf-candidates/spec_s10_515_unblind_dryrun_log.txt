@@ -1,0 +1,42 @@
+code: tools match pf/spec2/frozen_code SHA256SUMS; pf_spec_unblind2.py sha256 b3f9249f41b6ddd6e58d031ddb100ef5c0e0d5f6fd7ef6f15c76e983634fc842
+config pf/spec2/t515/unblind_config.json ba6d2ed0f3470f834323ec79ee9f27c83da1f6facc4d4fc84d287b12006778de {"target": "261p72x39y69_515", "specs": "pf/spec2/specs_515_final.txt", "blinded_tiles": "pf/spec2/t515/tiles", "frozen_tiles": "pf/spec2/t515/tiles_frozen", "out": "pf/spec2/t515/unblind", "snr": {"1084": 12.2, "1088": 8.6}, "dchi": 25.0, "blank_chi0": {"1084": [44, 179], "1088": [60, 128]}, "flux_lim": [0.75, 1.4], "redchi_max": 4.0, "frozen_code": "pf/spec2/frozen_code", "widths": "pf/spec2/fm_p*_widths.csv"}
+input pf/spec2/specs_515_final.txt d55a0650c0cfaceb0725a602ee60da1df6b3028ba5cefeddcbac1da0cc60680b
+input pf/candidates_final.csv b87b12b4a23448f7c167c63e175066a9f1b790f6049957b954f1a5c2c9514e27
+input pf/PLAN.md 03cf29880828364d410c60871c97ac7b819e1144495f0baa07f016f9430e6d65
+input pf/spec2/fm_p1084w02_field_model.json 89235f6f56b1e92c6e3e1d68ad6a996ae2a8bd3f8bf779c980625501604c5f7b
+input pf/spec2/fm_p1084w04_field_model.json 221ef6f734300f8178415128f33b22822ecda6c3f0ae09aff3e4b082839daf11
+input pf/spec2/fm_p1088w12g07x_field_model.json 2de0fb769dbd8b13b1296b13edff645407b224485265e080f8a0c1be4750f254
+input pf/spec2/fm_p1088w12g10_field_model.json d3ff6232d99ac35549c34b0bd01a745855a631e26ba6d1914ba3c9af927d3bec
+input pf/spec2\fm_p1084w02_widths.csv 33e29b47b2f2a6b161b59b75b958642afcf65306d59d49be92cc038d93cd5ea4
+input pf/spec2\fm_p1084w04_widths.csv cbb7849ca464c7888c55cdd74e7985af2158328de26e537a5976d2f04ddd758b
+input pf/spec2\fm_p1084w12t_widths.csv 9cc5036d6482f359d3225c018ce67b5919e394bfe2e3fe7dadf336a2e9c4d29c
+input pf/spec2\fm_p1088w12g07x_widths.csv 34f4e8b107b95ddc6e6463a83bde889250abb49bc4a717c55470e4216d0926d3
+input pf/spec2\fm_p1088w12g10_widths.csv 4f5a5618ce47fed2352e99f3e06a9ca9cca9b13fd85e08871d47fdede9c741f4
+input pf/spec2\fm_p1088w17g02_widths.csv 605e345ba90b15878183d6c45592912fa98586d30011d4f10fe036ef2543b6c5
+input pf/spec2\fm_p1088w17g04_widths.csv d9dec9005b03c8f94bf205a6776ad1e0e8511138b82bffc0358bd1d7fe914167
+input pf/spec2\fm_p1088w18g10_widths.csv cae8fb442860ec79d1c4dd2c5df6817ba889e1da904ae931427784405ebe00aa
+DRY RUN on pf/spec2/t515/inject/T5d_p4
+  roll 1084: 4 exposures; 1250-nm bin: predicted 1428 nJy, blank noise 117 nJy -> S/N 12.2; masked rows 18; median |bg bias| 1287 nJy
+  roll 1088: 3 exposures; 1250-nm bin: predicted 1439 nJy, blank noise 291 nJy -> S/N 4.9; masked rows 111; median |bg bias| 2369 nJy
+  both rolls in quadrature: S/N 13.2
+  roll 1084: 1.00 of the 950-1750 nm bins finite -> counted
+  roll 1088: 1.00 of the 950-1750 nm bins finite -> counted
+  all: best T5.0 (red chi2 1.64); best T T5.0 range ('T5.0', 'T5.0'); best non-T M7.0 (best M/L M7.0); dchi2(nonT - T) +1315.2; bins 119
+  1084: best T5.0 (red chi2 1.38); best T T5.0 range ('T5.0', 'T5.0'); best non-T M7.0 (best M/L M7.0); dchi2(nonT - T) +1196.4; bins 57
+  1088: best T6.0 (red chi2 1.88); best T T6.0 range ('T5.0', 'T7.0'); best non-T M7.0 (best M/L M7.0); dchi2(nonT - T) +271.4; bins 62
+classifier decision (threshold 25.0, rolls counted ['1084', '1088'], rolls required ['1084', '1088']): T
+zero-flux chi2 / bins: {'1084': (6523.2, 57), '1088': (1511.7, 62)} blank ranges: {'1084': (44, 179), '1088': (60, 128)}
+synthetic / catalogue flux: {'1084 f106': 0.91, '1084 f129': 0.71, '1084 f158': 0.765, '1088 f106': 0.85, '1088 f129': 0.595, '1088 f158': 0.627}
+contamination test FAILS: flux outside (0.75, 1.4): [('1084', 'f129'), ('1088', 'f129'), ('1088', 'f158')]; red chi2 1.64 (max 4.0)
+  self-check r0108414002001001001_0001_wfi04_prism: {'dt_edge': -13.807893583269234, 'dx_med': 0.09284984455211998} (edge offset not meaningful for a T dwarf)
+  self-check r0108414002001001001_0002_wfi04_prism: {'dt_edge': -14.205399182346156, 'dx_med': 0.008355089974088514} (edge offset not meaningful for a T dwarf)
+  self-check r0108414002001001004_0001_wfi02_prism: {'dt_edge': -13.048463147329358, 'dx_med': 0.0739462720150641} (edge offset not meaningful for a T dwarf)
+  self-check r0108414002001001004_0002_wfi02_prism: {'dt_edge': -13.617138617496025, 'dx_med': 0.01914628644954064} (edge offset not meaningful for a T dwarf)
+  self-check r0108801001001012001_0008_wfi12_prism: {'dt_edge': -13.27687810490458, 'dx_med': 0.0036138579009730165} (edge offset not meaningful for a T dwarf)
+  self-check r0108801001001012001_0009_wfi12_prism: {'dt_edge': -14.11915955999688, 'dx_med': 0.14942348322756516} (edge offset not meaningful for a T dwarf)
+  self-check r0108801001001012001_0012_wfi12_prism: {'dt_edge': -13.980777357223012, 'dx_med': -0.04715392556045117} (edge offset not meaningful for a T dwarf)
+  roll 1084: median box/profile flux ratio 950-1750 nm 1.077; S/N at 1250 (measured unblinded) 12.2
+  roll 1088: median box/profile flux ratio 950-1750 nm 0.964; S/N at 1250 (measured unblinded) 4.9
+  roll 1084 Burgasser indices (f_lambda): {'H2O-J': np.float64(0.181), 'CH4-J': np.float64(nan), 'H2O-H': np.float64(0.133), 'CH4-H': np.float64(0.219)}
+  roll 1088 Burgasser indices (f_lambda): {'H2O-J': np.float64(0.252), 'CH4-J': np.float64(0.339), 'H2O-H': np.float64(0.176), 'CH4-H': np.float64(0.301)}
+FINAL DECISION: inconclusive (contaminated)

@@ -1,0 +1,73 @@
+261p72x39y69_515: RA 263.871502 Dec 73.292381 F129 23.08; skycells: 475 1.2.0-only, 456 1.0.x-only, 9 mixed; sources.parquet cells 111 (all 1.2.0-only: False)
+
+r0108801001001012001_0007_wfi12_prism  eng_q OK  x0 2926.4 y0 2354.2 (cov table 2926.4 2354.2)
+  no field model for (1088, SCA12) yet: a assumed in [-110.0, -40.0], t_blue in [-100.0, -90.0]
+  trace+blanks columns 2756..2946, rows 2214..2484: on array True
+  contaminant footprint (77" x 111"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 19; raw F129 (all versions/flags, median mag <= 24) 19; raw not within 0.5" of sources.parquet: 0 (<= 20 mag: 0; in sources.parquet cells: 0)
+
+r0108801001001012001_0008_wfi12_prism  eng_q OK  x0 2926.4 y0 2353.9 (cov table 2926.4 2353.9)
+  no field model for (1088, SCA12) yet: a assumed in [-110.0, -40.0], t_blue in [-100.0, -90.0]
+  trace+blanks columns 2756..2946, rows 2214..2484: on array True
+  contaminant footprint (77" x 111"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 19; raw F129 (all versions/flags, median mag <= 24) 19; raw not within 0.5" of sources.parquet: 0 (<= 20 mag: 0; in sources.parquet cells: 0)
+
+r0108801001001012001_0009_wfi12_prism  eng_q OK  x0 2926.2 y0 2353.9 (cov table 2926.2 2353.9)
+  no field model for (1088, SCA12) yet: a assumed in [-110.0, -40.0], t_blue in [-100.0, -90.0]
+  trace+blanks columns 2756..2946, rows 2214..2484: on array True
+  contaminant footprint (77" x 111"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 19; raw F129 (all versions/flags, median mag <= 24) 19; raw not within 0.5" of sources.parquet: 0 (<= 20 mag: 0; in sources.parquet cells: 0)
+
+r0108801001001012001_0010_wfi12_prism  eng_q OK  x0 1037.0 y0 2355.2 (cov table 1037.0 2355.2)
+  no field model for (1088, SCA12) yet: a assumed in [-110.0, -40.0], t_blue in [-100.0, -90.0]
+  trace+blanks columns 867..1057, rows 2215..2485: on array True
+  contaminant footprint (77" x 111"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 19; raw F129 (all versions/flags, median mag <= 24) 19; raw not within 0.5" of sources.parquet: 0 (<= 20 mag: 0; in sources.parquet cells: 0)
+
+r0108801001001012001_0011_wfi12_prism  eng_q OK  x0 1036.3 y0 2355.2 (cov table 1036.3 2355.2)
+  no field model for (1088, SCA12) yet: a assumed in [-110.0, -40.0], t_blue in [-100.0, -90.0]
+  trace+blanks columns 866..1056, rows 2215..2485: on array True
+  contaminant footprint (77" x 111"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 19; raw F129 (all versions/flags, median mag <= 24) 19; raw not within 0.5" of sources.parquet: 0 (<= 20 mag: 0; in sources.parquet cells: 0)
+
+r0108801001001012001_0012_wfi12_prism  eng_q OK  x0 1036.3 y0 2355.3 (cov table 1036.3 2355.3)
+  no field model for (1088, SCA12) yet: a assumed in [-110.0, -40.0], t_blue in [-100.0, -90.0]
+  trace+blanks columns 866..1056, rows 2215..2485: on array True
+  contaminant footprint (77" x 111"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 19; raw F129 (all versions/flags, median mag <= 24) 19; raw not within 0.5" of sources.parquet: 0 (<= 20 mag: 0; in sources.parquet cells: 0)
+
+r0108414002001001001_0001_wfi04_prism  eng_q OK  x0 807.8 y0 519.5 (cov table 807.8 519.5)
+  no field model for (1084, SCA4) yet: a assumed in [-110.0, -40.0], t_blue in [-100.0, -90.0]
+  trace+blanks columns 638..828, rows 379..649: on array True
+  contaminant footprint (131" x 112"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 21; raw F129 (all versions/flags, median mag <= 24) 22; raw not within 0.5" of sources.parquet: 0 (<= 20 mag: 0; in sources.parquet cells: 0)
+
+r0108414002001001001_0002_wfi04_prism  eng_q OK  x0 808.0 y0 520.2 (cov table 808.0 520.2)
+  no field model for (1084, SCA4) yet: a assumed in [-110.0, -40.0], t_blue in [-100.0, -90.0]
+  trace+blanks columns 638..828, rows 380..650: on array True
+  contaminant footprint (131" x 112"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 21; raw F129 (all versions/flags, median mag <= 24) 22; raw not within 0.5" of sources.parquet: 0 (<= 20 mag: 0; in sources.parquet cells: 0)
+
+r0108414002001001003_0001_wfi02_prism  eng_q OK  x0 3871.3 y0 3976.4 (cov table 3871.3 3976.4)
+  no field model for (1084, SCA2) yet: a assumed in [-110.0, -40.0], t_blue in [-100.0, -90.0]
+  trace+blanks columns 3701..3891, rows 3836..4106: on array False
+  contaminant footprint (130" x 112"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 21; raw F129 (all versions/flags, median mag <= 24) 22; raw not within 0.5" of sources.parquet: 0 (<= 20 mag: 0; in sources.parquet cells: 0)
+
+r0108414002001001003_0002_wfi02_prism  eng_q OK  x0 3871.6 y0 3977.2 (cov table 3871.6 3977.2)
+  no field model for (1084, SCA2) yet: a assumed in [-110.0, -40.0], t_blue in [-100.0, -90.0]
+  trace+blanks columns 3702..3892, rows 3837..4107: on array False
+  contaminant footprint (130" x 112"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 21; raw F129 (all versions/flags, median mag <= 24) 22; raw not within 0.5" of sources.parquet: 0 (<= 20 mag: 0; in sources.parquet cells: 0)
+
+r0108414002001001004_0001_wfi02_prism  eng_q OK  x0 3193.1 y0 2806.6 (cov table 3193.2 2806.6)
+  no field model for (1084, SCA2) yet: a assumed in [-110.0, -40.0], t_blue in [-100.0, -90.0]
+  trace+blanks columns 3023..3213, rows 2667..2937: on array True
+  contaminant footprint (129" x 111"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 21; raw F129 (all versions/flags, median mag <= 24) 22; raw not within 0.5" of sources.parquet: 0 (<= 20 mag: 0; in sources.parquet cells: 0)
+
+r0108414002001001004_0002_wfi02_prism  eng_q OK  x0 3193.4 y0 2807.3 (cov table 3193.4 2807.3)
+  no field model for (1084, SCA2) yet: a assumed in [-110.0, -40.0], t_blue in [-100.0, -90.0]
+  trace+blanks columns 3023..3213, rows 2667..2937: on array True
+  contaminant footprint (129" x 111"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 21; raw F129 (all versions/flags, median mag <= 24) 22; raw not within 0.5" of sources.parquet: 0 (<= 20 mag: 0; in sources.parquet cells: 0)

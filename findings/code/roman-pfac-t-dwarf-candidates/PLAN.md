@@ -699,3 +699,144 @@ POST-UNBLINDING NOTES (not gating; advisor's final review):
 - WORDING CORRECTION to the CAVEATS above: "remains a CANDIDATE until a spectrum ... confirms it" is withdrawn (this IS a
   spectrum). What is missing: an independent reduction / instrument (this is one pipeline on one dataset, two rolls), and a
   distance or proper motion. Whether the entry drops "candidate" is the user's decision.
+
+### SPECTRA AMENDMENT S10 (2026-12-11 ~07:55 UTC, PRE-UNBLINDING for 515 and 764: no pixel within +-10 px of any candidate's trace has been used or shown; every tile fit runs with --blind=ALL)
+Scope: 261p72x39y69_515 and 261p72x42y67_764 (tier A, F129 23.08 / 23.09), prism, rules S1-S9 unchanged except as written here.
+Both candidates' controls are completed and the code frozen (sha256, pf/spec2/frozen_code/) before EITHER is unblinded; each is
+then unblinded once (tools/pf_spec_unblind2.py, separate logs). Work folder pf/spec2/. Frames: 29 OK prism detector-exposures
+(pf/spec2/keys.txt, pf/spec_l2; delete when done).
+CODE (defaults keep 311's behaviour; regression pf/spec2/regression.txt: 311's unblinded tiles re-extract to "T", T6.0, +3832.5,
+and 3 of 311's tiles refitted on re-fetched frames give par identical to tiles_frozen): pf_spec_fm star_sigma reads PF_WIDTHS and
+raises if an exposure has no width (sigma is never fitted); PF_REFIT158=1 also refits contaminants with F158 <= 24 (below);
+pf_spec_inject TARGET/TILEDIR/OUT/dimming S/N from env; pf_spec_controls any SCA, (iv) range 21..PF_IV_MAX; pf_spec_pseudo
+F129 limit PF_PSEUDO_MAX; pf_spec_field --tbv (blue-edge start drifting with v); new pf_spec_tb0 (start row from stacked star
+profiles; the 50%-of-peak crossing is biased on the prism's slowly rising blue end, the 10% onset + 2 rows is used), pf_spec_hull.
+PRE-FLIGHT (pf/spec2/preflight_*.txt, strip_*.txt): 515 on 1084 SCA02 v003 and 764 on 1084 SCA11 v001 run off the array -> out.
+FIELD MODELS (pf/spec2/fm_p*, run_field*.sh; logs): joint per-detector fits put a second pointing group outside the search
+window on 1088 SCA12/17/18, so those groups are fitted separately (deviation from S1 rule 2: same code and rules, one model per
+pointing group). GEOMETRY RULE (written now, before any tile): a model is usable if its selected LOO rms is <= 0.5 px (a) and
+<= 0.75 row (t_blue) with >= 8 distinct kept stars per group. Selected-degree LOO a / t_blue (px / rows):
+  515: 1088 SCA12 g07x (0008-0009; 0007 left out: with it t_blue LOO 1.35-2.4, the first-of-group smear seen for 311) 0.10/0.22;
+       1088 SCA12 g10 0.11/0.22; 1084 SCA04 0.04/0.07; 1084 SCA02 0.03/0.11.
+  764: 1088 SCA17 g02 0.17/0.15; g04 0.43/0.55; 1088 SCA18 g10 0.28/0.37; 1084 SCA12 (both pairs, --tbv=-28) 0.08/0.11.
+  DROPPED by the geometry rule: 1088 SCA18 g07 (0007-0009; a LOO 1.67, 1.53 without 0007; 7-8 stars).
+HULL (pf/spec2/hull_*.txt): 515 inside in all; 764 OUTSIDE on 1088 SCA17 (both pointings, ~300 rows from the array edge,
+nearest model star 645 px) -> S1 rule 3: those tiles count only if their tile check passes on >= 3 stars.
+EXPOSURE QUALITY (S2 width rule, S4 flux rule exactly as applied to 311: width/doubling independent; flux over the whole group,
+outlier dropped, remaining pair recomputed; pf/spec2/width_*.txt, fluxrule.txt): DROPPED 1088 SCA12 0011 (width +55%), 0010
+(flux 0.44); SCA17 0004 (doubled 0.80, flux 0.43); SCA18 0011 (width +53%), 0010 (flux 0.54). SCA17 0003 KEPT (+27% over 0002,
+but 0002 does not agree within 20% with the other pointing's median 1.26, so the pair rule does not drop it). 1084 pairs clean.
+FINAL EXPOSURE LISTS (pf/spec2/specs_515.txt, specs_764.txt):
+  515: roll 1088 = SCA12 0008, 0009, 0012 (3 x 190 s); roll 1084 = SCA04 v001 0001-0002, SCA02 v004 0001-0002 (4 x 699 s).
+  764: roll 1088 = SCA17 0002, 0003, 0005, 0006 (hull rule 3), SCA18 0012 (5 x 190 s); roll 1084 = SCA12 v002 and v003 pairs (4 x 699 s).
+NEIGHBOURS (catalogue only):
+- 764, unmerged raw source 1.4" away (262.926675 +73.162600; F158 ~23, sub-PSF; on 764's trace, 13 rows along): detected in 5
+  visits on 2026-10-10 only; none of the 37 later visit-filter detections of 764 (Oct 14, 29, Nov 6, Dec 1) shows it
+  (pf/spec2/art764.txt). A transient gone >= 3 days before roll 1088 (Oct 17): NOT modelled. Reported as a caveat.
+- 764, sid 400 (F129 25.13, F158 23.86, r50 0.20; 3 px across, 126 rows along in roll 1088, overlapping ~1/3 of the trace): the
+  refit cut F129 <= 24 would leave it at catalogue x s. RULE: for 515 and 764 (and their controls) contaminants are refitted if
+  F129 <= 24 OR F158 <= 24 (PF_REFIT158=1).
+- 515, sid 51 (F129 21.66, extended r50 0.41", 4 px across, 174 rows along in roll 1088, both pointings): its trace overlaps only
+  515's blue end (t ~ -30 .. -4, ~760-830 nm, outside the 950-1750 nm fit range) by catalogue geometry. ROLL COVERAGE RULE (all
+  candidates from now on): a roll counts (its own S/N, the per-roll T requirement) only if >= 75% of its 950-1750 nm bins are
+  finite after masking; otherwise it is reported and the decision uses the other roll alone (single-roll reporting, S4).
+GO AND DECISION ADDITIONS (advisor): step 3 as before (blank apertures after subtraction); extract only if the rolls combined
+reach S/N >= 5 at 1250 nm, else the candidate is NOT unblinded ("not extracted: S/N"). A "T" call further needs >= 1 roll with
+its own S/N >= 5 (if none, "inconclusive (no roll at S/N 5)"); the classifier's per-roll requirement applies to every roll >= 5.
+CONTROLS, per candidate, all gating as for 311 unless stated: pseudo-targets within 150" on the candidate's final exposures,
+F129 18-24 (PF_PSEUDO_MAX=24): (i) flux 0.90-1.10 per roll and band with n >= 10 (if a roll/band has n < 10, RMAX is widened
+to 250" once); (vi) self-check as S6; (iv) F129 21-24, reported, a "T" counts as a null. Injections at the candidate's F129: 3
+clean + 3 positions with the candidate's own contamination score (S7); T5, M5, L5, flat, blank; (ii) as S7; (v) as S5 (threshold
+raised above the largest null delta chi^2 if any null is "T"); (iii) blank chi^2 ranges -> the detection condition; (ii-b) T5
+and L5 dimmed to the candidate's step-3 per-roll S/N at the 3 matched positions, as S8. S9 contamination test unchanged (F129,
+F158 ratios 0.75-1.40, red chi^2 <= 4.0), but if the dimmed T5 fails it at >= 2 of 3 positions, the flux limits become the
+5-95% range of that candidate's (iv) pseudo-targets, before unblinding.
+INDEPENDENCE: each candidate stands on its own controls; no stacking of candidates (a stack would be a new analysis with its own rule).
+S10 TILES AND STEP 3 (2026-12-11, still blind; pf/spec2/t515/tiles, t764/tiles, logs there): 515: 7/7 tiles PASS (check stars
+1-2 per tile; |dt| <= 1.0 row); reduced chi^2 on fit pixels 7.6-9.0 (1084) and 2.5-2.6 (1088). 764: 1084 SCA12 4/4 PASS, SCA18 0012
+PASS; SCA17 0002 and 0006 FAIL (star_dt), and all four SCA17 tiles have 1 check star (< 3) while 764 lies outside the SCA17 star
+hull -> S1 rule 3 drops the four SCA17 exposures. FINAL: 515 = 3 (1088) + 4 (1084) exposures; 764 = 1 (1088, SCA18 0012) + 4 (1084).
+STEP 3 (pf/spec2/t*/snr*.txt; blank apertures after contamination subtraction, target blinded): 515 predicted 1988 nJy, noise
+163 (1084) / 232 (1088) nJy -> S/N 12.2 / 8.6 (combined 14.9); 764 predicted 1998 / 1972 nJy, noise 124 / 353 nJy -> S/N 16.1 / 5.6
+(combined 17.0). GO for both; both rolls >= 5 in both, so a "T" call needs the T best fit in each roll. 764's roll 1088 is ONE
+exposure (no cross-exposure clipping): reported as such. These S/N values are the pre-registered ones for the decision.
+S10 CONTROL RESULTS (2026-12-11 ~08:50 UTC; 515 and 764 still blind; pf/spec2/t*/ctrl.txt, inject/summary*.txt, s9check.txt):
+(i) synthetic / catalogue flux, median per roll and band: 515 (n 76-80) 1084 F106 1.043, F129 1.051, F158 0.964; 1088 0.991,
+    1.051, 0.965. 764 (n 14-24) 1084 1.009, 1.010, 0.925; 1088 0.958, 1.055, 0.948. PASS (all within 0.90-1.10, n >= 10).
+(vi) self-check F129 <= 21: 515 roll 1084 67 tiles |dt| 0.45, |dx| 0.03, 7% > 1.5; roll 1088 69 tiles 0.51, 0.04, 14%. 764 roll
+    1084 30 tiles 0.30, 0.03, 0%; roll 1088 7 tiles 0.36, 0.02, 0%. PASS.
+(iv) pseudo-targets F129 21-24: 515 52 -> 51 "not T", 1 inconclusive (_109, L9, -2.8), 0 "T"; 764 15 -> 14 "not T", 1 inconclusive
+    (_431, -23.4), 0 "T". Ripple median rms 0.025 / 0.016.
+(ii) T5 at the candidate's F129, 3 clean + 3 matched positions: "T", best T5.0, 6/6 for both (delta chi^2 515 +348..+2470,
+    764 +2290..+4791). PASS. (515 positions 0, 2, 5 lost 1084 tiles to the tile check -> single-roll fits, still T5.)
+(v) nulls (M5, L5, flat, blank; 24 each): 0 "T" for both; largest null delta chi^2 515 +0.5 (blank p3), 764 +0.3 (blank p3).
+    Threshold stays 25.
+(iii) blank zero-flux chi^2 / bins: 515 roll 1084 44-179 / 57-58 (4 positions), roll 1088 60-128 / 60-62; 764 roll 1084 67-108 /
+    61, roll 1088 37-118 / 53-59. These are the detection-condition ranges. (515 1084 up to 3.1x: noise understated at p3.)
+    NOTE: in roll 1088 the injection positions of 764 reach S/N 3.0-4.9 vs 764's own 5.6 (their surroundings are noisier).
+(ii-b) dimmed to step-3 S/N (515 1084 12.2 / 1088 8.6; 764 16.1 / 5.6). AMENDMENT: factor capped at 1 (never brightened; 311's
+    factors were all < 1, so 311 is unaffected); applied factors 515 p3 0.72, p4 0.72-0.85, p5 0.92-1.00; 764 p3 1.00, p4 0.86-1.00,
+    p5 0.93-1.00 (per exposure as logged). T5d: "T" at 3/3 for both, full set (best T5.0; 515 +348..+1315, 764 +1668..+3154) and
+    with T5.0 excluded (best T6.0). L5d: 0/3 "T" in both cases (515 one inconclusive, -4.3). PASS.
+S9 on T5d (synthetic / injected): 515 F129 0.82-1.15, F158 0.78-1.04, red chi^2 1.22-1.73; 764 F129 0.85-1.04, F158 0.92-1.16,
+    1.12-1.64 -> a real T5 at the candidates' S/N passes; S9 limits unchanged (0.75-1.40, red chi^2 <= 4.0).
+GATES: (i), (ii), (ii-b), (vi) PASS for both; (iv) 0 and (v) 0 "T". Next: re-run regression, freeze code, blinded tiles with the
+frozen code -> t*/tiles_frozen (par must equal t*/tiles), configs, then unblind each once.
+S10 PRE-UNBLINDING NOTES (2026-12-11 ~09:10 UTC; advisor review of the control results):
+- 515 SCA12 0007-0009 as a THREE-exposure group (S2/S4 as written; 0007 measured from the first-pass star table, copied to
+  pf/spec2_aux/ so it cannot feed PF_WIDTHS): widths 0007 0.721, 0008 0.757, 0009 0.861 (0009 +16.5% over the others' median:
+  kept); flux 0007 0.63 -> DROPPED (it also has no usable geometry); 0008/0009 kept. Final list unchanged.
+- Injection tiles failing the tile check (515): positions 0, 2, 5 lost 1084 tiles (dk / dt at the grid edge, star_dt) and some
+  1088 0012 tiles (star_dt); only positions 1, 3, 4 tested both rolls at full brightness. 764: all injection tiles pass.
+- 764 roll 1088 (SCA18 0012, one exposure): sid 400 is selected by the F158 refit rule but its trace is mostly inside the target
+  mask (trace S/N < 10 on usable pixels), so it is held at s x catalogue SED (not refitted). Caveat for the 1088 roll's red end.
+- Code frozen: pf/spec2/frozen_code/SHA256SUMS (11 tools incl. pf_spec_unblind2.py b3f9249f...); 311 regression rerun after the
+  last edit (pf/spec2/regression2.txt: T, T6.0, +3832.5; refitted tiles identical). Freeze runs through the unblinding script
+  (all 26 blinded): par identical to t*/tiles, step-3 S/N reproduced (515 12.20 / 8.57; 764 16.10 / 5.59).
+- Configs (hashed at unblinding): 515 S/N 12.2 / 8.6, blank 1084 44-179, 1088 60-128; 764 S/N 16.1 / 5.6, blank 1084 67-108,
+  1088 37-118; both threshold 25, flux 0.75-1.40, red chi^2 <= 4.0.
+- Dry runs on T5d_p4 (no candidate pixel): 515 "T" T5.0 +1315.2 (S9 flux test vs 515's catalogue reads low by the dimming /
+  template-shape mismatch -> "inconclusive (contaminated)", as in 311's dry run; against the injected bands it passes, s9check);
+  764 "T" T5.0 +1668.4, S9 pass. Next: unblind 515 once, then 764 once.
+
+### SPECTRA RESULT (S10): 515 and 764 UNBLINDED (2026-12-11 ~09:00 UTC; one run each of tools/pf_spec_unblind2.py, frozen code)
+Logs pf/spec2/t515/unblind515_log.txt, pf/spec2/t764/unblind764_log.txt (code, config and input sha256 inside); outputs
+pf/spec2/t*/unblind/ (spec*.png, spec*_roll*.csv, result.json). Blind list 25 each; par of all tiles identical to the frozen
+blinded run; all tiles pass; both rolls counted (bins finite 1.00 / 1.00 for 515, 1.00 / 0.95 for 764).
+261p72x39y69_515: DECISION "T". Best T5.0 in the rolls combined (range T5.0-T5.0) and in roll 1084; roll 1088 best T6.0 (range
+  T5-T6); best non-T M7.0; delta chi^2 +1330.2 (both, 119 bins), +714.3 (1084), +460.0 (1088); reduced chi^2 3.58 (1084 alone
+  5.52, 1088 1.80). Zero-flux chi^2 14448 / 57 and 2987 / 62 (blank ranges 44-179, 60-128). S9: synthetic / catalogue F129 1.096 /
+  1.098, F158 1.053 / 1.034 (1084 / 1088), red chi^2 3.58 <= 4.0 -> pass. Reported: F106 1.026 / 1.043; S/N at 1250 measured
+  unblinded 12.3 / 7.8; masked rows 96 in roll 1088 (subtracted model > 3x predicted); box/profile 1.116 / 1.219; centroid
+  self-check -0.17..+0.10 px; Burgasser H2O-J 0.153 / 0.157, H2O-H 0.447 / 0.588, CH4-H 0.526 / 0.964.
+261p72x42y67_764: DECISION "T". Best T7.0 combined (range T7.0-T7.0) and in roll 1084; roll 1088 best T6.0; best non-T M7.0 (1088:
+  L4.0); delta chi^2 +3667.9 (both), +3148.1 (1084), +303.4 (1088, one exposure); reduced chi^2 1.76 (1.93 / 1.30). Zero-flux
+  chi^2 14985 / 61 and 1149 / 58. S9: F129 0.972 / 1.152, F158 0.862 / 1.212, red chi^2 1.76 -> pass. Reported: F106 0.928 / 0.78;
+  S/N measured unblinded 16.9 / 4.8 (pre-registered 16.1 / 5.6 used); masked rows 9 (1084); box/profile 1.014 / 1.086; Burgasser
+  H2O-J 0.080 / 0.093, CH4-J 0.328 / 0.419, H2O-H 0.606 / 0.121, CH4-H 0.402 / 0.170.
+POST-UNBLINDING NOTES (not gating; pf/spec2/post/types*.txt, copy of pf_spec_types.py): rescaled chi^2 relative to the best:
+  515: T6 +7.1, T7 +65.6, T4 +333, T8 +305, M9 +1522, L9 +1500 -> "T5 (T5-T6 most likely; T4 and T7 disfavoured)"; with T5.0
+  removed the rule still returns "T" (best T6.0, +1247.7). The 1084 roll's reduced chi^2 5.5 comes from the J peak (1.27 um)
+  standing above T5 and T6 (visible in spec515.png); not investigated further (post-unblinding).
+  764: T6 +53.5, T8 +216, T5 +223, M9 +4038 -> "T7 (T6-T7; T5 and T8 disfavoured)"; with T7.0 removed "T" (best T6.0, +2480.4).
+  Precision of the standards grid +-1 subtype (S8 control (ii-b) returned T6 for a T5 with T5 removed).
+CAVEATS: one pipeline on one dataset per candidate (two rolls each); 764's roll 1088 is ONE 190-s exposure (S/N 4.8 measured,
+  below 5 once unblinded; the pre-registered 5.6 was used, as for 311) with sid 400 held at catalogue x s; 764's Oct-10
+  transient neighbour not modelled (gone by Oct 14); 515's roll 1088 has sid 51's trace on its blue end (96 rows masked, all at
+  750-821 nm, outside the fit range: pf/spec2/post/masked515.txt); PSF wings unmodelled; SpeX dwarf standards only (no gravity/metallicity); no distance or PM.
+  Do NOT rerun pf_spec_unblind2.py on either config (it overwrites the hashed logs). Any change to the Skydex entry needs a NEW
+  go-ahead from the user.
+
+CORRECTIONS TO THE S10 NOTES (2026-12-11 ~09:40 UTC, after both unblindings; the record above is left as written):
+- Time stamp: "S10 PRE-UNBLINDING NOTES" says ~09:10 UTC; it was written just before the 515 run, which started 08:57:38 UTC
+  (date -u). Both unblinding logs hash PLAN.md as 4a1ae33ba7ebab4f... = the bytes before "\n### SPECTRA RESULT (S10)", i.e.
+  those notes are inside the hashed plan. The 311 cut (first 68,036 bytes) still reproduces 311's logged hash.
+- 515 injections: from t515/inject/summary.csv, positions 0, 1, 3, 4 have both rolls (position 0 lost 3 of its 7 tiles but kept
+  both rolls); positions 2 and 5 lost every 1084 tile and tested roll 1088 only. So "only positions 1, 3, 4" above is wrong: 4 of
+  6 positions tested both rolls; T5 was called "T" at 6/6 (2 of them on roll 1088 alone).
+- 764 sid 400: the refit log says "0 sources F<=24 mostly masked", so the stated reason ("mostly inside the target mask") is
+  not supported. sid 400 was selected by the F158 rule but not refitted: either its trace does not reach the tile or its trace
+  S/N on usable pixels is < 10 (pf_spec_fm.refit_contaminants); not resolved further. It is held at s x catalogue SED.
+- 764 injections, roll 1088 alone: injected T5 at the pre-registered S/N gave per-roll S/N 3.0-4.9 and best T5/T6/T7.
+- Unblinding logs sha256: unblind515_log.txt 5f48171d2bf3cd60..., unblind764_log.txt fac0ca54c083a4f5...; copies of the logs
+  and result.json in pf/spec2/backup/.

@@ -1,0 +1,152 @@
+
+r0108801001001012001_0007_wfi12_prism (1088-SCA12): x0 2926.4 y0 2354.2; 19 catalogue sources in the strip (|dx|<=12, |dy|<=230 px)
+  sid      51 dx   -4.0 dy  +173.6  F087 23.04 F106 22.08 F129 21.66 F158 21.25 F184 20.95  r50 0.41
+  sid     515 dx   +0.0 dy    -0.0  F087 25.70 F106 23.55 F129 23.08 F158 23.57 F184 24.34  r50 0.13
+  sid    1003 dx   -6.8 dy   +70.1  F087 25.73 F106 25.56 F129 25.59 F158 25.51 F184 25.40  r50 0.22
+  sid    3501 dx   -6.5 dy  -221.3  F087   nan F106 27.29 F129 27.24 F158 27.19 F184 27.15  r50 0.14
+  sid    2870 dx   -2.4 dy  +223.2  F087 27.89 F106   nan F129 27.72 F158 27.27 F184 26.98  r50 0.18
+  sid    5524 dx   -9.1 dy  -203.1  F087   nan F106   nan F129 28.04 F158 28.00 F184 27.51  r50 0.13
+  sid    9425 dx   +8.3 dy    +8.6  F087   nan F106   nan F129 28.09 F158   nan F184   nan  r50 nan
+  sid    9392 dx   +6.2 dy   +83.0  F087   nan F106   nan F129 28.11 F158 28.48 F184   nan  r50 0.21
+  sid   10642 dx   +8.3 dy    +9.6  F087   nan F106   nan F129 28.48 F158 27.80 F184   nan  r50 0.32
+  sid    7383 dx   +8.9 dy  -162.9  F087   nan F106   nan F129   nan F158 28.34 F184   nan  r50 0.09
+  sid    8375 dx   +7.7 dy   +83.2  F087   nan F106   nan F129   nan F158 27.38 F184   nan  r50 0.13
+  sid    9696 dx   +4.1 dy   +12.6  F087   nan F106   nan F129   nan F158 27.43 F184 27.45  r50 0.13
+  sid    9884 dx   +9.9 dy   +84.3  F087   nan F106   nan F129   nan F158 27.44 F184   nan  r50 0.12
+  sid   11554 dx  -11.3 dy  -130.2  F087   nan F106   nan F129   nan F158 28.31 F184   nan  r50 0.09
+  sid   16945 dx   -6.3 dy  +183.4  F087   nan F106   nan F129   nan F158 25.60 F184   nan  r50 0.89
+  sid   17517 dx   -7.7 dy   -73.9  F087   nan F106   nan F129   nan F158 26.41 F184   nan  r50 0.05
+  sid   18193 dx   +6.4 dy   +10.3  F087   nan F106   nan F129   nan F158 28.30 F184   nan  r50 0.31
+  sid   19055 dx   +8.9 dy   -61.9  F087   nan F106 26.75 F129   nan F158   nan F184   nan  r50 nan
+  sid   19159 dx   +7.4 dy  -124.7  F087   nan F106 26.77 F129   nan F158   nan F184   nan  r50 nan
+  raw detections in the strip with no sources.parquet match within 0.5": 0
+r0108801001001012001_0008_wfi12_prism: same pointing as an earlier exposure (x0 2926.4 y0 2353.9)
+r0108801001001012001_0009_wfi12_prism: same pointing as an earlier exposure (x0 2926.2 y0 2353.9)
+
+r0108801001001012001_0010_wfi12_prism (1088-SCA12): x0 1037.0 y0 2355.2; 19 catalogue sources in the strip (|dx|<=12, |dy|<=230 px)
+  sid      51 dx   -3.4 dy  +173.6  F087 23.04 F106 22.08 F129 21.66 F158 21.25 F184 20.95  r50 0.41
+  sid     515 dx   -0.0 dy    -0.0  F087 25.70 F106 23.55 F129 23.08 F158 23.57 F184 24.34  r50 0.13
+  sid    1003 dx   -6.5 dy   +70.1  F087 25.73 F106 25.56 F129 25.59 F158 25.51 F184 25.40  r50 0.22
+  sid    3501 dx   -7.4 dy  -221.4  F087   nan F106 27.29 F129 27.24 F158 27.19 F184 27.15  r50 0.14
+  sid    2870 dx   -1.5 dy  +223.3  F087 27.89 F106   nan F129 27.72 F158 27.27 F184 26.98  r50 0.18
+  sid    5524 dx   -9.9 dy  -203.2  F087   nan F106   nan F129 28.04 F158 28.00 F184 27.51  r50 0.13
+  sid    9425 dx   +8.4 dy    +8.6  F087   nan F106   nan F129 28.09 F158   nan F184   nan  r50 nan
+  sid    9392 dx   +6.5 dy   +83.0  F087   nan F106   nan F129 28.11 F158 28.48 F184   nan  r50 0.21
+  sid   10642 dx   +8.4 dy    +9.6  F087   nan F106   nan F129 28.48 F158 27.80 F184   nan  r50 0.32
+  sid    7383 dx   +8.3 dy  -162.9  F087   nan F106   nan F129   nan F158 28.34 F184   nan  r50 0.09
+  sid    8375 dx   +8.0 dy   +83.2  F087   nan F106   nan F129   nan F158 27.38 F184   nan  r50 0.13
+  sid    9696 dx   +4.1 dy   +12.6  F087   nan F106   nan F129   nan F158 27.43 F184 27.45  r50 0.13
+  sid    9884 dx  +10.2 dy   +84.3  F087   nan F106   nan F129   nan F158 27.44 F184   nan  r50 0.12
+  sid   11554 dx  -11.8 dy  -130.3  F087   nan F106   nan F129   nan F158 28.31 F184   nan  r50 0.09
+  sid   16945 dx   -5.6 dy  +183.5  F087   nan F106   nan F129   nan F158 25.60 F184   nan  r50 0.89
+  sid   17517 dx   -8.0 dy   -74.0  F087   nan F106   nan F129   nan F158 26.41 F184   nan  r50 0.05
+  sid   18193 dx   +6.4 dy   +10.3  F087   nan F106   nan F129   nan F158 28.30 F184   nan  r50 0.31
+  sid   19055 dx   +8.6 dy   -61.9  F087   nan F106 26.75 F129   nan F158   nan F184   nan  r50 nan
+  sid   19159 dx   +7.0 dy  -124.7  F087   nan F106 26.77 F129   nan F158   nan F184   nan  r50 nan
+  raw detections in the strip with no sources.parquet match within 0.5": 0
+r0108801001001012001_0011_wfi12_prism: same pointing as an earlier exposure (x0 1036.3 y0 2355.2)
+r0108801001001012001_0012_wfi12_prism: same pointing as an earlier exposure (x0 1036.3 y0 2355.3)
+
+r0108414002001001001_0001_wfi04_prism (1084-SCA4): x0 807.8 y0 519.5; 28 catalogue sources in the strip (|dx|<=12, |dy|<=230 px)
+  sid     515 dx   +0.0 dy    +0.0  F087 25.70 F106 23.55 F129 23.08 F158 23.57 F184 24.34  r50 0.13
+  sid    2391 dx   -9.8 dy   +47.2  F087 27.24 F106 27.08 F129 26.93 F158 26.47 F184 26.72  r50 0.18
+  sid   20669 dx   +6.1 dy   -63.7  F087   nan F106   nan F129 27.27 F158   nan F184   nan  r50 nan
+  sid    8314 dx   +4.2 dy   +19.0  F087 27.64 F106 27.17 F129 27.32 F158 26.58 F184 25.69  r50 0.10
+  sid    3202 dx   +5.7 dy   -61.2  F087 27.56 F106 27.15 F129 27.33 F158 27.23 F184 27.08  r50 0.20
+  sid    4442 dx   +7.9 dy  -199.3  F087 27.72 F106   nan F129 27.41 F158 27.41 F184 27.35  r50 0.13
+  sid    2643 dx   +4.4 dy  +165.9  F087 27.72 F106 27.17 F129 27.50 F158 27.09 F184 26.76  r50 0.16
+  sid    5780 dx  +10.2 dy   +62.7  F087   nan F106   nan F129 27.68 F158 27.92 F184 27.40  r50 0.13
+  sid   16079 dx  -10.2 dy  +144.5  F087   nan F106   nan F129 27.74 F158   nan F184   nan  r50 nan
+  sid    4817 dx   -5.1 dy   +64.9  F087 27.75 F106   nan F129 27.78 F158 27.22 F184 27.44  r50 0.11
+  sid    1199 dx   +5.9 dy   +14.0  F087   nan F106   nan F129 27.86 F158 26.62 F184 26.06  r50 0.36
+  sid    2652 dx  +10.4 dy  -184.6  F087   nan F106   nan F129 27.93 F158 27.21 F184 26.78  r50 0.16
+  sid    5221 dx   +1.8 dy  -192.3  F087   nan F106   nan F129 28.06 F158 27.68 F184 27.50  r50 0.13
+  sid    6037 dx   +9.2 dy   -96.8  F087 27.71 F106   nan F129 28.07 F158 28.02 F184   nan  r50 0.13
+  sid    9425 dx   -2.6 dy   +11.5  F087   nan F106   nan F129 28.09 F158   nan F184   nan  r50 nan
+  sid   10852 dx  -11.2 dy  +145.1  F087   nan F106   nan F129 28.20 F158 28.45 F184   nan  r50 0.13
+  sid   10642 dx   -3.3 dy   +12.0  F087   nan F106   nan F129 28.48 F158 27.80 F184   nan  r50 0.32
+  sid    4190 dx  -10.9 dy   -43.5  F087   nan F106   nan F129   nan F158 28.04 F184 27.42  r50 0.14
+  sid    7088 dx   -4.5 dy   +73.5  F087   nan F106   nan F129   nan F158 28.14 F184   nan  r50 0.16
+  sid    9696 dx   -8.0 dy    +9.9  F087   nan F106   nan F129   nan F158 27.43 F184 27.45  r50 0.13
+  sid   15209 dx   +0.9 dy  +180.6  F087   nan F106   nan F129   nan F158 26.13 F184   nan  r50 0.14
+  sid   15242 dx   -7.9 dy  +179.2  F087   nan F106   nan F129   nan F158 26.60 F184   nan  r50 0.09
+  sid   15273 dx   +0.3 dy  +177.3  F087   nan F106   nan F129   nan F158 26.74 F184   nan  r50 0.07
+  sid   16791 dx   -7.0 dy  -184.5  F087   nan F106   nan F129   nan F158 26.67 F184   nan  r50 0.11
+  sid   18193 dx   -4.9 dy   +10.7  F087   nan F106   nan F129   nan F158 28.30 F184   nan  r50 0.31
+  sid   18536 dx   +7.2 dy   +82.4  F087   nan F106 26.03 F129   nan F158   nan F184   nan  r50 nan
+  sid   18749 dx  +11.0 dy   -25.1  F087   nan F106 26.38 F129   nan F158   nan F184   nan  r50 nan
+  sid   18800 dx   -0.2 dy   -73.0  F087   nan F106 26.46 F129   nan F158   nan F184   nan  r50 nan
+  raw detections in the strip with no sources.parquet match within 0.5": 3
+    f158 m 24.70 (n 1) dx   +5.4 dy  +161.0  263.886678 73.290322
+    f158 m 25.10 (n 1) dx   -4.5 dy   +35.6  263.874578 73.291773
+    f106 m 26.04 (n 1) dx  -11.9 dy  +107.4  263.880854 73.290591
+r0108414002001001001_0002_wfi04_prism: same pointing as an earlier exposure (x0 808.0 y0 520.2)
+
+r0108414002001001003_0001_wfi02_prism (1084-SCA2): x0 3871.3 y0 3976.4; 28 catalogue sources in the strip (|dx|<=12, |dy|<=230 px)
+  sid     515 dx   -0.0 dy    +0.0  F087 25.70 F106 23.55 F129 23.08 F158 23.57 F184 24.34  r50 0.13
+  sid    2391 dx   -9.9 dy   +47.6  F087 27.24 F106 27.08 F129 26.93 F158 26.47 F184 26.72  r50 0.18
+  sid   20669 dx   +6.2 dy   -64.2  F087   nan F106   nan F129 27.27 F158   nan F184   nan  r50 nan
+  sid    8314 dx   +4.2 dy   +19.1  F087 27.64 F106 27.17 F129 27.32 F158 26.58 F184 25.69  r50 0.10
+  sid    3202 dx   +5.8 dy   -61.8  F087 27.56 F106 27.15 F129 27.33 F158 27.23 F184 27.08  r50 0.20
+  sid    4442 dx   +8.1 dy  -201.2  F087 27.72 F106   nan F129 27.41 F158 27.41 F184 27.35  r50 0.13
+  sid    2643 dx   +4.2 dy  +167.4  F087 27.72 F106 27.17 F129 27.50 F158 27.09 F184 26.76  r50 0.16
+  sid    5780 dx  +10.2 dy   +63.3  F087   nan F106   nan F129 27.68 F158 27.92 F184 27.40  r50 0.13
+  sid   16079 dx  -10.4 dy  +145.8  F087   nan F106   nan F129 27.74 F158   nan F184   nan  r50 nan
+  sid    4817 dx   -5.1 dy   +65.5  F087 27.75 F106   nan F129 27.78 F158 27.22 F184 27.44  r50 0.11
+  sid    1199 dx   +5.9 dy   +14.1  F087   nan F106   nan F129 27.86 F158 26.62 F184 26.06  r50 0.36
+  sid    2652 dx  +10.6 dy  -186.3  F087   nan F106   nan F129 27.93 F158 27.21 F184 26.78  r50 0.16
+  sid    5221 dx   +2.0 dy  -194.1  F087   nan F106   nan F129 28.06 F158 27.68 F184 27.50  r50 0.13
+  sid    6037 dx   +9.3 dy   -97.7  F087 27.71 F106   nan F129 28.07 F158 28.02 F184   nan  r50 0.13
+  sid    9425 dx   -2.6 dy   +11.6  F087   nan F106   nan F129 28.09 F158   nan F184   nan  r50 nan
+  sid   10852 dx  -11.4 dy  +146.5  F087   nan F106   nan F129 28.20 F158 28.45 F184   nan  r50 0.13
+  sid   10642 dx   -3.3 dy   +12.1  F087   nan F106   nan F129 28.48 F158 27.80 F184   nan  r50 0.32
+  sid    4190 dx  -10.9 dy   -43.9  F087   nan F106   nan F129   nan F158 28.04 F184 27.42  r50 0.14
+  sid    7088 dx   -4.6 dy   +74.1  F087   nan F106   nan F129   nan F158 28.14 F184   nan  r50 0.16
+  sid    9696 dx   -8.0 dy   +10.0  F087   nan F106   nan F129   nan F158 27.43 F184 27.45  r50 0.13
+  sid   15209 dx   +0.7 dy  +182.3  F087   nan F106   nan F129   nan F158 26.13 F184   nan  r50 0.14
+  sid   15242 dx   -8.1 dy  +180.9  F087   nan F106   nan F129   nan F158 26.60 F184   nan  r50 0.09
+  sid   15273 dx   +0.1 dy  +178.9  F087   nan F106   nan F129   nan F158 26.74 F184   nan  r50 0.07
+  sid   16791 dx   -6.8 dy  -186.2  F087   nan F106   nan F129   nan F158 26.67 F184   nan  r50 0.11
+  sid   18193 dx   -5.0 dy   +10.7  F087   nan F106   nan F129   nan F158 28.30 F184   nan  r50 0.31
+  sid   18536 dx   +7.2 dy   +83.2  F087   nan F106 26.03 F129   nan F158   nan F184   nan  r50 nan
+  sid   18749 dx  +11.0 dy   -25.3  F087   nan F106 26.38 F129   nan F158   nan F184   nan  r50 nan
+  sid   18800 dx   -0.1 dy   -73.7  F087   nan F106 26.46 F129   nan F158   nan F184   nan  r50 nan
+  raw detections in the strip with no sources.parquet match within 0.5": 2
+    f158 m 24.70 (n 1) dx   +5.2 dy  +162.5  263.886678 73.290322
+    f158 m 25.10 (n 1) dx   -4.5 dy   +36.0  263.874578 73.291773
+r0108414002001001003_0002_wfi02_prism: same pointing as an earlier exposure (x0 3871.6 y0 3977.2)
+
+r0108414002001001004_0001_wfi02_prism (1084-SCA2): x0 3193.1 y0 2806.6; 28 catalogue sources in the strip (|dx|<=12, |dy|<=230 px)
+  sid     515 dx   -0.0 dy    -0.0  F087 25.70 F106 23.55 F129 23.08 F158 23.57 F184 24.34  r50 0.13
+  sid    2391 dx   -9.8 dy   +47.9  F087 27.24 F106 27.08 F129 26.93 F158 26.47 F184 26.72  r50 0.18
+  sid   20669 dx   +6.1 dy   -64.6  F087   nan F106   nan F129 27.27 F158   nan F184   nan  r50 nan
+  sid    8314 dx   +4.2 dy   +19.2  F087 27.64 F106 27.17 F129 27.32 F158 26.58 F184 25.69  r50 0.10
+  sid    3202 dx   +5.8 dy   -62.1  F087 27.56 F106 27.15 F129 27.33 F158 27.23 F184 27.08  r50 0.20
+  sid    4442 dx   +8.0 dy  -202.2  F087 27.72 F106   nan F129 27.41 F158 27.41 F184 27.35  r50 0.13
+  sid    2643 dx   +4.4 dy  +168.4  F087 27.72 F106 27.17 F129 27.50 F158 27.09 F184 26.76  r50 0.16
+  sid    5780 dx  +10.2 dy   +63.6  F087   nan F106   nan F129 27.68 F158 27.92 F184 27.40  r50 0.13
+  sid   16079 dx  -10.3 dy  +146.6  F087   nan F106   nan F129 27.74 F158   nan F184   nan  r50 nan
+  sid    4817 dx   -5.1 dy   +65.8  F087 27.75 F106   nan F129 27.78 F158 27.22 F184 27.44  r50 0.11
+  sid    1199 dx   +5.9 dy   +14.2  F087   nan F106   nan F129 27.86 F158 26.62 F184 26.06  r50 0.36
+  sid    2652 dx  +10.5 dy  -187.3  F087   nan F106   nan F129 27.93 F158 27.21 F184 26.78  r50 0.16
+  sid    5221 dx   +1.8 dy  -195.1  F087   nan F106   nan F129 28.06 F158 27.68 F184 27.50  r50 0.13
+  sid    6037 dx   +9.3 dy   -98.2  F087 27.71 F106   nan F129 28.07 F158 28.02 F184   nan  r50 0.13
+  sid    9425 dx   -2.6 dy   +11.6  F087   nan F106   nan F129 28.09 F158   nan F184   nan  r50 nan
+  sid   10852 dx  -11.3 dy  +147.3  F087   nan F106   nan F129 28.20 F158 28.45 F184   nan  r50 0.13
+  sid   10642 dx   -3.3 dy   +12.2  F087   nan F106   nan F129 28.48 F158 27.80 F184   nan  r50 0.32
+  sid    4190 dx  -10.9 dy   -44.2  F087   nan F106   nan F129   nan F158 28.04 F184 27.42  r50 0.14
+  sid    7088 dx   -4.5 dy   +74.6  F087   nan F106   nan F129   nan F158 28.14 F184   nan  r50 0.16
+  sid    9696 dx   -8.0 dy   +10.0  F087   nan F106   nan F129   nan F158 27.43 F184 27.45  r50 0.13
+  sid   15209 dx   +0.9 dy  +183.3  F087   nan F106   nan F129   nan F158 26.13 F184   nan  r50 0.14
+  sid   15242 dx   -8.0 dy  +181.9  F087   nan F106   nan F129   nan F158 26.60 F184   nan  r50 0.09
+  sid   15273 dx   +0.2 dy  +179.9  F087   nan F106   nan F129   nan F158 26.74 F184   nan  r50 0.07
+  sid   16791 dx   -6.9 dy  -187.3  F087   nan F106   nan F129   nan F158 26.67 F184   nan  r50 0.11
+  sid   18193 dx   -5.0 dy   +10.8  F087   nan F106   nan F129   nan F158 28.30 F184   nan  r50 0.31
+  sid   18536 dx   +7.2 dy   +83.6  F087   nan F106 26.03 F129   nan F158   nan F184   nan  r50 nan
+  sid   18749 dx  +11.0 dy   -25.4  F087   nan F106 26.38 F129   nan F158   nan F184   nan  r50 nan
+  sid   18800 dx   -0.2 dy   -74.1  F087   nan F106 26.46 F129   nan F158   nan F184   nan  r50 nan
+  raw detections in the strip with no sources.parquet match within 0.5": 3
+    f158 m 24.70 (n 1) dx   +5.4 dy  +163.4  263.886678 73.290322
+    f158 m 25.10 (n 1) dx   -4.5 dy   +36.2  263.874578 73.291773
+    f106 m 26.04 (n 1) dx  -12.0 dy  +109.0  263.880854 73.290591
+r0108414002001001004_0002_wfi02_prism: same pointing as an earlier exposure (x0 3193.4 y0 2807.3)

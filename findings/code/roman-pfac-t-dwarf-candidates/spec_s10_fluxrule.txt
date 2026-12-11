@@ -1,0 +1,13 @@
+p1088w12g07x: all ['0008_wfi12', '0009_wfi12']: {0008_wfi12 1.04, 0009_wfi12 0.96} (n 30); after width drops []: {0008_wfi12 1.04 ok, 0009_wfi12 0.96 ok} (n 30)
+p1088w12g10: all ['0010_wfi12', '0011_wfi12', '0012_wfi12']: {0010_wfi12 0.44, 0011_wfi12 1.35, 0012_wfi12 1.45} (n 31); after width drops ['0011_wfi12']: {0010_wfi12 0.42 DROP, 0012_wfi12 2.37 DROP} (n 31)
+p1088w17g02: all ['0002_wfi17', '0003_wfi17']: {0002_wfi17 0.96, 0003_wfi17 1.04} (n 35); after width drops []: {0002_wfi17 0.96 ok, 0003_wfi17 1.04 ok} (n 35)
+p1088w17g04: all ['0004_wfi17', '0005_wfi17', '0006_wfi17']: {0004_wfi17 0.43, 0005_wfi17 1.40, 0006_wfi17 1.41} (n 28); after width drops ['0004_wfi17']: {0005_wfi17 1.01 ok, 0006_wfi17 0.99 ok} (n 28)
+p1088w18g10: all ['0010_wfi18', '0011_wfi18', '0012_wfi18']: {0010_wfi18 0.54, 0011_wfi18 1.28, 0012_wfi18 1.31} (n 23); after width drops ['0011_wfi18']: {0010_wfi18 0.54 DROP, 0012_wfi18 1.85 DROP} (n 23)
+p1084w04: all ['001_0001_wfi04', '001_0002_wfi04']: {001_0001_wfi04 1.00, 001_0002_wfi04 1.00} (n 31); after width drops []: {001_0001_wfi04 1.00 ok, 001_0002_wfi04 1.00 ok} (n 31)
+p1084w02: all ['004_0001_wfi02', '004_0002_wfi02']: {004_0001_wfi02 1.00, 004_0002_wfi02 1.00} (n 26); after width drops []: {004_0001_wfi02 1.00 ok, 004_0002_wfi02 1.00 ok} (n 26)
+p1084w12t: all ['002_0001_wfi12', '002_0002_wfi12']: {002_0001_wfi12 1.00, 002_0002_wfi12 1.00} (n 23); after width drops []: {002_0001_wfi12 1.00 ok, 002_0002_wfi12 1.00 ok} (n 23)
+p1084w12t : all ['003_0001_wfi12', '003_0002_wfi12']: {003_0001_wfi12 1.00, 003_0002_wfi12 1.00} (n 14); after width drops []: {003_0001_wfi12 1.00 ok, 003_0002_wfi12 1.00 ok} (n 14)
+--- 311 precedent (S4): flux rule over all exposures of the group, drop the outlier, recompute the remaining pair; width rule independent
+p1088w12g10: remaining pair ['0011_wfi12', '0012_wfi12']: median ratio 0.974 (n 31)
+p1088w18g10: remaining pair ['0011_wfi18', '0012_wfi18']: median ratio 0.994 (n 23)
+p1088w17g04: remaining pair ['0005_wfi17', '0006_wfi17']: median ratio 1.013 (n 28)

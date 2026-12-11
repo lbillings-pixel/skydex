@@ -1,0 +1,4 @@
+                                        n  sigma_med  sigma_mad  frac_doubled  dbl_med
+exp                                                                                   
+r0108801001001012001_0008_wfi12_prism  29      0.757      0.040         0.000      0.0
+r0108801001001012001_0009_wfi12_prism  29      0.861      0.081         0.034      0.0

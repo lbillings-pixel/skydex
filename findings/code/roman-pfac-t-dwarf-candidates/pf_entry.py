@@ -413,6 +413,63 @@ sp_lead_val = {"measured": f"{sp_T} prism spectrum", "confirmed": f"spectroscopi
 sp_corr = {"measured": "", "confirmed": f", and {short(lead['name'])} is now called a spectroscopically confirmed {sp_T} dwarf rather than a candidate"}[WORD]
 sp_lab = {p: f"program {p}, {sp_prog[p][3]}, {sp_prog[p][1]} x {sp_texp[p]:.0f} s" for p in ("1088", "1084")}
 shutil.copy(os.path.join(SP, "spec311.webp"), os.path.join(assetdir, "spec311.webp"))
+# ---------- prism spectra of 39y69_515 and 42y67_764 (pf/PLAN.md amendment S10; built only with PF_S10=1) ----------
+S10 = os.environ.get("PF_S10") == "1"
+S10W = os.environ.get("PF_S10_WORDING", "measured")  # "measured" (default) or "confirmed": the user's choice of wording for 515 and 764
+assert S10W in ("measured", "confirmed"), S10W
+S2 = "pf/spec2"
+X10 = {}
+if S10:
+    for tag, nm in (("515", "261p72x39y69_515"), ("764", "261p72x42y67_764")):
+        u2 = open(f"{S2}/t{tag}/unblind{tag}_log.txt", encoding="utf-8").read()
+        assert grab(r"^FINAL DECISION: ([^\n]+?)\s*$", u2, str) == "T"
+        sc = {}
+        for s_ in ("all", "1084", "1088"):
+            m = grab(rf"^  {s_}: best (\S+) \(red chi2 ([\d.]+)\); best T (\S+) range \('(\S+)', '(\S+)'\); best non-T (\S+) \(best M/L (\S+)\); "
+                     rf"dchi2\(nonT - T\) \+([\d.]+); bins (\d+)", u2, n=0)
+            sc[s_] = dict(best=m.group(1), red=float(m.group(2)), bT=m.group(3), bN=m.group(6), dchi=float(m.group(8)), bins=int(m.group(9)))
+        assert all(v["best"] == v["bT"] for v in sc.values())
+        assert grab(r"rolls counted \[([^\]]*)\]", u2, str) == "'1084', '1088'"
+        assert grab(r"flux outside limits (\S+);", u2, str) == "none"
+        ty2 = open(f"{S2}/post/types{tag}.txt", encoding="utf-8").read()
+        ct2 = open(f"{S2}/t{tag}/ctrl.txt", encoding="utf-8").read()
+        iv = grab(r"^\(iv\) classifier on (\d+) pseudo-targets F129 21-(\d+): ([^\n]+)", ct2, str, 0)
+        IJ2 = pd.read_csv(f"{S2}/t{tag}/inject/summary.csv"); IJ2d = pd.read_csv(f"{S2}/t{tag}/inject/summary_dim.csv")
+        t5_ = IJ2[IJ2.kind == "T5"]; nul_ = IJ2[IJ2.kind.isin(["M5", "L5", "flat", "blank"])]
+        t5d_ = IJ2d[IJ2d.kind == "T5d"]; l5d_ = IJ2d[IJ2d.kind == "L5d"]
+        X10[tag] = dict(
+            name=nm, sh=short(nm), sc=sc, T=sc["all"]["bT"].replace(".0", ""), bN=sc["all"]["bN"].replace(".0", ""),
+            cfg=json.load(open(f"{S2}/t{tag}/unblind_config.json", encoding="utf-8")),
+            flux=ast.literal_eval(grab(r"^synthetic / catalogue flux: (\{.*?\})$", u2, str)),
+            chi0=ast.literal_eval(grab(r"^zero-flux chi2 / bins: (\{.*?\}) blank ranges", u2, str)),
+            nexp={rl: grab(rf"^  roll {rl}: (\d+) exposures;", u2, int) for rl in ("1084", "1088")},
+            snr_un={rl: grab(rf"^  roll {rl}: \d+ exposures; 1250-nm bin: predicted \d+ nJy, blank noise \d+ nJy -> S/N ([\d.]+)", u2) for rl in ("1084", "1088")},
+            cover={rl: grab(rf"^  roll {rl}: ([\d.]+) of the 950-1750 nm bins finite -> counted", u2) for rl in ("1084", "1088")},
+            red_max=grab(r"red chi2 [\d.]+ \(max ([\d.]+)\)", u2),
+            dt={k: grab(rf"^  {k} \+([\d.]+)$", ty2) for k in [f"T{i}.0" for i in range(3, 10)] + ["M9.0", "L9.0"]},
+            gal=grab(r"^  best galaxy \S+ \+([\d.]+)$", ty2), qso=grab(r"^  best quasar \S+ \+([\d.]+)$", ty2),
+            ex=grab(r"^frozen rule with \S+ removed: (\S+); best (\S+); delta chi2 \(best non-T minus best T\) \+([\d.]+)", ty2, n=0),
+            i_med=[float(x) for x in re.findall(r"^  roll \d+ f\d+: n \d+, median ([\d.]+),", ct2, re.M)],
+            iv=(int(iv.group(1)), iv.group(2), len(re.findall(r"(?<!not )\bT \d+", iv.group(3)))),
+            vi=re.findall(r"^  roll (\d+): \d+ tiles \(\d+ with an edge\), median \|dt_edge\| ([\d.]+), median \|dx\| ([\d.]+),", ct2, re.M),
+            t5=(int((t5_.decision == "T").sum()), len(t5_), int(sum(("1084" in x and "1088" in x) for x in t5_.per_roll_best))),
+            t5d=(int((t5d_.decision == "T").sum()), len(t5d_), int((t5d_.excl_decision == "T").sum()), sorted(set(t5d_.excl_best)), float(t5d_.dchi.min())),
+            nullT=int((nul_.decision == "T").sum() + (l5d_.decision == "T").sum() + (l5d_.excl_decision == "T").sum()), nulln=len(nul_) + len(l5d_),
+            nullmax=float(max(nul_.dchi.max(), l5d_.dchi.max())),
+            dry=grab(r"^FINAL DECISION: ([^\n]+?)\s*$", open(f"{S2}/t{tag}/unblind{tag}_dryrun_log.txt", encoding="utf-8").read(), str),
+            row=C[C.name == nm].iloc[0])
+        assert len(X10[tag]["i_med"]) == 6 and len(X10[tag]["vi"]) == 2 and X10[tag]["iv"][2] == 0 and X10[tag]["nullT"] == 0
+        assert X10[tag]["t5"][0] == X10[tag]["t5"][1] and X10[tag]["t5d"][0] == X10[tag]["t5d"][1]
+        X10[tag]["t5d_both"] = int(sum(("1084" in x and "1088" in x) for x in t5d_.per_roll_best))
+        xl2 = open(f"{S2}/post/explist_s10.txt", encoding="utf-8").read()
+        X10[tag]["cov"] = {p_: tuple(int(v) for v in grab(rf"^program {p_}: (\d+) detector-exposures cover {tag}, (\d+) used", xl2, n=0).groups()) for p_ in ("1088", "1084")}
+        assert all(X10[tag]["cov"][p_][1] == X10[tag]["nexp"][p_] for p_ in ("1088", "1084"))
+        shutil.copy(f"{S2}/post/spec{tag}.webp", os.path.join(assetdir, f"spec{tag}.webp"))
+    pre10 = open(f"{S2}/post/prereg_s10.txt", encoding="utf-8").read()
+    assert pre10.count("cut reproduces it: True") == 2 and "mismatches against SHA256SUMS 0" in pre10 and pre10.count("logged inputs") == pre10.count("mismatches 0") - 0 and pre10.count("frozen copy match: True") == 2
+    s10_cut = grab(r"^PLAN\.md bytes 0-(\d+)", pre10, int); s10_sha = grab(r"^PLAN\.md bytes 0-\d+ .*?sha256 ([0-9a-f]{64})", pre10, str)
+    a5, a7 = X10["515"], X10["764"]
+    s10_min = min(min(x["sc"]["1084"]["dchi"], x["sc"]["1088"]["dchi"]) for x in X10.values())
 
 claim = (f"In {area:.2f} deg2 of the Roman PFAC deep field (program 1084, romancal 1.2.0 cells), a colour selection frozen "
          f"before any candidate was viewed finds 26 photometric T-dwarf candidates, {nA + nB} of them with data in all five bands (F129 {C.m_f129.min():.2f}-{C.m_f129.max():.2f}). The {nA} "
@@ -420,8 +477,9 @@ claim = (f"In {area:.2f} deg2 of the Roman PFAC deep field (program 1084, romanc
          f"model tried (chi2 worse by >= {fl(dgA_pl.min()):.0f}) and every quasar model (>= {fl(dqA.min()):.0f}), giving photometric types "
          f"{typeA} at about {dA[0]:.0f}-{dA[1]:.0f} pc. The brightest, {short(lead['name'])}, {sp_word}: under rules fixed before its "
          f"spectrum was seen, the SpeX {sp_T} standard fits best in each of two independent visits (programs 1088 and 1084), better than every "
-         f"M, L, galaxy and quasar template by delta-chi2 >= {fl(sp_min_roll):.0f}. The other 25 candidates' spectra have not been extracted.")
+         f"M, L, galaxy and quasar template by delta-chi2 >= {fl(sp_min_roll):.0f}. " + (({"measured": f"Two more tier-A candidates, {a5['sh']} and {a7['sh']}, pass the same test, frozen again before their spectra were seen: the best standards are {a5['T']} and {a7['T']}, a T standard fits best in each visit, and every non-T template is worse by delta-chi2 >= {fl(s10_min):.0f} in each visit. ", "confirmed": f"Two more tier-A candidates, {a5['sh']} and {a7['sh']}, are spectroscopically confirmed {a5['T']} and {a7['T']} dwarfs under the same test, frozen again before their spectra were seen (a T standard best in each visit; every non-T template worse by delta-chi2 >= {fl(s10_min):.0f} in each visit). "}[S10W] + "The other 23 candidates' spectra have not been extracted.") if S10 else "The other 25 candidates' spectra have not been extracted."))
 sdesc = f"26 T-dwarf candidates in Roman's PFAC deep field; the brightest (~{lead.d_pc:.0f} pc) " + {"measured": f"has a {sp_T} prism spectrum", "confirmed": f"is a spectroscopically confirmed {sp_T}"}[WORD]
+if S10: sdesc = f"26 T-dwarf candidates in Roman's PFAC field; the brightest is a confirmed {sp_T}, the next two have {a5['T']} and {a7['T']} prism spectra" if WORD == "confirmed" else f"26 T-dwarf candidates in Roman's PFAC deep field; the 3 brightest have {sp_T}, {a5['T']} and {a7['T']} prism spectra"
 sp_judg = {
     "measured": f"**Judgment:** that tier A are T dwarfs. For {short(lead['name'])} the Roman prism spectrum now shows the methane and water bands "
                 f"directly ({sp_T}). Calling it a confirmed T dwarf rests on one reduction of one dataset (two visits), with no distance or proper motion yet. "
@@ -431,12 +489,79 @@ sp_judg = {
                  f"bands directly. That rests on one reduction of one dataset (two visits), with no distance or proper motion yet. The other {nA - 1} rest on photometry: every alternative we could test fails, "
                  f"but their spectra have not been extracted. One spectrum that matches its photometric type supports the selection; it is not a measured "
                  f"success rate. The \"plausible galaxy\" restriction is also a judgment. By tier:"}[WORD]
+if S10:
+    sp_judg = sp_judg.replace(f"The other {nA - 1} rest on photometry: every alternative we could test fails, but their spectra have not been extracted. One spectrum that matches its photometric type supports the selection; it is not a measured success rate.",
+        f"{a5['sh']} and {a7['sh']} also pass the pre-registered prism test ({a5['T']} and {a7['T']}){', and are called confirmed' if S10W == 'confirmed' else ''}; their spectra are noisier, and for {a7['sh']} one visit is a single exposure. The other {nA - 3} rest on photometry: every alternative we could test fails, but their spectra have not been extracted. Three spectra that all match their photometric types (within one subtype) support the selection; they are not a measured success rate.")
+    assert f"The other {nA - 3} rest on photometry" in sp_judg
 C88 = pd.read_csv("pf/spec_cov.csv", dtype={"program": str}); C88 = C88[C88.on_det]
 cov = {(p, e): (C88[(C88.program == p) & (C88.element == e)].name.nunique(), C88[(C88.program == p) & (C88.element == e) & (C88.tier == "A")].name.nunique())
        for p, e in (("01084", "prism"), ("01088", "prism"), ("01088", "grism"))}
 xl = spx("explist.txt")
 sp_drop = (xl.count("SUSPECT (S1)"), xl.count("(S1 rule 3)"), xl.count("width rule)") + xl.count("flux rule)"))
 assert len(sdesc) <= 120, len(sdesc)
+
+spec_row = (f"""    value: "{short(lead['name'])}: {sp_T} +- 1"
+    dim: "Roman prism, 2 visits; {sp_T} best in each, delta-chi2 >= {fl(sp_min_roll):.0f} vs every non-T template; the other 25 not extracted\"""" if not S10 else
+    f"""    value: "{short(lead['name'])} {sp_T}, {a5['sh']} {a5['T']}, {a7['sh']} {a7['T']} (+- 1)"
+    dim: "Roman prism, 2 visits each; a T standard best in each visit, delta-chi2 >= {fl(min(sp_min_roll, s10_min)):.0f} vs every non-T template; the other 23 not extracted\"""")
+# ---------- S10 page text (empty unless PF_S10=1) ----------
+s10_evid = s10_meas = s10_inf = s10_comp = s10_left = s10_repro = s10_corr = ""
+if S10:
+    def ctl_rows(x):
+        return [("Flux scale: field sources on the same exposures, synthetic F106 / F129 / F158 vs catalogue", f"median ratio {min(x['i_med']):.2f}-{max(x['i_med']):.2f} per visit and band (pass 0.90-1.10)"),
+                ("False positives: field sources with F129 21-24", f"{x['iv'][2]} of {x['iv'][0]} called T"),
+                ("Trace alignment of the brighter field sources, program 1084 / 1088 (pass <= 0.75 rows, <= 0.5 px)", f"median {x['vi'][0][1]} / {x['vi'][1][1]} rows along, {x['vi'][0][2]} / {x['vi'][1][2]} px across"),
+                ("SpeX T5 added to the pixels at 6 nearby positions, at the target's F129", f"T at {x['t5'][0]}/{x['t5'][1]} ({x['t5'][2]} of the 6 with both visits usable)"),
+                ("The same T5 dimmed to the target's predicted S/N", f"T at {x['t5d'][0]}/{x['t5d'][1]} ({x['t5d_both']} of {x['t5d'][1]} with both visits usable; delta-chi2 >= +{fl(x['t5d'][4]):.0f}); with T5 removed from the templates, T at {x['t5d'][2]}/{x['t5d'][1]} (best {'/'.join(v.replace('.0', '') for v in x['t5d'][3])})"),
+                ("Nulls added to the pixels: SpeX M5, L5, flat, nothing, and L5 dimmed", f"{x['nullT']} of {x['nulln']} called T; largest null delta-chi2 {x['nullmax']:+.1f}")]
+    assert [r[0] for r in ctl_rows(a5)] == [r[0] for r in ctl_rows(a7)]
+    ctl_md = "".join(f"  | {l} | {v5} | {v7} |\n" for (l, v5), (_, v7) in zip(ctl_rows(a5), ctl_rows(a7)))
+    s10_evid = f"""
+**Prism spectra of {a5['sh']} and {a7['sh']} (added 2026-12-11).**
+- **Why these two.** They are the next-brightest tier-A candidates (F129 {a5['row'].m_f129:.2f} and {a7['row'].m_f129:.2f}, against {lead.m_f129:.2f} for {short(lead['name'])}), and the plan named them as the next two to extract.
+- **Rules, frozen again before either trace was seen** (PLAN.md amendment S10). The method and every threshold are those of {short(lead['name'])} (delta-chi2 25; contamination test {a5['cfg']['flux_lim'][0]:.2f}-{a5['cfg']['flux_lim'][1]:.2f} and reduced chi2 <= {a5['red_max']:.1f}). S10 adds what the new detectors needed: trace models for them (on one program-1084 detector the blue edge drifts with position, so that model has a linear term), a refit of neighbours that are bright in F158 but faint in F129, and a visit counts only if >= 75% of its 950-1750 nm bins are usable (both visits of both targets: {a5['cover']['1084']:.2f} / {a5['cover']['1088']:.2f} and {a7['cover']['1084']:.2f} / {a7['cover']['1088']:.2f}). The S/N used by the rule was predicted from blank apertures before unblinding: {a5['cfg']['snr']['1084']} / {a5['cfg']['snr']['1088']} for {a5['sh']} and {a7['cfg']['snr']['1084']} / {a7['cfg']['snr']['1088']} for {a7['sh']} (programs 1084 / 1088).
+- **Data.** The target's undispersed position falls on a detector in {a5['cov']['1088'][0]} program-1088 and {a5['cov']['1084'][0]} program-1084 exposures for {a5['sh']}, and {a7['cov']['1088'][0]} and {a7['cov']['1084'][0]} for {a7['sh']}. The rules kept {a5['cov']['1088'][1]} (190 s each) and {a5['cov']['1084'][1]} (699 s each) for {a5['sh']}, and {a7['cov']['1088'][1]} and {a7['cov']['1084'][1]} for {a7['sh']}; `spec_s10_explist.txt` gives the reason for each one left out (pipeline flag, trace off the array, a trace-model group failing the geometry rule, the star-width and star-flux rules). For {a7['sh']}, four program-1088 exposures on a second detector were dropped after their tiles had been fitted, but before unblinding: the target lies outside the stars that calibrate that trace model and each tile had only one check star (PLAN.md S10). So {a7['sh']}'s program-1088 spectrum is 1 of {a7['cov']['1088'][0]} covering exposures.
+- **One run each.** Each target was unblinded once by `s10_pf_spec_unblind2.py`. Both runs logged the sha256 of PLAN.md: the attached PLAN.md cut before its "### SPECTRA RESULT (S10)" heading (the first {s10_cut:,} bytes) reproduces it ({s10_sha[:16]}...), and the scripts, configs and inputs match the logged hashes (`spec_s10_prereg.txt`).
+- **Controls**, run before unblinding with all 26 candidates blanked:
+
+  | Control | {a5['sh']} | {a7['sh']} |
+  |---|---|---|
+{ctl_md}
+  A dry run of the unblinding script on an injected, dimmed T5 (no candidate pixels) returned "T" for {a7['sh']}'s field. For {a5['sh']}'s field it returned "{a5['dry']}": the contamination test compares the synthetic fluxes with {a5['sh']}'s own catalogue fluxes, which the dimmed template does not match by construction; against the injected template's own fluxes it passes (`spec_s10_515_s9check.txt`).
+"""
+    def mtab(x):
+        sc = x["sc"]; f = x["flux"]
+        return f"""**Prism spectrum of {x['sh']}** (`spec_s10_{x['sh'][-3:]}_roll1088.csv`, `spec_s10_{x['sh'][-3:]}_roll1084.csv`; 950-1750 nm):
+
+| | program 1088 | program 1084 | both visits |
+|---|---|---|---|
+| best template | SpeX {sc['1088']['best'].replace('.0', '')} | SpeX {sc['1084']['best'].replace('.0', '')} | SpeX {sc['all']['best'].replace('.0', '')} |
+| delta-chi2, best non-T minus best T | +{sc['1088']['dchi']:.0f} ({sc['1088']['bN'].replace('.0', '')}) | +{sc['1084']['dchi']:.0f} ({sc['1084']['bN'].replace('.0', '')}) | +{sc['all']['dchi']:.0f} ({sc['all']['bN'].replace('.0', '')}) |
+| reduced chi2 of the best T | {sc['1088']['red']:.2f} | {sc['1084']['red']:.2f} | {sc['all']['red']:.2f} |
+| bins | {sc['1088']['bins']} | {sc['1084']['bins']} | {sc['all']['bins']} |
+| exposures | {x['nexp']['1088']} x 190 s | {x['nexp']['1084']} x 699 s | |
+| S/N at 1250 nm: predicted (used by the rule) / measured after unblinding | {x['cfg']['snr']['1088']} / {x['snr_un']['1088']:.1f} | {x['cfg']['snr']['1084']} / {x['snr_un']['1084']:.1f} | |
+| synthetic / catalogue flux, F106 / F129 / F158 | {f['1088 f106']:.2f} / {f['1088 f129']:.2f} / {f['1088 f158']:.2f} | {f['1084 f106']:.2f} / {f['1084 f129']:.2f} / {f['1084 f158']:.2f} | |
+
+- Relative to {x['T']} (both visits, rescaled): """ + ", ".join(f"{k.replace('.0', '')} +{v:.0f}" for k, v in x["dt"].items() if k.startswith("T") and v > 0) + f"""; M9 +{x['dt']['M9.0']:.0f}, L9 +{x['dt']['L9.0']:.0f}; best galaxy +{x['gal']:.0f}, best quasar +{x['qso']:.0f} (`spec_s10_{x['sh'][-3:]}_types.txt`, computed after unblinding). With {x['T']} removed, the rule still returns {x['ex'].group(1)} (best {x['ex'].group(2).replace('.0', '')}).
+
+![Roman prism spectrum of {x['sh']} with the SpeX {x['T']} standard](https://raw.githubusercontent.com/macrogrants/skydex/main/findings/assets/{ID}/spec{x['sh'][-3:]}.webp)
+
+"""
+    s10_meas = "\n" + mtab(a5) + mtab(a7)
+    s10_inf = f"- For {a5['sh']} and {a7['sh']} the prism types ({a5['T']} and {a7['T']}, +- 1) are within one subtype of the photometric types ({a5['row'].best.replace('.0', '')} and {a7['row'].best.replace('.0', '')}); their distances are from the photometric types and are unchanged.\n"
+    s10_comp = f", and of {a5['sh']} and {a7['sh']}"
+    s10_left = f"""- **For the spectra of {a5['sh']} and {a7['sh']}:**
+  - {a7['sh']}'s program-1088 spectrum is a single 190 s exposure. Its measured S/N at 1250 nm after unblinding is {a7['snr_un']['1088']:.1f}, below the rule's per-visit threshold of 5; the rule used the S/N predicted before unblinding ({a7['cfg']['snr']['1088']}), as for {short(lead['name'])}. That visit alone gives delta-chi2 +{a7['sc']['1088']['dchi']:.0f}; program 1084 alone gives +{a7['sc']['1084']['dchi']:.0f}. Its spectral indices in that visit are noisy and are not used.
+  - {a5['sh']}'s program-1084 reduced chi2 is {a5['sc']['1084']['red']:.2f} (both visits {a5['sc']['all']['red']:.2f}, against the limit of {a5['red_max']:.1f}): the J-band peak near 1.27 um stands above the {a5['T']} and T6 standards. This was not investigated further.
+  - for {a5['sh']}, at 2 of the 6 injection positions every program-1084 tile failed the tile checks, so the T5 injection there tested program 1088 only.
+  - not modelled: a source 1.4" from {a7['sh']} detected only on 2026-10-10 (5 visit-band detections), and in none of the 37 detections of {a7['sh']} on later dates, 2026-10-14 to 2026-12-01 (`spec_s10_764_neighbour.txt`); the prism visits are 2026-10-17 and 2026-12-06. Also a red neighbour of {a7['sh']} that the F158 rule selected for refitting on the program-1088 exposure was not refitted (either its trace misses the tile or its trace S/N is below 10).
+  - changes made while the targets were blinded but after some control results, each dated in PLAN.md (S10): trace models refitted per pointing group, the blue-edge drift term, the per-visit coverage rule and the refit of F158-bright neighbours.
+"""
+    s10_repro = f"""9. **Prism spectra of {a5['sh']} and {a7['sh']}** (PLAN.md S10; frozen hashes in `spec_s10_SHA256SUMS.txt`): the `s10_*.py` scripts are the frozen S10 versions of the tools above (run as `tools/<name without s10_>`; `s10_pf_spec_tb0.py` and `s10_pf_spec_hull.py` are new), with `s10_pf_spec_unblind2.py` (the single unblinding run per target, configs `spec_s10_*_unblind_config.json`), and for this page `s10_types2.py`, `s10_plot2.py`, `s10_prereg2.py`, `s10_explist2.py` and `s10_s9check.py`; the shell scripts `spec_s10_run_*.sh` give the environment settings and options used for the trace models, tiles, field-source controls and injections.
+"""
+    s10_corr = (f"- 2026-12-11: added the Roman prism spectra of {a5['sh']} ({a5['T']}) and {a7['sh']} ({a7['T']}), extracted under rules frozen and hashed before either spectrum was seen (PLAN.md S10; Evidence, Measured, Inferred, Left out). "
+                f"The claim, the short description, the spectra row, the judgment and the open questions now say so{', and both are called spectroscopically confirmed' if S10W == 'confirmed' else ''}; the photometric selection and every other number are unchanged. The other 23 candidates' spectra remain unextracted.\n")
 
 md = f"""---
 id: {ID}
@@ -482,10 +607,9 @@ summary_rows:
     value: "none listed"
     dim: "SIMBAD, Gaia DR3, CatWISE2020, {len(ucd_rows)} ultracool-dwarf catalogues (positive controls pass); VizieR all-catalogue {viz[1]}/{viz[0]} answered"
   - label: spectra
-    value: "{short(lead['name'])}: {sp_T} +- 1"
-    dim: "Roman prism, 2 visits; {sp_T} best in each, delta-chi2 >= {fl(sp_min_roll):.0f} vs every non-T template; the other 25 not extracted"
+{spec_row}
 viewer_data:
-  export_pill: "Roman PFAC deep field · 26 T-dwarf candidates · {short(lead['name'])}: {sp_T} prism spectrum"
+  export_pill: "Roman PFAC deep field · 26 T-dwarf candidates · {f"{short(lead['name'])}: confirmed {sp_T} · {a5['sh']}: {a5['T']} · {a7['sh']}: {a7['T']} (prism)" if S10 else f"{short(lead['name'])}: {sp_T} prism spectrum"}"
   plot:
     mode: scatter
     x_label: "F087 - F129 (AB mag): steepness of the red optical slope"
@@ -554,7 +678,7 @@ reported_to: "not yet"
   | F158 | {fb.loc['f158', 'visits']} | {fb.loc['f158', 'dates']} |
   | F184 | {fb.loc['f184', 'visits']} | {fb.loc['f184', 'dates']} |
 
-- Later exposures are not used: {lt['f087'][0]} F087 ({lt['f087'][1][0]}), {lt['f158'][0]} F158 ({lt['f158'][1][0]}) and {lt['prism'][0]} prism ({lt['prism'][1][0]}). When the data were listed (2026-12-10 UTC) they had L2 images and, for F087 and F158, {n_l4x} per-exposure catalogues, but no skycell catalogues or coadds. The prism exposures were later used only for the spectrum of {short(lead['name'])} (below).
+- Later exposures are not used: {lt['f087'][0]} F087 ({lt['f087'][1][0]}), {lt['f158'][0]} F158 ({lt['f158'][1][0]}) and {lt['prism'][0]} prism ({lt['prism'][1][0]}). When the data were listed (2026-12-10 UTC) they had L2 images and, for F087 and F158, {n_l4x} per-exposure catalogues, but no skycell catalogues or coadds. The prism exposures were later used only for the {'spectra of ' + short(lead['name']) + ', ' + a5['sh'] + ' and ' + a7['sh'] if S10 else 'spectrum of ' + short(lead['name'])} (below).
 - The search used the public per-visit skycell catalogues (L4) and coadds (L3) of the 111 skycells processed with romancal 1.2.0: {area:.4f} deg2 with detections in all five bands, holding {n_src:,} sources.
 - The other 80 skycells, processed with romancal 1.0.x ({area10:.2f} deg2), measure the same compact sources {min(abs(v) for v in voff.values()):.2f}-{max(abs(v) for v in voff.values()):.2f} mag differently per band. They were set aside before any selection was run.
 
@@ -663,7 +787,7 @@ Next, each candidate's own four colours were fitted with the same errors, the sa
   | SpeX T5 added to the pixels at {short(lead['name'])}'s F129, at 6 nearby blank positions (3 clean, 3 as contaminated as its own trace) | T5 recovered at {len(t5)}/{len(t5)} |
   | The same T5 dimmed to {short(lead['name'])}'s predicted S/N or below (S/N {sp_t5d_snr[2]:.1f}-{sp_t5d_snr[3]:.1f} in program 1088, {sp_t5d_snr[0]:.1f}-{sp_t5d_snr[1]:.1f} in 1084) | T at {sp_t5d[0]}/{sp_t5d[1]} (best {'/'.join(x.replace('.0', '') for x in sp_t5d[4])}, delta-chi2 +{sp_t5d[2]:.0f} to +{sp_t5d[3]:.0f}); with T5 removed from the templates, T at {sp_t5d[6]}/{sp_t5d[1]} (best {'/'.join(x.replace('.0', '') for x in sp_t5d[5])}) |
   | Nulls added to the pixels: SpeX M5, L5, a flat spectrum, nothing ({sp_null_n}), plus L5 dimmed ({sp_l5d[1]}) | {sp_null_T + sp_l5d[0]} called T; the largest null delta-chi2 (non-T minus T) is {sp_null_max:+.1f} |
-
+{s10_evid}
 ## Measured
 
 Forced 0.2" aperture photometry (AB; F129 and the colours are forced, F158 is the catalogue mean used for the tiers). Errors are 1 sigma. r50 is the median F158 half-light radius over {r50_nv[0]}-{r50_nv[1]} visits, with its standard error. The last column is the number of program-1088 grism exposures covering the position.
@@ -690,7 +814,7 @@ The cutout shows {short(lead['name'])} in the deepest single visit of each band,
 - Type: {sp_T} +- 1. The dimmed-T5 control returned {'/'.join(x.replace('.0', '') for x in sp_t5d[5])} once T5 was removed from the templates, so the standards grid alone is good to about one subtype.
 
 ![Roman prism spectrum of {short(lead['name'])} with the SpeX {sp_T} standard](https://raw.githubusercontent.com/macrogrants/skydex/main/findings/assets/{ID}/spec311.webp)
-
+{s10_meas}
 ## Inferred
 
 Photometric types and distances, assuming single field T dwarfs:
@@ -706,7 +830,7 @@ The table also gives the chi2 excess of the best plausible galaxy, the best gala
 {inf_rows}
 
 - For {short(lead['name'])} the prism type ({sp_T}) agrees with the photometric type ({lead.best.replace('.0', '')}); its distance is from the photometric type and is unchanged.
-- Tier A spans {typeA}, at {dA[0]:.0f}-{dA[1]:.0f} pc (ranges {dAw[0]:.0f}-{dAw[1]:.0f}) and {ZA[0]:.0f}-{ZA[1]:.0f} pc above the plane.
+{s10_inf}- Tier A spans {typeA}, at {dA[0]:.0f}-{dA[1]:.0f} pc (ranges {dAw[0]:.0f}-{dAw[1]:.0f}) and {ZA[0]:.0f}-{ZA[1]:.0f} pc above the plane.
 - At these heights some could belong to the thick disk. Position alone does not decide this, and no population is claimed.
 - Low-metallicity T subdwarfs have different colours and absolute magnitudes. The library holds only {n_lib_sd} subdwarf spectra, and without K-band (F213) data subdwarfs cannot be told apart here. Unresolved equal-mass binaries would be up to sqrt(2) farther.
 - Distant T dwarfs have been found in HST parallel fields (Aganze et al. 2022, to ~400-800 pc) and in JWST deep fields. Skydex has one from JWST: cosmos2025-665004 ("{cosmos}"). We found no earlier search for T dwarfs in Roman data.
@@ -722,7 +846,7 @@ The table also gives the chi2 excess of the best plausible galaxy, the best gala
 - the split-half test;
 - the colour margins;
 - the known-object checks with their positive controls;
-- the prism extraction of {short(lead['name'])}, its controls and its classification.
+- the prism extraction of {short(lead['name'])}, its controls and its classification{s10_comp}.
 
 {sp_judg}
 - **Tier A ({nA}):** the strongest.
@@ -755,18 +879,18 @@ All of these are listed in left_out.csv.
   - injection of fake T dwarfs into the pixels: recall is modelled at catalogue level;
   - a known T dwarf as a positive control: none lies in the field.
 - **For the spectrum of {short(lead['name'])}:**
-  - the spectra of the other 25 candidates; the plan extracts 311 first and the others after it, and the next two it names (515 and 764) have not been run. Also all grism exposures ({lead.grism_exposures} cover {short(lead['name'])}), which the pilot judged contamination-limited (PLAN.md, "SPECTRA PILOT RESULTS");
+  - {"the spectra of the other 23 candidates (515 and 764, the next two the plan names, are in the Evidence and Measured sections)" if S10 else "the spectra of the other 25 candidates; the plan extracts 311 first and the others after it, and the next two it names (515 and 764) have not been run"}. Also all grism exposures ({lead.grism_exposures} cover {short(lead['name'])}), which the pilot judged contamination-limited (PLAN.md, "SPECTRA PILOT RESULTS");
   - {sp_prog['1088'][0] - sp_prog['1088'][1]} of the {sp_prog['1088'][0]} program-1088 prism exposures (`spec311_explist.txt`): {sp_drop[0]} flagged SUSPECT by the pipeline, {sp_drop[1]} on two pointings where {short(lead['name'])} lies outside the stars that calibrate the trace model, and {sp_drop[2]} that failed the star-width or star-flux rules;
   - changes made after some control results but before unblinding, each dated in PLAN.md (S6-S9): a bug fix in the tile star check ({short(lead['name'])}'s tiles had no check stars, so it never applied to them), injection positions matched to the trace's contamination, the injection test at its S/N, and the contamination test;
   - not modelled: the outer wings of bright neighbours' point-spread function (they spoiled one field source's spectrum in one visit; the two-visit rule caught it). At blank positions the program-1088 noise is underestimated by up to {sp_c0['1088'][1] / spsc['1088']['bins']:.1f}x in chi2 (zero-flux chi2 up to {sp_c0['1088'][1]} over {spsc['1088']['bins']} bins) (`spec311_inject_summary.csv`);
   - after unblinding, the program-1088 blank-aperture noise changed from {sp_snr0['1088'].group(1)} to {sp_snr['1088'].group(2)} nJy per bin, once the apertures nearest the trace were read for the first time. This is unexplained; that visit's own delta-chi2 is +{spsc['1088']['dchi']:.0f}.
-
+{s10_left}
 ## Open questions
 
-- **Spectra of the other 25 candidates.**
+- **Spectra of the other {23 if S10 else 25} candidates.**
   - Program 1088 took {n88['grism']} grism and {n88['prism']} prism exposures ({t88['grism'][2][0]} s each) at this pointing on {d88[0]}. They cover {g88s[0]} of the 26 candidates and all {nA} of tier A; {short(lead['name'])} falls on {lead.grism_exposures} grism exposures ({lead.grism_s:,} s) and {lead.prism_exposures} prism exposures.
   - Program 1084 itself took {lt['prism'][0]} prism exposures of {lt['prism'][2][0]} s on {lt['prism'][1][0]}, at {n_pp} pointings across the field; their L2 calibrated files are public ({n_l2p} detector files). They put {cov[('01084', 'prism')][0]} of the 26 candidates (all {cov[('01084', 'prism')][1]} of tier A) on a detector (`spec_cov.csv`; undispersed position, so not every trace is usable).
-  - The trace models and the extraction built for {short(lead['name'])} could be run on the other tier-A candidates. A methane spectrum, or emission lines, would confirm or refute each one directly.
+  - The trace models and the extraction built for {short(lead['name'])} {'have since been run on ' + a5['sh'] + ' and ' + a7['sh'] + ' (above); they could be run on the other ' + str(nA - 3) + ' tier-A candidates' if S10 else 'could be run on the other tier-A candidates'}. A methane spectrum, or emission lines, would confirm or refute each one directly.
 {pend_open}- **The {lt['f087'][1][0]} F087 exposures** are {lt['f087'][2][0]} s each, against {f087t.min():.0f}-{f087t.max():.0f} s per skycell in the {d_f087} visit. Scaling the noise of 41y66_311's deepest F087 visit ({n311[0]:.0f} nJy in {n311[1]:.0f} s), one exposure reaches F087 ~{lim1:.1f} (2 sigma). For the tier-C candidates (F129 {tcm[0]:.2f} and {tcm[1]:.2f}) that could reveal a galaxy-like F087 - F129 below {lim1 - tcm[0]:.1f} or {lim1 - tcm[1]:.1f}, but not confirm the T-dwarf colour (>= {R['c087_129_min']}). Whether they cover the tier-C positions has not been computed.
 - **Later Roman visits** could give proper motions, once the frame systematics above are solved.
 - **The 80 romancal 1.0.x skycells** could be searched with their own calibration.
@@ -782,13 +906,13 @@ Scripts are under `findings/code/{ID}/`. Run them from a working folder with `to
 6. **Checks:** `pf_splithalf.py`, `pf_margins.py`, `pf_contam_sed.py`, `pf_contam_sed_prior.py`, `pf_contam_lines.py`, `pf_f087rate.py`, `pf_pm.py`, `pf_pm_parallax.py`, `pf_known.py`, `pf_known_hits.py`, `pf_known_complete.py`, `pf_ucd.py`, `pf_g1088.py`.
 7. **Figures and this page:** `pf_sheet.py`, `pf_montage.py`, `pf_cutout.py`, `pf_entry.py`.
 8. **Prism spectrum of {short(lead['name'])}** (PLAN.md "SPECTRA"; frozen hashes in `spec311_SHA256SUMS`): `pf_spec_cov.py` (coverage), `fetch_cal.py` (data, dq and err blocks of the L2 files), pilot `pf_spec_geom.py`, `pf_spec_wave.py`, `pf_spec_edges.py`, `pf_spec_mdwarf.py`, `pf_spec_snr.py`, `pf_spec_noise.py`; then `pf_spec_preflight.py`, `pf_spec_strip.py`, `pf_spec_field.py` (trace models), `pf_spec_width.py` (exposure quality), `pf_spec_fm.py` (forward model per tile), `pf_spec_extract.py`, `pf_spec_classify.py`, `pf_spec_pseudo.py` and `pf_spec_controls.py` (field-source controls), `pf_spec_inject.py` (injections), `pf_spec_unblind.py` (the single unblinding run), and for this page `pf_spec_explist.py`, `pf_spec_prereg.py`, `pf_spec_s9.py`, `pf_spec_types.py`, `pf_spec_plot.py`.
-
+{s10_repro}
 The printed outputs of every check are attached. Inputs not produced by these scripts: `pfac_transients.csv` (positions from three Skydex PFAC transient entries), `stage1_edgefix.csv` (one edge source mapped to its overlapping skycell; PLAN.md), the program-1088 L2 `*_wcs.asdf` files that `pf_g1088.py` reads (from the same bucket; not attached), and the SPLAT filter curves and spectra.
 
 ## Corrections
 
 - 2026-12-11: added the Roman prism spectrum of {short(lead['name'])} ({sp_T} +- 1 in each of two visits; Evidence, Measured, Left out). It was extracted under rules fixed and hashed before the spectrum was seen. The claim, the summary rows, the figure, the judgment and the open questions now say so{sp_corr}; the photometric selection and every other number are unchanged. The other 25 candidates' spectra remain unextracted.
-"""
+{s10_corr}"""
 # ---------- attachments ----------
 scripts = ["inventory.py", "exposures.py", "pf_footers.py", "pf_fetch.py", "pf_merge.py", "pf_calib.py", "pf_vercross.py", "pf_vercross2.py", "pf_templates.py",
            "pf_library.py", "pf_locus.py", "pf_select.py", "pf_recall.py", "pf_contam.py", "pf_stamps.py", "pf_forced.py", "pf_stage2.py",
@@ -846,9 +970,10 @@ spec_out = {"spec311_unblind_log.txt": "spec311/unblind_log.txt", "spec311_unbli
 for f in sorted(glob.glob(os.path.join(SP, "fm_p*_field_model.json")) + glob.glob(os.path.join(SP, "fm_p*_widths.csv"))):
     spec_out["spec311_" + os.path.basename(f)] = os.path.relpath(f, P).replace("\\", "/")
 for s in spec_scripts:
-    body = src(s)
+    body = open(os.path.join(SP, "frozen_code", s) if os.path.exists(os.path.join(SP, "frozen_code", s)) else os.path.join("tools", s), encoding="utf-8").read()
     assert not LEAK.search(body) and not re.search(r"(?<![A-Za-z])[A-Za-z]:[\\/]|/Users/|/home/|AppData", body), f"local path or personal detail in {s}"
-    shutil.copy(os.path.join("tools", s), os.path.join(codedir, s))
+    src311 = os.path.join(SP, "frozen_code", s) if os.path.exists(os.path.join(SP, "frozen_code", s)) else os.path.join("tools", s)  # 311's frozen versions
+    shutil.copy(src311, os.path.join(codedir, s))
     files += f"    - path: findings/code/{ID}/{s}\n      label: \"Script (spectrum): {s}\"\n"
 for b, a in spec_out.items():
     raw = open(os.path.join(P, a), "rb").read()
@@ -857,6 +982,47 @@ for b, a in spec_out.items():
     assert len(raw) <= 500 * 1024, (a, len(raw))
     open(os.path.join(codedir, b), "wb").write(raw)
     files += f"    - path: findings/code/{ID}/{b}\n      label: \"Output (spectrum): {b}\"\n"
+if S10:  # S10 attachments: frozen S10 scripts under s10_ names, page scripts, outputs verbatim (hashes are of the exact bytes)
+    PATHY = re.compile(r"(?<![A-Za-z])[A-Za-z]:[\\/]|/Users/|/home/|AppData")
+    b = open("pf/spec2/post/pf_entry_s10.py", encoding="utf-8").read()
+    assert not LEAK.search(b)  # (PATHY would match its own pattern here; LEAK is built from pieces)
+    shutil.copy("pf/spec2/post/pf_entry_s10.py", os.path.join(codedir, "pf_entry.py"))  # the builder of this version of the page
+    s10_scripts = {f"s10_{f}": f"{S2}/frozen_code/{f}" for f in sorted(os.listdir(f"{S2}/frozen_code")) if f.endswith(".py")}
+    s10_scripts.update({"s10_types2.py": f"{S2}/post/types2.py", "s10_plot2.py": f"{S2}/post/plot2.py", "s10_prereg2.py": f"{S2}/post/prereg2.py", "s10_s9check.py": f"{S2}/s9check.py", "s10_explist2.py": f"{S2}/post/explist2.py"})
+    s10_out = {"spec_s10_SHA256SUMS.txt": f"{S2}/frozen_code/SHA256SUMS", "spec_s10_prereg.txt": f"{S2}/post/prereg_s10.txt",
+               "spec_s10_regression311.txt": f"{S2}/regression2.txt", "spec_s10_fluxrule.txt": f"{S2}/fluxrule.txt", "spec_s10_tb0.txt": f"{S2}/tb0.txt",
+               "spec_s10_515_masked.txt": f"{S2}/post/masked515.txt", "spec_s10_explist.txt": f"{S2}/post/explist_s10.txt",
+               "spec_s10_764_neighbour.txt": f"{S2}/art764.txt"}
+    for f in sorted(glob.glob(f"{S2}/run_*.sh")):
+        s10_out["spec_s10_" + os.path.basename(f)] = f
+    for tag in ("515", "764"):
+        T_ = f"{S2}/t{tag}"
+        s10_out.update({f"spec_s10_{tag}_unblind_log.txt": f"{T_}/unblind{tag}_log.txt", f"spec_s10_{tag}_unblind_dryrun_log.txt": f"{T_}/unblind{tag}_dryrun_log.txt",
+            f"spec_s10_{tag}_unblind_freeze_log.txt": f"{T_}/unblind{tag}_freeze_log.txt", f"spec_s10_{tag}_unblind_config.json": f"{T_}/unblind_config.json",
+            f"spec_s10_{tag}_result.json": f"{T_}/unblind/result.json", f"spec_s10_{tag}_roll1088.csv": f"{T_}/unblind/spec{tag}_roll1088.csv",
+            f"spec_s10_{tag}_roll1084.csv": f"{T_}/unblind/spec{tag}_roll1084.csv", f"spec_s10_{tag}_snr.txt": f"{T_}/snr{tag}.txt",
+            f"spec_s10_{tag}_types.txt": f"{S2}/post/types{tag}.txt", f"spec_s10_{tag}_ctrl.txt": f"{T_}/ctrl.txt", f"spec_s10_{tag}_ctrl_synth.csv": f"{T_}/ctrl_synth.csv",
+            f"spec_s10_{tag}_ctrl_classify.csv": f"{T_}/ctrl_classify.csv", f"spec_s10_{tag}_ctrl_selfcheck.csv": f"{T_}/ctrl_selfcheck.csv",
+            f"spec_s10_{tag}_pseudo.csv": f"{T_}/pseudo.csv", f"spec_s10_{tag}_inject_summary.csv": f"{T_}/inject/summary.csv",
+            f"spec_s10_{tag}_inject_summary_dim.csv": f"{T_}/inject/summary_dim.csv", f"spec_s10_{tag}_inject_positions.csv": f"{T_}/inject/positions.csv",
+            f"spec_s10_{tag}_s9check.txt": f"{T_}/s9check.txt", f"spec_s10_{tag}_target_score.txt": f"{T_}/target_score.txt",
+            f"spec_s10_{tag}_specs.txt": f"{S2}/specs_{tag}_final.txt", f"spec_s10_{tag}_specs_all.txt": f"{S2}/specs_{tag}_all.txt",
+            f"spec_s10_{tag}_hull.txt": f"{S2}/hull_{tag}.txt", f"spec_s10_{tag}_preflight.txt": f"{S2}/preflight_{tag}.txt", f"spec_s10_{tag}_strip.txt": f"{S2}/strip_{tag}.txt"})
+    for f in sorted(glob.glob(f"{S2}/fm_p*_widths.csv")):
+        g = os.path.basename(f)[:-len("_widths.csv")]
+        s10_out[f"spec_s10_{g}_field_model.json"] = f"{S2}/{g}_field_model.json"; s10_out[f"spec_s10_{g}_widths.csv"] = f
+        s10_out[f"spec_s10_{g}_width.txt"] = f"{S2}/width_{g[3:]}.txt"
+    for b_, a_ in s10_scripts.items():
+        body = open(a_, encoding="utf-8").read()
+        assert not LEAK.search(body) and not PATHY.search(body), f"local path or personal detail in {a_}"
+        shutil.copy(a_, os.path.join(codedir, b_))
+        files += f"    - path: findings/code/{ID}/{b_}\n      label: \"Script (S10 spectra): {b_}\"\n"
+    for b_, a_ in s10_out.items():
+        raw = open(a_, "rb").read(); t = raw.decode("utf-8")
+        assert not LEAK.search(t) and not PATHY.search(t), f"local path or personal detail in {a_}"
+        assert len(raw) <= 500 * 1024, (a_, len(raw))
+        open(os.path.join(codedir, b_), "wb").write(raw)
+        files += f"    - path: findings/code/{ID}/{b_}\n      label: \"Output (S10 spectra): {b_}\"\n"
 md = md.replace("__FILES__\n", files)
 assert not LEAK.search(md)
 for f in ("catalog.csv", "left_out.csv", "exposures_extract.csv"):

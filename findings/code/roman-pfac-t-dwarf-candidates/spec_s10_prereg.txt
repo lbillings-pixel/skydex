@@ -1,0 +1,12 @@
+PLAN.md bytes 0-82817 (cut before '\n### SPECTRA RESULT (S10)'): sha256 4a1ae33ba7ebab4f2e0c41ef3d901bbeb5d0cc583391f75942e8e8557f6ab5bb
+frozen_code: 11 scripts; mismatches against SHA256SUMS 0 []
+unblind515_log.txt sha256 5f48171d2bf3cd60f046c336ba31a1f6d31f3611768dd63c470a24269425aa08
+  unblinding script logged b3f9249f41b6ddd6...; frozen copy match: True
+  config pf/spec2/t515/unblind_config.json match: True
+  PLAN.md logged 4a1ae33ba7ebab4f...; cut reproduces it: True
+  logged inputs 15; mismatches 0
+unblind764_log.txt sha256 fac0ca54c083a4f553f67c65c9d7fca4973fbe3171b4b892b83d222be91c5e18
+  unblinding script logged b3f9249f41b6ddd6...; frozen copy match: True
+  config pf/spec2/t764/unblind_config.json match: True
+  PLAN.md logged 4a1ae33ba7ebab4f...; cut reproduces it: True
+  logged inputs 13; mismatches 0

@@ -1,0 +1,5 @@
+pf/spec_l2/r0108801001001012001_0012_wfi18_prism.npz:pf/g1088/w_prism0012_wfi18.asdf:pf/spec2/fm_p1088w18g10_field_model.json
+pf/spec_l2/r0108414002001001002_0001_wfi12_prism.npz:pf/p1084w/r0108414002001001002_0001_wfi12_prism_wcs.asdf:pf/spec2/fm_p1084w12t_field_model.json
+pf/spec_l2/r0108414002001001002_0002_wfi12_prism.npz:pf/p1084w/r0108414002001001002_0002_wfi12_prism_wcs.asdf:pf/spec2/fm_p1084w12t_field_model.json
+pf/spec_l2/r0108414002001001003_0001_wfi12_prism.npz:pf/p1084w/r0108414002001001003_0001_wfi12_prism_wcs.asdf:pf/spec2/fm_p1084w12t_field_model.json
+pf/spec_l2/r0108414002001001003_0002_wfi12_prism.npz:pf/p1084w/r0108414002001001003_0002_wfi12_prism_wcs.asdf:pf/spec2/fm_p1084w12t_field_model.json

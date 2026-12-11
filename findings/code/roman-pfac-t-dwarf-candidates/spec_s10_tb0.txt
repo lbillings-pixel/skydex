@@ -1,0 +1,11 @@
+r0108801001001012001_0002_wfi17_prism.npz: 29 stars; t_blue0 (10% onset + 2) -69; stacked 50% crossings -26 / 96
+r0108801001001012001_0004_wfi17_prism.npz: 23 stars; t_blue0 (10% onset + 2) -98; stacked 50% crossings -93 / 89
+r0108414002001001004_0001_wfi02_prism.npz: 26 stars; t_blue0 (10% onset + 2) -87; stacked 50% crossings -36 / 100
+r0108414002001001003_0001_wfi02_prism.npz: 30 stars; t_blue0 (10% onset + 2) -86; stacked 50% crossings -42 / 105
+r0108801001001012001_0007_wfi12_prism.npz: 30 stars; t_blue0 (10% onset + 2) -27; stacked 50% crossings 59 / 179
+r0108801001001012001_0010_wfi12_prism.npz: 27 stars; t_blue0 (10% onset + 2) -22; stacked 50% crossings 38 / 164
+r0108801001001012001_0007_wfi18_prism.npz: 18 stars; t_blue0 (10% onset + 2) -35; stacked 50% crossings -20 / 85
+r0108801001001012001_0010_wfi18_prism.npz: 17 stars; t_blue0 (10% onset + 2) -291; stacked 50% crossings -48 / 123
+r0108414002001001001_0001_wfi04_prism.npz: 26 stars; t_blue0 (10% onset + 2) -124; stacked 50% crossings -75 / 56
+r0108414002001001002_0001_wfi12_prism.npz: 19 stars; t_blue0 (10% onset + 2) -38; stacked 50% crossings 16 / 161
+r0108414002001001003_0001_wfi12_prism.npz: 15 stars; t_blue0 (10% onset + 2) -34; stacked 50% crossings 17 / 165

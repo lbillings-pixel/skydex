@@ -1,0 +1,36 @@
+== 515
+  1088 r0108801001001012001_0007_wfi12_prism  trace model: left out of the SCA12 g07 group (with it the blue-edge fit fails the geometry rule); flux rule 0.63 in the 3-exposure group
+  1088 r0108801001001012001_0008_wfi12_prism  USED
+  1088 r0108801001001012001_0009_wfi12_prism  USED
+  1088 r0108801001001012001_0010_wfi12_prism  flux rule (S4): 0.44 of its group
+  1088 r0108801001001012001_0011_wfi12_prism  width rule (S2)
+  1088 r0108801001001012001_0012_wfi12_prism  USED
+  1084 r0108414002001001001_0001_wfi04_prism  USED
+  1084 r0108414002001001001_0002_wfi04_prism  USED
+  1084 r0108414002001001003_0001_wfi02_prism  trace and blank apertures run off the array (pre-flight)
+  1084 r0108414002001001003_0002_wfi02_prism  trace and blank apertures run off the array (pre-flight)
+  1084 r0108414002001001004_0001_wfi02_prism  USED
+  1084 r0108414002001001004_0002_wfi02_prism  USED
+program 1088: 6 detector-exposures cover 515, 3 used
+program 1084: 6 detector-exposures cover 515, 4 used
+== 764
+  1088 r0108801001001012001_0001_wfi17_prism  pipeline flag SUSPECT (S1)
+  1088 r0108801001001012001_0002_wfi17_prism  S1 rule 3 after tile fit: outside the hull of the trace-model stars, 1 check star
+  1088 r0108801001001012001_0003_wfi17_prism  S1 rule 3 after tile fit: outside the hull of the trace-model stars, 1 check star
+  1088 r0108801001001012001_0004_wfi17_prism  width rule (S2, doubled image); flux rule 0.43
+  1088 r0108801001001012001_0005_wfi17_prism  S1 rule 3 after tile fit: outside the hull of the trace-model stars, 1 check star
+  1088 r0108801001001012001_0006_wfi17_prism  S1 rule 3 after tile fit: outside the hull of the trace-model stars, 1 check star
+  1088 r0108801001001012001_0007_wfi18_prism  trace model: SCA18 g07 group fails the geometry rule (leave-one-out a 1.67 px)
+  1088 r0108801001001012001_0008_wfi18_prism  trace model: SCA18 g07 group fails the geometry rule (leave-one-out a 1.67 px)
+  1088 r0108801001001012001_0009_wfi18_prism  trace model: SCA18 g07 group fails the geometry rule (leave-one-out a 1.67 px)
+  1088 r0108801001001012001_0010_wfi18_prism  flux rule (S4): 0.54 of its group
+  1088 r0108801001001012001_0011_wfi18_prism  width rule (S2)
+  1088 r0108801001001012001_0012_wfi18_prism  USED
+  1084 r0108414002001001001_0001_wfi11_prism  trace and blank apertures run off the array (pre-flight)
+  1084 r0108414002001001001_0002_wfi11_prism  trace and blank apertures run off the array (pre-flight)
+  1084 r0108414002001001002_0001_wfi12_prism  USED
+  1084 r0108414002001001002_0002_wfi12_prism  USED
+  1084 r0108414002001001003_0001_wfi12_prism  USED
+  1084 r0108414002001001003_0002_wfi12_prism  USED
+program 1088: 12 detector-exposures cover 764, 1 used
+program 1084: 6 detector-exposures cover 764, 4 used

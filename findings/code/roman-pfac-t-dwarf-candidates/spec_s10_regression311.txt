@@ -1,0 +1,4 @@
+(a) T T6.0 3832.5
+(b) r0108801001001012001_0002_wfi17_prism identical
+(b) r0108414002001001001_0001_wfi11_prism identical
+(b) r0108414002001001001_0002_wfi11_prism identical

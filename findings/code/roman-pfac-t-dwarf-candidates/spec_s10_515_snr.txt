@@ -1,0 +1,3 @@
+  roll 1084: 4 exposures; 1250-nm bin: predicted 1988 nJy, blank noise 163 nJy -> S/N 12.2; masked rows 0; median |bg bias| 814 nJy
+  roll 1088: 3 exposures; 1250-nm bin: predicted 1988 nJy, blank noise 232 nJy -> S/N 8.6; masked rows 0; median |bg bias| 900 nJy
+  both rolls in quadrature: S/N 14.9

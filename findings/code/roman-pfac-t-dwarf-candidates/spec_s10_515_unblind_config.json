@@ -1,0 +1,4 @@
+{"target": "261p72x39y69_515", "specs": "pf/spec2/specs_515_final.txt", "blinded_tiles": "pf/spec2/t515/tiles",
+ "frozen_tiles": "pf/spec2/t515/tiles_frozen", "out": "pf/spec2/t515/unblind",
+ "snr": {"1084": 12.2, "1088": 8.6}, "dchi": 25.0, "blank_chi0": {"1084": [44, 179], "1088": [60, 128]},
+ "flux_lim": [0.75, 1.40], "redchi_max": 4.0, "frozen_code": "pf/spec2/frozen_code", "widths": "pf/spec2/fm_p*_widths.csv"}
