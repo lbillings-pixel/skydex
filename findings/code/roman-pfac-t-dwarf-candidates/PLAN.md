@@ -840,3 +840,186 @@ CORRECTIONS TO THE S10 NOTES (2026-12-11 ~09:40 UTC, after both unblindings; the
 - 764 injections, roll 1088 alone: injected T5 at the pre-registered S/N gave per-roll S/N 3.0-4.9 and best T5/T6/T7.
 - Unblinding logs sha256: unblind515_log.txt 5f48171d2bf3cd60..., unblind764_log.txt fac0ca54c083a4f5...; copies of the logs
   and result.json in pf/spec2/backup/.
+
+### SPECTRA AMENDMENT S11 (2026-12-11 ~15:40 UTC, PRE-UNBLINDING for the six remaining tier-A candidates: no spectral pixel of any exposure hosting them has been read; only 845's catalogue pre-flight and strip listing have run)
+User (2026-12-11 ~15:35 UTC): "let's finish extracting and analyzing the spectra for the remaining Tier A T-dwarf candidates".
+Scope: 261p72x40y69_845 (F129 23.54), 261p72x38y67_1298 (24.28), 261p72x42y64_5994 (24.48), 261p72x35y66_1274 (24.49),
+261p72x32y66_1495 (24.52), 261p72x35y66_1238 (24.70); prism; rules S1-S10 unchanged except as written here. Work folder
+pf/spec3/ (one subfolder t<sid>/ per candidate; pf/spec2 and pf/spec311 are not written to). Code: the 11 tools frozen in
+pf/spec2/frozen_code/SHA256SUMS are unchanged (checked 15:25 UTC); if any tool is edited, the 311 regression (as
+pf/spec2/regression2.txt) is rerun and the code re-frozen to pf/spec3/frozen_code before any control of these six is run.
+ORDER: for every candidate the pre-flight, field models, exposure-quality rules, blinded tiles and the FINAL exposure list
+come first; then step 3 for each. Controls are run only for candidates that pass step 3. Each candidate that passes is
+unblinded once (pf_spec_unblind2.py with its own config in pf/spec3/t<sid>/), after its own controls pass and an advisor review.
+PILOT: all six were NO-GO in the pilot (predicted S/N with contamination NOT modelled: 845 4.3; the five at F129 24.3-24.7
+1.5-2.2). Step 3 (blank apertures after contamination subtraction, target blinded) decides, with the S10 rules verbatim:
+extract only if the rolls combined reach S/N >= 5 at 1250 nm, else "not extracted: S/N" (the candidate is NOT unblinded);
+a "T" call needs >= 1 roll with its own S/N >= 5 (else "inconclusive (no roll at S/N 5)"); the per-roll T requirement applies
+to every roll >= 5; roll coverage rule (>= 75% of 950-1750 nm bins finite) as S10. Expectation stated now: from 515's measured
+step-3 S/N (14.9 combined at F129 23.08), flux scaling alone gives ~9.6 for 845 and ~4-5 for the F129 24.3-24.7 five, so
+several of the faint five are expected to stop at step 3.
+FIELD MODELS (declared before any frame is fetched; S1 rules, S10 geometry rule: selected LOO rms <= 0.5 px in a and
+  <= 0.75 row in t_blue with >= 8 distinct kept stars per group; one model per pointing group; existing pf/spec2 models are
+  reused only for the same pointing group, else refitted in pf/spec3): exposures with eng_q SUSPECT are out (as 311's
+  0001). First-of-group rule: if a group's first exposure pushes t_blue LOO above 0.75 row, refit without it and that
+  exposure is dropped (no usable geometry), as 515's 0007. A 1084 pair with < 8 distinct kept stars is fitted jointly with the
+  same detector's adjacent visit pair (per-exposure offsets). Starting values from pf_spec_a0.py on new detectors; blue-edge
+  start from pf_spec_tb0.py, as S10.
+EXPOSURE QUALITY: S2 width rule and S4 flux rule exactly as S10 (per pointing group); hull rule (S1 rule 3) and tile check as
+  S10. The FINAL exposure list of each candidate is written to pf/spec3/t<sid>/specs_final.txt and into this PLAN BEFORE its
+  step-3 S/N is computed, and is not revisited after step 3 whatever the S/N.
+CONTROLS (candidates passing step 3): as S10 (pseudo-targets PF_PSEUDO_MAX=24, (i) n >= 10 per roll and band with one
+  widening to 250"; (iv) F129 21-24, PF_IV_MAX=24; (vi); injections at the candidate's F129, 3 clean + 3 at its own
+  contamination score; T5, M5, L5, flat, blank; (ii), (v), (iii), (ii-b) dimmed to the candidate's step-3 per-roll S/N with
+  the factor capped at 1; S9 test with S10's fallback). ADDITION: if fewer than 15 (iv) pseudo-targets survive the cuts at
+  150", (iv) is widened to 250" once; (iv) results are also reported separately for F129 >= 23 (near 845, the catalogue count
+  within 150" before the on-array/hull cuts is 27 at F129 21-24 but 8 at 23-24).
+WORDING OF OUTCOMES (fixed now; every outcome is reported in the PLAN and to the user, including no-go):
+  - step 3 < 5: "not extracted: the prism S/N after contamination subtraction is X (< 5)"; stays a photometric candidate.
+  - "T": "passes the same test as 515 and 764" (no "confirmed" wording without the user's choice).
+  - "not T": "the prism does not support a T type"; quoted with (ii-b)'s recovery of a dimmed T5 at the candidate's S/N (k/3);
+    never called a rejection unless (ii-b) recovered 3/3 and the best non-T beats every T by >= 25 in chi^2 in each counted roll.
+  - "inconclusive" (any of the existing kinds): reported as such, with the reason.
+  Any change to the Skydex entry needs a NEW go-ahead from the user for that PR.
+INDEPENDENCE: each candidate stands on its own controls; no stacking of candidates.
+845 PRE-FLIGHT (pf/spec3/preflight_845.txt, strip_845.txt; catalogue + WCS only): roll 1088: SCA15 0001 (SUSPECT -> out),
+  0002, 0003 (x0 1958, y0 1375); SCA15 0004-0006 (x0 3855, y0 1388; trace + blank columns end at 3875, on the array).
+  roll 1084: SCA05 v001 pair (x0 537, y0 1322); SCA03 v004 pair (x0 2945, y0 3123). Footprints 100% in 1.2.0 cells; no raw
+  F129 <= 24 detection without a sources.parquet match. NEIGHBOURS: roll 1088: sid 237 (F129 24.25, F158 23.61, F184 23.17,
+  r50 0.42", red extended) 1.4 px across, 43 rows along, on 845's trace in both pointings; refitted under PF_REFIT158. Also
+  sid 340 (F158 24.34; 8 px, 27 rows), sid 464 (F129 24.71; 6 px, 78 rows). Roll 1084: only sid 1031 (F129 25.63; 2.4 px,
+  67 rows). Expectation: roll 1088 contamination-limited; roll 1084 may carry the decision alone (single-roll reporting, S4).
+S11 FIELD MODELS AND EXPOSURE QUALITY (2026-12-11 ~15:52 UTC; all six still blind; written before any tile result). 72 OK prism
+frames fetched (pf/spec3/keys.txt; pf/spec_l2; delete when done). 31 pointing groups (pf/spec3/groups.txt), driver
+pf/spec3/bin/group.sh (pf_spec_a0 MAGLIM 19, smallest-rms plane -> pf_spec_tb0 -> pf_spec_field 18.5 -> pf_spec_width -> S4 flux
+rule; the S4 rule was re-implemented in pf/spec3/bin/fluxrule.py and reproduces pf/spec2/fluxrule.txt exactly on four S10 groups);
+rule table pf/spec3/bin/rules.py -> pf/spec3/rules_pass1.txt; retries pf/spec3/fm/retry.txt.
+- Geometry rule PASS on 26 groups as first fitted. Starting-value retries (no pixel of any candidate used; stars only):
+  1084 SCA03 v004 t_blue LOO 7.1 rows -> with --tbv=-28 (as S10's SCA12) 0.18 PASS; 1088 SCA07 g01 and SCA08 g10: 0 stars kept
+  at every a0 start -120..+60 (step 20), frames normal (finite, background 0.69-0.76 DN/s) -> NO MODEL: those exposures are out
+  (1495 loses roll 1088). First-of-group rule: 1088 SCA15 g04 (t_blue LOO 0.83 with 0004, 0.69 without) and SCA16 g07 (a/t_blue
+  0.66/0.80 with 0007, 0.25/0.68 without) -> 0004 and 0007 dropped, models fitted without them.
+- Exposure drops (pf/spec3/dropped.txt): width/doubling/flux as S10: 1088 SCA01 0010 (flux 0.48), 0011 (width +54%); SCA02 0007
+  (flux 0.70); SCA04 0004 (doubled), 0007 (flux 0.73), 0008 (width +23%), 0009 (width +44%), 0010 (flux 0.48), 0011 (width +62%);
+  SCA11 0010 (flux 0.42), 0011 (width +49%); SCA15 0004 (doubled); SCA16 0004 (doubled). Pair rule (S2, groups 0002/0003):
+  SCA01 0003 +25% over 0002, 0002 within 8% of the other pointing (median 0.687) -> 0003 DROPPED; SCA04 0003 +27%, 0002 within 9%
+  of the other pointings pooled (0.840; reading for a detector with three other pointings) -> DROPPED; SCA15 0003 +32%, but
+  0002 is 34% below the other pointing (1.116) -> KEPT (as S10's SCA17 0003). All 1084 pairs clean (flux 0.996-1.004).
+- Model per group: pf/spec3/models.txt; widths used by the tiles: pf/spec3/widths/ (copies of the used models' widths only).
+- Candidate lists before the tile check (pf/spec3/t*/specs_all.txt): 845 = 1088 SCA15 0002, 0003, 0005, 0006 + 1084 SCA05 v001,
+  SCA03 v004 pairs (8); 1298 = 1088 SCA02 0008, 0009, SCA11 0012 + 1084 SCA01 v003, v004, SCA03 v005 pairs (9); 5994 = 1088 SCA16
+  0005, 0006, 0008, 0009 + 1084 SCA18 v002-v004, SCA05 v007, SCA10 v008 pairs (14); 1274 = 1088 SCA04 0002, 0005, 0006, 0012 +
+  1084 SCA02 v006, v007 pairs (8); 1495 = 1084 SCA04 v005, SCA01 v007, v008 pairs (6; roll 1088 none); 1238 = 1088 SCA01 0002,
+  0012, SCA04 0005, 0006 + 1084 SCA02 v005, SCA11 v007 pairs (8).
+- HULL (pf/spec3/t*/hull.txt): outside the model's star hull (S1 rule 3: tile counts only with >= 3 check stars): 845 1088
+  SCA15 0005/0006 and 1084 SCA03 v004; 1298 1084 SCA01 v004; 1274 1088 SCA04 0012; 1495 1084 SCA04 v005 and SCA01 v007; 1238
+  1088 SCA01 0002 and 0012, 1084 SCA11 v007. All traces on the array.
+- Tiles: pf/spec3/bin/run_tiles.sh (= S10's with PF_WIDTHS=pf/spec3/widths/*, PF_REFIT158=1, --blind=ALL) -> pf/spec3/t*/tiles.
+S11 TILES AND FINAL EXPOSURE LISTS (2026-12-11 ~15:55 UTC; all six still blind; written BEFORE any step-3 S/N is computed; not revisited
+after step 3). Tile summaries pf/spec3/t*/tiles_summary.txt (pf/spec3/bin/tilesum.py: tile_pass AND (inside hull OR >= 3 check stars)).
+  845: 4 of 8 tiles used; roll 1088 2, roll 1084 2; list pf/spec3/t845/specs_final.txt:
+     801:001_0002_w15 801:001_0003_w15 414:001_0001_w05 414:001_0002_w05 
+  1298: 7 of 9 tiles used; roll 1088 3, roll 1084 4; list pf/spec3/t1298/specs_final.txt:
+     801:001_0008_w02 801:001_0009_w02 801:001_0012_w11 414:004_0001_w01 414:004_0002_w01 414:005_0001_w03 414:005_0002_w03 
+  5994: 0 of 14 tiles used; roll 1088 0, roll 1084 0; list pf/spec3/t5994/specs_final.txt:
+      
+  1274: 4 of 8 tiles used; roll 1088 0, roll 1084 4; list pf/spec3/t1274/specs_final.txt:
+     414:006_0001_w02 414:006_0002_w02 414:007_0001_w02 414:007_0002_w02 
+  1495: 2 of 6 tiles used; roll 1088 0, roll 1084 2; list pf/spec3/t1495/specs_final.txt:
+     414:008_0001_w01 414:008_0002_w01 
+  1238: 4 of 8 tiles used; roll 1088 2, roll 1084 2; list pf/spec3/t1238/specs_final.txt:
+     801:001_0005_w04 801:001_0006_w04 414:005_0001_w02 414:005_0002_w02 
+  Failures: 845 1088 SCA15 0005/0006 and 1084 SCA03 v004 pair pass the tile check but lie outside their model's star hull with
+  0-1 check stars (S1 rule 3). 1298 1084 SCA01 v003 pair FAIL star_dt (4 check stars, |dt| 3.4-3.5 rows). 1274: all four 1088
+  SCA04 tiles FAIL star_dt (1 check star each, |dt| 5-10 rows) -> roll 1088 none. 1495: SCA04 v005 and SCA01 v007 pairs outside
+  the hull with 0 check stars -> roll 1084 = SCA01 v008 pair only (roll 1088 already none: no field model). 1238: 1088 SCA01
+  0002 outside the hull (1 check star), 0012 FAIL (dx, dt); 1084 SCA11 v007 outside the hull (0 check stars).
+  5994: ALL 14 tiles FAIL on dk (dispersion-scale offset at or beyond the +-0.010 grid edge in every tile of both rolls; the
+  1084 SCA05 v007 and SCA10 v008 tiles also run dx/dt to the grid edge with s ~ 0). Its tiles hold ~400 sources (twice the
+  others). Outcome fixed now: 5994 "not extracted: no exposure passes the tile check"; not investigated further (no rule change).
+  Roll counting (S10 rule) applies at step 3; a roll with 0 exposures is absent.
+S11 STEP 3 (2026-12-11 ~15:56 UTC; blank apertures after contamination subtraction on the blinded tiles, final lists only;
+pf/spec3/t*/snr*.txt; tools/pf_spec_extract.py --use=<final list>). These S/N values are the pre-registered ones for the decision.
+  845: roll 1084 predicted 1304 nJy, noise 190 -> S/N 6.9 (2 exp); roll 1088 1335 / 292 -> 4.6 (2 exp); combined 8.3 -> GO.
+       Roll 1088 < 5, so a "T" call needs the T best fit in roll 1084 (single-roll reporting, S4); roll 1088 shown as a check.
+  1298: 1084 663 / 181 -> 3.7 (4 exp); 1088 660 / 278 -> 2.4 (3 exp); combined 4.4 -> NOT EXTRACTED (S/N < 5).
+  1274: 1084 541 / 153 -> 3.5 (4 exp); no roll 1088 -> NOT EXTRACTED (S/N 3.5).
+  1495: 1084 549 / 214 -> 2.6 (2 exp); no roll 1088 -> NOT EXTRACTED (S/N 2.6).
+  1238: 1084 450 / 124 -> 3.6 (2 exp); 1088 451 / 535 -> 0.8 (2 exp); combined 3.7 -> NOT EXTRACTED (S/N 3.7).
+  5994: not extracted (no tile passes; above).
+  The four NOT EXTRACTED candidates and 5994 are not unblinded; they stay photometric candidates. Only 845 goes on to its
+  controls (S10 list with the S11 additions), then a frozen-code unblinding once.
+S11 CONTROL RESULTS FOR 845 (2026-12-11 ~16:10 UTC; 845 still blind; pf/spec3/t845/ctrl*.txt, inject/summary*.csv, analyse*.txt,
+s9check.txt). Target contamination score 15.99 (pf_spec_inject score); injection positions pf/spec3/t845/inject/positions.csv
+(clean 0-2 score 0.43-0.66; matched 3-5 15.96-16.01). Pseudo-targets: 21 within 150" (14 at F129 21-24 < 15 -> (iv) widened to
+250" once, as S11: 46 pseudo-targets, 28 at 21-24, 11 at >= 23); (i) evaluated on the 150" set.
+(i) synthetic / catalogue, median per roll and band (150", n 16-20): 1084 F106 0.999, F129 1.039, F158 0.923; 1088 0.981, 1.076,
+    0.945 -> PASS (all 0.90-1.10, n >= 10). (250" set, n 40-44: 1.029, 1.073, 0.932; 1.013, 1.079, 0.951.)
+(vi) self-check F129 <= 21 (250" set): 1084 35 tiles |dt| 0.29, |dx| 0.03, 0% > 1.5; 1088 33 tiles 0.37, 0.08, 0% -> PASS.
+(iv) F129 21-24 (250"): 28 -> 27 "not T", 1 inconclusive (_462, F129 23.90, best M7, delta chi^2 -19.3), 0 "T". F129 >= 23: 11,
+    0 "T". Ripple median rms 0.023.
+(ii) T5 at F129 23.54, 6 positions: "T" 6/6 (best T5.0 at 5, T6.0 at 1; delta chi^2 +172..+735). Positions 2 and 5 lost 1-2
+    1088 tiles (position 5 tested roll 1084 alone). PASS.
+(v) nulls M5, L5, flat, blank (24): 0 "T"; L5 inconclusive at 0, 3, 5 (largest delta chi^2 +8.6 at L5 p5), blanks all
+    inconclusive. Threshold stays 25.
+(iii) blank zero-flux chi^2 / bins: roll 1084 54-225 / 59-60; roll 1088 67-169 / 60-62 (detection-condition ranges).
+    NOTE: the injection positions reach roll-1084 S/N 3.8-5.0 (845's own 6.9) and roll-1088 2.6-6.2 (845: 4.6).
+(ii-b) dimmed to 845's step-3 S/N (1084 6.9, 1088 4.6): the capped factor is 1.000 at every exposure of positions 3-5 (their
+    own S/N is already lower), so T5d = T5 and L5d = L5 there. T5d "T" 3/3 (best T5.0; with T5.0 excluded best T6.0, "T" 3/3);
+    L5d 0/3 "T" (2 inconclusive, 1 "not T"). PASS.
+S9 on T5d (synthetic / injected): p3 1084 F129 0.904 F158 0.828, 1088 1.239 / 0.924, red chi^2 1.98; p4 1084 1.250 / 1.492 (F158
+    above 1.40), 1088 0.988 / 1.022, 1.72; p5 1084 0.934 / 0.813, 3.85. Fails at 1 of 3 (< 2) -> S9 limits unchanged (0.75-1.40,
+    red chi^2 <= 4.0).
+GATES: (i), (ii), (ii-b), (vi) PASS; (iv) 0 and (v) 0 "T". Code: tools unchanged (11/11 match pf/spec2/frozen_code; copied to
+pf/spec3/frozen_code/SHA256SUMS), so no regression rerun is needed. DECISION RULE FOR 845 (from S10/S11): roll 1088 S/N 4.6 < 5,
+so only roll 1084 must give the T best fit; roll 1088 is reported as a check. Next: blinded tiles with the frozen code
+(tiles_frozen, par must equal tiles), dry run on T5d_p4, config pf/spec3/t845/unblind_config.json, advisor, unblind once.
+S11 PRE-UNBLINDING NOTES FOR 845 (2026-12-11 ~16:14 UTC; advisor review of the control results; 845 still blind):
+- Freeze run (UNBLIND_FREEZE, all 26 blinded, frozen code): par of all 4 tiles identical to pf/spec3/t845/tiles; step-3 S/N
+  reproduced (6.87 / 4.57). Config pf/spec3/t845/unblind_config.json sha256 87df5cb3503acb7f...: snr 1084 6.9 / 1088 4.6, threshold
+  25, blank 1084 54-225, 1088 67-169, flux 0.75-1.40, red chi^2 <= 4.0, frozen_code pf/spec3/frozen_code (= pf/spec2's hashes).
+- Dry run on T5d_p4 (no candidate pixel): classifier "T" (T5.0, +444.3; roll 1084 alone +325.9), FINAL "inconclusive
+  (contaminated)": synthetic / 845-catalogue 1084 F158 1.642 (F129 1.25, F106 1.45), box/profile 1.385; against the injected
+  bands 1084 F158 1.49 (s9check). This is a live outcome for 845 and will be reported as is.
+- Decision basis: the required roll 1084 is ONE detector and pointing (SCA05 v001, 2 x 699 s, no dither between them). Roll 1088
+  (SCA15 0002/0003, inside the hull) has 0 check stars in both tiles; the nearest model stars are ~930 px away.
+- Pair-rule dependency: 0003 was KEPT on SCA15 but DROPPED on SCA01 and SCA04; the outcome followed which other pointings had
+  been fetched and how their widths compare. The list stays frozen; neither GO nor the required roll depends on it (roll 1084).
+- sid 237 (F158 23.61, red extended, on 845's 1088 trace): NOT in the refit list of any 1088 tile (refit CSVs list 24-26 other
+  sources; logs "0 sources F<=24 mostly masked"); it is held at s x catalogue SED. Reason not determined (not inferred).
+- L5 nulls at roll-1084 S/N 3.7-4.5 gave best T0.0 (+1.2, p3) and T1.0 (+8.6, p5), below 845's 6.9. WORDING fixed now: a "T"
+  whose type is T0-T2, or whose delta chi^2 is below 50, is reported with "late L not excluded".
+- Scripts that set the lists (pf/spec3/bin, sha256 prefixes): *field1.sh e63b7d372bf36783; *fluxrule.py 1342eaa932c89887; *group.sh ae21eef23d1e604e; *rules.py a8e6e9877857cf9b; *run_all_groups.sh 6998163875a58f5c; *run_all_tiles.sh 14f80160fe14b83a; *run_inject.sh cdda62a6847b0348; *run_pseudo.sh c9bcd8bb89dbf6cc; *run_tiles.sh 06609b632525d66b; *tilesum.py 358cd03af837e8c9; (tilesum.py had a newline-only edit after use: its output
+  files were converted CRLF -> LF; contents unchanged).
+- If pf/spec3/t845/unblind845_log.txt exists, 845 is unblinded: NEVER rerun pf_spec_unblind2.py on this config.
+
+### SPECTRA RESULT (S11): 845 UNBLINDED (2026-12-11 16:14:51 UTC; one run of tools/pf_spec_unblind2.py, frozen code)
+Log pf/spec3/t845/unblind845_log.txt (sha256 8fcc2dacb931f4ba...; it hashes this PLAN as d0f0144a42b5c6db..., the bytes before
+this heading); outputs pf/spec3/t845/unblind/ (spec845.png, spec845_roll*.csv, result.json); copies in pf/spec3/backup/.
+Blind list 25; par of all 4 tiles identical to the frozen blinded run; all tiles pass; both rolls counted (0.98 / 0.98 finite).
+261p72x40y69_845: FINAL DECISION "inconclusive (contaminated)".
+  Classifier (threshold 25, rolls required ['1084']): "T". Both rolls: best T7.0 (range T7.0-T7.0), best non-T L9.0, delta chi^2
+  +463.0 (118 bins), reduced chi^2 3.30. Roll 1084 (required): best T8.0, best non-T gal783:z1.55 (best M/L L9.0), +526.8 (58 bins),
+  red chi^2 2.11. Roll 1088 (check, S/N < 5): best T4.0, best non-T L9.0, +143.5, red chi^2 1.63.
+  Zero-flux chi^2 2752 / 58 and 1742 / 60 (blank ranges 54-225, 67-169): detected in both rolls.
+  S9 contamination test: synthetic / catalogue 1084 F106 0.642, F129 0.894, F158 0.822; 1088 F106 1.179, F129 1.326, F158 2.328
+  -> FAILS on roll 1088 F158 (outside 0.75-1.40); red chi^2 3.30 <= 4.0. By the frozen rule the decision is "inconclusive
+  (contaminated)", whatever the classifier says.
+  Reported: S/N at 1250 measured unblinded 6.8 / 4.7 (pre-registered 6.9 / 4.6 used); masked rows 10 (1084) / 4 (1088); box/profile
+  1.028 (1084) / 1.429 (1088); centroid self-check |dx| 0.08-0.15 px; Burgasser indices 1084 H2O-J 0.023, CH4-J 0.149, H2O-H 0.413,
+  CH4-H 0.319; 1088 H2O-J 0.336, CH4-J 0.561, H2O-H 0.523, CH4-H 0.221.
+POST-UNBLINDING NOTES (not gating; nothing below changes the decision):
+- The failing roll is the one with sid 237 (F158 23.61, F184 23.17, r50 0.42", 43 rows along 845's trace) held at s x catalogue SED
+  (not refitted). An extra red flux at F158 in roll 1088, with box/profile 1.43 there, fits unmodelled light from that galaxy, but
+  this was not tested and is a hypothesis only.
+- Roll 1084 alone (one detector/pointing, 2 x 699 s) passes S9 on F129 and F158 (0.89, 0.82) and gives T8 (+527 over the best
+  non-T); its F106 reads 0.64 of the catalogue (F106 is reported, not tested). The two rolls disagree on the subtype (T8 vs T4).
+- The dry run on an injected T5 at p4 (contamination score matched to 845's) also returned "inconclusive (contaminated)": at this
+  S/N and contamination the S9 test has limited power to pass a real T dwarf (1 of 3 dimmed T5 positions failed it).
+- WORDING (S11, fixed before): "inconclusive (contaminated)"; 845 stays a photometric candidate. Not "T", not a rejection.
+S11 SUMMARY (all six remaining tier-A candidates): 845 inconclusive (contaminated); 1298, 1274, 1495, 1238 not extracted (step-3
+S/N 4.4, 3.5, 2.6, 3.7 < 5); 5994 not extracted (no exposure passes the tile check). The tier-A prism results are therefore 311 T6
+(confirmed wording), 515 T5 and 764 T7 ("pass the same test"), and none for the other six. Limits of THIS pipeline's geometry and
+contamination model, not necessarily of the data: 1495 kept 2 of 11 hosting exposures (no 1088 field model on SCA07/08); 1298
+lost a 1084 pair to the tile check; 1274 has roll 1084 only; 5994 has no passing tile. Do NOT rerun pf_spec_unblind2.py on
+pf/spec3/t845/unblind_config.json. Any change to the Skydex entry needs a NEW go-ahead from the user.

@@ -1,0 +1,4 @@
+{"target": "261p72x40y69_845", "specs": "pf/spec3/t845/specs_final.txt", "blinded_tiles": "pf/spec3/t845/tiles",
+ "frozen_tiles": "pf/spec3/t845/tiles_frozen", "out": "pf/spec3/t845/unblind",
+ "snr": {"1084": 6.9, "1088": 4.6}, "dchi": 25.0, "blank_chi0": {"1084": [54, 225], "1088": [67, 169]},
+ "flux_lim": [0.75, 1.40], "redchi_max": 4.0, "frozen_code": "pf/spec3/frozen_code", "widths": "pf/spec3/widths/fm_p*_widths.csv"}

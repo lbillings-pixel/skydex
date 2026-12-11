@@ -1,0 +1,170 @@
+### pf/spec3/bin\field1.sh
+# one pf_spec_field run with explicit starting values. usage: field1.sh <group> <tag> <a0> <cx> <cy> <tb0> [--tbv=..] [-skip exp ...]
+set -u; G=$1; T=$2; A0=$3; CX=$4; CY=$5; TB=$6; shift 6; EXTRA=""; SKIP=""
+for x in "$@"; do case $x in --*) EXTRA="$EXTRA $x";; *) SKIP="$SKIP $x";; esac; done
+O=pf/spec3/fm; U="uv run --no-project --with pandas --with pyarrow --with numpy --with scipy --with matplotlib --with asdf --with gwcs --with roman_datamodels python -I"
+SPECS=""; NPZ=""
+for e in $(grep "^$G " pf/spec3/groups.txt | cut -d' ' -f2-); do
+  case " $SKIP " in *" $e "*) continue;; esac
+  if [ "${e:0:6}" = "r01088" ]; then w=pf/g1088/w_prism${e:21:4}_wfi${e:29:2}.asdf; else w=pf/p1084w/${e}_wcs.asdf; fi
+  SPECS="$SPECS pf/spec_l2/$e.npz:$w"; NPZ="$NPZ pf/spec_l2/$e.npz"; done
+SCA=$((10#${G:6:2}))
+$U tools/pf_spec_field.py prism $SCA $O/fm_$T 18.5 $A0 $CX $CY $TB $SPECS $EXTRA > $O/fm_$T.log 2>&1
+$U tools/pf_spec_width.py $O/fm_${T}_field_stars.csv $NPZ > $O/width_$T.txt 2>&1
+echo "$T $(grep SELECTED $O/fm_$T.log | sed -E 's/kept per group \{[^}]*\}//' | tr '\n' ' ' | cut -c1-300)"
+### pf/spec3/bin\fluxrule.py
+"""S4 flux-consistency rule (re-implementation; reproduces pf/spec2/fluxrule.txt exactly for p1088w12g10, w17g04, w18g10,
+p1084w04): per pointing group, field-model stars with F129 >= 16 present in every exposure; per exposure, the median over
+stars of plateau_red / median(plateau_red of the other exposures). Usage: fluxrule.py <field_stars.csv> [exp substr ...]"""
+import sys, pandas as pd
+S = pd.read_csv(sys.argv[1]); S = S[S.m_f129 >= 16]
+ex = sorted(S.exp.unique()); sub = sys.argv[2:]
+if sub: ex = [e for e in ex if any(s in e for s in sub)]
+P = S.pivot_table(index="star", columns="exp", values="plateau_red")[ex].dropna()
+print(sys.argv[1], "n", len(P), {e[21:31]: round(float((P[e] / P.drop(columns=e).median(axis=1)).median()), 3) for e in ex})
+### pf/spec3/bin\group.sh
+# S11 field model for ONE pointing group: a0 -> tb0 -> pf_spec_field -> pf_spec_width -> flux rule. Frozen tools only.
+# usage: sh pf/spec3/bin/group.sh <group name> [exp stems to leave out of the model ...]   (from _work/roman-survey)
+set -u
+G=$1; shift; SKIP="$*"; O=pf/spec3/fm; mkdir -p $O
+U="uv run --no-project --with pandas --with pyarrow --with numpy --with scipy --with matplotlib --with asdf --with gwcs --with roman_datamodels python -I"
+SPECS=""; NPZ=""
+for e in $(grep "^$G " pf/spec3/groups.txt | cut -d' ' -f2-); do
+  case " $SKIP " in *" $e "*) continue;; esac
+  if [ "${e:0:6}" = "r01088" ]; then w=pf/g1088/w_prism${e:21:4}_wfi${e:29:2}.asdf; else w=pf/p1084w/${e}_wcs.asdf; fi
+  SPECS="$SPECS pf/spec_l2/$e.npz:$w"; NPZ="$NPZ pf/spec_l2/$e.npz"
+done
+SCA=$((10#${G:6:2}))
+TAG=$G${SKIP:+x}
+$U tools/pf_spec_a0.py 19 $SPECS > $O/$TAG.a0.txt 2>&1
+# a0 / cx / cy from the exposure line with the smallest plane rms
+read A0 CX CY <<< $(grep -o "a0 [-0-9.]* cx [-0-9.]* cy [-0-9.]* (rms [0-9.]*" $O/$TAG.a0.txt | awk '{print $8, $2, $4, $6}' | sort -g | head -1 | cut -d' ' -f2-)
+[ -z "${A0:-}" ] && { echo "$TAG: no a0"; exit 1; }
+$U tools/pf_spec_tb0.py 19 $A0 $CX $CY $O/$TAG.tb0.png $SPECS > $O/$TAG.tb0.txt 2>&1
+TB=$(grep -m1 -o "(10% onset + 2) [-0-9]*" $O/$TAG.tb0.txt | awk '{print $NF}')
+[ -z "${TB:-}" ] && { echo "$TAG: no tb0"; exit 1; }
+$U tools/pf_spec_field.py prism $SCA $O/fm_$TAG 18.5 $A0 $CX $CY $TB $SPECS > $O/fm_$TAG.log 2>&1
+$U tools/pf_spec_width.py $O/fm_${TAG}_field_stars.csv $NPZ > $O/width_$TAG.txt 2>&1
+$U pf/spec3/bin/fluxrule.py $O/fm_${TAG}_field_stars.csv > $O/flux_$TAG.txt 2>&1
+echo "$TAG a0 $A0 cx $CX cy $CY tb0 $TB :: $(grep SELECTED $O/fm_$TAG.log | tr '\n' ' ' | cut -c1-400)"
+### pf/spec3/bin\rules.py
+"""S11 rule table per pointing group (written before any tile or step-3 number): geometry rule (S10: selected LOO rms
+a <= 0.5 px, t_blue <= 0.75 row, >= 8 distinct kept stars), S2 width rule, S4 flux rule (re-implemented, see
+fluxrule.py). Reads pf/spec3/fm/*. Prints one block per group and the kept exposures.
+Usage: python -I rules.py [group ...]"""
+import sys, re, glob, os, json
+import numpy as np, pandas as pd
+D = "pf/spec3/fm"
+groups = sys.argv[1:] or sorted(os.path.basename(f)[3:-4] for f in glob.glob(f"{D}/fm_*.log"))
+
+
+def flux(S, ex):
+    S = S[S.m_f129 >= 16]
+    P = S.pivot_table(index="star", columns="exp", values="plateau_red")
+    P = P[[e for e in ex if e in P.columns]].dropna()
+    return {e: float((P[e] / P.drop(columns=e).median(axis=1)).median()) for e in P.columns}, len(P)
+
+
+for g in groups:
+    log = open(f"{D}/fm_{g}.log").read()
+    sel = {}
+    for q in ("a", "t_blue"):
+        m = re.search(rf"SELECTED {q}: deg (\d) \(LOO rms ([0-9.]+)\); kept per group (\{{.*?\}})", log)
+        sel[q] = (float(m.group(2)), min(eval(m.group(3)).values())) if m else (np.nan, 0)
+    geo = sel["a"][0] <= 0.5 and sel["t_blue"][0] <= 0.75 and min(sel["a"][1], sel["t_blue"][1]) >= 8
+    W = pd.read_csv(f"{D}/fm_{g}_widths.csv")
+    w = W.groupby("exp").agg(sig=("sigma", "median"), dbl=("doubling", lambda s: float((s >= 0.25).mean())))
+    ex = list(w.index)
+    drop = {}
+    for e in ex:  # doubling test
+        if w.loc[e, "dbl"] >= 0.30: drop[e] = f"doubled {w.loc[e, 'dbl']:.2f}"
+    if len(ex) >= 3:  # width: > 20% above the median of the others
+        for e in ex:
+            o = w.sig.drop(e).median()
+            if w.loc[e, "sig"] > 1.2 * o: drop.setdefault(e, f"width +{100 * (w.loc[e, 'sig'] / o - 1):.0f}%")
+    elif len(ex) == 2:
+        drop_pair_note = f"pair widths {w.sig.round(3).to_dict()} (pair rule needs the other pointing; reported)"
+    S = pd.read_csv(f"{D}/fm_{g}_field_stars.csv")
+    fr, n = flux(S, ex)
+    out = [e for e, r in fr.items() if not 0.85 <= r <= 1.15]
+    fr2 = {}
+    if len(ex) >= 3 and out:
+        worst = max(out, key=lambda e: abs(fr[e] - 1))
+        drop.setdefault(worst, f"flux {fr[worst]:.2f}")
+        rest = [e for e in ex if e != worst and e not in drop]
+        if len(rest) >= 2:
+            fr2, _ = flux(S, rest)
+            for e, r in fr2.items():
+                if not 0.85 <= r <= 1.15: drop.setdefault(e, f"flux (recomputed) {r:.2f}")
+    elif out:
+        for e in out: drop.setdefault(e, f"flux {fr[e]:.2f}")
+    keep = [e for e in ex if e not in drop] if geo else []
+    print(f"{g}: GEOMETRY {'PASS' if geo else 'FAIL'} (a LOO {sel['a'][0]:.2f} px, t_blue LOO {sel['t_blue'][0]:.2f} row, "
+          f"min kept {min(sel['a'][1], sel['t_blue'][1])})")
+    print(f"   widths {w.sig.round(3).to_dict()} doubled {w.dbl.round(2).to_dict()}")
+    print(f"   flux (n {n}) {({k: round(v, 3) for k, v in fr.items()})}" + (f"; recomputed {({k: round(v, 3) for k, v in fr2.items()})}" if fr2 else ""))
+    print(f"   DROPPED {drop}  KEPT {[e[21:31] if e.startswith('r01088') else e[17:31] for e in keep]}")
+### pf/spec3/bin\run_all_groups.sh (local path in the cd line replaced; other bytes unchanged)
+# Runs group.sh for every group once all its frames are fetched (6 at a time); summary lines -> pf/spec3/fm/summary.txt
+cd <working folder: the roman-survey folder>
+mkdir -p pf/spec3/fm; : > pf/spec3/fm/started.txt
+while [ $(wc -l < pf/spec3/fm/started.txt) -lt $(wc -l < pf/spec3/groups.txt) ]; do
+  while read -r g exps; do
+    grep -qx "$g" pf/spec3/fm/started.txt && continue
+    ok=1; for e in $exps; do [ -n "$(find pf/spec_l2/$e.npz -mmin +1 2>/dev/null)" ] || ok=0; done
+    [ $ok = 1 ] || continue
+    while [ $(jobs -r | wc -l) -ge 6 ]; do sleep 5; done
+    echo $g >> pf/spec3/fm/started.txt
+    ( sh pf/spec3/bin/group.sh $g >> pf/spec3/fm/summary.txt 2>&1 ) &
+  done < pf/spec3/groups.txt
+  sleep 20
+done
+wait; echo ALL DONE >> pf/spec3/fm/summary.txt
+### pf/spec3/bin\run_all_tiles.sh (local path in the cd line replaced; other bytes unchanged)
+cd <working folder: the roman-survey folder>
+for c in 845:40y69_845 1298:38y67_1298 5994:42y64_5994 1274:35y66_1274 1495:32y66_1495 1238:35y66_1238; do
+  id=${c%%:*}; mkdir -p pf/spec3/t$id/tiles; sh pf/spec3/bin/run_tiles.sh 261p72x${c#*:} pf/spec3/t$id/specs_all.txt pf/spec3/t$id/tiles; echo "t$id tiles done $(date -u)"; done
+### pf/spec3/bin\run_inject.sh
+# Injection tile fits (S10 = S5/S7 per candidate). usage: sh run_inject.sh <candidate> <tdir> <specs_final> "<kinds>"
+export PF_WIDTHS="pf/spec3/widths/fm_p*_widths.csv" PF_REFIT158=1 PF_TARGET=$1 PF_TILEDIR=$2/tiles PF_INJOUT=$2/inject
+for kind in $4; do for k in ${KS:-0 1 2 3 4 5}; do while read -r spec; do echo "$kind $k $spec"; done < $3; done; done |
+  xargs -P 6 -L 1 sh -c 'uv run --no-project --with pandas --with pyarrow --with numpy --with scipy --with matplotlib --with asdf --with gwcs --with roman_datamodels --with astropy python -I tools/pf_spec_inject.py one "$0" "$1" "$2" '"$2"'/inject/positions.csv > '"$2"'/inject/log_"$0"_"$1"_$(basename "${2%%:*}" .npz).txt 2>&1'
+### pf/spec3/bin\run_pseudo.sh
+# Pseudo-target tile fits (S10) on a candidate's final exposures; all candidates blinded. usage: sh run_pseudo.sh <tdir> <specs_final>
+export PF_WIDTHS="pf/spec3/widths/fm_p*_widths.csv" PF_REFIT158=1
+T=$1; mkdir -p $T/pseudo
+tail -n +2 $T/pseudo.csv | while IFS=, read -r name ra dec F129 c1 c2 c3 r50 sep exps; do
+  specs=""
+  for e in $(echo $exps | tr ';' ' '); do specs="$specs $(grep "/$e.npz:" $2)"; done
+  echo "$name $specs"
+done | xargs -P 8 -L 1 sh -c 'uv run --no-project --with pandas --with pyarrow --with numpy --with scipy --with matplotlib --with asdf --with gwcs --with roman_datamodels python -I tools/pf_spec_fm.py "$0" '"$T"'/pseudo/"$0" "$@" --blind=ALL > '"$T"'/pseudo/"$0".log 2>&1'
+### pf/spec3/bin\run_tiles.sh
+# Blinded tile fits (S11): all 26 candidates NaN-blinded at read time; sigma fixed from pf/spec2 widths; F158 refit rule.
+# usage: sh pf/spec2/run_tiles.sh <candidate> <specs file> <outdir>
+export PF_WIDTHS="pf/spec3/widths/fm_p*_widths.csv" PF_REFIT158=1
+cat $2 | xargs -P 8 -I{} sh -c 'uv run --no-project --with pandas --with pyarrow --with numpy --with scipy --with matplotlib --with asdf --with gwcs --with roman_datamodels python -I tools/pf_spec_fm.py '"$1 $3"' {} --blind=ALL > '"$3"'/log_$(basename $(echo {} | cut -d: -f1) .npz).txt 2>&1'
+### pf/spec3/bin\tilesum.py
+"""Tile summary + S1 rule 3 (outside the hull -> needs >= 3 check stars) -> final exposure list per candidate.
+Usage: tilesum.py <tdir>   (reads <tdir>/tiles/*_tile.json, <tdir>/hull.txt, <tdir>/specs_all.txt; writes <tdir>/specs_final.txt)"""
+import sys, json, glob, os, re
+T = sys.argv[1]
+hull = {l.split()[0]: ("inside hull of" in l and re.search(r"inside hull of \d+ stars (\w+)", l).group(1) == "True")
+        for l in open(f"{T}/hull.txt") if l.startswith("r01")}
+specs = [l.strip() for l in open(f"{T}/specs_all.txt") if l.strip()]
+keep = []
+for s in specs:
+    e = os.path.basename(s.split(":")[0])[:-4]
+    f = f"{T}/tiles/{e}_tile.json"
+    if not os.path.exists(f): print(f"{e}: NO TILE (see log)"); continue
+    J = json.load(open(f)); sc = J.get("star_check") or {}
+    if isinstance(sc, str): sc = eval(sc)
+    par = J["par"] if isinstance(J["par"], dict) else eval(J["par"].replace("nan", "float('nan')"))
+    n = sc.get("n", 0); ok = J["tile_pass"]; inh = hull.get(e, False)
+    rule3 = inh or n >= 3
+    use = ok and rule3
+    print(f"{e}: tile {'PASS' if ok else 'FAIL ' + str(J['fail_reasons'])}; check stars {n} (|dx| {sc.get('med_abs_dx', float('nan')):.2f}, "
+          f"|dt| {sc.get('med_abs_dt', float('nan')):.2f}); hull {'in' if inh else 'OUT'}; s {par.get('s', float('nan')):.2f} -> {'USE' if use else 'OUT'}")
+    if use: keep.append(s)
+open(f"{T}/specs_final.txt", "w", newline="\n").write("\n".join(keep) + "\n")
+r = lambda k: sum(1 for s in keep if ("r01088" in s) == k)
+print(f"FINAL {T}: roll 1088 {r(True)}, roll 1084 {r(False)}")

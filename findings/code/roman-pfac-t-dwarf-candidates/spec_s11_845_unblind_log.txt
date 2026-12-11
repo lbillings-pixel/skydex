@@ -1,0 +1,86 @@
+code: tools match pf/spec3/frozen_code SHA256SUMS; pf_spec_unblind2.py sha256 b3f9249f41b6ddd6e58d031ddb100ef5c0e0d5f6fd7ef6f15c76e983634fc842
+config pf/spec3/t845/unblind_config.json 87df5cb3503acb7fad021fe7c21e9bcfcae4d0cd290bcffb96d96a75667f4c59 {"target": "261p72x40y69_845", "specs": "pf/spec3/t845/specs_final.txt", "blinded_tiles": "pf/spec3/t845/tiles", "frozen_tiles": "pf/spec3/t845/tiles_frozen", "out": "pf/spec3/t845/unblind", "snr": {"1084": 6.9, "1088": 4.6}, "dchi": 25.0, "blank_chi0": {"1084": [54, 225], "1088": [67, 169]}, "flux_lim": [0.75, 1.4], "redchi_max": 4.0, "frozen_code": "pf/spec3/frozen_code", "widths": "pf/spec3/widths/fm_p*_widths.csv"}
+input pf/spec3/t845/specs_final.txt f06542fe46fad537556c7e8e1d701923d09c8ac6475bf442d1ba44aec410f259
+input pf/candidates_final.csv b87b12b4a23448f7c167c63e175066a9f1b790f6049957b954f1a5c2c9514e27
+input pf/PLAN.md d0f0144a42b5c6dbd3d27bd40e109768d9b58b90c2a8a3edf278cca4669efa39
+input pf/spec3/fm/fm_p1084w05v001_field_model.json 244b370f91bd6c0f6783ea7aa91dab6dbb892479985b58acd9f79df61b7966b4
+input pf/spec3/fm/fm_p1088w15g01_field_model.json 16bbd697dff2f5c3dbe9f278b857468dbe8c08a324d3e1b0fbb4eb8a214c9514
+input pf/spec3/widths\fm_p1084w01v003_widths.csv d4d9dea9d25b9639f4860b4911743a8409574c3f69d66a5bb30f6927f18e0107
+input pf/spec3/widths\fm_p1084w01v004_widths.csv bf09a7fac926d36f88ac8f7c3aba270f71445220c0a4d2f5d4f6968e4dfa4d00
+input pf/spec3/widths\fm_p1084w01v007_widths.csv fff71436134b66f5efdba6a0f28b7adca610e8050b172be5ab7e22954ace407f
+input pf/spec3/widths\fm_p1084w01v008_widths.csv 5f130f5561a7e450e9ba3b2a01c3b2a9fc7feae752f79567a8598c70c01ff797
+input pf/spec3/widths\fm_p1084w02v005_widths.csv 37fb4d45e8196cad88d49aa5c10dee1c0e4d7a893c28caf22dbb5f7e75135a93
+input pf/spec3/widths\fm_p1084w02v006_widths.csv 8991bf862c081eec272b8281b871a76a6218c0c2742b694e06a92a18f5a5dde5
+input pf/spec3/widths\fm_p1084w02v007_widths.csv 7ee158b1afc31aa66ff81759abda75583fc43dad446e40553351f1e778693ba6
+input pf/spec3/widths\fm_p1084w03v004_tbv-28_widths.csv fcde36e2deafb5308c59058ee4b4e3eea5e56a830f77da06e3891bb7357513a7
+input pf/spec3/widths\fm_p1084w03v005_widths.csv 799f3d97f66f6fcbdbca3d8ef7631f19d5c0e336a5170444cbbe7344d2c4af34
+input pf/spec3/widths\fm_p1084w04v005_widths.csv c4df25af25450bd8c57edeb6083679da32a2cef977ad2e9dec274d257a57d320
+input pf/spec3/widths\fm_p1084w05v001_widths.csv e9adc980d5d3f6833ef20176349dc2d8e0359ec712db9edc4d38bda10a1be0e2
+input pf/spec3/widths\fm_p1084w05v007_widths.csv bf1dbd7f57c052bc1d29c77d974404a91c9b9baaaa8d790fd1c63f6125887dad
+input pf/spec3/widths\fm_p1084w10v008_widths.csv c6fc664da962e65edea3b03fed78324138518cac7678695128d9abb06c5f3cc8
+input pf/spec3/widths\fm_p1084w11v007_widths.csv e6c46a617d342dd0c10b99475c41939d1ba62aa85df6404d78b7fc9713cf627f
+input pf/spec3/widths\fm_p1084w18v002_widths.csv 33ee17dc808e93f1d514f77d9d81c4832c681b2f05fae7eea72909ab972d1cc2
+input pf/spec3/widths\fm_p1084w18v003_widths.csv 2d547d6d9db0dfec957a279f41ca1d5f17157f1f6bce5937d7ed1430655d1f05
+input pf/spec3/widths\fm_p1084w18v004_widths.csv d64db927ce221aceac8068fe5c25c72f4bf7571d9c7c299c47b962481e8ceaeb
+input pf/spec3/widths\fm_p1088w01g01_widths.csv d3e52e7e7c014bc93c80482220c3a6f13562d89bc4e43e34e3a19bb68cacad72
+input pf/spec3/widths\fm_p1088w01g10_widths.csv 6690b00a83b6a4530139380f727c76f1cbac95cb08d9b7327b8d34114f2799b2
+input pf/spec3/widths\fm_p1088w02g07_widths.csv 0854392969f51da78b6c3cf90fea34d390b18dccc1162872f5a9572ed5184eb3
+input pf/spec3/widths\fm_p1088w04g01_widths.csv cb4f5712a3f1a267a39ce6ef5c321816b41604af5e56157f913b585596fa410f
+input pf/spec3/widths\fm_p1088w04g04_widths.csv f880ab337b6267553f50eef4e0b1c89750d8ade7b37a3181848767a15a618ae4
+input pf/spec3/widths\fm_p1088w04g10_widths.csv a751868ba0ff63ce15a3b9eab7fb8c6047d70f67e5b27d42ada7b978bb70f184
+input pf/spec3/widths\fm_p1088w11g10_widths.csv e42545cf70b1bae7c1b78c2b7e29afbc845be564f76412b9dd7e5458d1bc860f
+input pf/spec3/widths\fm_p1088w15g01_widths.csv 387ed8a306ea045752674b7c07ee486f33a44da8552404c10a0d470ce9e9b95a
+input pf/spec3/widths\fm_p1088w15g04x_widths.csv 7552eda715744d2a8e30bb4bdc50fb2b13c4fe813e04ca9574cc6b077cb9a9c7
+input pf/spec3/widths\fm_p1088w16g04_widths.csv c2e0fbe22f422418d710a1c780a8c7b7ff196b549ea6953c6fb47b9018170475
+input pf/spec3/widths\fm_p1088w16g07x_widths.csv 3a5dd919cb5ff46728f8738e3c73162df169bac3932608073a367760f059500f
+blind list: 25 candidates (845 not among them)
+  sigma_PSF fixed to the stars' median 0.7398999249579696
+r0108801001001012001_0002_wfi15_prism: target 261p72x40y69_845 x0 1957.7 y0 1375.1; tile x 1596-2197 y 1025-1726; 195 sources reach the tile (17 <= 23, 29 <= 24); blinded px 0
+  pass 1: sig 0.740 dx +0.260 dt -0.140 dk +0.0005
+  pass 2: sig 0.740 dx +0.309 dt -0.126 dk +0.0011
+  0 sources F<=24 mostly masked -> kept at s x SED; refit 26 sources F<=24 (trace S/N >= 10) on 83372 px: flux ratio to s x catalogue SED median 1.462, 5-95% 0.71-4.39; 0 at zero; bg [ 0.6737 -0.0194  0.0107]
+  star check (F129 <= 21): 0 stars; median |dx| nan px, median |dt| nan rows
+  TILE PASS []; s 0.6078; reduced chi2 (fit pixels) 1.98
+  sigma_PSF fixed to the stars' median 0.9734352856916203
+r0108801001001012001_0003_wfi15_prism: target 261p72x40y69_845 x0 1957.7 y0 1375.1; tile x 1596-2197 y 1025-1726; 195 sources reach the tile (17 <= 23, 29 <= 24); blinded px 0
+  pass 1: sig 0.973 dx +0.239 dt -0.092 dk +0.0004
+  pass 2: sig 0.973 dx +0.270 dt -0.016 dk +0.0008
+  0 sources F<=24 mostly masked -> kept at s x SED; refit 26 sources F<=24 (trace S/N >= 10) on 87421 px: flux ratio to s x catalogue SED median 1.366, 5-95% 0.75-4.06; 0 at zero; bg [ 0.6684 -0.0166  0.01  ]
+  star check (F129 <= 21): 0 stars; median |dx| nan px, median |dt| nan rows
+  TILE PASS []; s 0.6693; reduced chi2 (fit pixels) 1.67
+  sigma_PSF fixed to the stars' median 0.6680054464970211
+r0108414002001001001_0001_wfi05_prism: target 261p72x40y69_845 x0 536.7 y0 1322.1; tile x 283-884 y 972-1673; 217 sources reach the tile (15 <= 23, 28 <= 24); blinded px 0
+  pass 1: sig 0.668 dx +0.048 dt -0.102 dk +0.0005
+  pass 2: sig 0.668 dx +0.061 dt -0.083 dk +0.0008
+  0 sources F<=24 mostly masked -> kept at s x SED; refit 30 sources F<=24 (trace S/N >= 10) on 85295 px: flux ratio to s x catalogue SED median 2.192, 5-95% 0.89-4.04; 0 at zero; bg [0.7741 0.0059 0.003 ]
+  star check (F129 <= 21): 1 stars; median |dx| 0.01 px, median |dt| 0.45 rows
+  TILE PASS []; s 0.6305; reduced chi2 (fit pixels) 2.63
+  sigma_PSF fixed to the stars' median 0.6629962109285092
+r0108414002001001001_0002_wfi05_prism: target 261p72x40y69_845 x0 537.0 y0 1322.9; tile x 283-884 y 973-1674; 217 sources reach the tile (15 <= 23, 28 <= 24); blinded px 0
+  pass 1: sig 0.663 dx +0.074 dt -0.054 dk +0.0005
+  pass 2: sig 0.663 dx +0.093 dt -0.029 dk +0.0008
+  0 sources F<=24 mostly masked -> kept at s x SED; refit 30 sources F<=24 (trace S/N >= 10) on 85319 px: flux ratio to s x catalogue SED median 2.222, 5-95% 0.86-4.10; 0 at zero; bg [0.7752 0.0055 0.0029]
+  star check (F129 <= 21): 1 stars; median |dx| 0.00 px, median |dt| 0.46 rows
+  TILE PASS []; s 0.6322; reduced chi2 (fit pixels) 2.61
+par of all 4 tiles identical to pf/spec3/t845/tiles_frozen; used 4
+  roll 1084: 2 exposures; 1250-nm bin: predicted 1304 nJy, blank noise 192 nJy -> S/N 6.8; masked rows 10; median |bg bias| 85 nJy
+  roll 1088: 2 exposures; 1250-nm bin: predicted 1335 nJy, blank noise 283 nJy -> S/N 4.7; masked rows 4; median |bg bias| 289 nJy
+  both rolls in quadrature: S/N 8.3
+  roll 1084: 0.98 of the 950-1750 nm bins finite -> counted
+  roll 1088: 0.98 of the 950-1750 nm bins finite -> counted
+  all: best T7.0 (red chi2 3.30); best T T7.0 range ('T7.0', 'T7.0'); best non-T L9.0 (best M/L L9.0); dchi2(nonT - T) +463.0; bins 118
+  1084: best T8.0 (red chi2 2.11); best T T8.0 range ('T8.0', 'T8.0'); best non-T gal783:z1.55 (best M/L L9.0); dchi2(nonT - T) +526.8; bins 58
+  1088: best T4.0 (red chi2 1.63); best T T4.0 range ('T4.0', 'T4.0'); best non-T L9.0 (best M/L L9.0); dchi2(nonT - T) +143.5; bins 60
+classifier decision (threshold 25.0, rolls counted ['1084', '1088'], rolls required ['1084']): T
+zero-flux chi2 / bins: {'1084': (2751.6, 58), '1088': (1741.6, 60)} blank ranges: {'1084': (54, 225), '1088': (67, 169)}
+synthetic / catalogue flux: {'1084 f106': 0.642, '1084 f129': 0.894, '1084 f158': 0.822, '1088 f106': 1.179, '1088 f129': 1.326, '1088 f158': 2.328}
+contamination test FAILS: flux outside (0.75, 1.4): [('1088', 'f158')]; red chi2 3.30 (max 4.0)
+  self-check r0108801001001012001_0002_wfi15_prism: {'dt_edge': -12.194115749001844, 'dx_med': -0.08384260242041819} (edge offset not meaningful for a T dwarf)
+  self-check r0108801001001012001_0003_wfi15_prism: {'dt_edge': -12.510274875963727, 'dx_med': 0.12270462491142098} (edge offset not meaningful for a T dwarf)
+  self-check r0108414002001001001_0001_wfi05_prism: {'dt_edge': -13.034216521148053, 'dx_med': -0.1487045477964557} (edge offset not meaningful for a T dwarf)
+  self-check r0108414002001001001_0002_wfi05_prism: {'dt_edge': -10.355493216568092, 'dx_med': -0.08339547474247411} (edge offset not meaningful for a T dwarf)
+  roll 1084: median box/profile flux ratio 950-1750 nm 1.028; S/N at 1250 (measured unblinded) 6.8
+  roll 1088: median box/profile flux ratio 950-1750 nm 1.429; S/N at 1250 (measured unblinded) 4.7
+  roll 1084 Burgasser indices (f_lambda): {'H2O-J': np.float64(0.023), 'CH4-J': np.float64(0.149), 'H2O-H': np.float64(0.413), 'CH4-H': np.float64(0.319)}
+  roll 1088 Burgasser indices (f_lambda): {'H2O-J': np.float64(0.336), 'CH4-J': np.float64(0.561), 'H2O-H': np.float64(0.523), 'CH4-H': np.float64(0.221)}
+FINAL DECISION: inconclusive (contaminated)

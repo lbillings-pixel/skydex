@@ -1,0 +1,24 @@
+(i) synthetic / catalogue flux, per roll and band (objects with a finite ratio):
+  roll 1084 f106: n 20, median 0.999, 16-84% 0.91-1.06  -> PASS
+  roll 1084 f129: n 20, median 1.039, 16-84% 0.95-1.13  -> PASS
+  roll 1084 f158: n 20, median 0.923, 16-84% 0.84-1.00  -> PASS
+  roll 1088 f106: n 17, median 0.981, 16-84% 0.91-1.06  -> PASS
+  roll 1088 f129: n 17, median 1.076, 16-84% 1.00-1.15  -> PASS
+  roll 1088 f158: n 16, median 0.945, 16-84% 0.89-1.05  -> PASS
+(iv) classifier on 14 pseudo-targets F129 21-24: not T 13, inconclusive 1
+            name  F129  F106_F129     decision      best best_T best_nonT     dchi  red_chi2  snr_1084  snr_1088
+261p72x40y69_462 23.90       0.06 inconclusive      M7.0   T1.0      M7.0   -19.27      1.18       NaN      2.25
+261p72x40y69_613 23.83       0.14        not T      M7.0   T3.0      M7.0  -152.78      2.54      6.14      2.03
+261p72x40y69_379 23.00       0.14        not T      M6.0   T0.0      M6.0  -274.26      0.44      5.40      4.10
+261p72x40y69_306 23.20       0.16        not T      M3.0   T0.0      M3.0  -567.76      1.02     14.70      4.66
+261p72x40y69_103 21.23      -0.12        not T      M3.0   T1.0      M3.0  -600.05     78.29     56.54     33.62
+261p72x40y69_241 22.85       0.04        not T qso:z6.50   T0.0 qso:z6.50  -669.08      3.82     15.13      7.02
+261p72x40y69_225 22.73       0.11        not T      M3.0   T1.0      M3.0  -794.40      2.30     18.99       NaN
+261p72x40y69_196 21.74       0.13        not T      M3.0   T0.0      M3.0  -914.07      8.80     24.82       NaN
+261p72x40y69_244 22.19      -0.07        not T      M3.0   T0.0      M3.0 -1137.31      7.19     30.23     15.06
+261p72x40y69_186 22.35       0.14        not T      M3.0   T0.0      M3.0 -1375.27      2.19     31.41       NaN
+(vi) self-check of pseudo-targets F129 <= 21 on passing tiles:
+  roll 1084: 13 tiles (13 with an edge), median |dt_edge| 0.34, median |dx| 0.02, frac |dt|>1.5 0.00 -> PASS
+  roll 1088: 12 tiles (12 with an edge), median |dt_edge| 0.38, median |dx| 0.06, frac |dt|>1.5 0.00 -> PASS
+tiles used: 72 (pseudo-targets with >= 1 passing tile: 21)
+ripple (box/profile, high-pass): median rms 0.023 over 21 exposure-spectra; 90th pct 0.036

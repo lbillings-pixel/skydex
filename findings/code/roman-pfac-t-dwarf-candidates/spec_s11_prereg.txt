@@ -1,0 +1,7 @@
+PLAN.md bytes 0-104830 (cut before '\r\n### SPECTRA RESULT (S11)'): sha256 d0f0144a42b5c6dbd3d27bd40e109768d9b58b90c2a8a3edf278cca4669efa39
+frozen_code: 11 scripts (tools/ copies); mismatches against SHA256SUMS 0 []
+unblind845_log.txt sha256 8fcc2dacb931f4bad64ba0d8c5dc058a6692ef53d0469e82f819161242429b1f
+  unblinding script logged b3f9249f41b6ddd6...; frozen copy match: True
+  config pf/spec3/t845/unblind_config.json match: True
+  PLAN.md logged d0f0144a42b5c6db...; cut reproduces it: True
+  logged inputs 33; mismatches 0
