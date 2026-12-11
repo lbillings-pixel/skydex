@@ -391,6 +391,7 @@ def main():
             r_loo = analyse(Pk[keep], 1.0, kappa)
             null_rows.append({"oid": oid, "trail_id": int(k), "label": r["label"], "FAP": r["FAP"], "P_rot_h": r["P_rot_h"],
                               "FAP_drop_worst_epoch_fa": r["FAP_drop_worst_epoch"],
+                              **{k: bool(v) for k, v in r["vetoes_passed"].items()},
                               "max_abs_pull": float(np.abs(z[iw])), "FAP_drop_worst_epoch": r_loo["FAP"]})
     pd.DataFrame(null_rows).to_csv(out / "null_labels.csv", index=False)
     # completeness: variable-trail injections (section 5.2), analysed with the host's error scale and kappa
@@ -412,7 +413,8 @@ def main():
                    "cycles_in_best_segment": r["cycles_in_best_segment"], "cycles_total": r["cycles_total"],
                    "P_or_halfP": r["P_or_halfP"], "n_alias": len(r["alias_peaks_h"]), "amp_fit": r["amp_mag"],
                    "single_peaked": r["single_peaked"], "P_rot_h": r["P_rot_h"], "dchi2_rot_vs_half": r["dchi2_rot_vs_half"],
-                   "fast_claim": bool(r["label"] in ("U=2", "U=3") and r["P_rot_h"] < 2.2)}
+                   "fast_claim": bool(r["label"] in ("U=2", "U=3") and r["P_rot_h"] < 2.2),
+                   **{k: bool(v) for k, v in r["vetoes_passed"].items()}}
             if prm is not None:
                 q = prm.loc[iid]
                 row.update({"P_true_h": q.P_h, "amp_true": q.amp_mag, "mag_true": q.mag_ab})
