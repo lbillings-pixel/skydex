@@ -109,7 +109,7 @@ def classify(r):
     v_hub = r["huber_ok"]
     v_loo = not (r.get("FAP_drop_worst_epoch", 0) > 1e-2)
     all5 = fap_ok and v_r4 and v_pix and v_null and v_jit and v_hub and v_loo
-    ambiguous = r["P_or_halfP"] or len(r["alias_peaks_h"]) > 0
+    ambiguous = r["P_or_halfP"] or r.get("peaks_ambiguous", False) or len(r["alias_peaks_h"]) > 0
     if all5 and r["cycles_total"] >= 2 and r["n_seg_sig"] >= 2 and not ambiguous and not r.get("P_rot_exceeds_Tmax"):
         U = "3"
     elif all5 and r["cycles_in_best_segment"] >= 1 and r["n_seg_sig"] >= 1:
@@ -172,6 +172,12 @@ def analyse(P, scale, kappa=None, nulls_peaks=None):
     out["_d"] = d
     out["_nu"] = nu
     return out
+
+
+def fast_claim(r):
+    """U >= 2 and P_rot < 2.2 h; when one versus two peaks is undecided, the longer reading must be fast too."""
+    longest = 2 * r["P_best_h"] if r.get("peaks_ambiguous") else r["P_rot_h"]
+    return bool(r["label"] in ("U=2", "U=3") and r["P_rot_h"] < 2.2 and longest < 2.2)
 
 
 def full_analysis(P, Araw, o, kappa, nboot):
@@ -282,6 +288,18 @@ def full_analysis(P, Araw, o, kappa, nboot):
     A2 = float(np.hypot(*beta[nb + 2:nb + 4])) / max(window_gain(2 * nu0), 0.2)
     r["harm_amp_1"], r["harm_amp_2"] = A1, A2
     r["single_peaked"] = bool(A1 > A2)
+    # dchi2 thresholds are inflated by the fit's own chi2_nu (deviation 2026-12-11, logged): bright objects are
+    # not fitted to the noise, so a fixed dchi2 < 9 would be too easy to pass
+    infl = max(1.0, r["chi2nu_full"])
+    r["dchi2_inflation"] = infl
+    # margin of the one-peak / two-peak decision: D = A1 - A2 (smear-corrected) and its 1-sigma error
+    Xf = np.hstack([X0, fourier(t, nu0)]) * w[:, None]
+    C = np.linalg.pinv(Xf.T @ Xf)[nb:nb + 4, nb:nb + 4] * infl
+    c1, s1, c2, s2 = beta[nb:nb + 4]
+    g1, g2 = max(window_gain(nu0), 0.2), max(window_gain(2 * nu0), 0.2)
+    grad = np.array([c1, s1, 0, 0]) / max(np.hypot(c1, s1), 1e-12) / g1 - np.array([0, 0, c2, s2]) / max(np.hypot(c2, s2), 1e-12) / g2
+    r["peak_margin_sigma"] = float(abs(A1 - A2) / max(np.sqrt(grad @ C @ grad), 1e-12))
+    r["peaks_ambiguous"] = bool(r["peak_margin_sigma"] < 3)
     nr = nu0 / 2 if r["single_peaked"] else nu0
     r["nu_rot"], r["P_rot_h"] = float(nr), float(1 / nr)
     r["sig_P_rot_h"] = float(r["sig_nu"] * (nr / nu0) / nr ** 2)
@@ -292,7 +310,7 @@ def full_analysis(P, Araw, o, kappa, nboot):
     d2r, _, _ = periodogram(P, np.array([nr]), scale, nh=2)
     d1, _, _ = periodogram(P, np.array([2 * nr]), scale, nh=1)
     r["dchi2_rot_vs_half"] = float(d2r[0] - d1[0])
-    r["P_or_halfP"] = bool(r["dchi2_rot_vs_half"] < 9)
+    r["P_or_halfP"] = bool(r["dchi2_rot_vs_half"] < 9 * infl)
     # leave-one-epoch-out (deviation 2026-12-11, logged): drop the epoch most deviant from the null model; a
     # detection that one epoch makes is vetoed (all 8 null exceedances at FAP 1e-3 in R1 were of this kind)
     X0n = basis_null(P)
@@ -303,13 +321,16 @@ def full_analysis(P, Araw, o, kappa, nboot):
     r["FAP_drop_worst_epoch"] = float(analyse(P[keep], scale, kappa)["FAP"]) if kappa is not None else np.nan
     dd, nuu = r["_d"], r["_nu"]
     peaks = [(nuu[i], dd[i]) for i in range(1, len(dd) - 1) if dd[i] >= dd[i - 1] and dd[i] >= dd[i + 1]
-             and abs(nuu[i] - nu0) > 1.5 / Ttot and r["dchi2_max"] - dd[i] < 9]
+             and abs(nuu[i] - nu0) > 1.5 / Ttot and r["dchi2_max"] - dd[i] < 9 * infl]
     r["alias_peaks_h"] = [float(1 / v) for v, _ in peaks]
     U, vet = classify(r)
     r["U"], r["vetoes_passed"] = U, vet
     tr = seg_trends(P, scale)
     r["trends"] = tr
-    lim = [v["dm_trend"] for v in tr.values() if v["z"] > 3 and v["dm_trend"] > o["null_trend_p999"]]
+    # lower limit (deviation 2026-12-11, logged): significance threshold from the POOLED null trails of all objects
+    # (z, which is comparable across brightness), not the 99.9th percentile of the object's own ~90 values, which
+    # is about their maximum; and a 0.02 mag floor above any geometric (distance, phase) change within a block
+    lim = [v["dm_trend"] for v in tr.values() if v["z"] > max(3.0, o["trend_z_thr"]) and v["dm_trend"] >= 0.02]
     r["label"] = (f"U={U}" if U else ("lower limit" if lim else "flat"))
     r["lower_limit_dm"] = float(max(lim)) if lim else None
     return r
@@ -353,11 +374,16 @@ def main():
             Pk = prep(g, floor=False)
             if len(Pk) < 20:
                 continue
-            null_tr += [v["dm_trend"] for v in seg_trends(Pk, 1.0).values()]
+            null_tr += [v["z"] for v in seg_trends(Pk, 1.0).values()]
             r = analyse(Pk, 1.0)
             res_n.append(r)
             nulls.append((r["dchi2_max"], r["Ttot_h"], r["dnu"], oid, int(k), r["nu_best"]))
-        objs[oid] = {"A": A, "scale": scale, "nulls": res_n, "null_trend_p999": float(np.percentile(null_tr, 99.9)) if null_tr else np.nan}
+        objs[oid] = {"A": A, "scale": scale, "nulls": res_n, "null_trend_z": null_tr}
+    pool = np.concatenate([o["null_trend_z"] for o in objs.values()]) if objs else np.array([])
+    z_thr_all = float(np.percentile(pool, 99.9)) if len(pool) else np.inf
+    for o in objs.values():
+        o["trend_z_thr"] = z_thr_all
+    print("pooled null trend z: n %d, 99.9%% %.2f" % (len(pool), z_thr_all))
     kappa = fit_kappa(nulls) if len(nulls) >= 20 else None
     rows = []
     for oid, o in objs.items():
@@ -375,6 +401,8 @@ def main():
     null_rows = []
     for oid, o in objs.items():
         SCALE["cur"] = o["scale"]
+        others = [z for k2, o2 in objs.items() if k2 != oid for z in o2["null_trend_z"]]
+        o = {**o, "trend_z_thr": float(np.percentile(others, 99.9)) if others else z_thr_all}
         N = o["A"][o["A"].kind == "null"]
         for k, g in N.groupby("trail_id"):
             Pk = prep(g, floor=False)
@@ -403,17 +431,20 @@ def main():
         B = pd.read_parquet(f).merge(E, on="iexp", how="left")
         SCALE["cur"] = objs[host]["scale"]
         prm = pd.read_csv(sys.argv[sys.argv.index("--params") + 1]).set_index("inj_id") if "--params" in sys.argv else None
+        done = set()
         for iid, g in B.groupby("inj_id"):
             Pk = prep(g)
             if len(Pk) < 20:
                 continue
+            done.add(int(iid))
             r = full_analysis(Pk, g, objs[host], kappa, 200)
             row = {"inj_id": int(iid), "host": host, "n": r["n"], "Tmax_h": r["Tmax_h"], "Ttot_h": r["Ttot_h"],
                    "FAP": r["FAP"], "P_best_h": r["P_best_h"], "label": r["label"], "n_seg_sig": r["n_seg_sig"],
                    "cycles_in_best_segment": r["cycles_in_best_segment"], "cycles_total": r["cycles_total"],
                    "P_or_halfP": r["P_or_halfP"], "n_alias": len(r["alias_peaks_h"]), "amp_fit": r["amp_mag"],
                    "single_peaked": r["single_peaked"], "P_rot_h": r["P_rot_h"], "dchi2_rot_vs_half": r["dchi2_rot_vs_half"],
-                   "fast_claim": bool(r["label"] in ("U=2", "U=3") and r["P_rot_h"] < 2.2),
+                   "peaks_ambiguous": r["peaks_ambiguous"], "peak_margin_sigma": r["peak_margin_sigma"],
+                   "fast_claim": fast_claim(r),
                    **{k: bool(v) for k, v in r["vetoes_passed"].items()}}
             if prm is not None:
                 q = prm.loc[iid]
@@ -425,6 +456,14 @@ def main():
                 row["recovered"] = bool(r["label"] in ("U=2", "U=3") and row["match"] == "exact")
                 row["recovered_U3"] = bool(r["label"] == "U=3" and row["match"] == "exact")
             inj_rows.append(row)
+        # injections without a usable light curve are failures (epsilon counts every injection, as N_sel counts
+        # every selected object whether or not it has a period)
+        if prm is not None:
+            for iid, q in prm[prm.host == host].iterrows():
+                if int(iid) not in done:
+                    inj_rows.append({"inj_id": int(iid), "host": host, "label": "too few epochs", "match": "none",
+                                     "P_true_h": q.P_h, "amp_true": q.amp_mag, "mag_true": q.mag_ab,
+                                     "recovered": False, "recovered_U3": False, "fast_claim": False})
     if inj_rows:
         pd.DataFrame(inj_rows).to_csv(out / "injections_recovery.csv", index=False)
         print("injections analysed:", len(inj_rows))
