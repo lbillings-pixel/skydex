@@ -1,0 +1,23 @@
+cut flow (cumulative counts):
+  five-band area, deduplicated      1605560
+  Q2 multi-visit                     318615
+  Q3 S/N>=10 x3                      240239
+  Q4 size                            222335
+  Q5 constancy                       196103
+  C1 F129-F158                        21025
+  C2 F158-F184                          572
+  C3 F106-F129                          287
+  C4 F087-F129                           43
+stage-1 passes written to pf/stage1.csv (not printed): 43; of which F087 detected 17, F106 detected 39
+pass rates on Q2+Q3 sources by F158 magnitude:
+              n     q4     q5
+mbin                         
+(15, 22]   8286  0.614  0.358
+(22, 23]   5786  0.240  0.683
+(23, 24]  11444  0.138  0.730
+(24, 25]  27883  0.998  0.784
+(25, 26]  57771  0.996  0.859
+(26, 27]  93133  0.998  0.931
+(27, 30]  35844  1.000  0.970
+point-source locus (r50 0.10-0.15, F158 < 24): n=7555, Q5 pass 0.408
+all Q2+Q3: n=240239, Q4 pass 0.925, Q5 pass 0.867

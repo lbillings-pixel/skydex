@@ -1,0 +1,24 @@
+  F158 22.5-23.0:    534 Q2-Q5 sources, 0.850 in window; candidates 1, in window 1
+  F158 23.5-24.0:    743 Q2-Q5 sources, 0.724 in window; candidates 2, in window 2
+  F158 24.0-24.5:   8266 Q2-Q5 sources, 0.063 in window; candidates 2, in window 2
+  F158 24.5-25.0:  13580 Q2-Q5 sources, 0.041 in window; candidates 4, in window 4
+  F158 25.0-25.5:  20257 Q2-Q5 sources, 0.027 in window; candidates 6, in window 5
+  F158 25.5-26.0:  29231 Q2-Q5 sources, 0.024 in window; candidates 8, in window 4
+  F158 26.0-26.5:  39266 Q2-Q5 sources, 0.035 in window; candidates 3, in window 3
+candidates in the window: 21 of 26; expected if drawn like Q2-Q5 sources of the same F158: 3.0 (Poisson P(>= 21) = 1.6e-11)
+  F158 0-25: 9 of 9 in the window, 2.6 expected
+  F158 25-30: 12 of 17 in the window, 0.5 expected
+exact (Poisson-binomial) tails, all Q2-Q5 sources: all 26 P(>= 21 of 26) = 1.1e-23; F158 0-25 P(>= 9 of 9) = 5.0e-09; F158 25-30 P(>= 12 of 17) = 7.4e-16
+exact (Poisson-binomial) tails, Q2-Q5 sources with r50 <= 0.17": all 26 P(>= 21 of 26) = 2.0e-09; F158 0-25 P(>= 9 of 9) = 3.5e-03; F158 25-30 P(>= 12 of 17) = 3.4e-07
+
+conditioned null: comparison sources restricted to r50 <= 0.17" (stage 2 removed every stage-1 source above it)
+  F158 22.5-23.0:    534 Q2-Q5 sources with r50 <= 0.17", 0.850 in window; candidates 1
+  F158 23.5-24.0:    743 Q2-Q5 sources with r50 <= 0.17", 0.724 in window; candidates 2
+  F158 24.0-24.5:    866 Q2-Q5 sources with r50 <= 0.17", 0.605 in window; candidates 2
+  F158 24.5-25.0:   1444 Q2-Q5 sources with r50 <= 0.17", 0.384 in window; candidates 4
+  F158 25.0-25.5:   2675 Q2-Q5 sources with r50 <= 0.17", 0.207 in window; candidates 6
+  F158 25.5-26.0:   5707 Q2-Q5 sources with r50 <= 0.17", 0.121 in window; candidates 8
+  F158 26.0-26.5:  11215 Q2-Q5 sources with r50 <= 0.17", 0.123 in window; candidates 3
+conditioned: candidates in the window: 21 of 26; expected 7.6 (Poisson P(>= 21) = 4.8e-05)
+  conditioned F158 0-25: 9 of 9 in the window, 5.0 expected (Poisson P(>= 9) = 7.1e-02)
+  conditioned F158 25-30: 12 of 17 in the window, 2.6 expected (Poisson P(>= 12) = 1.7e-05)

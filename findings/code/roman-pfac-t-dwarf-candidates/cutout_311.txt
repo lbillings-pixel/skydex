@@ -1,0 +1,6 @@
+f087: visit 8001001001001 2026-10-14 exptime 2562 s; forced flux 479 +- 16 nJy (S/N 30); stamp noise 0.0033 MJy/sr; size 4150 bytes
+f106: visit 6001001001001 2026-10-10 exptime 2996 s; forced flux 3614 +- 113 nJy (S/N 32); stamp noise 0.0038 MJy/sr; size 4526 bytes
+f129: visit 5001001001001 2026-10-07 exptime 2658 s; forced flux 5639 +- 102 nJy (S/N 55); stamp noise 0.0052 MJy/sr; size 5858 bytes
+f158: visit 5002001001001 2026-10-07 exptime 5429 s; forced flux 3630 +- 63 nJy (S/N 58); stamp noise 0.0037 MJy/sr; size 4476 bytes
+f184: visit 6001001002001 2026-10-10 exptime 2996 s; forced flux 1894 +- 28 nJy (S/N 68); stamp noise 0.0048 MJy/sr; size 5506 bytes
+common stretch: asinh(I / 0.0452 MJy/sr), black at -2 x 0.0038, white at the brightest band's peak 4.692 MJy/sr

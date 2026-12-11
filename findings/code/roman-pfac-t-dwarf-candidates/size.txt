@@ -1,0 +1,33 @@
+# NOTE (2026-12-11): the '0.9 expected' below compared the survivors with ALL sources and is withdrawn (PLAN.md); size_null.txt has the comparisons used on the page. The P_point column is the tier-A P(point) quoted there.
+             name  m_f158   r50  in_ridge  P_point  frac_all_in_ridge  ridge_star_frac
+ 261p72x41y66_311   22.53 0.131      True     0.94              0.152             0.96
+ 261p72x39y69_515   23.57 0.125      True     0.95              0.075             0.90
+ 261p72x42y67_764   23.58 0.128      True     0.95              0.075             0.90
+ 261p72x40y69_845   24.00 0.125      True     0.91              0.045             0.82
+261p72x38y67_1298   24.46 0.122      True     0.91              0.045             0.82
+261p72x35y66_1274   24.75 0.123      True     0.76              0.030             0.52
+261p72x32y66_1495   24.88 0.126      True     0.44              0.030             0.52
+261p72x42y64_5994   24.90 0.121      True     0.76              0.030             0.52
+261p72x35y66_1238   24.99 0.124      True     0.76              0.030             0.52
+261p72x35y69_1720   25.04 0.125      True     0.20              0.020             0.13
+261p72x35y70_1472   25.16 0.115     False     0.00              0.020             0.13
+261p72x34y68_1578   25.17 0.118      True     0.20              0.020             0.13
+261p72x37y65_2125   25.17 0.120      True     0.20              0.020             0.13
+261p72x43y68_1098   25.22 0.123      True     0.20              0.020             0.13
+261p72x40y66_2312   25.45 0.129      True     0.00              0.020             0.13
+261p72x40y68_2682   25.58 0.121      True     0.00              0.021             0.00
+261p72x36y65_2596   25.63 0.119      True     0.00              0.021             0.00
+261p72x37y67_2686   25.65 0.113     False     0.00              0.021             0.00
+261p72x43y66_2466   25.76 0.127      True     0.00              0.021             0.00
+261p72x32y68_2136   25.81 0.155     False     0.00              0.021             0.00
+261p72x39y70_2413   25.84 0.131      True     0.00              0.021             0.00
+ 261p72x35y71_768   25.85 0.104     False     0.00              0.021             0.00
+261p72x39y67_3769   25.92 0.139     False     0.00              0.021             0.00
+261p72x43y66_2740   26.20 0.124      True     0.00              0.034             0.00
+261p72x34y64_3321   26.32 0.116      True     0.00              0.034             0.00
+261p72x36y67_4773   26.41 0.131      True     0.00              0.034             0.00
+
+survivors inside the ridge window (0.115, 0.135): 21 of 26; if they were drawn like ALL sources at their magnitudes: 0.9 expected (Poisson P(>= 21) = 0.0e+00)
+  F158 0-25.0: 9 survivors, 9 in the ridge, median P_point 0.91
+  F158 25.0-25.5: 6 survivors, 5 in the ridge, median P_point 0.20
+  F158 25.5-30: 11 survivors, 7 in the ridge, median P_point 0.00

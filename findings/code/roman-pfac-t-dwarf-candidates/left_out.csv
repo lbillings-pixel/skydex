@@ -1,0 +1,33 @@
+name,stage,reason
+261p72x37y68_1154,stage 2,visual veto (c)
+261p72x42y63_5271,stage 2,"veto (b) in any band; its 0.27"" neighbour is F087-only, which would make it bluer, so a conservative removal"
+261p72x32y66_3214,stage 2,"F087 rule only, non-constraining 2-sigma limit"
+261p72x33y65_4503,stage 2,"F087 rule only, non-constraining 2-sigma limit"
+261p72x34y65_3474,stage 2,failed: F106-F129 0.15 (measured) < 0.17
+261p72x35y65_3237,stage 2,"failed: veto b: blend, source at 0.17"" with 1.5x the flux; veto b: blend, source at 0.26"" with 1.0x the flux"
+261p72x36y67_19568,stage 2,"failed: C1 F129-F158 +0.34; C2 F158-F184 -0.10; F129 visits disagree (p 2.8e-115); F087-F129 0.68 (measured) < 1.92; veto b: blend, source at 0.17"" with 1.0x the flux; "
+261p72x38y69_851,stage 2,"failed: C1 F129-F158 +0.07; C2 F158-F184 -0.03; F087-F129 0.39 (measured) < 1.92; F106-F129 -0.15 (measured) < 0.17; veto b: blend, source at 0.25"" with 3.0x the flux"
+261p72x39y65_5323,stage 2,"failed: F087-F129 0.68 (measured) < 1.92; veto b: blend, source at 0.39"" with 1.3x the flux"
+261p72x39y68_28506,stage 2,"failed: F087-F129 0.38 (measured) < 1.92; F106-F129 0.09 (measured) < 0.17; veto b: blend, source at 0.40"" with 1.9x the flux"
+261p72x40y65_20708,stage 2,failed: C1 F129-F158 +1.34; F129 visits disagree (p 8.6e-41); F087-F129 -0.29 (lower limit) < 1.92; F106-F129 -1.83 (measured) < 0.17; per-visit: F158 S/N 3.8 without i
+261p72x40y70_8581,stage 2,F087 rule only (measured)
+261p72x41y64_937,stage 2,failed: C2 F158-F184 -0.22; F087-F129 0.77 (measured) < 1.92
+261p72x41y68_1775,stage 2,F087 rule only (measured)
+261p72x41y68_5004,stage 2,failed: C1 F129-F158 +0.25; F087-F129 1.26 (lower limit) < 1.92
+261p72x43y63_1810,stage 2,"failed: C1 F129-F158 +0.02; C2 F158-F184 -0.16; F106-F129 -0.12 (measured) < 0.17; veto b: blend, source at 0.20"" with 4.0x the flux"
+261p72x44y68_1184,stage 2,F087 rule only (measured)
+261p72x40y64_229,stage 1,"fails only Q5 constancy; F158 23.84, r50 0.128"
+261p72x34y65_2665,stage 1,"fails only Q5 constancy; F158 24.40, r50 0.746"
+261p72x41y66_396,stage 1,"fails only Q5 constancy; F158 24.57, r50 0.436"
+261p72x34y65_6059,stage 1,"fails only Q5 constancy; F158 24.76, r50 0.391"
+261p72x43y66_3873,stage 1,"fails only Q5 constancy; F158 25.29, r50 0.447"
+261p72x42y67_4199,stage 1,"fails only Q5 constancy; F158 25.35, r50 0.585"
+261p72x33y70_5191,stage 1,"fails only Q5 constancy; F158 25.56, r50 0.179"
+261p72x34y69_5238,stage 1,"fails only Q5 constancy; F158 25.63, r50 0.859"
+261p72x42y64_8805,stage 1,"fails only Q5 constancy; F158 25.68, r50 0.558"
+261p72x37y70_9844,stage 1,"fails only Q5 constancy; F158 25.72, r50 0.503"
+261p72x33y65_7210,stage 1,"fails only Q5 constancy; F158 25.77, r50 0.640"
+261p72x40y69_11986,stage 1,"fails only Q5 constancy; F158 26.20, r50 0.636"
+261p72x34y65_5162,stage 1,"fails only Q5 constancy; F158 26.22, r50 0.469"
+261p72x35y64_2792,stage 1,"fails only Q5 constancy; F158 26.72, r50 0.190"
+(80 sky cells),data,romancal 1.0.x cells not searched (A9): 0.11-0.25 mag calibration offset

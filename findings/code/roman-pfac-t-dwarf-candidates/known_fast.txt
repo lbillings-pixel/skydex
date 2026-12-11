@@ -1,0 +1,183 @@
+# known-object check, 26 candidates, 2026-12-11 01:48 UTC
+
+261p72x41y66_311  RA 263.190054 Dec +73.079062
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x39y69_515  RA 263.871502 Dec +73.292381
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x42y67_764  RA 262.926587 Dec +73.162999
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x40y69_845  RA 263.481162 Dec +73.341498
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x38y67_1298  RA 264.092587 Dec +73.156755
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x42y64_5994  RA 262.900017 Dec +72.945765
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x35y66_1274  RA 264.804479 Dec +73.056088
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x32y66_1495  RA 265.483553 Dec +73.068061
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x35y66_1238  RA 264.680779 Dec +73.042570
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x35y69_1720  RA 264.896604 Dec +73.304228
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x37y65_2125  RA 264.366497 Dec +72.982827
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x34y68_1578  RA 265.114433 Dec +73.190254
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x43y68_1098  RA 262.827259 Dec +73.232284
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x40y66_2312  RA 263.610011 Dec +73.071034
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x40y68_2682  RA 263.426810 Dec +73.261939
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x36y65_2596  RA 264.486233 Dec +72.995464
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x39y70_2413  RA 263.723718 Dec +73.408333
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x43y66_2466  RA 262.775477 Dec +73.096500
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x36y67_4773  RA 264.441165 Dec +73.146443
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x43y66_2740  RA 262.818710 Dec +73.132408
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x35y70_1472  RA 264.910683 Dec +73.358905
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x37y67_2686  RA 264.405920 Dec +73.121566
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x35y71_768  RA 264.845321 Dec +73.401555
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x39y67_3769  RA 263.731365 Dec +73.160781
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x32y68_2136  RA 265.635547 Dec +73.175958
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x34y64_3321  RA 264.895544 Dec +72.952075
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": skipped
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 

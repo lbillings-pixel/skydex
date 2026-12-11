@@ -1,0 +1,11 @@
+cross-cell pairs: {'old-new': 66436, 'new-new': 61389, 'old-old': 20778}
+  f087 | new-new: med -0.001 MAD-over-pairs 0.003 (26 pairs) | old-old: med -0.001 MAD-over-pairs 0.005 (32 pairs) | old-new: med -0.153 MAD-over-pairs 0.039 (116 pairs)
+     old-new vs m: 17-18:-0.093(n59) 18-19:-0.207(n350) 19-20:-0.178(n835) 20-21:-0.168(n1144) 21-22:-0.163(n1441) 22-23:-0.158(n1653) 23-24:-0.150(n1798) 24-25:-0.142(n1828)
+  f106 | new-new: med +0.001 MAD-over-pairs 0.005 (36 pairs) | old-old: med +0.000 MAD-over-pairs 0.004 (24 pairs) | old-new: med -0.110 MAD-over-pairs 0.042 (114 pairs)
+     old-new vs m: 17-18:-0.169(n108) 18-19:-0.152(n554) 19-20:-0.114(n964) 20-21:-0.112(n1282) 21-22:-0.118(n1554) 22-23:-0.118(n1652) 23-24:-0.111(n1802) 24-25:-0.105(n1839)
+  f129 | new-new: med +0.001 MAD-over-pairs 0.004 (69 pairs) | old-old: med -0.001 MAD-over-pairs 0.006 (54 pairs) | old-new: med -0.250 MAD-over-pairs 0.031 (140 pairs)
+     old-new vs m: 17-18:-0.262(n152) 18-19:-0.279(n625) 19-20:-0.265(n1058) 20-21:-0.273(n1294) 21-22:-0.259(n1667) 22-23:-0.255(n1697) 23-24:-0.251(n1936) 24-25:-0.241(n2116)
+  f158 | new-new: med -0.004 MAD-over-pairs 0.013 (210 pairs) | old-old: med -0.004 MAD-over-pairs 0.021 (162 pairs) | old-new: med -0.215 MAD-over-pairs 0.028 (316 pairs)
+     old-new vs m: 17-18:-0.216(n236) 18-19:-0.228(n784) 19-20:-0.223(n1244) 20-21:-0.221(n1569) 21-22:-0.219(n1909) 22-23:-0.216(n1941) 23-24:-0.209(n2407) 24-25:-0.216(n4770)
+  f184 | new-new: med +0.000 MAD-over-pairs 0.005 (96 pairs) | old-old: med -0.001 MAD-over-pairs 0.012 (72 pairs) | old-new: med -0.196 MAD-over-pairs 0.039 (148 pairs)
+     old-new vs m: 17-18:-0.223(n226) 18-19:-0.211(n715) 19-20:-0.217(n1142) 20-21:-0.206(n1467) 21-22:-0.205(n1832) 22-23:-0.195(n1917) 23-24:-0.191(n2234) 24-25:-0.195(n2545)

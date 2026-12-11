@@ -1,0 +1,7 @@
+compact sources: 150523 in 80 romancal-1.0.x cells, 489464 in 111 1.2.0 cells
+matched pairs within 0.1": 50986 over 507 cell pairs
+  f087: m(1.0.x) - m(1.2.0) = -0.1535, robust scatter 0.0625, n 7839; over 380 cell pairs: median -0.1525, spread (MAD) 0.0523
+  f106: m(1.0.x) - m(1.2.0) = -0.1147, robust scatter 0.0607, n 8527; over 361 cell pairs: median -0.1146, spread (MAD) 0.0511
+  f129: m(1.0.x) - m(1.2.0) = -0.2425, robust scatter 0.0454, n 11404; over 403 cell pairs: median -0.2468, spread (MAD) 0.0333
+  f158: m(1.0.x) - m(1.2.0) = -0.2157, robust scatter 0.0584, n 25225; over 470 cell pairs: median -0.2128, spread (MAD) 0.0368
+  f184: m(1.0.x) - m(1.2.0) = -0.2005, robust scatter 0.0527, n 12222; over 420 cell pairs: median -0.1952, spread (MAD) 0.0474

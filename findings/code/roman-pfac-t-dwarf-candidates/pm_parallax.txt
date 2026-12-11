@@ -1,0 +1,6 @@
+grid px per mas: dx/dE -0.01818 dx/dN 0.00068 dy/dE 0.00069 dy/dN 0.01818
+epochs 59, MJD 61314.3-61375.4: predicted drift per mas of parallax = (-4.60, -3.91) mas/yr on (x, y)
+S/N-matched (11-56) signed medians, mas/yr:
+  candidate n=    20  mux  -28.4  muy  +13.0
+  compact   n=  1351  mux   -9.7  muy  +15.5
+  galaxy    n= 29020  mux   -0.9  muy  +32.8

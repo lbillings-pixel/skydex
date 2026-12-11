@@ -1,0 +1,28 @@
+answered replies: 26; distinct catalogue resources: 246; near-universal (>= 90% of replies): 71, the last of them at rank 236 of 245 (a cut before that rank would show)
+  261p72x42y67_764: 78 resources; last at rank 237 of 245; near-universal resources missing after it: 0
+  261p72x36y67_4773: 79 resources; last at rank 236 of 245; near-universal resources missing after it: 0
+  261p72x34y64_3321: 80 resources; last at rank 236 of 245; near-universal resources missing after it: 0
+  261p72x40y69_845: 84 resources; last at rank 236 of 245; near-universal resources missing after it: 0
+  261p72x39y70_2413: 90 resources; last at rank 239 of 245; near-universal resources missing after it: 0
+  261p72x35y70_1472: 91 resources; last at rank 239 of 245; near-universal resources missing after it: 0
+  261p72x40y66_2312: 92 resources; last at rank 242 of 245; near-universal resources missing after it: 0
+  261p72x39y69_515: 95 resources; last at rank 242 of 245; near-universal resources missing after it: 0
+  261p72x35y66_1238: 97 resources; last at rank 242 of 245; near-universal resources missing after it: 0
+  261p72x35y71_768: 98 resources; last at rank 244 of 245; near-universal resources missing after it: 0
+  261p72x39y67_3769: 99 resources; last at rank 239 of 245; near-universal resources missing after it: 0
+  261p72x34y68_1578: 100 resources; last at rank 243 of 245; near-universal resources missing after it: 0
+  261p72x42y64_5994: 101 resources; last at rank 244 of 245; near-universal resources missing after it: 0
+  261p72x37y67_2686: 104 resources; last at rank 242 of 245; near-universal resources missing after it: 0
+  261p72x35y69_1720: 106 resources; last at rank 240 of 245; near-universal resources missing after it: 0
+  261p72x36y65_2596: 108 resources; last at rank 240 of 245; near-universal resources missing after it: 0
+  261p72x41y66_311: 110 resources; last at rank 243 of 245; near-universal resources missing after it: 0
+  261p72x32y68_2136: 114 resources; last at rank 244 of 245; near-universal resources missing after it: 0
+  261p72x40y68_2682: 114 resources; last at rank 244 of 245; near-universal resources missing after it: 0
+  261p72x43y68_1098: 114 resources; last at rank 240 of 245; near-universal resources missing after it: 0
+  261p72x37y65_2125: 115 resources; last at rank 244 of 245; near-universal resources missing after it: 0
+  261p72x43y66_2740: 116 resources; last at rank 243 of 245; near-universal resources missing after it: 0
+  261p72x38y67_1298: 121 resources; last at rank 243 of 245; near-universal resources missing after it: 0
+  261p72x35y66_1274: 130 resources; last at rank 245 of 245; near-universal resources missing after it: 0
+  261p72x43y66_2466: 134 resources; last at rank 241 of 245; near-universal resources missing after it: 0
+  261p72x32y66_1495: 144 resources; last at rank 243 of 245; near-universal resources missing after it: 0
+SUMMARY: replies that look cut off: 0 of 26

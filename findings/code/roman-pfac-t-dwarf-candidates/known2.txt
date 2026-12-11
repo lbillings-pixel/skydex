@@ -1,0 +1,50 @@
+# known-object check, 7 candidates, 2026-12-11 02:35 UTC
+
+261p72x41y66_311  RA 263.190054 Dec +73.079062
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": query failed
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x42y67_764  RA 262.926587 Dec +73.162999
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": query failed
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x40y69_845  RA 263.481162 Dec +73.341498
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": query failed
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x42y64_5994  RA 262.900017 Dec +72.945765
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": query failed
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x43y68_1098  RA 262.827259 Dec +73.232284
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": query failed
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x43y66_2466  RA 262.775477 Dec +73.096500
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": query failed
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 
+
+261p72x43y66_2740  RA 262.818710 Dec +73.132408
+  SIMBAD <= 3": none 
+  VizieR all-catalogue <= 2": query failed
+  Gaia DR3 <= 2": none 
+  LS DR9: skipped
+  CatWISE2020 <= 3": none 

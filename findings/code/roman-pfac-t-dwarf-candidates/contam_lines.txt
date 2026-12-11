@@ -1,0 +1,15 @@
+galaxy models passing C1-C4: 1138; z 1.10-1.85
+  z 1.10 ( 149 models): [OII]3727 0.783 um -> F087; Hbeta 1.021 um -> F106; [OIII]5007 1.051 um -> F106; Halpha 1.378 um -> F129; [SIII]9069 1.904 um -> F184
+  z 1.15 (   6 models): [OII]3727 0.801 um -> F087; Hbeta 1.045 um -> F106; [OIII]5007 1.077 um -> F106; Halpha 1.411 um -> F129; [SIII]9069 1.950 um -> F184
+  z 1.40 ( 186 models): [OII]3727 0.894 um -> F087; Hbeta 1.167 um -> F129; [OIII]5007 1.202 um -> F129; Halpha 1.575 um -> F158; [SIII]9069 2.177 um -> none
+  z 1.45 ( 212 models): [OII]3727 0.913 um -> F087; Hbeta 1.191 um -> F129; [OIII]5007 1.227 um -> F129; Halpha 1.608 um -> F158; [SIII]9069 2.222 um -> none
+  z 1.50 ( 219 models): [OII]3727 0.932 um -> F087; Hbeta 1.215 um -> F129; [OIII]5007 1.252 um -> F129; Halpha 1.641 um -> F158; [SIII]9069 2.267 um -> none
+  z 1.55 (  67 models): [OII]3727 0.950 um -> F106; Hbeta 1.240 um -> F129; [OIII]5007 1.277 um -> F129; Halpha 1.674 um -> F158; [SIII]9069 2.313 um -> none
+  z 1.75 (   9 models): [OII]3727 1.025 um -> F106; Hbeta 1.337 um -> F129; [OIII]5007 1.377 um -> F129; Halpha 1.805 um -> F184; [SIII]9069 2.494 um -> none
+  z 1.80 ( 206 models): [OII]3727 1.044 um -> F106; Hbeta 1.361 um -> F129; [OIII]5007 1.402 um -> F129; Halpha 1.838 um -> F184; [SIII]9069 2.539 um -> none
+  z 1.85 (  84 models): [OII]3727 1.062 um -> F106; Hbeta 1.385 um -> F129; [OIII]5007 1.427 um -> F158; Halpha 1.870 um -> F184; [SIII]9069 2.585 um -> none
+grouped by the bands holding [OIII]5007 and Halpha:
+  z 1.10-1.15: 155 models; [OIII] in F106, Halpha in F129
+  z 1.40-1.55: 684 models; [OIII] in F129, Halpha in F158
+  z 1.75-1.80: 215 models; [OIII] in F129, Halpha in F184
+  z 1.85-1.85: 84 models; [OIII] in F158, Halpha in F184

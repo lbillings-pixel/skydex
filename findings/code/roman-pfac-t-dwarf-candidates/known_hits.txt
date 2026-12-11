@@ -1,0 +1,26 @@
+VizieR all-catalogue cone (2", CfA mirror) over the 26 final candidates: answered 26, failed 0, not run 0
+  VI/42/out: 26 of 26 answered positions
+  I/267/out: 1 of 26 answered positions
+  I/350/comscanl: 1 of 26 answered positions
+
+VI/42/out [Compute constellation name from position]: returned at every answered position (a position look-up, not a source)
+
+I/267/out [Output] at 261p72x35y70_1472 (tier B, F129 24.66):
+   _r=1.948; APM-ID=EO0756-0060503; RAJ2000=264.910689; DEJ2000=+73.358364; rmag=20.00; l_rmag=L; rClass=0; bmag=21.28; bClass=-1; bStel=-1.47; bDiam=3.5; b-r=1.28
+   Roman sources within 4" of this row's position (10); brightest F087 24.33, brightest F158 23.77:
+       ra   dec  m_f087  m_f106  m_f129  m_f158  m_f184  r50_158  sep
+   264.91 73.36   26.29   25.90   25.87   25.71   25.61     0.24 0.95
+   264.91 73.36     NaN   25.14   24.66   25.16   26.35     0.11 1.95
+   264.91 73.36     NaN     NaN     NaN   26.17     NaN     0.06 2.15
+   264.91 73.36   27.21   27.13   27.09   26.70   26.70     0.17 2.24
+   264.91 73.36     NaN     NaN     NaN   27.92     NaN     0.10 2.46
+   264.91 73.36     NaN     NaN   27.36     NaN     NaN      NaN 2.98
+   264.91 73.36     NaN     NaN     NaN   26.84     NaN     0.05 3.11
+   264.91 73.36     NaN     NaN     NaN     NaN   27.39      NaN 3.21
+   264.91 73.36     NaN     NaN     NaN   27.49     NaN     0.08 3.71
+   264.91 73.36   24.33   24.05   23.92   23.77   23.59     0.36 3.96
+
+I/350/comscanl [*Representation of the Gaia scanning law over the 34 month time period covered by the Gaia Data Release 3] at 261p72x37y67_2686 (tier B, F129 25.21):
+   _r=1.614; JD=2235.6387217012234; BJD-FOV1=2235.6392374052666; BJD-FOV2=2235.6347326673567; OBMT=72471897507669639; RA1=264.40442000000; DE1=+73.12146000000; HP1=48088730; SA1=-1.058310600e+02; RA2deg=14.24065000000; DE2deg=-11.29356900000; HP2=71960316; SA2=-1.654968600e+01; SolID=1636038117758599170
+
+# raw replies from: pf/known_raw pf/known_raw2 pf/known_raw3 pf/known_raw4

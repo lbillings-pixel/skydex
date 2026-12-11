@@ -1,0 +1,4 @@
+compact: seeds 13447 (+11 already in the box at high S/N, excluded); leak probability per source 1.12e-05 (3 of 268940 trials)
+   x compact sources at risk (Q2+Q3, n = 68844): expected false entries ~ 0.8 (if the at-risk population had the seeds' colours; faint galaxies are bluer/higher-z than these seeds)
+extended: seeds 58811 (+8 already in the box at high S/N, excluded); leak probability per source 5.95e-06 (7 of 1176220 trials)
+   x extended sources at risk (Q2+Q3, n = 170931): expected false entries ~ 1.0 (if the at-risk population had the seeds' colours; faint galaxies are bluer/higher-z than these seeds)

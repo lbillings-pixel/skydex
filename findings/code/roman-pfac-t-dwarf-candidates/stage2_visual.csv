@@ -1,0 +1,9 @@
+name,visual_veto,note
+261p72x37y68_1154,c,"on stamps alone: diffuse emission around the position in F106/F129 (pf/montage3_2.png row 4), i.e. on a faint galaxy; two detections 0.94-1.06 arcsec away seen only outside F158"
+261p72x42y63_5271,b,"veto b in any band (pf/nbr_any.txt): neighbour at 0.27 arcsec with 1.13x the candidate's F087 flux (the first veto-b pass compared F158 only)"
+261p72x37y67_2686,,"flag: faint neighbours at 0.27 (0.17x F129 flux), 0.66 and 0.74 arcsec (0.4x F158); the latter two fall in the 0.6-0.9 arcsec background annulus; edge source measured in the overlapping cell"
+261p72x40y66_2312,,"bright point source F158 19.7 at 5.3 arcsec at the stamp edge; not within 3 arcsec (veto a does not apply)"
+261p72x37y65_2125,,"flag: poor template fit (chi2 12.4 over 4 colours)"
+261p72x35y70_1472,,"flag: poor template fit (chi2 8.2 over 4 colours)"
+261p72x32y68_2136,,"no F087 pixels (outside the single F087 visit's footprint): four-band candidate"
+261p72x34y64_3321,,"no F087 pixels (outside the single F087 visit's footprint): four-band candidate"

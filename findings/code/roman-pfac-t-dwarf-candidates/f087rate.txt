@@ -1,0 +1,10 @@
+stage-2 sources that pass every automatic stage-2 condition except possibly the F087 rule, and have F087 pixels: 31
+  of these, removed by the F087 rule alone: 5 (16%); binomial 95% interval [0.05, 0.34]
+  (the denominator includes 37y68_1154 and 42y63_5271, which pass the colours but were vetoed on the stamps)
+tier C (no F087 pixels): 2; expected number that the F087 rule would have removed, at this rate: 0.32
+F087-only failures (near misses):
+  261p72x33y65_4503: F087-F129 1.87 (lower limit, F087 S/N 2.3); F129 26.21, F158 26.58; C1 -0.38, C2 -0.55, F106-F129 0.51; catalogue r50 0.103"
+  261p72x41y68_1775: F087-F129 1.80 (measured, F087 S/N 6.4); F129 25.50, F158 25.64; C1 -0.14, C2 -0.41, F106-F129 0.49; catalogue r50 0.213"
+  261p72x44y68_1184: F087-F129 1.69 (measured, F087 S/N 4.7); F129 25.92, F158 26.18; C1 -0.26, C2 -0.46, F106-F129 0.23; catalogue r50 0.110"
+  261p72x32y66_3214: F087-F129 1.53 (lower limit, F087 S/N 2.2); F129 25.96, F158 26.26; C1 -0.30, C2 -0.48, F106-F129 0.49; catalogue r50 0.145"
+  261p72x40y70_8581: F087-F129 0.73 (measured, F087 S/N 10.5); F129 25.35, F158 25.66; C1 -0.32, C2 -0.66, F106-F129 0.49; catalogue r50 0.289"
