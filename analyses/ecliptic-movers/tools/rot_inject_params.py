@@ -2,7 +2,8 @@
 
 Per host object: n injections on randomly chosen stored null offsets (trail_id 1-40). Magnitudes uniform in AB
 19-26, periods log-uniform 0.3-10 h, peak-to-peak amplitudes log-uniform 0.05-1.0 mag, two-harmonic shapes
-(second harmonic dominant, as for elongated bodies: a2, b2 ~ N(0, 1); a1, b1 ~ N(0, 0.3)), random phase.
+(second harmonic dominant, as for elongated bodies: a2, b2 ~ N(0, 1); a1, b1 ~ N(0, 0.3); third and fourth
+harmonics for realistic shapes, a3, b3 ~ N(0, 0.15) and a4, b4 ~ N(0, 0.3)), random phase.
 Rates and directions are those of the hosts, i.e. of the published tracks.
 
 Usage: python -I rot_inject_params.py <out.csv> <n per host> <seed> <host,host,...>
@@ -24,7 +25,9 @@ def main():
                          "mag_ab": float(rng.uniform(19, 26)), "P_h": float(np.exp(rng.uniform(np.log(0.3), np.log(10)))),
                          "amp_mag": float(np.exp(rng.uniform(np.log(0.05), np.log(1.0)))),
                          "a1": float(rng.normal(0, 0.3)), "b1": float(rng.normal(0, 0.3)),
-                         "a2": float(rng.normal(0, 1)), "b2": float(rng.normal(0, 1)), "phase": float(rng.uniform())})
+                         "a2": float(rng.normal(0, 1)), "b2": float(rng.normal(0, 1)), "phase": float(rng.uniform()),
+                         "a3": float(rng.normal(0, 0.15)), "b3": float(rng.normal(0, 0.15)),
+                         "a4": float(rng.normal(0, 0.3)), "b4": float(rng.normal(0, 0.3))})
             i += 1
     pd.DataFrame(rows).to_csv(out, index=False)
     print(len(rows), "injections")

@@ -107,17 +107,19 @@ def classify(r):
     v_jit = not (np.nanmax([abs(r.get("corr_jitter_major", 0) or 0), abs(r.get("corr_sky", 0) or 0)]) > 0.5
                  and r["FAP_after_jitter_sky"] > 1e-2)
     v_hub = r["huber_ok"]
-    all5 = fap_ok and v_r4 and v_pix and v_null and v_jit and v_hub
+    v_loo = not (r.get("FAP_drop_worst_epoch", 0) > 1e-2)
+    all5 = fap_ok and v_r4 and v_pix and v_null and v_jit and v_hub and v_loo
     ambiguous = r["P_or_halfP"] or len(r["alias_peaks_h"]) > 0
-    if all5 and r["cycles_total"] >= 2 and r["n_seg_sig"] >= 2 and not ambiguous:
+    if all5 and r["cycles_total"] >= 2 and r["n_seg_sig"] >= 2 and not ambiguous and not r.get("P_rot_exceeds_Tmax"):
         U = "3"
     elif all5 and r["cycles_in_best_segment"] >= 1 and r["n_seg_sig"] >= 1:
         U = "2"
-    elif fap_ok and v_r4 and v_pix and v_null:
+    elif fap_ok and v_r4 and v_pix and v_null and v_loo:
         U = "1"
     else:
         U = None
-    return U, {"v_r4": v_r4, "v_pixphase": v_pix, "v_nullfreq": v_null, "v_jitter_sky": v_jit, "v_huber": v_hub}
+    return U, {"v_r4": v_r4, "v_pixphase": v_pix, "v_nullfreq": v_null, "v_jitter_sky": v_jit, "v_huber": v_hub,
+               "v_drop_worst_epoch": v_loo}
 
 
 def fap_K(x, K):
@@ -271,9 +273,34 @@ def full_analysis(P, Araw, o, kappa, nboot):
     nu_ls = optimize.least_squares(hub, np.r_[nu0, beta]).x[0]
     r["nu_huber"] = float(h.x[0])
     r["huber_ok"] = bool(abs(h.x[0] - nu_ls) < 3 * max(r["sig_nu"], 1e-6))
-    # 4.4: P vs P/2 (one harmonic at 2 nu), gap aliases
-    d1, _, _ = periodogram(P, np.array([2 * nu0]), scale, nh=1)
-    r["P_or_halfP"] = bool(r["dchi2_max"] - d1[0] < 9)
+    # 4.4 (deviation 2026-12-11, logged): double-peaked convention (Harris et al. 2014). Two harmonics at nu0 fit
+    # either harmonics 1-2 or 2-4 of the rotation, so nu0 can be the rotation frequency or twice it. The rotation
+    # frequency is taken as half the frequency of the dominant harmonic: if harmonic 1 at nu0 outweighs harmonic 2,
+    # the light curve is single-peaked at P_best and the rotation period is 2 P_best.
+    nb = X0.shape[1]
+    A1 = float(np.hypot(*beta[nb:nb + 2])) / max(window_gain(nu0), 0.2)        # corrected for exposure smearing
+    A2 = float(np.hypot(*beta[nb + 2:nb + 4])) / max(window_gain(2 * nu0), 0.2)
+    r["harm_amp_1"], r["harm_amp_2"] = A1, A2
+    r["single_peaked"] = bool(A1 > A2)
+    nr = nu0 / 2 if r["single_peaked"] else nu0
+    r["nu_rot"], r["P_rot_h"] = float(nr), float(1 / nr)
+    r["sig_P_rot_h"] = float(r["sig_nu"] * (nr / nu0) / nr ** 2)
+    r["cycles_total"] = float(Ttot * nr)
+    r["cycles_in_best_segment"] = float(max([v["span_h"] for v in segsig.values()] or [0]) * nr)
+    r["P_rot_exceeds_Tmax"] = bool(r["P_rot_h"] > r["Tmax_h"])
+    # P or P/2 at the rotation frequency: is the difference between the two halves of the rotation detected?
+    d2r, _, _ = periodogram(P, np.array([nr]), scale, nh=2)
+    d1, _, _ = periodogram(P, np.array([2 * nr]), scale, nh=1)
+    r["dchi2_rot_vs_half"] = float(d2r[0] - d1[0])
+    r["P_or_halfP"] = bool(r["dchi2_rot_vs_half"] < 9)
+    # leave-one-epoch-out (deviation 2026-12-11, logged): drop the epoch most deviant from the null model; a
+    # detection that one epoch makes is vetoed (all 8 null exceedances at FAP 1e-3 in R1 were of this kind)
+    X0n = basis_null(P)
+    yv, wv = P.y.to_numpy(), 1 / P.e.to_numpy()
+    _, b0 = chi2_fit(X0n, yv, wv)
+    keep = np.ones(len(P), bool)
+    keep[int(np.argmax(np.abs((X0n @ b0 - yv) * wv)))] = False
+    r["FAP_drop_worst_epoch"] = float(analyse(P[keep], scale, kappa)["FAP"]) if kappa is not None else np.nan
     dd, nuu = r["_d"], r["_nu"]
     peaks = [(nuu[i], dd[i]) for i in range(1, len(dd) - 1) if dd[i] >= dd[i - 1] and dd[i] >= dd[i + 1]
              and abs(nuu[i] - nu0) > 1.5 / Ttot and r["dchi2_max"] - dd[i] < 9]
@@ -344,6 +371,28 @@ def main():
         r = full_analysis(P, A[A.kind == "object"], o, kappa, NBOOT)
         rows.append({"oid": oid, "scale": err_scale, "floor": FLOOR, **{k: v for k, v in r.items() if not k.startswith("_")}})
         np.savez(out / f"pgram_{oid}.npz", nu=r["_nu"], dchi2=r["_d"])
+    # null trails through the full classification: U >= 2 labels here are false positives
+    null_rows = []
+    for oid, o in objs.items():
+        SCALE["cur"] = o["scale"]
+        N = o["A"][o["A"].kind == "null"]
+        for k, g in N.groupby("trail_id"):
+            Pk = prep(g, floor=False)
+            if len(Pk) < 20:
+                continue
+            r = full_analysis(Pk, g, o, kappa, 200)
+            X0 = basis_null(Pk)
+            yv, wv = Pk.y.to_numpy(), 1 / Pk.e.to_numpy()
+            _, b0 = chi2_fit(X0, yv, wv)
+            z = (X0 @ b0 - yv) * wv
+            iw = int(np.argmax(np.abs(z)))
+            keep = np.ones(len(Pk), bool)
+            keep[iw] = False
+            r_loo = analyse(Pk[keep], 1.0, kappa)
+            null_rows.append({"oid": oid, "trail_id": int(k), "label": r["label"], "FAP": r["FAP"], "P_rot_h": r["P_rot_h"],
+                              "FAP_drop_worst_epoch_fa": r["FAP_drop_worst_epoch"],
+                              "max_abs_pull": float(np.abs(z[iw])), "FAP_drop_worst_epoch": r_loo["FAP"]})
+    pd.DataFrame(null_rows).to_csv(out / "null_labels.csv", index=False)
     # completeness: variable-trail injections (section 5.2), analysed with the host's error scale and kappa
     inj_rows = []
     for f in sorted(pdir.glob("inj_*.parquet")):
@@ -361,15 +410,18 @@ def main():
             row = {"inj_id": int(iid), "host": host, "n": r["n"], "Tmax_h": r["Tmax_h"], "Ttot_h": r["Ttot_h"],
                    "FAP": r["FAP"], "P_best_h": r["P_best_h"], "label": r["label"], "n_seg_sig": r["n_seg_sig"],
                    "cycles_in_best_segment": r["cycles_in_best_segment"], "cycles_total": r["cycles_total"],
-                   "P_or_halfP": r["P_or_halfP"], "n_alias": len(r["alias_peaks_h"]), "amp_fit": r["amp_mag"]}
+                   "P_or_halfP": r["P_or_halfP"], "n_alias": len(r["alias_peaks_h"]), "amp_fit": r["amp_mag"],
+                   "single_peaked": r["single_peaked"], "P_rot_h": r["P_rot_h"], "dchi2_rot_vs_half": r["dchi2_rot_vs_half"],
+                   "fast_claim": bool(r["label"] in ("U=2", "U=3") and r["P_rot_h"] < 2.2)}
             if prm is not None:
                 q = prm.loc[iid]
                 row.update({"P_true_h": q.P_h, "amp_true": q.amp_mag, "mag_true": q.mag_ab})
-                nt, nb, tol = 1 / q.P_h, r["nu_best"], 1 / (4 * r["Ttot_h"])
+                nt, nb, tol = 1 / q.P_h, 1 / r["P_rot_h"], 1 / (4 * r["Ttot_h"])
                 row["match"] = ("exact" if abs(nb - nt) <= tol else "half_period" if abs(nb - 2 * nt) <= tol
                                 else "double_period" if abs(nb - nt / 2) <= tol else "other")
-                row["recovered"] = bool(r["FAP"] <= 1e-3 and row["match"] in ("exact", "half_period"))
-                row["recovered_U2"] = bool(r["label"] in ("U=2", "U=3") and row["match"] in ("exact", "half_period", "double_period"))
+                # recovered: the quoted rotation period is the true one (a factor-2 error is a failure)
+                row["recovered"] = bool(r["label"] in ("U=2", "U=3") and row["match"] == "exact")
+                row["recovered_U3"] = bool(r["label"] == "U=3" and row["match"] == "exact")
             inj_rows.append(row)
     if inj_rows:
         pd.DataFrame(inj_rows).to_csv(out / "injections_recovery.csv", index=False)

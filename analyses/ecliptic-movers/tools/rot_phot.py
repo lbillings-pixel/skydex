@@ -350,7 +350,7 @@ def photometry(segs, k, tr, boxes=None, F_seg=None):
     P["r_spike"] = P.n_spike_pix.fillna(0) == 0
     P["r_bad"] = P.bad2 <= 2
     P["r_sig"] = P.sigpred_px < 0.3
-    P["r_static"] = (P.ref_s2 < 5 * P.Fseg * P.w2) & ~P.ref_sat4
+    P["r_static"] = (P.ref_s2 < 5 * P.Fseg * P.w2) & ~P.ref_sat4.fillna(True).astype(bool)
     P["usable0"] = P.ok_geom & P.r_edge & P.r_bad & P.r_sig & P.r_static & P.r_spike
     P["seg_n_usable"] = P.groupby("seg").usable0.transform("sum")
     P["usable"] = P.usable0 & (P.seg_n_usable >= 6)
@@ -367,11 +367,13 @@ def load_segs(bdir, oid):
 
 
 def lightcurve_factor(row, t_h):
-    """Relative flux of an injected two-harmonic light curve at times t_h (h), normalised to peak-to-peak amp_mag."""
-    ph = 2 * np.pi * (np.asarray(t_h) / row.P_h + row.phase)
-    g = np.cos(ph) * row.a1 + np.sin(ph) * row.b1 + np.cos(2 * ph) * row.a2 + np.sin(2 * ph) * row.b2
-    tt = np.linspace(0, 1, 400) * 2 * np.pi
-    gg = np.cos(tt) * row.a1 + np.sin(tt) * row.b1 + np.cos(2 * tt) * row.a2 + np.sin(2 * tt) * row.b2
+    """Relative flux of an injected (up to four-harmonic) light curve at times t_h (h), normalised to peak-to-peak amp_mag."""
+    co = [(getattr(row, f"a{k}", 0.0), getattr(row, f"b{k}", 0.0)) for k in (1, 2, 3, 4)]   # a3..b4 optional
+
+    def shape(x):
+        return sum(a * np.cos(k * x) + b * np.sin(k * x) for k, (a, b) in enumerate(co, start=1))
+    g = shape(2 * np.pi * (np.asarray(t_h) / row.P_h + row.phase))
+    gg = shape(np.linspace(0, 1, 400) * 2 * np.pi)
     # choose scale c so that 2.5 log10((1 + c max) / (1 + c min)) = amp_mag
     r = 10 ** (0.4 * row.amp_mag)
     c = (r - 1) / (gg.max() - r * gg.min())
