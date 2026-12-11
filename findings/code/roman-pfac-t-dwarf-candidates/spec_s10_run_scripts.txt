@@ -1,0 +1,60 @@
+### run_field.sh
+# Field models for 515 / 764 (amendment S10, S1 rules). a0/cx/cy from pf/spec2/a0.txt; t_blue0 = $TB (first pass -96).
+L=pf/spec_l2; W=pf/g1088; V=pf/p1084w; O=pf/spec2
+R="uv run --no-project --with pandas --with pyarrow --with numpy --with asdf --with gwcs --with roman_datamodels python -I tools/pf_spec_field.py"
+w() { echo $L/r0108801001001012001_00$1_wfi$2_prism.npz:$W/w_prism00$1_wfi$2.asdf; }
+v() { echo $L/r010841400200100100$1_000$2_wfi$3_prism.npz:$V/r010841400200100100$1_000$2_wfi$3_prism_wcs.asdf; }
+TB12=${TB12:--96}; TB18=${TB18:--96}; TB17=${TB17:--96}; TB04=${TB04:--96}; TB02=${TB02:--96}; TBV12=${TBV12:--96}
+$R prism 12 $O/fm_p1088w12 18.5 -19.5 0.0099 0.0000 $TB12 $(w 07 12) $(w 08 12) $(w 09 12) $(w 10 12) $(w 11 12) $(w 12 12) > $O/fm_p1088w12.log 2>&1 &
+$R prism 18 $O/fm_p1088w18 18.5 -99.35 0.0124 0.0017 $TB18 $(w 07 18) $(w 08 18) $(w 09 18) $(w 10 18) $(w 11 18) $(w 12 18) > $O/fm_p1088w18.log 2>&1 &
+$R prism 17 $O/fm_p1088w17 18.5 -101 0.0112 0.0018 $TB17 $(w 02 17) $(w 03 17) $(w 04 17) $(w 05 17) $(w 06 17) > $O/fm_p1088w17.log 2>&1 &
+$R prism 4 $O/fm_p1084w04 18.5 55.33 0.0094 -0.0009 $TB04 $(v 1 1 04) $(v 1 2 04) > $O/fm_p1084w04.log 2>&1 &
+#DONE (first pass) $R prism 2 $O/fm_p1084w02 18.5 18.4 0.0096 -0.0004 $TB02 $(v 3 1 02) $(v 3 2 02) $(v 4 1 02) $(v 4 2 02) > $O/fm_p1084w02.log 2>&1 &
+$R prism 12 $O/fm_p1084w12 18.5 -25.4 0.0103 0.0005 $TBV12 $(v 2 1 12) $(v 2 2 12) $(v 3 1 12) $(v 3 2 12) > $O/fm_p1084w12.log 2>&1 &
+wait
+### run_field2.sh
+# Per-pointing-group field models where the joint fit (run_field.sh) left a group with < 8 stars (amendment S10 deviation from S1 rule 2:
+# a pointing group whose offset lies outside the joint fit's search window gets its own model, same code and rules).
+L=pf/spec_l2; W=pf/g1088; V=pf/p1084w; O=pf/spec2
+R="uv run --no-project --with pandas --with pyarrow --with numpy --with asdf --with gwcs --with roman_datamodels python -I tools/pf_spec_field.py"
+w() { echo $L/r0108801001001012001_00$1_wfi$2_prism.npz:$W/w_prism00$1_wfi$2.asdf; }
+v() { echo $L/r010841400200100100$1_000$2_wfi$3_prism.npz:$V/r010841400200100100$1_000$2_wfi$3_prism_wcs.asdf; }
+for A in -40 -30 -20 -10 0; do $R prism 12 $O/fm_p1088w12g07_a$A 18.5 $A 0.0099 0.0000 -28 $(w 07 12) $(w 08 12) $(w 09 12) > $O/fm_p1088w12g07_a$A.log 2>&1 & done
+$R prism 12 $O/fm_p1088w12g10 18.5 -20.6 0.0100 0.0002 -28 $(w 10 12) $(w 11 12) $(w 12 12) > $O/fm_p1088w12g10.log 2>&1 &
+$R prism 17 $O/fm_p1088w17g04 18.5 -116.5 0.0108 0.0012 -98 $(w 04 17) $(w 05 17) $(w 06 17) > $O/fm_p1088w17g04.log 2>&1 &
+$R prism 17 $O/fm_p1088w17g02 18.5 -101 0.0112 0.0018 -90 $(w 02 17) $(w 03 17) > $O/fm_p1088w17g02.log 2>&1 &
+$R prism 18 $O/fm_p1088w18g07 18.5 -100.0 0.0123 0.0013 -50 $(w 07 18) $(w 08 18) $(w 09 18) > $O/fm_p1088w18g07.log 2>&1 &
+$R prism 18 $O/fm_p1088w18g10 18.5 -114.5 0.0118 0.0021 -50 $(w 10 18) $(w 11 18) $(w 12 18) > $O/fm_p1088w18g10.log 2>&1 &
+$R prism 12 $O/fm_p1084w12g2 18.5 -25.3 0.0103 0.0005 -36 $(v 2 1 12) $(v 2 2 12) > $O/fm_p1084w12g2.log 2>&1 &
+$R prism 12 $O/fm_p1084w12g3 18.5 -25.5 0.0103 0.0005 -36 $(v 3 1 12) $(v 3 2 12) > $O/fm_p1084w12g3.log 2>&1 &
+wait
+### run_field3.sh
+# Third pass (S10): 1084 SCA12 joint with the blue-edge start drifting with v (--tbv=-28, from the per-star edges of the first pass);
+# 1088 SCA12 g07 and SCA18 g07 without their first exposure 0007 (diagnostic: is 0007 smeared like 311's first-of-group exposures?).
+L=pf/spec_l2; W=pf/g1088; V=pf/p1084w; O=pf/spec2
+R="uv run --no-project --with pandas --with pyarrow --with numpy --with asdf --with gwcs --with roman_datamodels python -I tools/pf_spec_field.py"
+w() { echo $L/r0108801001001012001_00$1_wfi$2_prism.npz:$W/w_prism00$1_wfi$2.asdf; }
+v() { echo $L/r010841400200100100$1_000$2_wfi$3_prism.npz:$V/r010841400200100100$1_000$2_wfi$3_prism_wcs.asdf; }
+$R prism 12 $O/fm_p1084w12t 18.5 -25.4 0.0103 0.0005 -37 $(v 2 1 12) $(v 2 2 12) $(v 3 1 12) $(v 3 2 12) --tbv=-28 > $O/fm_p1084w12t.log 2>&1 &
+$R prism 12 $O/fm_p1088w12g07x 18.5 -10 0.0099 0.0000 -28 $(w 08 12) $(w 09 12) > $O/fm_p1088w12g07x.log 2>&1 &
+$R prism 18 $O/fm_p1088w18g07x 18.5 -100.0 0.0123 0.0013 -48 $(w 08 18) $(w 09 18) > $O/fm_p1088w18g07x.log 2>&1 &
+wait
+### run_inject.sh
+# Injection tile fits (S10 = S5/S7 per candidate). usage: sh run_inject.sh <candidate> <tdir> <specs_final> "<kinds>"
+export PF_WIDTHS="pf/spec2/fm_p*_widths.csv" PF_REFIT158=1 PF_TARGET=$1 PF_TILEDIR=$2/tiles PF_INJOUT=$2/inject
+for kind in $4; do for k in ${KS:-0 1 2 3 4 5}; do while read -r spec; do echo "$kind $k $spec"; done < $3; done; done |
+  xargs -P 6 -L 1 sh -c 'uv run --no-project --with pandas --with pyarrow --with numpy --with scipy --with matplotlib --with asdf --with gwcs --with roman_datamodels --with astropy python -I tools/pf_spec_inject.py one "$0" "$1" "$2" '"$2"'/inject/positions.csv > '"$2"'/inject/log_"$0"_"$1"_$(basename "${2%%:*}" .npz).txt 2>&1'
+### run_pseudo.sh
+# Pseudo-target tile fits (S10) on a candidate's final exposures; all candidates blinded. usage: sh run_pseudo.sh <tdir> <specs_final>
+export PF_WIDTHS="pf/spec2/fm_p*_widths.csv" PF_REFIT158=1
+T=$1; mkdir -p $T/pseudo
+tail -n +2 $T/pseudo.csv | while IFS=, read -r name ra dec F129 c1 c2 c3 r50 sep exps; do
+  specs=""
+  for e in $(echo $exps | tr ';' ' '); do specs="$specs $(grep "/$e.npz:" $2)"; done
+  echo "$name $specs"
+done | xargs -P 8 -L 1 sh -c 'uv run --no-project --with pandas --with pyarrow --with numpy --with scipy --with matplotlib --with asdf --with gwcs --with roman_datamodels python -I tools/pf_spec_fm.py "$0" '"$T"'/pseudo/"$0" "$@" --blind=ALL > '"$T"'/pseudo/"$0".log 2>&1'
+### run_tiles.sh
+# Blinded tile fits (S10): all 26 candidates NaN-blinded at read time; sigma fixed from pf/spec2 widths; F158 refit rule.
+# usage: sh pf/spec2/run_tiles.sh <candidate> <specs file> <outdir>
+export PF_WIDTHS="pf/spec2/fm_p*_widths.csv" PF_REFIT158=1
+cat $2 | xargs -P 8 -I{} sh -c 'uv run --no-project --with pandas --with pyarrow --with numpy --with scipy --with matplotlib --with asdf --with gwcs --with roman_datamodels python -I tools/pf_spec_fm.py '"$1 $3"' {} --blind=ALL > '"$3"'/log_$(basename $(echo {} | cut -d: -f1) .npz).txt 2>&1'

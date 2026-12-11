@@ -344,6 +344,11 @@ pend_open = f"- **Known-object checks to finish:** {pending_txt}, once VizieR is
 # ---------- prism spectrum of 41y66_311 (added 2026-12-11; pf/spec311, pf/PLAN.md "SPECTRA" amendments S1-S9) ----------
 import ast
 SP = "pf/spec311"
+spec_scripts = ["pf_spec_cov.py", "fetch_cal.py", "pf_spec_geom.py", "pf_spec_wave.py", "pf_spec_edges.py", "pf_spec_mdwarf.py", "pf_spec_snr.py",
+                "pf_spec_noise.py", "pf_spec_preflight.py", "pf_spec_strip.py", "pf_spec_field.py", "pf_spec_width.py", "pf_spec_fm.py", "pf_spec_extract.py",
+                "pf_spec_classify.py", "pf_spec_pseudo.py", "pf_spec_controls.py", "pf_spec_inject.py", "pf_spec_unblind.py", "pf_spec_explist.py",
+                "pf_spec_prereg.py", "pf_spec_s9.py", "pf_spec_types.py", "pf_spec_plot.py"]  # 311's spectrum scripts (attached below)
+src311 = lambda s: os.path.join(SP, "frozen_code", s) if os.path.exists(os.path.join(SP, "frozen_code", s)) else os.path.join("tools", s)  # 311's frozen versions
 WORD = os.environ.get("PF_311_WORDING", "confirmed")  # the user chose "confirmed" (2026-12-11)  # "measured" or "confirmed": the user's choice of wording for 311
 assert WORD in ("measured", "confirmed"), WORD
 spx = lambda f: open(os.path.join(SP, f), encoding="utf-8").read()
@@ -558,7 +563,11 @@ if S10:
   - not modelled: a source 1.4" from {a7['sh']} detected only on 2026-10-10 (5 visit-band detections), and in none of the 37 detections of {a7['sh']} on later dates, 2026-10-14 to 2026-12-01 (`spec_s10_764_neighbour.txt`); the prism visits are 2026-10-17 and 2026-12-06. Also a red neighbour of {a7['sh']} that the F158 rule selected for refitting on the program-1088 exposure was not refitted (either its trace misses the tile or its trace S/N is below 10).
   - changes made while the targets were blinded but after some control results, each dated in PLAN.md (S10): trace models refitted per pointing group, the blue-edge drift term, the per-visit coverage rule and the refit of F158-bright neighbours.
 """
-    s10_repro = f"""9. **Prism spectra of {a5['sh']} and {a7['sh']}** (PLAN.md S10; frozen hashes in `spec_s10_SHA256SUMS.txt`): the `s10_*.py` scripts are the frozen S10 versions of the tools above (run as `tools/<name without s10_>`; `s10_pf_spec_tb0.py` and `s10_pf_spec_hull.py` are new), with `s10_pf_spec_unblind2.py` (the single unblinding run per target, configs `spec_s10_*_unblind_config.json`), and for this page `s10_types2.py`, `s10_plot2.py`, `s10_prereg2.py`, `s10_explist2.py` and `s10_s9check.py`; the shell scripts `spec_s10_run_*.sh` give the environment settings and options used for the trace models, tiles, field-source controls and injections.
+    # S10 frozen scripts byte-identical to 311's frozen copies (attached under their plain names) are not attached twice (PR file limit)
+    S10_SAMEL = sorted(f for f in os.listdir(f"{S2}/frozen_code") if f.endswith(".py") and f in spec_scripts
+                       and open(f"{S2}/frozen_code/{f}", "rb").read() == open(src311(f), "rb").read())
+    S10_SAME = (", ".join(f"`{f}`" for f in S10_SAMEL[:-1]) + (" and " if len(S10_SAMEL) > 1 else "") + f"`{S10_SAMEL[-1]}`" + " did not change for S10: the attached copies under those names are byte-identical to the S10 frozen files (same sha256 as in `spec_s10_SHA256SUMS.txt`), so no `s10_` copy of them is attached.") if S10_SAMEL else ""
+    s10_repro = f"""9. **Prism spectra of {a5['sh']} and {a7['sh']}** (PLAN.md S10; frozen hashes in `spec_s10_SHA256SUMS.txt`): the `s10_*.py` scripts are the frozen S10 versions of the tools above (run as `tools/<name without s10_>`; `s10_pf_spec_tb0.py` and `s10_pf_spec_hull.py` are new), with `s10_pf_spec_unblind2.py` (the single unblinding run per target, configs `spec_s10_*_unblind_config.json`), and for this page `s10_types2.py`, `s10_plot2.py`, `s10_prereg2.py`, `s10_explist2.py` and `s10_s9check.py`; {S10_SAME} The six shell scripts `run_*.sh`, concatenated in `spec_s10_run_scripts.txt` (each under a `### <name>` header, bytes otherwise unchanged), give the environment settings and options used for the trace models, tiles, field-source controls and injections.
 """
     s10_corr = (f"- 2026-12-11: added the Roman prism spectra of {a5['sh']} ({a5['T']}) and {a7['sh']} ({a7['T']}), extracted under rules frozen and hashed before either spectrum was seen (PLAN.md S10; Evidence, Measured, Inferred, Left out). "
                 f"The claim, the short description, the spectra row, the judgment and the open questions now say so{', and both are called spectroscopically confirmed' if S10W == 'confirmed' else ''}; the photometric selection and every other number are unchanged. The other 23 candidates' spectra remain unextracted.\n")
@@ -954,11 +963,7 @@ for f in outputs:
     files += f"    - path: findings/code/{ID}/{f}\n      label: \"Output: {f}\"\n"
 # spectrum of 41y66_311: scripts and outputs copied VERBATIM (the unblinding log's sha256 is quoted in spec311_prereg.txt), so a
 # private-looking line stops the build instead of being filtered out
-spec_scripts = ["pf_spec_cov.py", "fetch_cal.py", "pf_spec_geom.py", "pf_spec_wave.py", "pf_spec_edges.py", "pf_spec_mdwarf.py", "pf_spec_snr.py",
-                "pf_spec_noise.py", "pf_spec_preflight.py", "pf_spec_strip.py", "pf_spec_field.py", "pf_spec_width.py", "pf_spec_fm.py", "pf_spec_extract.py",
-                "pf_spec_classify.py", "pf_spec_pseudo.py", "pf_spec_controls.py", "pf_spec_inject.py", "pf_spec_unblind.py", "pf_spec_explist.py",
-                "pf_spec_prereg.py", "pf_spec_s9.py", "pf_spec_types.py", "pf_spec_plot.py"]
-spec_out = {"spec311_unblind_log.txt": "spec311/unblind_log.txt", "spec311_unblind_dryrun_log.txt": "spec311/unblind_dryrun_log.txt",
+spec_out ={"spec311_unblind_log.txt": "spec311/unblind_log.txt", "spec311_unblind_dryrun_log.txt": "spec311/unblind_dryrun_log.txt",
             "spec311_result.json": "spec311/unblind/result.json", "spec311_roll1088.csv": "spec311/unblind/spec311_roll1088.csv",
             "spec311_roll1084.csv": "spec311/unblind/spec311_roll1084.csv", "spec311_snr.txt": "spec311/snr311.txt", "spec311_explist.txt": "spec311/explist.txt",
             "spec311_prereg.txt": "spec311/prereg.txt", "spec311_types.txt": "spec311/types311.txt", "spec311_s9_limits.txt": "spec311/s9_limits.txt",
@@ -972,8 +977,7 @@ for f in sorted(glob.glob(os.path.join(SP, "fm_p*_field_model.json")) + glob.glo
 for s in spec_scripts:
     body = open(os.path.join(SP, "frozen_code", s) if os.path.exists(os.path.join(SP, "frozen_code", s)) else os.path.join("tools", s), encoding="utf-8").read()
     assert not LEAK.search(body) and not re.search(r"(?<![A-Za-z])[A-Za-z]:[\\/]|/Users/|/home/|AppData", body), f"local path or personal detail in {s}"
-    src311 = os.path.join(SP, "frozen_code", s) if os.path.exists(os.path.join(SP, "frozen_code", s)) else os.path.join("tools", s)  # 311's frozen versions
-    shutil.copy(src311, os.path.join(codedir, s))
+    shutil.copy(src311(s), os.path.join(codedir, s))
     files += f"    - path: findings/code/{ID}/{s}\n      label: \"Script (spectrum): {s}\"\n"
 for b, a in spec_out.items():
     raw = open(os.path.join(P, a), "rb").read()
@@ -987,14 +991,18 @@ if S10:  # S10 attachments: frozen S10 scripts under s10_ names, page scripts, o
     b = open("pf/spec2/post/pf_entry_s10.py", encoding="utf-8").read()
     assert not LEAK.search(b)  # (PATHY would match its own pattern here; LEAK is built from pieces)
     shutil.copy("pf/spec2/post/pf_entry_s10.py", os.path.join(codedir, "pf_entry.py"))  # the builder of this version of the page
-    s10_scripts = {f"s10_{f}": f"{S2}/frozen_code/{f}" for f in sorted(os.listdir(f"{S2}/frozen_code")) if f.endswith(".py")}
+    assert all(f in spec_scripts and open(os.path.join(codedir, f), "rb").read() == open(f"{S2}/frozen_code/{f}", "rb").read() for f in S10_SAMEL), S10_SAMEL
+    s10_scripts = {f"s10_{f}": f"{S2}/frozen_code/{f}" for f in sorted(os.listdir(f"{S2}/frozen_code")) if f.endswith(".py") and f not in S10_SAMEL}
     s10_scripts.update({"s10_types2.py": f"{S2}/post/types2.py", "s10_plot2.py": f"{S2}/post/plot2.py", "s10_prereg2.py": f"{S2}/post/prereg2.py", "s10_s9check.py": f"{S2}/s9check.py", "s10_explist2.py": f"{S2}/post/explist2.py"})
     s10_out = {"spec_s10_SHA256SUMS.txt": f"{S2}/frozen_code/SHA256SUMS", "spec_s10_prereg.txt": f"{S2}/post/prereg_s10.txt",
                "spec_s10_regression311.txt": f"{S2}/regression2.txt", "spec_s10_fluxrule.txt": f"{S2}/fluxrule.txt", "spec_s10_tb0.txt": f"{S2}/tb0.txt",
                "spec_s10_515_masked.txt": f"{S2}/post/masked515.txt", "spec_s10_explist.txt": f"{S2}/post/explist_s10.txt",
                "spec_s10_764_neighbour.txt": f"{S2}/art764.txt"}
-    for f in sorted(glob.glob(f"{S2}/run_*.sh")):
-        s10_out["spec_s10_" + os.path.basename(f)] = f
+    runs = sorted(glob.glob(f"{S2}/run_*.sh")); assert len(runs) == 6, runs
+    with open(f"{S2}/post/run_scripts.txt", "wb") as fh:  # concatenated (PR file limit); each file's bytes unchanged under a header
+        for f in runs:
+            fh.write(f"### {os.path.basename(f)}\n".encode()); raw_ = open(f, "rb").read(); fh.write(raw_ if raw_.endswith(b"\n") else raw_ + b"\n")
+    s10_out["spec_s10_run_scripts.txt"] = f"{S2}/post/run_scripts.txt"
     for tag in ("515", "764"):
         T_ = f"{S2}/t{tag}"
         s10_out.update({f"spec_s10_{tag}_unblind_log.txt": f"{T_}/unblind{tag}_log.txt", f"spec_s10_{tag}_unblind_dryrun_log.txt": f"{T_}/unblind{tag}_dryrun_log.txt",

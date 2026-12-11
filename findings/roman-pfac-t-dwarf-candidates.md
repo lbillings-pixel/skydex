@@ -1264,12 +1264,8 @@ reproduce:
       label: "Output (spectrum): spec311_fm_p1088w17_field_model.json"
     - path: findings/code/roman-pfac-t-dwarf-candidates/spec311_fm_p1088w17_widths.csv
       label: "Output (spectrum): spec311_fm_p1088w17_widths.csv"
-    - path: findings/code/roman-pfac-t-dwarf-candidates/s10_pf_spec_classify.py
-      label: "Script (S10 spectra): s10_pf_spec_classify.py"
     - path: findings/code/roman-pfac-t-dwarf-candidates/s10_pf_spec_controls.py
       label: "Script (S10 spectra): s10_pf_spec_controls.py"
-    - path: findings/code/roman-pfac-t-dwarf-candidates/s10_pf_spec_extract.py
-      label: "Script (S10 spectra): s10_pf_spec_extract.py"
     - path: findings/code/roman-pfac-t-dwarf-candidates/s10_pf_spec_field.py
       label: "Script (S10 spectra): s10_pf_spec_field.py"
     - path: findings/code/roman-pfac-t-dwarf-candidates/s10_pf_spec_fm.py
@@ -1284,8 +1280,6 @@ reproduce:
       label: "Script (S10 spectra): s10_pf_spec_tb0.py"
     - path: findings/code/roman-pfac-t-dwarf-candidates/s10_pf_spec_unblind2.py
       label: "Script (S10 spectra): s10_pf_spec_unblind2.py"
-    - path: findings/code/roman-pfac-t-dwarf-candidates/s10_pf_spec_width.py
-      label: "Script (S10 spectra): s10_pf_spec_width.py"
     - path: findings/code/roman-pfac-t-dwarf-candidates/s10_types2.py
       label: "Script (S10 spectra): s10_types2.py"
     - path: findings/code/roman-pfac-t-dwarf-candidates/s10_plot2.py
@@ -1312,18 +1306,8 @@ reproduce:
       label: "Output (S10 spectra): spec_s10_explist.txt"
     - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_neighbour.txt
       label: "Output (S10 spectra): spec_s10_764_neighbour.txt"
-    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_run_field.sh
-      label: "Output (S10 spectra): spec_s10_run_field.sh"
-    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_run_field2.sh
-      label: "Output (S10 spectra): spec_s10_run_field2.sh"
-    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_run_field3.sh
-      label: "Output (S10 spectra): spec_s10_run_field3.sh"
-    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_run_inject.sh
-      label: "Output (S10 spectra): spec_s10_run_inject.sh"
-    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_run_pseudo.sh
-      label: "Output (S10 spectra): spec_s10_run_pseudo.sh"
-    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_run_tiles.sh
-      label: "Output (S10 spectra): spec_s10_run_tiles.sh"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_run_scripts.txt
+      label: "Output (S10 spectra): spec_s10_run_scripts.txt"
     - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_unblind_log.txt
       label: "Output (S10 spectra): spec_s10_515_unblind_log.txt"
     - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_unblind_dryrun_log.txt
@@ -1840,7 +1824,7 @@ Scripts are under `findings/code/roman-pfac-t-dwarf-candidates/`. Run them from 
 6. **Checks:** `pf_splithalf.py`, `pf_margins.py`, `pf_contam_sed.py`, `pf_contam_sed_prior.py`, `pf_contam_lines.py`, `pf_f087rate.py`, `pf_pm.py`, `pf_pm_parallax.py`, `pf_known.py`, `pf_known_hits.py`, `pf_known_complete.py`, `pf_ucd.py`, `pf_g1088.py`.
 7. **Figures and this page:** `pf_sheet.py`, `pf_montage.py`, `pf_cutout.py`, `pf_entry.py`.
 8. **Prism spectrum of 41y66_311** (PLAN.md "SPECTRA"; frozen hashes in `spec311_SHA256SUMS`): `pf_spec_cov.py` (coverage), `fetch_cal.py` (data, dq and err blocks of the L2 files), pilot `pf_spec_geom.py`, `pf_spec_wave.py`, `pf_spec_edges.py`, `pf_spec_mdwarf.py`, `pf_spec_snr.py`, `pf_spec_noise.py`; then `pf_spec_preflight.py`, `pf_spec_strip.py`, `pf_spec_field.py` (trace models), `pf_spec_width.py` (exposure quality), `pf_spec_fm.py` (forward model per tile), `pf_spec_extract.py`, `pf_spec_classify.py`, `pf_spec_pseudo.py` and `pf_spec_controls.py` (field-source controls), `pf_spec_inject.py` (injections), `pf_spec_unblind.py` (the single unblinding run), and for this page `pf_spec_explist.py`, `pf_spec_prereg.py`, `pf_spec_s9.py`, `pf_spec_types.py`, `pf_spec_plot.py`.
-9. **Prism spectra of 39y69_515 and 42y67_764** (PLAN.md S10; frozen hashes in `spec_s10_SHA256SUMS.txt`): the `s10_*.py` scripts are the frozen S10 versions of the tools above (run as `tools/<name without s10_>`; `s10_pf_spec_tb0.py` and `s10_pf_spec_hull.py` are new), with `s10_pf_spec_unblind2.py` (the single unblinding run per target, configs `spec_s10_*_unblind_config.json`), and for this page `s10_types2.py`, `s10_plot2.py`, `s10_prereg2.py`, `s10_explist2.py` and `s10_s9check.py`; the shell scripts `spec_s10_run_*.sh` give the environment settings and options used for the trace models, tiles, field-source controls and injections.
+9. **Prism spectra of 39y69_515 and 42y67_764** (PLAN.md S10; frozen hashes in `spec_s10_SHA256SUMS.txt`): the `s10_*.py` scripts are the frozen S10 versions of the tools above (run as `tools/<name without s10_>`; `s10_pf_spec_tb0.py` and `s10_pf_spec_hull.py` are new), with `s10_pf_spec_unblind2.py` (the single unblinding run per target, configs `spec_s10_*_unblind_config.json`), and for this page `s10_types2.py`, `s10_plot2.py`, `s10_prereg2.py`, `s10_explist2.py` and `s10_s9check.py`; `pf_spec_classify.py`, `pf_spec_extract.py` and `pf_spec_width.py` did not change for S10: the attached copies under those names are byte-identical to the S10 frozen files (same sha256 as in `spec_s10_SHA256SUMS.txt`), so no `s10_` copy of them is attached. The six shell scripts `run_*.sh`, concatenated in `spec_s10_run_scripts.txt` (each under a `### <name>` header, bytes otherwise unchanged), give the environment settings and options used for the trace models, tiles, field-source controls and injections.
 
 The printed outputs of every check are attached. Inputs not produced by these scripts: `pfac_transients.csv` (positions from three Skydex PFAC transient entries), `stage1_edgefix.csv` (one edge source mapped to its overlapping skycell; PLAN.md), the program-1088 L2 `*_wcs.asdf` files that `pf_g1088.py` reads (from the same bucket; not attached), and the SPLAT filter curves and spectra.
 
