@@ -158,7 +158,12 @@ def centroid(D, G, psf, x1, y1, x2, y2, R):
     if dx * dx + dy * dy > R * R or not np.all(np.isfinite(cov)):
         return None
     snr = a / np.sqrt(cov[2, 2])
-    return {"dx": dx, "dy": dy, "a": a, "snr": snr, "sx": np.sqrt(cov[0, 0]), "sy": np.sqrt(cov[1, 1])}
+    sx, sy = np.sqrt(cov[0, 0]), np.sqrt(cov[1, 1])
+    # fix 2026-12-11 (post-freeze crash, prereg section 11): a singular fit can give a negative variance; such a centroid
+    # used to reach fit_track with NaN errors and crash it, so rejecting it changes no run that completed
+    if not (np.isfinite(snr) and np.isfinite(sx) and np.isfinite(sy)):
+        return None
+    return {"dx": dx, "dy": dy, "a": a, "snr": snr, "sx": sx, "sy": sy}
 
 
 def fit_track(t, gx, gy, sx, sy, tm):
