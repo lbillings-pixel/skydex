@@ -1,0 +1,38 @@
+code: tools match frozen_code/SHA256SUMS; pf_spec_unblind.py sha256 782872545ce0236f0e0f016071144a009bbba808483bfbd45e215267e9e292a3
+input pf/spec311/specs8.txt 4e204e55cddcfa9e533428e546e9cbf7434e3a126e39d55ed225c7af834a3f40
+input pf/candidates_final.csv b87b12b4a23448f7c167c63e175066a9f1b790f6049957b954f1a5c2c9514e27
+input pf/PLAN.md 82d6d2a192654d5c148ce85ad2c95a6d7b5e46cbba50b3ad29a15cf33a57f1f3
+input pf/spec311/fm_p1084w11_field_model.json 7e35dc0d660a9a894c633b32209d61514572feceacafcfa0c523e3d5151e9be5
+input pf/spec311/fm_p1084w14_field_model.json 64692cfcbef321352e629e9c428f1e1835d973f6db1e4000c518325d81537341
+input pf/spec311/fm_p1084w15_field_model.json fb3c3e8d411fe2c7374d18a12069e532a0166a879b1b630c612f0c58a089763c
+input pf/spec311/fm_p1088w17_field_model.json 121131943e0c82473bb4cd214b9479d1e39f6139fa88b22e5c2a09ac218233ac
+input pf/spec311\fm_p1084w11_widths.csv 1d41276fa8c28634e6ae251911106977d2a4c2aab151f45794631d5e24dadea2
+input pf/spec311\fm_p1084w14_widths.csv c50257e9250d90792b28d4d72f20a5cf4d1b82461268e2588c07695a5f411148
+input pf/spec311\fm_p1084w15_widths.csv 58dda170bda047fbbb4e9fac7dab6b9aafa3da0b3a6a27a235304c97f8c18cc4
+input pf/spec311\fm_p1088w13_widths.csv 474eabb961d5cfc00666fd9808924fa160870a73b1d69f46ed525d774b5c1a55
+input pf/spec311\fm_p1088w14_widths.csv 28f6d9231169b17d04c1eb39c973f92496851f9b3113d5f968023af0b93e7634
+input pf/spec311\fm_p1088w17_widths.csv a06ca7c9f308a84cf800c65951ddec6b8952a246c2ad891ebfafb84f4dc1db2c
+DRY RUN on pf/spec311/inject/T5d_p4
+  roll 1084: 6 exposures; 1250-nm bin: predicted 3274 nJy, blank noise 248 nJy -> S/N 13.2; masked rows 1; median |bg bias| 1210 nJy
+  roll 1088: 2 exposures; 1250-nm bin: predicted 3330 nJy, blank noise 612 nJy -> S/N 5.4; masked rows 6; median |bg bias| 4151 nJy
+  both rolls in quadrature: S/N 14.3
+  all: best T5.0 (red chi2 1.89); best T T5.0 range ('T5.0', 'T5.0'); best non-T M7.0 (best M/L M7.0); dchi2(nonT - T) +2251.9; bins 115
+  1084: best T5.0 (red chi2 1.56); best T T5.0 range ('T5.0', 'T5.0'); best non-T M7.0 (best M/L M7.0); dchi2(nonT - T) +2202.8; bins 58
+  1088: best T5.0 (red chi2 2.23); best T T5.0 range ('T5.0', 'T5.0'); best non-T M7.0 (best M/L M7.0); dchi2(nonT - T) +371.5; bins 57
+classifier decision (frozen rule, threshold 25.0, rolls required ['1084', '1088']): T
+zero-flux chi2 / bins: {'1084': (11811.2, 58), '1088': (3734.3, 57)} blank ranges: {'1084': (24, 90), '1088': (13, 193)}
+synthetic / catalogue flux: {'1084 f106': 0.605, '1084 f129': 0.638, '1084 f158': 0.681, '1088 f106': 0.965, '1088 f129': 0.814, '1088 f158': 0.715}
+contamination test FAILS: flux outside (0.75, 1.4): [('1084', 'f129'), ('1084', 'f158'), ('1088', 'f158')]; red chi2 1.89 (max 4.0)
+  self-check r0108414002001001001_0001_wfi11_prism: {'dt_edge': -14.40643356301348, 'dx_med': -0.07387926889282426} (edge offset not meaningful for a T dwarf)
+  self-check r0108414002001001001_0002_wfi11_prism: {'dt_edge': -13.997310130128454, 'dx_med': -0.10814841876378978} (edge offset not meaningful for a T dwarf)
+  self-check r0108414002001001003_0001_wfi14_prism: {'dt_edge': -12.40655014900264, 'dx_med': -0.0858038854833012} (edge offset not meaningful for a T dwarf)
+  self-check r0108414002001001003_0002_wfi14_prism: {'dt_edge': -8.333877015895595, 'dx_med': -0.08839958313092211} (edge offset not meaningful for a T dwarf)
+  self-check r0108414002001001004_0001_wfi15_prism: {'dt_edge': -14.421755292848488, 'dx_med': -0.03132652943259018} (edge offset not meaningful for a T dwarf)
+  self-check r0108414002001001004_0002_wfi15_prism: {'dt_edge': -10.809604096879355, 'dx_med': -0.03947959849642757} (edge offset not meaningful for a T dwarf)
+  self-check r0108801001001012001_0002_wfi17_prism: {'dt_edge': -13.771657529522315, 'dx_med': -0.011516666733768943} (edge offset not meaningful for a T dwarf)
+  self-check r0108801001001012001_0012_wfi17_prism: {'dt_edge': -9.721119345249278, 'dx_med': 0.05794816648676715} (edge offset not meaningful for a T dwarf)
+  roll 1084: median box/profile flux ratio 950-1750 nm 0.906; S/N at 1250 (measured with 311 unblinded) 13.2
+  roll 1088: median box/profile flux ratio 950-1750 nm 1.157; S/N at 1250 (measured with 311 unblinded) 5.4
+  roll 1084 Burgasser indices (f_lambda): {'H2O-J': np.float64(0.199), 'CH4-J': np.float64(0.379), 'H2O-H': np.float64(0.631), 'CH4-H': np.float64(0.424)}
+  roll 1088 Burgasser indices (f_lambda): {'H2O-J': np.float64(nan), 'CH4-J': np.float64(nan), 'H2O-H': np.float64(0.295), 'CH4-H': np.float64(0.435)}
+FINAL DECISION: inconclusive (contaminated)

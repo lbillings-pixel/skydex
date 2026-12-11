@@ -1,0 +1,193 @@
+261p72x41y66_311: RA 263.190054 Dec 73.079062 F129 22.04; skycells: 475 1.2.0-only, 456 1.0.x-only, 9 mixed; sources.parquet cells 111 (all 1.2.0-only: False)
+
+r0108801001001012001_0001_wfi17_prism  eng_q SUSPECT  x0 2949.1 y0 3388.2 (cov table 2949.1 3388.2)
+  model (1088, SCA17): a -88.4 [a_deg2], t_blue -98.8 [t_blue_deg2]; exposure in model: False
+  inside hull of 53 model stars: True; nearest 3 stars at [150, 312, 385] px
+  trace+blanks columns 2801..2921, rows 3257..3517: on array True
+  contaminant footprint (78" x 117"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 54; raw F129 (all versions/flags, median mag <= 24) 84; raw not within 0.5" of sources.parquet: 4 (<= 20 mag: 0; in sources.parquet cells: 0)
+    missing: 263.213305 73.084529 F129~22.86 cell 261p72x66y59
+    missing: 263.212735 73.084537 F129~23.50 cell 261p72x66y59
+    missing: 263.192799 73.081418 F129~23.77 cell 261p72x66y59
+    missing: 263.219618 73.092891 F129~23.79 cell 261p72x66y59
+
+r0108801001001012001_0002_wfi17_prism  eng_q OK  x0 2949.1 y0 3388.4 (cov table 2949.1 3388.4)
+  model (1088, SCA17): a -85.1 [a_deg2], t_blue -94.4 [t_blue_deg2]; exposure in model: True
+  inside hull of 53 model stars: True; nearest 3 stars at [150, 311, 385] px
+  trace+blanks columns 2804..2924, rows 3253..3513: on array True
+  contaminant footprint (78" x 117"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 54; raw F129 (all versions/flags, median mag <= 24) 84; raw not within 0.5" of sources.parquet: 4 (<= 20 mag: 0; in sources.parquet cells: 0)
+    missing: 263.213305 73.084529 F129~22.86 cell 261p72x66y59
+    missing: 263.212735 73.084537 F129~23.50 cell 261p72x66y59
+    missing: 263.192799 73.081418 F129~23.77 cell 261p72x66y59
+    missing: 263.219618 73.092891 F129~23.79 cell 261p72x66y59
+
+r0108801001001012001_0003_wfi17_prism  eng_q OK  x0 2949.0 y0 3388.5 (cov table 2949.0 3388.5)
+  model (1088, SCA17): a -85.1 [a_deg2], t_blue -94.4 [t_blue_deg2]; exposure in model: True
+  inside hull of 53 model stars: True; nearest 3 stars at [151, 311, 385] px
+  trace+blanks columns 2804..2924, rows 3253..3513: on array True
+  contaminant footprint (78" x 117"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 54; raw F129 (all versions/flags, median mag <= 24) 84; raw not within 0.5" of sources.parquet: 4 (<= 20 mag: 0; in sources.parquet cells: 0)
+    missing: 263.213305 73.084529 F129~22.86 cell 261p72x66y59
+    missing: 263.212735 73.084537 F129~23.50 cell 261p72x66y59
+    missing: 263.192799 73.081418 F129~23.77 cell 261p72x66y59
+    missing: 263.219618 73.092891 F129~23.79 cell 261p72x66y59
+
+r0108801001001012001_0004_wfi13_prism  eng_q OK  x0 324.6 y0 633.6 (cov table 324.6 633.6)
+  model (1088, SCA13): a -84.3 [a_deg2], t_blue -108.6 [t_blue_deg2]; exposure in model: True
+  inside hull of 43 model stars: False; nearest 3 stars at [310, 385, 493] px
+  trace+blanks columns 180..300, rows 512..772: on array True
+  contaminant footprint (78" x 116"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 54; raw F129 (all versions/flags, median mag <= 24) 84; raw not within 0.5" of sources.parquet: 4 (<= 20 mag: 0; in sources.parquet cells: 0)
+    missing: 263.213305 73.084529 F129~22.86 cell 261p72x66y59
+    missing: 263.212735 73.084537 F129~23.50 cell 261p72x66y59
+    missing: 263.192799 73.081418 F129~23.77 cell 261p72x66y59
+    missing: 263.219618 73.092891 F129~23.79 cell 261p72x66y59
+
+r0108801001001012001_0005_wfi13_prism  eng_q OK  x0 325.1 y0 633.5 (cov table 325.1 633.5)
+  model (1088, SCA13): a -84.3 [a_deg2], t_blue -108.6 [t_blue_deg2]; exposure in model: True
+  inside hull of 43 model stars: False; nearest 3 stars at [310, 385, 492] px
+  trace+blanks columns 181..301, rows 512..772: on array True
+  contaminant footprint (78" x 116"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 54; raw F129 (all versions/flags, median mag <= 24) 84; raw not within 0.5" of sources.parquet: 4 (<= 20 mag: 0; in sources.parquet cells: 0)
+    missing: 263.213305 73.084529 F129~22.86 cell 261p72x66y59
+    missing: 263.212735 73.084537 F129~23.50 cell 261p72x66y59
+    missing: 263.192799 73.081418 F129~23.77 cell 261p72x66y59
+    missing: 263.219618 73.092891 F129~23.79 cell 261p72x66y59
+
+r0108801001001012001_0006_wfi13_prism  eng_q OK  x0 325.1 y0 633.6 (cov table 325.1 633.6)
+  model (1088, SCA13): a -84.3 [a_deg2], t_blue -108.6 [t_blue_deg2]; exposure in model: True
+  inside hull of 43 model stars: False; nearest 3 stars at [310, 385, 492] px
+  trace+blanks columns 181..301, rows 512..772: on array True
+  contaminant footprint (78" x 116"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 54; raw F129 (all versions/flags, median mag <= 24) 84; raw not within 0.5" of sources.parquet: 4 (<= 20 mag: 0; in sources.parquet cells: 0)
+    missing: 263.213305 73.084529 F129~22.86 cell 261p72x66y59
+    missing: 263.212735 73.084537 F129~23.50 cell 261p72x66y59
+    missing: 263.192799 73.081418 F129~23.77 cell 261p72x66y59
+    missing: 263.219618 73.092891 F129~23.79 cell 261p72x66y59
+
+r0108801001001012001_0007_wfi14_prism  eng_q OK  x0 338.2 y0 3620.2 (cov table 338.2 3620.2)
+  model (1088, SCA14): a -59.7 [a_deg1], t_blue -90.6 [t_blue_deg1]; exposure in model: True
+  inside hull of 42 model stars: False; nearest 3 stars at [312, 388, 494] px
+  trace+blanks columns 219..339, rows 3481..3741: on array True
+  contaminant footprint (78" x 116"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 54; raw F129 (all versions/flags, median mag <= 24) 84; raw not within 0.5" of sources.parquet: 4 (<= 20 mag: 0; in sources.parquet cells: 0)
+    missing: 263.213305 73.084529 F129~22.86 cell 261p72x66y59
+    missing: 263.212735 73.084537 F129~23.50 cell 261p72x66y59
+    missing: 263.192799 73.081418 F129~23.77 cell 261p72x66y59
+    missing: 263.219618 73.092891 F129~23.79 cell 261p72x66y59
+
+r0108801001001012001_0008_wfi14_prism  eng_q OK  x0 338.3 y0 3619.9 (cov table 338.2 3619.9)
+  model (1088, SCA14): a -59.7 [a_deg1], t_blue -90.6 [t_blue_deg1]; exposure in model: True
+  inside hull of 42 model stars: False; nearest 3 stars at [313, 388, 494] px
+  trace+blanks columns 219..339, rows 3480..3740: on array True
+  contaminant footprint (78" x 116"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 54; raw F129 (all versions/flags, median mag <= 24) 84; raw not within 0.5" of sources.parquet: 4 (<= 20 mag: 0; in sources.parquet cells: 0)
+    missing: 263.213305 73.084529 F129~22.86 cell 261p72x66y59
+    missing: 263.212735 73.084537 F129~23.50 cell 261p72x66y59
+    missing: 263.192799 73.081418 F129~23.77 cell 261p72x66y59
+    missing: 263.219618 73.092891 F129~23.79 cell 261p72x66y59
+
+r0108801001001012001_0009_wfi14_prism  eng_q OK  x0 338.1 y0 3619.8 (cov table 338.1 3619.8)
+  model (1088, SCA14): a -59.7 [a_deg1], t_blue -90.6 [t_blue_deg1]; exposure in model: True
+  inside hull of 42 model stars: False; nearest 3 stars at [313, 388, 494] px
+  trace+blanks columns 218..338, rows 3480..3740: on array True
+  contaminant footprint (78" x 116"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 54; raw F129 (all versions/flags, median mag <= 24) 84; raw not within 0.5" of sources.parquet: 4 (<= 20 mag: 0; in sources.parquet cells: 0)
+    missing: 263.213305 73.084529 F129~22.86 cell 261p72x66y59
+    missing: 263.212735 73.084537 F129~23.50 cell 261p72x66y59
+    missing: 263.192799 73.081418 F129~23.77 cell 261p72x66y59
+    missing: 263.219618 73.092891 F129~23.79 cell 261p72x66y59
+
+r0108801001001012001_0010_wfi17_prism  eng_q OK  x0 2913.3 y0 1470.9 (cov table 2913.3 1470.9)
+  model (1088, SCA17): a -95.1 [a_deg2], t_blue -87.5 [t_blue_deg2]; exposure in model: True
+  inside hull of 53 model stars: True; nearest 3 stars at [284, 325, 428] px
+  trace+blanks columns 2758..2878, rows 1328..1588: on array True
+  contaminant footprint (77" x 116"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 54; raw F129 (all versions/flags, median mag <= 24) 84; raw not within 0.5" of sources.parquet: 4 (<= 20 mag: 0; in sources.parquet cells: 0)
+    missing: 263.213305 73.084529 F129~22.86 cell 261p72x66y59
+    missing: 263.212735 73.084537 F129~23.50 cell 261p72x66y59
+    missing: 263.192799 73.081418 F129~23.77 cell 261p72x66y59
+    missing: 263.219618 73.092891 F129~23.79 cell 261p72x66y59
+
+r0108801001001012001_0011_wfi17_prism  eng_q OK  x0 2912.5 y0 1470.8 (cov table 2912.5 1470.8)
+  model (1088, SCA17): a -95.1 [a_deg2], t_blue -87.5 [t_blue_deg2]; exposure in model: True
+  inside hull of 53 model stars: True; nearest 3 stars at [283, 325, 429] px
+  trace+blanks columns 2757..2877, rows 1328..1588: on array True
+  contaminant footprint (77" x 116"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 54; raw F129 (all versions/flags, median mag <= 24) 84; raw not within 0.5" of sources.parquet: 4 (<= 20 mag: 0; in sources.parquet cells: 0)
+    missing: 263.213305 73.084529 F129~22.86 cell 261p72x66y59
+    missing: 263.212735 73.084537 F129~23.50 cell 261p72x66y59
+    missing: 263.192799 73.081418 F129~23.77 cell 261p72x66y59
+    missing: 263.219618 73.092891 F129~23.79 cell 261p72x66y59
+
+r0108801001001012001_0012_wfi17_prism  eng_q OK  x0 2912.6 y0 1470.9 (cov table 2912.6 1470.9)
+  model (1088, SCA17): a -95.1 [a_deg2], t_blue -87.5 [t_blue_deg2]; exposure in model: True
+  inside hull of 53 model stars: True; nearest 3 stars at [283, 325, 429] px
+  trace+blanks columns 2757..2877, rows 1328..1588: on array True
+  contaminant footprint (77" x 116"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 54; raw F129 (all versions/flags, median mag <= 24) 84; raw not within 0.5" of sources.parquet: 4 (<= 20 mag: 0; in sources.parquet cells: 0)
+    missing: 263.213305 73.084529 F129~22.86 cell 261p72x66y59
+    missing: 263.212735 73.084537 F129~23.50 cell 261p72x66y59
+    missing: 263.192799 73.081418 F129~23.77 cell 261p72x66y59
+    missing: 263.219618 73.092891 F129~23.79 cell 261p72x66y59
+
+r0108414002001001001_0001_wfi11_prism  eng_q OK  x0 524.2 y0 3689.7 (cov table 524.2 3689.7)
+  model (1084, SCA11): a -35.9 [a_deg2], t_blue -103.9 [t_blue_deg1]; exposure in model: True
+  inside hull of 36 model stars: True; nearest 3 stars at [306, 499, 547] px
+  trace+blanks columns 428..548, rows 3564..3824: on array True
+  contaminant footprint (128" x 113"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 47; raw F129 (all versions/flags, median mag <= 24) 75; raw not within 0.5" of sources.parquet: 3 (<= 20 mag: 0; in sources.parquet cells: 0)
+    missing: 263.213305 73.084529 F129~22.86 cell 261p72x66y59
+    missing: 263.212735 73.084537 F129~23.50 cell 261p72x66y59
+    missing: 263.192799 73.081418 F129~23.77 cell 261p72x66y59
+
+r0108414002001001001_0002_wfi11_prism  eng_q OK  x0 524.4 y0 3690.5 (cov table 524.4 3690.5)
+  model (1084, SCA11): a -35.9 [a_deg2], t_blue -103.9 [t_blue_deg1]; exposure in model: True
+  inside hull of 36 model stars: True; nearest 3 stars at [306, 498, 547] px
+  trace+blanks columns 429..549, rows 3564..3824: on array True
+  contaminant footprint (128" x 113"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 47; raw F129 (all versions/flags, median mag <= 24) 75; raw not within 0.5" of sources.parquet: 3 (<= 20 mag: 0; in sources.parquet cells: 0)
+    missing: 263.213305 73.084529 F129~22.86 cell 261p72x66y59
+    missing: 263.212735 73.084537 F129~23.50 cell 261p72x66y59
+    missing: 263.192799 73.081418 F129~23.77 cell 261p72x66y59
+
+r0108414002001001003_0001_wfi14_prism  eng_q OK  x0 3592.1 y0 441.5 (cov table 3592.1 441.5)
+  model (1084, SCA14): a -51.4 [a_deg2], t_blue -78.9 [t_blue_deg2]; exposure in model: True
+  inside hull of 42 model stars: True; nearest 3 stars at [309, 381, 503] px
+  trace+blanks columns 3481..3601, rows 290..550: on array True
+  contaminant footprint (126" x 112"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 47; raw F129 (all versions/flags, median mag <= 24) 75; raw not within 0.5" of sources.parquet: 3 (<= 20 mag: 0; in sources.parquet cells: 0)
+    missing: 263.213305 73.084529 F129~22.86 cell 261p72x66y59
+    missing: 263.212735 73.084537 F129~23.50 cell 261p72x66y59
+    missing: 263.192799 73.081418 F129~23.77 cell 261p72x66y59
+
+r0108414002001001003_0002_wfi14_prism  eng_q OK  x0 3592.3 y0 442.3 (cov table 3592.3 442.3)
+  model (1084, SCA14): a -51.4 [a_deg2], t_blue -78.9 [t_blue_deg2]; exposure in model: True
+  inside hull of 42 model stars: True; nearest 3 stars at [308, 381, 503] px
+  trace+blanks columns 3481..3601, rows 291..551: on array True
+  contaminant footprint (126" x 112"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 47; raw F129 (all versions/flags, median mag <= 24) 75; raw not within 0.5" of sources.parquet: 3 (<= 20 mag: 0; in sources.parquet cells: 0)
+    missing: 263.213305 73.084529 F129~22.86 cell 261p72x66y59
+    missing: 263.212735 73.084537 F129~23.50 cell 261p72x66y59
+    missing: 263.192799 73.081418 F129~23.77 cell 261p72x66y59
+
+r0108414002001001004_0001_wfi15_prism  eng_q OK  x0 2944.3 y0 3720.1 (cov table 2944.3 3720.1)
+  model (1084, SCA15): a -59.3 [a_deg2], t_blue -63.9 [t_blue_deg2]; exposure in model: True
+  inside hull of 36 model stars: True; nearest 3 stars at [310, 506, 551] px
+  trace+blanks columns 2825..2945, rows 3554..3814: on array True
+  contaminant footprint (125" x 112"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 47; raw F129 (all versions/flags, median mag <= 24) 75; raw not within 0.5" of sources.parquet: 3 (<= 20 mag: 0; in sources.parquet cells: 0)
+    missing: 263.213305 73.084529 F129~22.86 cell 261p72x66y59
+    missing: 263.212735 73.084537 F129~23.50 cell 261p72x66y59
+    missing: 263.192799 73.081418 F129~23.77 cell 261p72x66y59
+
+r0108414002001001004_0002_wfi15_prism  eng_q OK  x0 2944.6 y0 3720.9 (cov table 2944.6 3720.9)
+  model (1084, SCA15): a -59.3 [a_deg2], t_blue -63.9 [t_blue_deg2]; exposure in model: True
+  inside hull of 36 model stars: True; nearest 3 stars at [309, 505, 551] px
+  trace+blanks columns 2825..2945, rows 3555..3815: on array True
+  contaminant footprint (125" x 112"): in sources.parquet cells 1.000; 1.0.x-only cells (not in sources.parquet) 0.000; outside every PFAC skycell 0.000
+  bright end: sources.parquet F129 <= 24 in footprint 47; raw F129 (all versions/flags, median mag <= 24) 75; raw not within 0.5" of sources.parquet: 3 (<= 20 mag: 0; in sources.parquet cells: 0)
+    missing: 263.213305 73.084529 F129~22.86 cell 261p72x66y59
+    missing: 263.212735 73.084537 F129~23.50 cell 261p72x66y59
+    missing: 263.192799 73.081418 F129~23.77 cell 261p72x66y59

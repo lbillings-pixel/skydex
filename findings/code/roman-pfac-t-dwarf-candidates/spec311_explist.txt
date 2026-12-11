@@ -1,0 +1,21 @@
+program                visit  exp sca               start  exptime_s  pa_v3   eng_q  used                                                               reason
+   1084 r0108414002001001001 0001  11 2026-12-06T20:43:45      699.2 178.90      OK  True                                                                     
+   1084 r0108414002001001001 0002  11 2026-12-06T20:55:49      699.2 178.90      OK  True                                                                     
+   1084 r0108414002001001003 0001  14 2026-12-06T21:32:55      699.2 179.16      OK  True                                                                     
+   1084 r0108414002001001003 0002  14 2026-12-06T21:45:00      699.2 179.16      OK  True                                                                     
+   1084 r0108414002001001004 0001  15 2026-12-06T21:57:31      699.2 179.29      OK  True                                                                     
+   1084 r0108414002001001004 0002  15 2026-12-06T22:09:35      699.2 179.29      OK  True                                                                     
+   1088 r0108801001001012001 0001  17 2026-10-17T18:03:49      190.2 236.09 SUSPECT False        engineering_quality SUSPECT (the plan uses OK exposures only)
+   1088 r0108801001001012001 0002  17 2026-10-17T18:07:25      190.2 236.09      OK  True                                                                     
+   1088 r0108801001001012001 0003  17 2026-10-17T18:11:01      190.2 236.09      OK False                     star width +26% over its partner (S2 width rule)
+   1088 r0108801001001012001 0004  13 2026-10-17T18:14:36      190.2 235.91      OK False  SCA13 pointing: 311 outside the star hull, 1 check star (S1 rule 3)
+   1088 r0108801001001012001 0005  13 2026-10-17T18:18:12      190.2 235.91      OK False  SCA13 pointing: 311 outside the star hull, 1 check star (S1 rule 3)
+   1088 r0108801001001012001 0006  13 2026-10-17T18:21:48      190.2 235.91      OK False  SCA13 pointing: 311 outside the star hull, 1 check star (S1 rule 3)
+   1088 r0108801001001012001 0007  14 2026-10-17T18:25:24      190.2 235.92      OK False SCA14 pointing: 311 outside the star hull, 0 check stars (S1 rule 3)
+   1088 r0108801001001012001 0008  14 2026-10-17T18:28:59      190.2 235.92      OK False SCA14 pointing: 311 outside the star hull, 0 check stars (S1 rule 3)
+   1088 r0108801001001012001 0009  14 2026-10-17T18:32:35      190.2 235.92      OK False SCA14 pointing: 311 outside the star hull, 0 check stars (S1 rule 3)
+   1088 r0108801001001012001 0010  17 2026-10-17T18:36:11      190.2 236.10      OK False                     star trace flux 0.52 of its group (S4 flux rule)
+   1088 r0108801001001012001 0011  17 2026-10-17T18:39:47      190.2 236.10      OK False                       star width +46% over its group (S2 width rule)
+   1088 r0108801001001012001 0012  17 2026-10-17T18:43:22      190.2 236.10      OK  True                                                                     
+program 1084: 6 detector-exposures cover 311, 6 used (4195 s); dates 2026-12-06 to 2026-12-06; PA_V3 178.9-179.3 deg
+program 1088: 12 detector-exposures cover 311, 2 used (380 s); dates 2026-10-17 to 2026-10-17; PA_V3 235.9-236.1 deg

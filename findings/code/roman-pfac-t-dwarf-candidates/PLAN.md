@@ -257,3 +257,445 @@ F213-free colours, single F087 visit, no proper motions (67-day baseline), no sp
   26 (`pf/ucd.txt`; replies from 03:07-03:44 UTC on 2026-12-11). During the outage the mirror also sent empty replies to queries it never
   ran (no echo of the query position); these are now treated as failures by `pf_ucd.py`, `pf_known.py` and
   `pf_known_hits.py`. None of the 19 answered all-catalogue replies was of that kind.
+
+## SPECTRA (2026-12-11 UTC; user: "let's extract the spectra!") -- written BEFORE any spectral pixel was read
+The entry is published (#273). Any spectral result that changes it needs a NEW go-ahead from the user.
+
+Data (inv/exposures.tsv): program 1088 grism, 45 x 190 s (SP_190_12, 2026-10-17, PA_V3 235.7-236.1, one exposure
+engineering_quality SUSPECT); program 1088 prism, 12 x 190 s (same roll, one SUSPECT); program 1084 prism, 16 x 699 s
+(SP_700_16, 2026-12-06, PA_V3 178.9-180.5: a different roll, so different contaminants). None defocused. L2 `_cal.asdf`
+(214 MB, lz4 blocks): only the data, dq and err blocks are fetched (by the block index), one detector-exposure at a time,
+and only trace cutouts are kept. The `_wcs` gwcs is the imaging transform (no dispersion model): the trace offset,
+direction and length are measured on stars, not assumed. Reference tables (pf/rti/, RomanSpaceTelescope/roman-technical-
+information): dispersion at the field centre (grism ~1.08 nm/px; prism 2.2-11 nm/px, "not fully calibrated > 1600 nm"),
+band edges per detector (prism blue edge = primary anchor), pre-launch effective areas per detector (Prism,
+Grism_1stOrder, Grism_0thOrder columns), sensitivities (5 sigma, 1 h, per 2-px resolution element: grism point source
+AB 20.4-21.6, prism AB 22.6-23.4).
+
+PILOT (go/no-go) on detector-exposures that host 311 (F129 22.04) near the detector centre: one 1088 grism, one 1088
+prism (and one 1084 prism). The candidates' own traces are NOT extracted or displayed in the pilot.
+1. Geometry from >= 10 bright isolated stars (positions from the 1084 catalogue, projected with the exposure's gwcs):
+   trace offset from the gwcs position, direction and length. GO if a single offset + direction predicts the trace
+   centre to <= 1 px across the dispersion for those stars (per detector; field dependence noted).
+2. Wavelength scale: band edges (grism blue and red; prism blue) against the per-detector table, plus one independent
+   feature (an M dwarf's 1.4 um water band or a hydrogen line in an A/F star). GO if edges agree to <= 5 nm (grism) or
+   <= 10 nm (prism blue).
+3. Noise: measured per bin (grism 50 nm; prism 2 resolution elements) from blank-sky extractions next to field stars,
+   checked against stars near F129 22 and 24; scaled by sqrt(N exposures) to each candidate. GO for a candidate only if
+   the predicted S/N >= 5 in the 1.2-1.3 um bin. If 311 itself fails, stop and report.
+
+FULL EXTRACTION (settings to be frozen here after the pilot, before any candidate spectrum is viewed): per-detector
+geometry; response from the effective-area columns, checked against smooth-SED field stars on the same detectors;
+contamination model from the deep 1084 catalogue (neighbours, other orders), features required in each roll group;
+controls: synthetic F106/F129/F158 photometry of extracted stars vs the catalogue, recovery of an injected T template at
+candidate brightness, blank-sky extractions offset from each candidate (noise floor). Decision rule to be written here
+before unblinding (templates: SpeX T0-T8 and M/L standards; alternatives: the emission-line galaxy models of
+pf/contam_lines.txt and z ~ 7 quasars).
+
+### SPECTRA PILOT RESULTS (2026-12-11 UTC; no candidate trace was extracted or displayed)
+Tools: pf_l2_blocks, pf_spec_geom, pf_spec_wave, pf_spec_edges, pf_spec_mdwarf, pf_spec_noise, pf_spec_snr, pf_spec_predict,
+pf_qso (tools/); outputs pf/spec_pilot/. Exposures: 1088 grism 0039, 0041-0045 wfi14; 1088 prism 0002, 0010-0012 wfi17;
+1084 prism visit 003 exposures 0001-0002 wfi14. The 1088 dithers come in groups (grism 9 x 5, prism 4 x 3) at identical
+pointings; the 1084 prism in pairs.
+1. GEOMETRY -- FAILS AS WRITTEN. Dispersion along +y (grism) and -y (prism); 50%-edge trace lengths 867 px (grism) and
+   ~190 px (prism). A single offset per detector-exposure misses star trace centres by MAD 4.2 (grism), 4.0 (1088 prism),
+   2.0 (1084 prism) px; a linear field model leaves rms 1.6-2.7 px; too few clean stars per exposure for more. Registering
+   the dispersed image of a dithered exposure on the reference (tile cross-correlation, peak r 0.5-0.85) puts it
+   (+19.9, -39.5) px (grism) and (+10.4, +9.7) px (prism) from the imaging-WCS prediction: the trace offset varies by tens
+   of px over the field, along and across the dispersion. Remedy: local registration on a forward model (FULL EXTRACTION 2).
+2. WAVELENGTH -- the scale must be set per position. Model-free 50% edges give k = 0.972 +- 0.009 (grism SCA14), 0.973
+   +- 0.015 (prism SCA17), 0.970 +- 0.025 (prism SCA14) times the field-centre dispersion table, 0.95-1.00 star to star.
+   With the table scale (k = 1) the red edge is off by +26 nm (grism) and +55-62 nm (prism): fails as written. Effective-area
+   50% edges vs the band-edge table: grism +2.6 / -5.2 nm, prism +1.7 / -1.9 (SCA17) and +1.8 / +0.4 (SCA14) nm.
+   Independent feature: prism, water bands of red field stars vs the SpeX M standards (1000-1600 nm, each star on its own
+   two-edge solution, quadratic throughput term, free shift): median shift +1.0 nm (SCA17, 4 stars) and +2.0 nm (SCA14, 5
+   stars) at 1400 nm, MAD 6 and 3 nm; 2 of 9 stars off by -28 and -44 nm. PASSES (<= 10 nm) on two-edge solutions. Grism
+   Paschen beta/gamma in a 9-star stack: inconclusive (dips 1.6%, 2.7% vs scatter 1.4%). Known quasars with redshifts for an
+   emission-line check: none inside the field (VII/294 cone; control 3C 273 returned).
+3. NOISE -- the sqrt(N) scaling is wrong: the excess over the pipeline errors is sky-fixed (other sources' dispersed light).
+   Blank apertures (candidates' traces excluded), pre-registered bins (grism 50 nm = 47 rows; prism 2 resolution elements =
+   4 rows), per exposure, core (MAD) / winsorized-Pearson: grism total 3.66 / 6.82 DN/s, random 1.06 / 0.95, same-pointing
+   pair r 0.91-0.98, dithered exposure vs the same sky r 0.89 (sky-fixed 83% of the coherent variance); 1088 prism total
+   0.565 / 0.919, random 0.40 / 0.38, sky-fixed 97% (null -0.004 +- 0.011); 1084 prism total 0.306 / 0.546, random 0.16 /
+   0.17, pair r 0.90. Predicted S/N in the 1.2-1.3 um bin with contamination NOT modelled (pf/spec_pilot/predict_snr.txt,
+   core; prism = both rolls in quadrature): prism 311 17.6, 515 6.7, 764 6.7, 845 4.3, the five at F129 24.3-24.7 1.5-2.2;
+   grism 311 1.6, others <= 0.6. The check against field stars near F129 22 and 24 needs the local geometry: moved to the
+   full-extraction controls.
+VERDICT: 311 passes in the prism. GO: prism extraction of 311, 515, 764. Grism: NO-GO (contamination-limited). 845 and the
+five faint ones: NO-GO unless the contamination model lowers the measured blank-aperture noise until the same rule
+(predicted S/N >= 5) passes.
+
+### SPECTRA FULL EXTRACTION -- FROZEN 2026-12-11 UTC, before any candidate spectrum is extracted or viewed
+Scope: prism only (1088 and 1084), engineering_quality OK; candidates 311, 515, 764; 845, 1298, 5994, 1274, 1495, 1238 only
+after step 3 says GO.
+1. Data: per detector-exposure hosting a candidate, the data/dq/err blocks; keep the candidate tile (+-300 px across,
+   +-350 px along the dispersion around the predicted undispersed position) and per-tile products; delete the frame.
+2. Local forward model per tile: every pf/sources.parquet source with F129 <= 26.5 whose trace can reach the tile; SED by
+   log-log interpolation of f_nu through F087-F184 (flat f_nu outside); response Aeff(Prism, SCA) x dlam/dt; wavelength from
+   the table's dispersion shape x k, anchored at the Aeff blue 50% edge; cross-dispersion profile Gaussian with
+   sigma^2 = sigma_PSF^2 + (r50_158 / 1.18)^2 (sigma_PSF fitted on the tile's stars). Fitted per tile: offsets dx, dt,
+   scale k, flux scale; the candidate's own trace (+-10 px across) masked. Then the fluxes of contaminants with F129 <= 24
+   are refitted individually (joint linear least squares on their unmasked pixels).
+   TILE PASS (else the candidate-exposure is dropped): on the tile's stars F129 <= 20, data centroid vs model trace centre
+   median |dx| <= 1 px; data blue 50% edge vs model median |dt| <= 1.5 px.
+3. Contamination and S/N: subtract the model of every source except the candidate. Blank apertures +-(12-60) px from the
+   candidate's trace in the subtracted cutouts give random and sky-fixed residual noise per roll (as pf_spec_noise.py);
+   predicted S/N in the 1.2-1.3 um 2-res-el bin, both rolls in quadrature; extract only if >= 5.
+4. Extraction: profile-weighted (Gaussian from step 2) per row and exposure; rows where the subtracted model exceeded 3x
+   the candidate's predicted signal are masked; lambda per row from the tile solution; per roll, exposures combined on the
+   roll's 2-px grid with inverse-variance weights and 3-sigma clipping across exposures; flux scale from step 2.
+5. Controls, all before unblinding: (i) field stars F129 18-23 in the same tiles extracted the same way: synthetic
+   F106/F129/F158 photometry vs the catalogue, median ratio within 10%; (ii) the SpeX T5 standard injected at each
+   candidate's F129 at 3 blank positions in its own tiles (forward-model rendering, same exposures): classified T, type
+   within +-2 subtypes, in >= 2 of 3; (iii) blank extractions: chi^2 of zero flux consistent with the measured noise.
+6. DECISION RULE (before unblinding). Templates: SpeX standards M0-T9 (pf/spex; SPLAT list), convolved to the local prism
+   resolution (Gaussian sigma 1 px) and binned like the data; alternatives: the 1138 emission-line galaxy models passing
+   C1-C4 (pf/contam_sed_grid.npz via pf_contam_sed.py, z 1.10-1.85) and a z 6.5-7.5 quasar (f_nu ~ lambda^0.5 continuum,
+   zero flux below 1216 (1+z) A). Fit range 950-1750 nm (1600-1750 flagged as the less certain red end); free normalisation
+   per roll. chi^2 rescaled by the best fit's reduced chi^2 when that exceeds 1.
+   "Spectroscopic T dwarf" requires ALL of: the best fit over all templates is a T standard, in the rolls combined and in
+   each roll whose own predicted S/N >= 5; best non-T alternative minus best T >= 25 in rescaled chi^2; spectral type =
+   best T standard with the range where rescaled delta chi^2 <= 4. "Not a T dwarf": a non-T template fits better by >= 25.
+   Anything else: "inconclusive". Burgasser (2006) H2O-J, CH4-J, H2O-H, CH4-H indices reported, not decisive.
+   A spectral result that would change the published entry is reported to the user, who decides; nothing is published
+   without a new go-ahead.
+
+### SPECTRA PILOT ADDENDUM (2026-12-11 UTC, after an outside review; still no candidate trace extracted or displayed)
+Corrections to the pilot results above:
+- Registration: the grism (+19.9, -39.5) sat at the search-window limits. With +-80 x +-160 px it is dx +22.0 (MAD 1.8) px;
+  along the dispersion the correlation is a flat ridge, i.e. no measurement. The prism dx +10.4 is confirmed by direct
+  centroids of 7 bright stars in both frames (+9.2 to +11.4); the earlier 3-star match (-0.25) was a misidentified trace.
+  Grism decomposition rerun with the wider window: dithered vs same-pointing r 0.92, sky-fixed 83% of the coherent
+  variance; conclusions and predictions unchanged. The WCS round trips are exact (< 0.001 px).
+- "0.95-1.00 star to star" (wavelength item) and "tens of px over the field" (geometry item) are a smooth field
+  dependence plus a per-pointing offset, not scatter:
+NEW per-detector field model (tools/pf_spec_field.py): isolated stars F129 <= 18.5 in every exposure of one detector;
+a (cross-dispersion offset), b (tilt), t_blue (blue 50% edge row), k (scale) as polynomials in detector position shared
+by the exposures, plus a free offset per exposure (the spectral gwcs is not aligned to the catalogue, so each pointing
+carries its own offset). Leave-one-star-out (all exposures of the star left out, predicted with its exposure's offset):
+  1088 prism SCA17 (exposures 0002, 0010-0012; 26 stars): a (deg 2) rms 0.10 px, 100% <= 1 px; t_blue (deg 2) rms 0.45 px,
+  100% <= 1.5 px; k = 0.972 + 0.007 u + 0.017 v (u, v = (x0, y0) - 2044, / 2044), rms 0.001. Offsets: 0010-0012 agree to
+  0.1 px; 0002 differs by +6.5 px across and +8.5 rows along the dispersion.
+  1084 prism SCA14 (visit 003 exposures 0001-0002; 15 stars): a (deg 1) rms 0.15 px, 100% <= 1 px; t_blue (deg 1) rms
+  0.66 px, 100% <= 1.5 px; k = 0.965 + 0.004 u + 0.019 v, rms < 0.001; the pair shares its offsets (0.04 px, 0.14 rows).
+-> Geometry criterion 1 PASSES with this model (per detector: field dependence + per-exposure offset). The prism blue edge
+stays the primary anchor: a candidate's lambda(t) = P^-1(P(lam50_blue) + k (t - t_blue)) with t_blue and k from the model
+at its position and its exposure's fitted offset.
+REVISIONS to the FULL EXTRACTION (before any candidate is extracted):
+- Step 2: geometry and wavelength come from the per-detector field model with per-exposure offsets fitted on the stars of
+  each exposure (>= 8 kept stars in that exposure, else the exposure is dropped). The forward model is rendered with this
+  geometry; its tile fit (dx, dt, dk) is a check: |dx| <= 1 px, |dt| <= 1.5 px, |dk| <= 0.005, no value at a search
+  boundary, else the candidate-exposure is dropped.
+- Step 3: the GO decision for every candidate, 311, 515 and 764 included, is the local measurement in its own tiles after
+  contamination subtraction. The blank-aperture median (background bias) is measured per tile and subtracted.
+- Step 5, controls added: (iv) real-data false positives: extracted red stars and compact sources at F129 21-23 in the
+  candidates' tiles go through the full classifier; the number called "T" is reported. (v) null injections: SpeX M5 and L5
+  standards and a flat-f_nu source at each candidate's F129, 3 blank positions each, plus bare blank extractions; the rate
+  of "T" outcomes is reported. The rule's delta chi^2 >= 25 stands only if no null case yields "T"; otherwise the threshold
+  is raised above the largest null delta chi^2, before unblinding.
+- Order: 311 alone first (its 1088 and 1084 prism exposures only), controls before unblinding 311; the others after that.
+
+### SPECTRA AMENDMENT S1 (2026-12-11 ~06:00 UTC, PRE-UNBLINDING: no pixel of 311's trace has been extracted or displayed)
+Written after a catalogue/WCS-only pre-flight (`tools/pf_spec_preflight.py` -> pf/spec311/preflight.txt,
+`tools/pf_spec_strip.py` -> pf/spec311/strip.txt), before the forward model is coded. Fixes what the frozen text left open.
+1. Exposure list for 311 (pf/spec_cov.csv, prism, eng_q OK): 17 detector-exposures in 7 pointings and 2 rolls.
+   Roll 1088 (PA_V3 ~236): SCA17 0002-0003 (one pointing) and 0010-0012 (one); SCA13 0004-0006; SCA14 0007-0009.
+   Roll 1084 (PA_V3 ~179): SCA11 visit 001 0001-0002; SCA14 visit 003 0001-0002; SCA15 visit 004 0001-0002.
+   Excluded: 1088 0001 SCA17 (engineering_quality SUSPECT). An exposure or pointing leaves only by the rules below.
+2. Field model per (program, detector) from the exposures hosting 311 (`pf_spec_field.py`). Exposures of one pointing
+   (gwcs reference position within 0.1") share ONE offset (pilot: 0010-0012 agree to 0.1 px, the 1084 pair to 0.04 px).
+   Each pointing group needs >= 8 kept stars for each of a, t_blue, k; if not, the other OK prism exposures of that
+   detector in the same program are added to the fit (their own offsets; they constrain the field terms only); if the
+   group still has < 8, that pointing is dropped. Degree per quantity: the lower leave-one-star-out rms of degree 1 and 2;
+   degree 1 unless degree 2 is lower by >= 10%. Existing models (1088 SCA17, 1084 SCA14) are refitted under this rule.
+3. Extrapolation: 311 must lie inside the convex hull of the kept stars of its detector's model (true for the two
+   existing models). If it does not, the pointing is used only if its tile check (step 2 of the frozen design) passes on
+   >= 3 stars; the tile check uses stars F129 <= 20 in the tile, widened to F129 <= 21 if fewer than 3; a tile with no
+   such star relies on the field model alone and is used only if 311 is inside the hull.
+4. Contaminant catalogue: pf/sources.parquet. Pre-flight: every contaminant footprint lies 100% inside its cells; bright
+   end complete (raw per-visit detections F129 <= 24 not in it: 3-4 per footprint, all from the overlapping 1.0.2 cell
+   261p72x66y59, within 0.6-1.3" of sources.parquet objects whose F129 is missing). Hence: a source enters the model if
+   its F129 <= 26.5, or, when F129 is missing, its brightest measured band is <= 26.5; its SED interpolates the bands it
+   has (flat f_nu beyond them). Raw detections absent from sources.parquet in 311's strips (pf/spec311/strip.txt) are
+   single-visit F158 detections or fainter than 26.6, so none is added. Brightest neighbours on 311's trace: roll 1088
+   F129 24.14 at dy -190 (trace end); roll 1084 F129 23.38 (dx +5, dy +179) and 24.11 (dx -6, dy +94).
+5. Blinding mechanics: every step is coded with the target position as a parameter and debugged on pseudo-candidates
+   (compact field stars F129 21-22.5 on the same detectors, none within 30 px of 311's trace); while building, 311's
+   trace +-10 px is blanked in every image, residual and diagnostic. Controls (i)-(v) and any threshold change are
+   written here, the code is snapshotted with sha256 hashes (pf/spec311/frozen_code/), then 311 is run once.
+S1 field models DONE (2026-12-11 ~06:40 UTC; `pf/spec311/run_field.sh`, logs and JSON in pf/spec311/fm_p*): six (program,
+detector) models with pointing-group offsets, all groups >= 11 distinct kept stars. Selected-degree LOO rms, across / along
+(t_blue) / k: 1088 SCA17 0.13 / 0.40 / 0.001; SCA13 0.22 / 0.45 / 0.002; SCA14 (1088) see log / 0.59 / 0.001;
+1084 SCA11 0.10 / 0.66 / 0.001; SCA14 0.06 / 0.44 / 0.000; SCA15 0.05 / 0.61 / 0.001. Starting values: a0 from
+`tools/pf_spec_a0.py` (pf/spec311/a0.txt); t_blue0 = -96 except SCA13 (-130) and SCA15 (-55), read off bright-star
+profiles (pf/spec311/diag_w13.png, diag_w15.png) after a first run kept 0 stars on SCA15 and gave a 6.7-row LOO on
+SCA13 (the along-dispersion offset differs by detector, up to ~40 rows). Pre-flight with these models
+(pf/spec311/preflight2.txt): 311 inside the star hull on SCA17, SCA11, SCA14 (1084), SCA15; OUTSIDE on 1088 SCA13 and
+SCA14 (x0 ~ 330, nearest model star ~310 px) -> those two pointings need the S1 rule-3 tile check on >= 3 stars.
+
+### SPECTRA AMENDMENT S2 (2026-12-11 ~07:40 UTC, PRE-UNBLINDING: 311's trace +-10 px is NaN-blinded at read time in every
+tile, so no step below has used or shown it). Implementation of FULL EXTRACTION step 2 (`tools/pf_spec_fm.py`), with the
+choices the frozen text left open, made while debugging on 311's own tiles (all fits mask the target trace anyway, so the
+blinded fits are the final ones). Logs: pf/spec311/tiles.?.log; summary pf/spec311/tiles_summary.txt.
+- Contaminant catalogue: pf/sources.parquet holds many per-visit artefacts (near 311, 5,755 of 8,793 entries brighter
+  than 25 have < 10 detections, mostly 1 detection in 1 band, r50 ~0.05", i.e. sub-PSF; they render traces that are not
+  in the data, e.g. a cluster of 25 such entries on 1084 SCA14). Rule: an entry is a contaminant if F129 (or its
+  brightest band) <= 26.5 AND (ndet >= 10 when brighter than 25, else ndet >= 3 in >= 2 bands). Bright raw per-visit
+  detections absent from sources.parquet were overlaid on the residual (`tools/pf_spec_rawoverlay.py`): none matches a
+  data trace (they are artefacts too).
+- Source size: sigma_src = sqrt(max(r50_158^2 - 0.12"^2, 0)) / 1.18 / 0.11" (the frozen formula added the full r50,
+  which already contains the PSF; the stellar-ridge r50 0.12" is removed in quadrature).
+- Geometry fit pixels: within 6 px of the traces of compact (r50 <= 0.2") sources with 19 < F129 <= 23; pixels near
+  traces of extended sources or of sources brighter than 19 (halo +-40 px) are excluded, but those sources stay in the
+  rendered model. Two passes of coordinate descent with Huber-like weights (pixels beyond 3 sigma count as 3 sigma).
+  Grids: sigma_PSF 0.4-1.6 px, dx +-2 px, dt +-3 rows, dk +-0.010. (Before the halo exclusion, saturated stars' wings
+  drove sigma_PSF to the grid edge in 3 tiles.)
+- Contaminant refit: sources F129 <= 24 whose trace has model S/N >= 10 on usable pixels are refitted, non-negative
+  (bounded least squares); fainter ones stay at s x catalogue SED.
+- Check stars (tile check): compact (r50 <= 0.17"), unsaturated (16 <= F129 <= 20, widened to 21), all five bands, ndet
+  >= 40; blue end and 80 rows redward inside the tile, 45 px from its sides; data edge searched within +-15 rows of the
+  model edge. Reason: the only F129 <= 21 star on 1084 SCA15 is saturated (F129 13.97 with F087 16.68, 23 of 60
+  detections, no F106): its catalogue SED is corrupt, so its model blue edge was off by 2.4-3.2 rows while its
+  cross-dispersion centre agreed to 0.08 px.
+RESULT (pf/spec311/tiles_summary.txt): 16 of 17 tiles pass (|dx| <= 0.38 px, |dt| <= 1.09 rows, |dk| <= 0.0016,
+reduced chi^2 on fit pixels 1.6-6.6). 0004 (SCA13) FAILS: sigma_PSF at the grid edge; its star traces are visibly
+doubled (image motion in the first exposure of the dither group; 0005/0006 are clean). S1 rule 3: 311 lies outside the
+star hull on 1088 SCA13 and SCA14 and their tiles have 1 and 0 check stars (< 3) -> BOTH POINTINGS DROPPED.
+USED FOR 311: roll 1088 = SCA17 0002, 0003, 0010, 0011, 0012 (5 x 190 s); roll 1084 = SCA11 v001 0001-0002, SCA14 v003
+0001-0002, SCA15 v004 0001-0002 (6 x 699 s). Global count-rate scale s (DN per catalogue-predicted photon): 1084 tiles
+0.59-0.63; 1088 SCA17 0.57-0.78; cross-dispersion sigma_PSF 0.51-0.62 px (1084) vs 1.0-1.5 px (1088).
+S2 addendum (2026-12-11 ~08:00 UTC, still blind): two code fixes from an outside review, then all field models and tiles
+re-run (old outputs in pf/spec311/fm_v1, pf/spec311/tiles_v1). (1) Row registration: both pf_spec_field.py and
+pf_spec_fm.py labelled each integer row with an integer t, i.e. off by the fractional part of y0 (up to 0.5 row); now
+t = -(y - y0) exactly. The t_blue LOO rms fell from 0.40-0.66 to 0.12-0.23 rows on every detector used (SCA13 0.44).
+(2) A contaminant F129 <= 24 whose trace is mostly under the target mask was dropped from the model instead of kept
+at s x SED; fixed (it never triggered in these tiles). All 26 candidates are now blinded in every tile (--blind=ALL).
+Tile results unchanged in substance (pf/spec311/tiles_summary.txt): same 16 PASS / 0004 FAIL; |dt| now <= 0.42 rows on
+the tiles used.
+EXPOSURE-QUALITY RULE (written before measuring; motivated by 0004 and by 0010's sigma_PSF 1.51 vs 1.01-1.10 and s 0.57
+vs 0.77-0.78 for 0011/0012, all first-of-group): per exposure, the cross-dispersion width of isolated field-model stars
+(F129 16-18.5) is measured directly (Gaussian sigma of the background-subtracted 15-px profile, median over the rows
+between the 50% edges; `tools/pf_spec_width.py`). An exposure is DROPPED if its median star sigma exceeds the median of
+the other exposures of its pointing group by > 20%, or if >= 30% of its stars show a secondary peak >= 25% of the main
+one 2-5 px away (doubled image). Groups of 2 (1084 pairs, 1088 0002/0003): an exposure is dropped only on the doubling
+test, or if its sigma exceeds its partner's by > 20% AND the partner agrees within 20% with the other pointing of its
+roll and detector. The same measurements validate the tiles' fitted sigma_PSF (reported, not a cut).
+EXPOSURE-QUALITY RESULT (`tools/pf_spec_width.py` -> pf/spec311/width_*.txt, fm_p*_widths.csv; 26-36 stars each):
+median star sigma (px) / fraction doubled: 1088 SCA17 0002 0.865/0.03, 0003 1.094/0.03, 0010 0.562/0, 0011 1.056/0,
+0012 0.886/0; SCA13 0004 1.547/0.79 (doubled), 0005 1.023, 0006 1.176; SCA14 0007 0.755/0.18, 0008 0.708, 0009 0.886;
+1084 pairs 0.627/0.632 (SCA11), 0.658/0.659 (SCA14), 0.688/0.679 (SCA15), none doubled.
+Applying the rule as written: 0011 DROPPED (1.056 vs median 0.724 of 0010/0012, +46%); 0003 DROPPED (+26% over its
+partner 0002, which agrees with the 0010-0012 median 0.886 within 20%); 0004 doubled (already dropped). 0010 KEPT: its
+stars are the narrowest, so its first-of-group signature in the tile fit (sigma_PSF 1.51, s 0.57) was a fitting
+failure, not a bad exposure. The 1088 exposures differ in jitter (0.56-1.09 px) rather than being degraded; the rule
+was stricter than its motivation, but it was written before the measurement and is kept.
+FINAL EXPOSURE LIST FOR 311: roll 1088 = SCA17 0002, 0010, 0012 (3 x 190 s); roll 1084 = SCA11 v001 0001-0002, SCA14 v003
+0001-0002, SCA15 v004 0001-0002 (6 x 699 s).
+AMENDMENT S3 (same time, still blind): sigma_PSF is NOT fitted in the tile; it is fixed per exposure to the median star
+sigma above (the tile fit gave 0.51-0.62 vs 0.63-0.69 on 1084 but 1.51 vs 0.56 on 0010). The tile fit keeps dx, dt, dk
+(+ linear s and background plane); the frozen sigma-edge criterion then no longer applies.
+AMENDMENT S4 (2026-12-11 ~08:30 UTC, still blind): FLUX-CONSISTENCY RULE. With sigma_PSF fixed (S3), tile 0010 needed a
+count-rate scale s = 0.37 against 0.69-0.77 for the other SCA17 tiles. The sky background is the same in all five
+(tile median 0.855-0.859 DN/s), but the 7-px trace flux of the same field-model stars is lower: per pointing group,
+median ratio to the other exposures of the group (pf_spec_field.py plateau_red, F129 >= 16, 31-37 stars):
+1088 SCA13 0004 0.44, 0005 1.42, 0006 1.36; SCA14 0007 0.72, 0008 1.16, 0009 1.12; SCA17 0010 0.52, 0011 1.31, 0012
+1.31; 0002 0.96, 0003 1.04; 1084 pairs 0.996-1.004. The first exposure of each three-exposure dither group lost
+28-56% of its source light from the trace (bright cores show NaN holes from jump flags; 0004 is visibly doubled):
+image motion during the exposure, e.g. settling after the dither move. Rule: an exposure is DROPPED if its stars'
+median trace flux, relative to the median of the other exposures of its pointing group, is outside 0.85-1.15 (in a
+3-group, recomputed among the remaining two after a drop: 0011/0012 then agree to < 1%).
+-> 0010 DROPPED. FINAL EXPOSURE LIST FOR 311 (supersedes the one above): roll 1088 = SCA17 0002, 0012 (2 x 190 s; 0003
+and 0011 left out by the width rule, 0010 by this rule); roll 1084 = SCA11, SCA14, SCA15 pairs (6 x 699 s).
+SINGLE-ROLL REPORTING (written now, before any noise measurement): the decision rule already requires the T best fit
+only in rolls whose own predicted S/N >= 5. If only the 1084 roll reaches S/N 5, any classification is reported as
+resting on one roll (one set of contaminants), and the 1088 roll's fit is shown as a consistency check only.
+
+### SPECTRA AMENDMENT S5 (2026-12-11 ~09:00 UTC, PRE-UNBLINDING) -- step 3 result for 311, and the controls, fixed before any is run
+STEP 3 (local GO decision; `tools/pf_spec_extract.py` on the 8 final tiles, 311 blinded, so only its blank apertures and
+its catalogue-predicted signal are used; pf/spec311/snr311.txt): 1250-nm 2-res-el bin, predicted 5143-5211 nJy; blank
+noise after contamination subtraction 390 nJy (roll 1084, 6 exposures) and 749 nJy (roll 1088, 2 exposures) -> S/N 13.2
+and 7.0, both rolls >= 5 -> GO for 311, and the T call needs both rolls. (Before subtraction: 361 and 709 nJy; the model
+subtraction does not lower the blank noise, i.e. the noise is not dominated by catalogued neighbours.) The per-row
+background bias (median of the blank apertures) is 1300-4300 nJy, i.e. comparable to 311's flux, and is subtracted.
+Classifier: `tools/pf_spec_classify.py` (frozen rule as written above; templates on the data's 2-row bins).
+CONTROLS (all on the 8 final detector-exposures; nothing below uses a candidate's pixels):
+- Pseudo-targets (`tools/pf_spec_pseudo.py` -> pf/spec311/pseudo.csv): 51 real compact sources (r50 <= 0.17", five bands,
+  ndet >= 40, F129 18.29-22.96, within 150" of 311, both rolls, inside the star hulls, >= 30 px from every candidate's
+  trace), each tiled and extracted exactly like 311 (target = itself, all candidates blinded).
+  (i) Flux scale: synthetic F106/F129/F158 (photon-weighted, from each roll's combined spectrum, bands fully inside
+      750-1850 nm) vs catalogue, per roll and band: PASS if the median ratio is within 0.90-1.10 with >= 10 objects.
+  (iv) Real-data false positives: the classifier on every pseudo-target with F129 21-23 (26 objects). The number called
+      "T" is reported; a pseudo-target called "T" counts as a null case for the threshold rule of (v).
+  Ripple: box (7-px) vs profile-weighted row fluxes for pseudo-targets F129 <= 20: rms of the ratio after removing a
+      50-row running median is reported (pixel-phase ripple check; not a cut).
+- Injections INTO the tile data before the fit, at 3 sky positions 4-10" from 311 chosen (catalogue/WCS/model only) so that
+  in all 8 exposures the injected trace is >= 25 px across from every candidate's trace and on the array, minimising the
+  subtracted model under the aperture. Rendered with the forward model of the tile (its fitted dx, dt, dk, sigma, s), the
+  template scaled to 311's F129 (22.04); the injected position is the masked target and gets a catalogue-like entry
+  (synthetic five-band photometry of the template), so the refit/background step sees it like a real target.
+  (ii) SpeX T5 at the 3 positions: PASS if classified "T" with type within T3-T7 at >= 2 of 3.
+  (v) Nulls: SpeX M5, L5 and a flat-f_nu source at the 3 positions, plus bare blank extractions at the same 3 positions:
+      the number of "T" outcomes is reported; if any null (or any pseudo-target in iv) yields "T", the threshold 25 is
+      raised above the largest delta chi^2 (best non-T minus best T) among those cases, before unblinding.
+  (iii) Blank extractions: chi^2 of zero flux over 950-1750 nm vs the number of bins, per roll (consistency of the noise).
+If (i) or (ii) fails, 311 is NOT unblinded; the failure is reported and the method is revisited first.
+
+### SPECTRA AMENDMENT S6 (2026-12-11 ~10:30 UTC, PRE-UNBLINDING; written after the first pseudo-target tile pass/fail tallies, BEFORE any pseudo-target spectrum was extracted or classified)
+CORRECTION to S5: contamination subtraction does not lower the blank noise; it RAISES it by ~7% (361 -> 390 nJy, 709 -> 749 nJy).
+STAR-CHECK BUG (found on the pseudo-target tiles, pf/spec311/pseudo_v1): 107 of 213 tiles failed, 97 of them on star_dt
+(median |data - model blue edge| of the check stars > 1.5 rows), while the tile dt was ~-0.1 to -0.5. Of 98 check-star/
+exposure cases, 43 are also field-model stars: their field-model edge residual is < 0.3 rows in all 43, but the star check
+gave > 1.5 rows in 24 of them. Mechanism (tools/pf_spec_stardiag.py, pf/spec311/stardiag_101_w11.png): without a start
+row, edge50 takes the first row above 30% of the profile's 95th percentile; for spectra that keep rising redward that row
+is ~40 rows redward of the edge, so tb_m and tb_d were both measured on the rising continuum, not at the edge. The step in
+the data sits on field model + tile dt (to < 1 row by eye) for all four stars examined. FIX: both edges are searched near
+the tile solution's edge (field model t_blue + dt). Rule unchanged otherwise. 311 is unaffected: all 8 of its final tiles
+had 0 check stars (the star check never gated 311; its tile pass rests on the fit flags dx, dt, dk, grid edge).
+Also: a singular normal matrix in the geometry fit (no fit pixels left) now falls back to least squares instead of
+crashing (2 pseudo-targets crashed: 261p72x42y66_24, _47); such tiles then fail on their fit flags.
+FLUX-SHAPE NOTE (pseudo_v1 tiles, F129 <= 20, 68 exposure-spectra; pf/spec311/dev/blue_ratio_v1.csv): extracted f_nu /
+catalogue-SED prediction, median per bin: 0.85 at 750-800 nm, 1.02-1.20 from 825 to 1700 nm, 0.96 at 1700-1850; the
+same on all four SCAs. The classifier range 950-1750 nm is inside the flat part; control (i) tests the level.
+NEW GATING CONTROL (vi), tile solution self-check, because nothing independent validated 311's tile dx/dt: every
+pseudo-target's own trace (it is masked from the fit, not blinded) is measured like a check star (blue edge near the
+tile solution, data - model; median centroid offset over rows above 30% of the peak), per passing tile.
+PASS if, over the pseudo-targets with F129 <= 21 and per roll, median |dt_edge| <= 0.75 row, median |dx| <= 0.5 px, and
+<= 20% of tiles have |dt_edge| > 1.5 rows. If (vi) fails, 311 is not unblinded (as for i and ii).
+Pass flags in pf_spec_controls.py are recomputed from the stored par/star_check with tile_pass (not read from the json).
+
+### SPECTRA AMENDMENT S7 (2026-12-11 ~11:00 UTC, PRE-UNBLINDING, before any injection was run)
+311's own contamination score along its trace (the select metric of tools/pf_spec_inject.py: sum over the 8 exposures of
+|profile-sum of the subtracted model of other sources| along the trace rows; model only, no 311 pixels) is 23.4, about
+the 75th percentile of the 1185 admissible injection positions (median 9.3); the 3 "minimum-contamination" positions of S5
+score ~0, so S5's (ii) alone would test a much cleaner case than 311. Added: 3 positions with scores matched to 311's
+(23.3-23.4; pf/spec311/inject/positions.csv k = 3-5). All injections (T5, M5, L5, flat, blank) run at all 6 positions.
+(ii) now PASSES only if T5 is classified "T" within T3-T7 at >= 2 of the 3 clean AND >= 2 of the 3 matched positions.
+(v) counts nulls over all 6 positions. Classifier self-test on noiseless/noisy templates at 311's per-bin noise (code test
+only): T2/T5/T8 recovered as T with the right type, delta chi^2 +230 to +1800; M5/M9/L5/L8 "not T" within 1 subtype.
+
+### SPECTRA CONTROL RESULTS, part 1: pseudo-targets (2026-12-11 ~11:45 UTC; 311 still blind)
+Tiles rerun with the S6 fix (pf/spec311/pseudo; pseudo_v1 = before): 218 tiles, 196 pass (fail reasons: dk 18, edge:dk 9,
+dt 6, star_dt 6, edge:dt,dk 2); 261p72x42y66_47 crashed again on an empty refit log line (guarded; rerun; its two 1088 tiles
+have no fit sources and fail on dx/dt/dk). 4 of the 222 planned tiles are missing (target trace off a tile row range).
+`tools/pf_spec_controls.py pf/spec311/pseudo.csv pf/spec311/pseudo pf/spec311/ctrl` -> pf/spec311/ctrl.txt, ctrl_*.csv:
+(i) synthetic/catalogue flux, median (16-84%): roll 1084 F106 1.055 (0.97-1.15, n 43), F129 1.050 (0.97-1.14, n 43),
+    F158 0.952 (0.88-1.05, n 44); roll 1088 F106 1.000 (0.88-1.09, n 44), F129 1.054 (0.96-1.20, n 43), F158 0.976
+    (0.88-1.10, n 43). PASS (all six within 0.90-1.10, n >= 10).
+(iv) 26 pseudo-targets F129 21-23: 26 "not T", 0 "T", 0 inconclusive. Largest delta chi^2 (non-T minus T) -61
+    (261p72x42y66_298, F129 22.80, best M3, red chi^2 63.9). Several pseudo-targets have only one roll (other roll's
+    tiles failed): the per-roll requirement used their available roll.
+(vi) self-check, F129 <= 21 on passing tiles: roll 1084 65 tiles, median |dt_edge| 0.43 row, median |dx| 0.04 px, 5% with
+    |dt| > 1.5; roll 1088 29 tiles, 0.29 row, 0.08 px, 17%. PASS (roll 1088 near the 20% limit).
+Ripple (box/profile, high-passed, F129 <= 20): median rms 0.022 over 64 exposure-spectra, 90th percentile 0.043.
+
+### SPECTRA CONTROL RESULTS, part 2: injections (2026-12-11 ~12:15 UTC; 311 still blind)
+240 injection tiles (5 kinds x 6 positions x 8 exposures), all pass the tile check. `tools/pf_spec_inject.py analyse`
+-> pf/spec311/inject/summary.csv / summary.txt.
+(ii) SpeX T5 at 311's F129: "T" with best type T5.0 (range T5-T5) at 6/6 positions (clean 0-2 and matched 3-5), both
+     rolls' own best = T5.0 everywhere; delta chi^2 (best non-T minus T) +3678 to +40567; red chi^2 0.99-10.4. PASS.
+(v) Nulls, 24 cases: M5 6/6 "not T" (best M5.0), L5 6/6 "not T" (best L5.0), flat f_nu 6/6 "not T" (best qso z6.50),
+     blank 5 "inconclusive" + 1 "not T"; 0 "T". Largest delta chi^2 among the nulls -2.8 (blank p2); among pseudo-
+     targets (iv) -61. The threshold stays at 25.
+(iii) Blank extractions, chi^2 of zero flux over 950-1750 nm / number of bins: roll 1084 49/58, 59/58, 33/58, 90/58,
+     24/58, 40/58 (consistent); roll 1088 13/57, 193/58, 133/57, 86/58, 163/57, 105/58 (up to 3.3x: the per-bin noise
+     from the 32 blank apertures UNDERESTIMATES the 1088 noise at some positions; the classifier's rescaling by reduced
+     chi^2 > 1 partly absorbs this).
+CAVEAT: the injected predicted S/N (1084 / 1088) is 20.6-61.7 / 5.6-25.1, above 311's 13.2 / 7.0 at all positions in roll
+1084 (position 4, matched, is closest: 20.6 / 8.5); i.e. 311's surroundings are noisier than any injection position.
+
+### SPECTRA AMENDMENT S8 (2026-12-11 ~12:40 UTC, PRE-UNBLINDING; after the advisor review of the control results)
+WHY 311 LOOKS NOISIER: the blank apertures (b0..b31 of pf/spec311/snr311_roll*.csv) follow a smooth monotonic ramp
+across the dispersion direction, for 311 and for the blank positions alike (311 roll 1084: -505 nJy at -57 px to +427
+at +57 px; roll 1088: +1091 to -397; blank_p0 1088 +1195 to -1112). Column profiles of data - model across 311's strip
+(rows 950-1750 nm, blinded pixels excluded, all 8 exposures): linear slope +0.28-0.32e-3 counts/s/px in all six 1084
+exposures (three SCAs: sky-fixed), -0.59/-0.61e-3 in both 1088 exposures; residual about the line 3.9-5.5e-3 (1084) and
+~10e-3 (1088) rms, with one repeatable step near -40 px in 1084; no localized bump at the positions of the catalogued-
+but-cut cluster seen in pf/spec311/overlay_0012.png (verdict: that cluster does not visibly contaminate the strip).
+Consequence: the median pedestal is unbiased at the centre for a symmetric linear ramp (kept unchanged); the MAD noise of
+the blank apertures is dominated by the ramp, i.e. 311's noise (384 / 798 nJy per bin) is OVERSTATED (conservative), and
+the 311 > injection noise difference is a steeper ramp at 311. Method unchanged.
+NEW POSITIVE CONTROL (ii-b), at 311's measured S/N: T5 and L5 re-injected at the matched positions 3-5, scaled by
+min(13.2 / S/N_1084, 7.0 / S/N_1088) of the full-brightness injection at that position (p3 0.288, p4 0.641, p5 0.379);
+classified with the full template set AND with the injected standard removed (T5.0 resp. L5.0 excluded).
+PASS (gating, with i, ii, vi): T5-dimmed is "T" at >= 2 of 3 with the full set (type T3-T7) AND "T" at >= 2 of 3 with T5.0
+excluded (type T4 or T6); L5-dimmed is "T" at 0 of 3 in both cases. The delta chi^2 values are reported as the scale a
+real T dwarf at 311's S/N produces.
+DETECTION CONDITION: if 311's zero-flux chi^2 (950-1750 nm) lies within the range of the 6 blank extractions in BOTH
+rolls (1084 24-90 / 58 bins, 1088 13-193 / 57-58), the result is "not detected" (not "not T").
+ROLL 1088: its per-bin noise is underestimated by up to 3.3x in chi^2 at some blank positions (iii); the both-rolls rule
+stays (conservative); the report says so.
+311 self-check at unblinding: blue-edge offset reported only (meaningless for a T dwarf's spectrum); centroid offset and
+box/profile ratio reported as cross-checks, not gating.
+AT UNBLINDING: freeze code (sha256) -> rerun 311's 8 tiles with only 311 unblinded (--blind = the other 25); the fitted
+par must equal the blinded tiles' (the target strip is masked from the fit; any difference = bug, stop); classify with
+the pre-registered S/N (1084 13.2, 1088 7.0) and threshold 25, not recomputed.
+PSEUDO-TARGET _298 (advisor item; pf/spec311/dev/pseudo_298.png, pseudo_298_resid.png): its roll-1084 spectrum is ~3.5x the
+catalogue SED below 1200 nm and falls to it by ~1350 nm; roll 1088 matches the catalogue. Cause: catalogued star
+261p72x42y66_23 (F129 18.32, compact) has its trace 8 px across from _298's over rows 2507-2698 (SCA11; also SCA15); the
+model's Gaussian core (sigma 0.63 px) has no PSF wings, so ~1% wing light of a 63x brighter star lands in _298's aperture.
+The both-rolls rule caught it ("not T"). LIMITATION: unmodelled PSF wings of bright neighbours within ~10-20 px across.
+For 311: no neighbour within +-12 px across is brighter than 311 (F129 23.38 and 24.11, roll 1084; 24.14, roll 1088),
+and the +-60 px column profiles across its strip (above) show only the smooth ramp, no wing-shaped bump.
+
+### SPECTRA CONTROL RESULTS, part 3: (ii-b) at 311's S/N (2026-12-11 ~13:20 UTC; 311 still blind)
+pf/spec311/inject/summary_dim.csv/.txt. Scale factors (S8 rule, from each kind's own full-brightness S/N): T5 p3 0.288,
+p4 0.641, p5 0.379; L5 p3 0.292, p4 0.653, p5 0.385. Resulting predicted S/N (1084 / 1088): 8.9-13.2 / 3.5-7.0.
+T5-dimmed: "T", best T5.0, at 3/3 (full set; delta chi^2 +1053, +2252, +2611); with T5.0 excluded "T", best T6.0, at 3/3
+(+734, +1698, +2239). L5-dimmed: "not T" at 3/3 in both cases (best L3/L4/L5 resp. L3/L4/L6; delta chi^2 -75, -186,
+-188 / -75, -186, -171; one single-roll best of T0.0 in roll 1088 at S/N 3.6, p5). PASS.
+SUMMARY OF GATES: (i) PASS, (ii) PASS 6/6, (ii-b) PASS, (vi) PASS; (iv) 0/26 "T", (v) 0/24 "T" -> threshold stays 25.
+
+### SPECTRA AMENDMENT S9 (2026-12-11 ~13:40 UTC, PRE-UNBLINDING; advisor's final pre-unblinding review)
+CORRECTION to S8's noise wording: the ramp inflates the blank-aperture MAD, but the direct test (iii) says the per-bin noise
+is about right in roll 1084 (zero-flux chi^2/N 0.4-1.6 at the blank positions) and UNDERSTATED in roll 1088 (up to 3.3);
+"overstated / conservative" is withdrawn. The classifier's rescaling by the best fit's reduced chi^2 (> 1) partly absorbs it.
+CONTAMINATION TEST for a "T" call (the per-roll free normalisation hides a level change such as _298's): a "T" becomes
+"inconclusive (contaminated)" if (a) in either roll the synthetic F129 or F158 / catalogue flux is outside 0.75-1.40
+(limits from pf/spec311/ctrl_synth.csv, pseudo-targets F129 21-23: they pass 23/26; flagged _298, _263, _321), or (b) the
+best fit's reduced chi^2 (both rolls) exceeds 4.0 (dimmed T5 injections 1.21-1.89; full-brightness 0.99-10.4 at S/N
+20-60). Also reported, not gating: F106 ratios, Burgasser indices (H2O-J, CH4-J, H2O-H, CH4-H) of the combined spectrum.
+UNBLINDING PROCEDURE (one script, tools/pf_spec_unblind.py, hashed with the inputs): (1) rerun 311's 8 tiles with
+--blind=ALL on the frozen code -> pf/spec311/tiles_frozen; par must match pf/spec311/tiles (pre-S6 code) and the step-3
+S/N must reproduce 13.2 / 7.0 (to 0.1); (2) rerun with --blind = the other 25 candidates (asserted: 25 names, 311 absent)
+-> pf/spec311/unblind; par must equal (1) exactly; (3) extract, classify with S/N 13.2 / 7.0 and threshold 25 hard-coded,
+apply the detection condition, the both-rolls rule, and the contamination test. The +-12 px blank apertures see 311's
+own PSF for the first time (expected; no rule).
+DRY RUN of tools/pf_spec_unblind.py steps (3) on pf/spec311/inject/T5d_p4 (UNBLIND_DRYRUN; no 311 pixel read;
+pf/spec311/unblind_dryrun_log.txt): classifier "T" (T5.0, +2252); the dry run compares with 311's catalogue fluxes, so its
+flux test read 0.638 = the dimming factor 0.641 and failed; against the injected template's own bands the ratios are
+1084 F106/F129/F158 0.94/0.995/0.963, 1088 1.54/1.27/1.02 and red chi^2 1.89 -> the S9 contamination test PASSES a real T5
+at 311's S/N (1088 F129 1.27 is the closest to a limit). Extraction vs injected spectrum, all kinds at p0/p3/p4, per band
+(1000-1100, 1150-1350, 1450-1700 nm): 0.94-1.05 in roll 1084 at full brightness, 0.78-1.34 in roll 1088 (noise).
+pf_spec_unblind.py added to frozen_code/SHA256SUMS.
+
+### SPECTRA RESULT: 261p72x41y66_311 UNBLINDED (2026-12-11 ~14:10 UTC; one run of tools/pf_spec_unblind.py, frozen code)
+Log pf/spec311/unblind_log.txt (code + input sha256 inside); outputs pf/spec311/unblind/ (spec311.png, spec311_roll*.csv,
+result.json). Blind list 25 (311 absent); 0 blinded px in 311's tiles; par of all 8 tiles identical to the blinded run;
+all pass.
+DECISION (frozen rule): "T". Best template T6.0 in both rolls combined AND in each roll alone; type range (delta chi^2
+<= 4) T6.0-T6.0; best non-T M7.0; delta chi^2 (non-T minus T) +3832.5 (both rolls, 115 bins), +1959.3 (1084, 58 bins),
++1191.8 (1088, 57 bins); reduced chi^2 of the best fit 1.50 (1084 alone 2.33, 1088 alone 0.66).
+Detection: zero-flux chi^2 16490 / 58 (1084) and 3609 / 57 (1088), far outside the blank ranges.
+Contamination test (S9): synthetic / catalogue F129 1.002 (1084), 0.992 (1088); F158 0.973, 0.994; red chi^2 1.50 -> pass.
+Reported only: F106 ratio 1.049 (1084), 0.844 (1088); measured S/N at 1250 nm with 311 unblinded 13.2 (1084), 8.6 (1088)
+(the pre-registered 13.2 / 7.0 were used); box/profile flux ratio 1.118 / 1.122; self-check centroid offsets -0.10 to
++0.02 px (edge offsets -14 to +6.5 rows, not meaningful for a T dwarf's spectrum, as pre-registered); Burgasser indices
+mostly undefined at the 2-row binning (H2O-J 0.174 in 1084; H2O-H 0.365 / 0.371; CH4-H 0.333 / 0.373; CH4-J undefined).
+Masked rows (subtracted model > 3x predicted, testable only once unblinded): 82 rows in roll 1084, all at 751-784 nm
+except one at 1846 nm, i.e. outside the 950-1750 nm fit range; 0 in roll 1088.
+CAVEATS for the report: roll 1088 per-bin noise understated by up to 3.3x in chi^2 at blank positions (iii); PSF wings of
+bright neighbours are not modelled (no brighter neighbour within +-12 px of 311); the classification is against SpeX
+dwarf standards at prism resolution (no gravity/metallicity analysis); 311 remains a CANDIDATE until a spectrum with
+independent data (or proper motion) confirms it. Any change to the published entry (#273) needs a NEW go-ahead.
+POST-UNBLINDING NOTES (not gating; advisor's final review):
+- Type precision: T6 +- 1 subtype (control ii-b returned T6 for a T5 with T5.0 removed: the standards grid alone gives +-1).
+  Chi^2 of each standard relative to T6, rescaled by T6's reduced chi^2 1.50: T5 +20.1, T7 +206, T4 +1051, T8 +739,
+  T3 +1650, M7 +3833, L5 +5073, L9 +4873. With T6.0 excluded the rule still returns "T" (best T5.0, delta +3238).
+  Report as "T6 (T5-T6 most likely; T7 disfavoured)".
+- Roll 1088 blank noise fell from 749 to 606 nJy once the +-12 px apertures became live (the S/N at 1250 nm went 7.0 ->
+  8.6); unexplained and immaterial: roll 1088's own delta chi^2 +1192 divided by the 3.3 understatement of (iii) is ~360.
+- Box/profile flux ratio: 311 1.118 / 1.122 vs bright pseudo-targets 1.083 (16-84% 1.065-1.108, 75 exposure-spectra):
+  mostly the generic unmodelled PSF wing, at most a small excess.
+- WORDING CORRECTION to the CAVEATS above: "remains a CANDIDATE until a spectrum ... confirms it" is withdrawn (this IS a
+  spectrum). What is missing: an independent reduction / instrument (this is one pipeline on one dataset, two rolls), and a
+  distance or proper motion. Whether the entry drops "candidate" is the user's decision.

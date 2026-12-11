@@ -1,0 +1,8 @@
+== 
+  roll 1084: 6 exposures; 1250-nm bin: predicted 5143 nJy, blank noise 390 nJy -> S/N 13.2; masked rows 0; median |bg bias| 1336 nJy
+  roll 1088: 2 exposures; 1250-nm bin: predicted 5211 nJy, blank noise 749 nJy -> S/N 7.0; masked rows 0; median |bg bias| 4332 nJy
+  both rolls in quadrature: S/N 14.9
+== --nomodel
+  roll 1084: 6 exposures; 1250-nm bin: predicted 5143 nJy, blank noise 361 nJy -> S/N 14.3; masked rows 0; median |bg bias| 1306 nJy
+  roll 1088: 2 exposures; 1250-nm bin: predicted 5211 nJy, blank noise 709 nJy -> S/N 7.3; masked rows 0; median |bg bias| 4257 nJy
+  both rolls in quadrature: S/N 16.0

@@ -1,0 +1,13 @@
+PLAN.md sha256 logged at unblinding: cb8c4f6830260b43070c66a591c065f71f1ee5edfac7158365924f168bb42e86
+PLAN.md bytes 0-68036 (everything before the SPECTRA RESULT heading): cb8c4f6830260b43070c66a591c065f71f1ee5edfac7158365924f168bb42e86
+match: True; PLAN.md now 71337 bytes, 3301 bytes appended after unblinding
+  pf_spec_classify.py 14ff316a3a496e6f9d1de84c16cf6c167eeb194a3cb7d2c94860f28d7b60e26a frozen ok tools ok
+  pf_spec_controls.py 522ba9adf201b5a081f24f157519fd77d419846d730954991c330d0378de70f8 frozen ok tools ok
+  pf_spec_extract.py ba0c8d3c85a24bbbac055f4ef9af8f0e630724ee7f84cd71afb6429038cc354e frozen ok tools ok
+  pf_spec_field.py 2c0e996397c741f644a55d97fb6941ccd4bf6ec8f6821b4cb5626f62a5dacfce frozen ok tools ok
+  pf_spec_fm.py 48cfd07ca4b634d0f3a6f4502886909fc388d2009cfd225afded0fac3d19b466 frozen ok tools ok
+  pf_spec_inject.py 880800f1c206437a223b5aa099cef5cecd1f0a3c9f89d29ebd801d5fb646e161 frozen ok tools ok
+  pf_spec_pseudo.py e6e548f4fd109e829ae73813a6a2074be2cfd5f3a214b821b9a5c59cb6ce99aa frozen ok tools ok
+  pf_spec_unblind.py 782872545ce0236f0e0f016071144a009bbba808483bfbd45e215267e9e292a3 frozen ok tools ok
+frozen scripts: 8, mismatches 0
+unblind_log.txt sha256 c4e964e81a8eab1170ae3ead9ea7fea964e1b3577b6769d4410970f296b3ac07
