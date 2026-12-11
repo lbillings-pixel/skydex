@@ -72,6 +72,7 @@ uv run --no-sync python -I tools/yields.py outputs/phaseB <published_catalog.csv
 # <k>: the old pipeline's work directory (real_objects.parquet, real_object_members.parquet, k_exposures.csv;
 #      checksums in data/inputs.sha256)
 uv run --no-sync python -I tools/rot_sample.py <k> <published_catalog.csv> outputs/phaseB outputs/rotation_prereg
+uv run --no-sync python -I tools/rot_controls.py <published_catalog.csv> outputs/rotation_prereg <cache>   # JPL SBDB
 ```
 
 ## Main references

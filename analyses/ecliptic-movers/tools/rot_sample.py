@@ -7,8 +7,10 @@ footprint to compute:
   a detector (>= 3" inside the edge);
 - per filter block: epochs on a detector, epochs where the old fit's error is < 0.3 px (0.033"), and the
   usable span; an upper bound (all on-detector epochs, i.e. after the planned astrometric refit);
-- per detector the motion in pixels per hour, from the catalogue pixel centroids, and the frequencies at which
-  pixel phase aliases at the 310 s cadence (the veto list of the pre-registration);
+- per (block, detector) segment: on-detector epochs and their span (the unit of the selection rule);
+- per detector the motion in pixels per hour, from the catalogue pixel centroids, and the frequency at which
+  pixel phase aliases at the 309.76 s cadence. Information only: track curvature moves it by 1-2 cycles/h
+  within a block, so the pre-registration uses a sub-pixel-phase regression instead of a frequency veto;
 - the list of (exposure, detector) L2 files needed and their volume.
 
 No photometry, no per-epoch flux and no light curve is read or computed here.
@@ -31,7 +33,7 @@ RA0_FP, DEC0_FP = 303.122787, -19.925675
 PIX = 0.11
 SIG_MAX = 0.3 * PIX            # 0.033": old-fit position error allowed for an epoch (before the refit)
 EDGE = 3.0                     # arcsec inside the detector edge
-CADENCE_H = 310.0 / 3600
+CADENCE_H = 309.76 / 3600     # measured spacing within each block (k_exposures.csv)
 MB_PER_CAL = 214.0
 
 
@@ -96,6 +98,12 @@ def main():
             need.add((int(E.iexp[i]), int(det[i])))
         r = {"oid": o.oid, "in_published": o.oid in pub_ids, "deg": deg, "rate": float(o.rate), "fit_rms": s,
              "n_det": int(o.n), "t_first": float(o.t_first), "t_last": float(o.t_last)}
+        segs = pd.DataFrame({"block": E.block.values[on], "det": det[on], "t": E.t_h.values[on]})
+        sg = segs.groupby(["block", "det"]).t.agg(["size", "min", "max"])
+        sg["span"] = sg["max"] - sg["min"]
+        r["best_segment_n_on"] = int(sg["size"].max()) if len(sg) else 0
+        r["best_segment_span_on"] = float(sg.loc[sg["size"].idxmax(), "span"]) if len(sg) else 0.0
+        r["n_segments_ge20_ge1p7h"] = int(((sg["size"] >= 20) & (sg.span >= 1.7)).sum())
         for b, (ta, tb) in blocks.items():
             sel = (E.block.values == b)
             for lab, msk in (("on", on), ("ok", ok)):
@@ -123,6 +131,7 @@ def main():
     # frozen eligibility for the geometric part of the selection (S/N is applied later, on new photometry)
     R["geom_eligible_oldfit"] = (R.best_block_n_ok >= 20) & (R.best_block_span_ok >= 1.7)
     R["geom_eligible_upper"] = (R.best_block_n_on >= 20) & (R.best_block_span_on >= 1.7)
+    R["geom_eligible_segment"] = R.n_segments_ge20_ge1p7h >= 1
     R.to_csv(out / "rot_sample_geometry.csv", index=False, float_format="%.4f")
     pd.DataFrame(eprow, columns=["oid", "iexp", "block", "det", "sig_pos_oldfit_arcsec"]).to_csv(
         out / "rot_epochs_geometry.csv.gz", index=False, float_format="%.4f")
@@ -133,6 +142,8 @@ def main():
             "geom_eligible_oldfit": int(R.geom_eligible_oldfit.sum()),
             "geom_eligible_upper": int(R.geom_eligible_upper.sum()),
             "geom_eligible_upper_published": int((R.geom_eligible_upper & R.in_published).sum()),
+            "geom_eligible_segment": int(R.geom_eligible_segment.sum()),
+            "n_segments_ge20_ge1p7h_counts": R.n_segments_ge20_ge1p7h.value_counts().sort_index().to_dict(),
             "best_block_n_on_quartiles": R.best_block_n_on.quantile([0.1, 0.25, 0.5, 0.75, 0.9]).round(1).to_dict(),
             "n_l2_files": int(len(N)), "volume_GB": round(len(N) * MB_PER_CAL / 1000, 1),
             "trail_px_per_exposure_range": [float(pd.DataFrame(vetoes).trail_px_per_exposure.min()),
