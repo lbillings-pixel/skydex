@@ -175,9 +175,10 @@ def analyse(P, scale, kappa=None, nulls_peaks=None):
 
 
 def fast_claim(r):
-    """U >= 2 and P_rot < 2.2 h; when one versus two peaks is undecided, the longer reading must be fast too."""
+    """Section 7 fast rotator: U >= 2, P_rot < 2.2 h and amplitude >= 0.1 mag; when one versus two peaks is
+    undecided, the longer reading (2 P_best) must be fast too."""
     longest = 2 * r["P_best_h"] if r.get("peaks_ambiguous") else r["P_rot_h"]
-    return bool(r["label"] in ("U=2", "U=3") and r["P_rot_h"] < 2.2 and longest < 2.2)
+    return bool(r["label"] in ("U=2", "U=3") and r["P_rot_h"] < 2.2 and longest < 2.2 and r["amp_mag"] >= 0.1)
 
 
 def full_analysis(P, Araw, o, kappa, nboot):
