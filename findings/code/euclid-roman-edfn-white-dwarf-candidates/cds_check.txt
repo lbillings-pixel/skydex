@@ -1,0 +1,169 @@
+# Known-object check of 12 candidates (eu/entry_out/blue_movers.csv); SIMBAD 3.0" and VizieR all-catalogue 2.0" (CfA mirrors), wider listing to 5.0"; run 2026-12-10 23:18 UTC
+
+#01 RA 268.268292 Dec +64.741826  VIS 22.44
+  SIMBAD <= 3.0": 0   (<= 5.0": 0)
+  VizieR all-catalogue: 328 blocks; tables with a row <= 2.0": 8   (<= 5.0": 8)
+      VI/42/out                    n=  1 nearest  0.00" | Compute constellation name from position
+      II/388/mer1                  n=  2 nearest  0.02" | Euclid final merged catalog
+      J/A+A/711/A20/edfn           n=  2 nearest  0.02" | Catalogue of sources for the EDF-N
+      J/A+A/708/A104/totsamp       n=  1 nearest  0.16" | selection of reliable objects in the DAWN PL Catalogue
+      VII/292/north                n=  1 nearest  0.30" | Legacy Surveys DR8 North Photometric Redshifts catalog (323 213 867 sources)
+      J/MNRAS/506/1651/bass_dr3    n=  1 nearest  0.32" | Photometric and classifications data results of BASS DR3 sources (110896599 sources)
+      V/139/sdss9                  n=  1 nearest  0.91" | * output of the SDSS photometric catalog
+      V/154/sdss16                 n=  1 nearest  0.91" | * output of the SDSS photometric catalog
+
+#02 RA 267.889386 Dec +64.365188  VIS 22.10
+  SIMBAD <= 3.0": 0   (<= 5.0": 0)
+  VizieR all-catalogue: 287 blocks; tables with a row <= 2.0": 9   (<= 5.0": 10)
+      II/388/mer1                  n=  5 nearest  0.02" | Euclid final merged catalog
+      J/A+A/711/A20/edfn           n=  5 nearest  0.02" | Catalogue of sources for the EDF-N
+      VI/42/out                    n=  1 nearest  0.10" | Compute constellation name from position
+      J/A+A/708/A104/totsamp       n=  1 nearest  0.28" | selection of reliable objects in the DAWN PL Catalogue
+      VII/292/north                n=  1 nearest  0.30" | Legacy Surveys DR8 North Photometric Redshifts catalog (323 213 867 sources)
+      II/389/ps1_dr2               n=  1 nearest  0.40" | Pan-STARRS DR2 catalog, output (on a total of 1,868,236,315 sources)
+      II/381/hlsp_ps1_tm           n=  1 nearest  0.46" | Probabilistic Classifications of Unresolved Point Sources in PanSTARRS1 from Tachibana & M
+      V/154/sdss16                 n=  2 nearest  0.74" | * output of the SDSS photometric catalog
+      V/139/sdss9                  n=  1 nearest  0.79" | * output of the SDSS photometric catalog
+      J/A+A/704/A317/tequila       n=  1 nearest  3.61" | TEQUILA master frame catalog
+
+#03 RA 268.110524 Dec +64.695515  VIS 22.61
+  SIMBAD <= 3.0": 0   (<= 5.0": 0)
+  VizieR all-catalogue: 365 blocks; tables with a row <= 2.0": 8   (<= 5.0": 8)
+      II/388/mer1                  n=  6 nearest  0.02" | Euclid final merged catalog
+      J/A+A/711/A20/edfn           n=  6 nearest  0.02" | Catalogue of sources for the EDF-N
+      VI/42/out                    n=  1 nearest  0.10" | Compute constellation name from position
+      J/A+A/708/A104/totsamp       n=  4 nearest  0.14" | selection of reliable objects in the DAWN PL Catalogue
+      VII/292/north                n=  1 nearest  0.28" | Legacy Surveys DR8 North Photometric Redshifts catalog (323 213 867 sources)
+      J/MNRAS/506/1651/bass_dr3    n=  1 nearest  0.28" | Photometric and classifications data results of BASS DR3 sources (110896599 sources)
+      V/154/sdss16                 n=  1 nearest  0.70" | * output of the SDSS photometric catalog
+      V/139/sdss9                  n=  1 nearest  0.70" | * output of the SDSS photometric catalog
+
+#04 RA 267.799439 Dec +64.355347  VIS 21.60
+  SIMBAD <= 3.0": 0   (<= 5.0": 0)
+  VizieR all-catalogue: 287 blocks; tables with a row <= 2.0": 16   (<= 5.0": 18)
+      II/388/mer1                  n=  1 nearest  0.01" | Euclid final merged catalog
+      J/A+A/711/A20/edfn           n=  1 nearest  0.01" | Catalogue of sources for the EDF-N
+      J/A+A/712/A182/catalog       n=  1 nearest  0.01" | Accretion properties of X-ray AGN
+      J/A+A/712/A182/zphpdf        n=  1 nearest  0.01" | zphot PDF
+      VI/42/out                    n=  1 nearest  0.10" | Compute constellation name from position
+      J/A+A/708/A104/totsamp       n=  1 nearest  0.20" | selection of reliable objects in the DAWN PL Catalogue
+      VII/292/north                n=  1 nearest  0.20" | Legacy Surveys DR8 North Photometric Redshifts catalog (323 213 867 sources)
+      J/A+A/690/A166/catalog       n=  1 nearest  0.20" | Catalog of blue horizontal branch star candidates (table C1)
+      J/MNRAS/506/1651/bass_dr3    n=  1 nearest  0.22" | Photometric and classifications data results of BASS DR3 sources (110896599 sources)
+      II/381/hlsp_ps1_tm           n=  1 nearest  0.30" | Probabilistic Classifications of Unresolved Point Sources in PanSTARRS1 from Tachibana & M
+      II/389/ps1_dr2               n=  1 nearest  0.34" | Pan-STARRS DR2 catalog, output (on a total of 1,868,236,315 sources)
+      I/317/sample                 n=  1 nearest  0.34" | Example of formatted output
+      V/139/sdss9                  n=  1 nearest  0.39" | * output of the SDSS photometric catalog
+      V/154/sdss16                 n=  2 nearest  0.39" | * output of the SDSS photometric catalog
+      I/284/out                    n=  1 nearest  1.76" | data (around 0+0)
+      I/297/out                    n=  1 nearest  1.76" | Example of the an output of NOMAD-1
+      I/243/out                    n=  1 nearest  2.68" | * output (out of 526,280,881 stars)
+      I/252/out                    n=  1 nearest  2.76" | * output (out of 526,280,881 stars)
+
+#05 RA 268.246416 Dec +64.589631  VIS 24.60
+  SIMBAD <= 3.0": 0   (<= 5.0": 0)
+  VizieR all-catalogue: 323 blocks; tables with a row <= 2.0": 6   (<= 5.0": 6)
+      II/388/mer1                  n=  5 nearest  0.01" | Euclid final merged catalog
+      J/A+A/711/A20/edfn           n=  5 nearest  0.01" | Catalogue of sources for the EDF-N
+      J/A+A/712/A182/catalog       n=  1 nearest  0.01" | Accretion properties of X-ray AGN
+      J/A+A/712/A182/zphpdf        n=  1 nearest  0.01" | zphot PDF
+      VI/42/out                    n=  1 nearest  0.10" | Compute constellation name from position
+      J/A+A/708/A104/totsamp       n=  6 nearest  0.11" | selection of reliable objects in the DAWN PL Catalogue
+
+#06 RA 268.494986 Dec +64.705865  VIS 22.82
+  SIMBAD <= 3.0": 0   (<= 5.0": 0)
+  VizieR all-catalogue: 470 blocks; tables with a row <= 2.0": 10   (<= 5.0": 10)
+      VI/42/out                    n=  1 nearest  0.00" | Compute constellation name from position
+      II/388/mer1                  n=  4 nearest  0.03" | Euclid final merged catalog
+      J/A+A/711/A20/edfn           n=  4 nearest  0.03" | Catalogue of sources for the EDF-N
+      J/A+A/712/A182/catalog       n=  1 nearest  0.03" | Accretion properties of X-ray AGN
+      J/A+A/712/A182/zphpdf        n=  1 nearest  0.03" | zphot PDF
+      J/A+A/708/A104/totsamp       n=  3 nearest  0.10" | selection of reliable objects in the DAWN PL Catalogue
+      VII/292/north                n=  1 nearest  0.14" | Legacy Surveys DR8 North Photometric Redshifts catalog (323 213 867 sources)
+      J/MNRAS/506/1651/bass_dr3    n=  1 nearest  0.15" | Photometric and classifications data results of BASS DR3 sources (110896599 sources)
+      V/139/sdss9                  n=  2 nearest  0.34" | * output of the SDSS photometric catalog
+      V/154/sdss16                 n=  3 nearest  0.35" | * output of the SDSS photometric catalog
+
+#07 RA 267.751285 Dec +64.566390  VIS 24.97
+  SIMBAD <= 3.0": 0   (<= 5.0": 0)
+  VizieR all-catalogue: 317 blocks; tables with a row <= 2.0": 7   (<= 5.0": 9)
+      II/388/mer1                  n=  8 nearest  0.01" | Euclid final merged catalog
+      J/A+A/711/A20/edfn           n=  8 nearest  0.01" | Catalogue of sources for the EDF-N
+      J/A+A/712/A182/catalog       n=  1 nearest  0.01" | Accretion properties of X-ray AGN
+      J/A+A/712/A182/zphpdf        n=  1 nearest  0.01" | zphot PDF
+      VI/42/out                    n=  1 nearest  0.10" | Compute constellation name from position
+      J/A+A/708/A104/totsamp       n=  6 nearest  0.18" | selection of reliable objects in the DAWN PL Catalogue
+      VII/292/north                n=  2 nearest  1.02" | Legacy Surveys DR8 North Photometric Redshifts catalog (323 213 867 sources)
+      II/328/allwise               n=  1 nearest  4.16" | *the AllWISE data release (among 747,634,026 sources) (updated version, 16-Feb-2021)
+      II/389/ps1_dr2               n=  1 nearest  4.90" | Pan-STARRS DR2 catalog, output (on a total of 1,868,236,315 sources)
+
+#08 RA 267.888592 Dec +64.615941  VIS 23.44
+  SIMBAD <= 3.0": 0   (<= 5.0": 0)
+  VizieR all-catalogue: 444 blocks; tables with a row <= 2.0": 5   (<= 5.0": 5)
+      II/388/mer1                  n=  2 nearest  0.01" | Euclid final merged catalog
+      J/A+A/711/A20/edfn           n=  2 nearest  0.01" | Catalogue of sources for the EDF-N
+      VI/42/out                    n=  1 nearest  0.10" | Compute constellation name from position
+      J/A+A/708/A104/totsamp       n=  2 nearest  0.13" | selection of reliable objects in the DAWN PL Catalogue
+      VII/292/north                n=  1 nearest  0.26" | Legacy Surveys DR8 North Photometric Redshifts catalog (323 213 867 sources)
+
+#09 RA 267.550799 Dec +64.721939  VIS 22.51
+  SIMBAD <= 3.0": 0   (<= 5.0": 0)
+  VizieR all-catalogue: 336 blocks; tables with a row <= 2.0": 13   (<= 5.0": 13)
+      II/388/mer1                  n=  5 nearest  0.01" | Euclid final merged catalog
+      J/A+A/711/A20/edfn           n=  5 nearest  0.01" | Catalogue of sources for the EDF-N
+      J/A+A/712/A182/catalog       n=  1 nearest  0.01" | Accretion properties of X-ray AGN
+      J/A+A/712/A182/zphpdf        n=  1 nearest  0.01" | zphot PDF
+      J/A+A/708/A104/totsamp       n=  4 nearest  0.04" | selection of reliable objects in the DAWN PL Catalogue
+      VI/42/out                    n=  1 nearest  0.10" | Compute constellation name from position
+      J/A+A/706/A284/regalade      n=  1 nearest  0.63" | REGALADE catalog (Revised Galaxy List for Advanced Detector Era) (table E2) (updated versi
+      VII/292/north                n=  1 nearest  0.65" | Legacy Surveys DR8 North Photometric Redshifts catalog (323 213 867 sources)
+      II/389/ps1_dr2               n=  1 nearest  0.69" | Pan-STARRS DR2 catalog, output (on a total of 1,868,236,315 sources)
+      II/381/hlsp_ps1_tm           n=  1 nearest  0.92" | Probabilistic Classifications of Unresolved Point Sources in PanSTARRS1 from Tachibana & M
+      V/154/sdss16                 n=  1 nearest  1.05" | * output of the SDSS photometric catalog
+      V/139/sdss9                  n=  1 nearest  1.05" | * output of the SDSS photometric catalog
+      J/MNRAS/506/1651/bass_dr3    n=  1 nearest  1.51" | Photometric and classifications data results of BASS DR3 sources (110896599 sources)
+
+#10 RA 268.810215 Dec +64.678330  VIS 21.62
+  SIMBAD <= 3.0": 0   (<= 5.0": 0)
+  VizieR all-catalogue: 342 blocks; tables with a row <= 2.0": 10   (<= 5.0": 10)
+      II/388/mer1                  n=  3 nearest  0.02" | Euclid final merged catalog
+      J/A+A/711/A20/edfn           n=  3 nearest  0.02" | Catalogue of sources for the EDF-N
+      J/A+A/708/A104/totsamp       n=  2 nearest  0.12" | selection of reliable objects in the DAWN PL Catalogue
+      VI/42/out                    n=  1 nearest  0.20" | Compute constellation name from position
+      VII/292/north                n=  1 nearest  0.28" | Legacy Surveys DR8 North Photometric Redshifts catalog (323 213 867 sources)
+      J/MNRAS/506/1651/bass_dr3    n=  1 nearest  0.33" | Photometric and classifications data results of BASS DR3 sources (110896599 sources)
+      II/389/ps1_dr2               n=  1 nearest  0.58" | Pan-STARRS DR2 catalog, output (on a total of 1,868,236,315 sources)
+      II/381/hlsp_ps1_tm           n=  1 nearest  0.60" | Probabilistic Classifications of Unresolved Point Sources in PanSTARRS1 from Tachibana & M
+      V/154/sdss16                 n=  1 nearest  0.86" | * output of the SDSS photometric catalog
+      V/139/sdss9                  n=  1 nearest  0.86" | * output of the SDSS photometric catalog
+
+#11 RA 268.777804 Dec +64.652105  VIS 22.83
+  SIMBAD <= 3.0": 0   (<= 5.0": 0)
+  VizieR all-catalogue: 342 blocks; tables with a row <= 2.0": 10   (<= 5.0": 10)
+      II/388/mer1                  n=  4 nearest  0.02" | Euclid final merged catalog
+      J/A+A/711/A20/edfn           n=  4 nearest  0.02" | Catalogue of sources for the EDF-N
+      J/A+A/712/A182/catalog       n=  1 nearest  0.02" | Accretion properties of X-ray AGN
+      J/A+A/712/A182/zphpdf        n=  1 nearest  0.02" | zphot PDF
+      VI/42/out                    n=  1 nearest  0.10" | Compute constellation name from position
+      J/A+A/708/A104/totsamp       n=  4 nearest  0.13" | selection of reliable objects in the DAWN PL Catalogue
+      VII/292/north                n=  1 nearest  0.25" | Legacy Surveys DR8 North Photometric Redshifts catalog (323 213 867 sources)
+      J/MNRAS/506/1651/bass_dr3    n=  1 nearest  0.28" | Photometric and classifications data results of BASS DR3 sources (110896599 sources)
+      V/139/sdss9                  n=  2 nearest  0.57" | * output of the SDSS photometric catalog
+      V/154/sdss16                 n=  2 nearest  0.57" | * output of the SDSS photometric catalog
+
+#12 RA 269.499170 Dec +64.593402  VIS 21.69
+  SIMBAD <= 3.0": 0   (<= 5.0": 0)
+  VizieR all-catalogue: 258 blocks; tables with a row <= 2.0": 11   (<= 5.0": 11)
+      II/388/mer1                  n=  8 nearest  0.00" | Euclid final merged catalog
+      VI/42/out                    n=  1 nearest  0.00" | Compute constellation name from position
+      J/A+A/711/A20/edfn           n=  8 nearest  0.00" | Catalogue of sources for the EDF-N
+      J/A+A/708/A104/totsamp       n=  5 nearest  0.07" | selection of reliable objects in the DAWN PL Catalogue
+      VII/292/north                n=  2 nearest  0.16" | Legacy Surveys DR8 North Photometric Redshifts catalog (323 213 867 sources)
+      J/MNRAS/506/1651/bass_dr3    n=  2 nearest  0.16" | Photometric and classifications data results of BASS DR3 sources (110896599 sources)
+      II/381/hlsp_ps1_tm           n=  1 nearest  0.27" | Probabilistic Classifications of Unresolved Point Sources in PanSTARRS1 from Tachibana & M
+      II/389/ps1_dr2               n=  1 nearest  0.33" | Pan-STARRS DR2 catalog, output (on a total of 1,868,236,315 sources)
+      V/139/sdss9                  n=  1 nearest  0.40" | * output of the SDSS photometric catalog
+      V/154/sdss16                 n=  1 nearest  0.40" | * output of the SDSS photometric catalog
+      I/305/out                    n=  1 nearest  1.46" | records of GSC2.3.2 (near 0+0)
+
+SUMMARY: candidates with a SIMBAD object <= 3.0": 0/12; with any VizieR row <= 2.0": 12/12

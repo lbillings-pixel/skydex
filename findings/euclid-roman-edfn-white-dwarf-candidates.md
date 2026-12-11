@@ -354,6 +354,12 @@ reproduce:
       label: "Tile overlap check"
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/eu_blue.py
       label: "The 12 candidates' list"
+    - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/eu_cds.py
+      label: "SIMBAD and VizieR all-catalogue cones (CfA mirrors, coordinates only)"
+    - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/eu_cds2.py
+      label: "Targeted VizieR cones: white-dwarf and ultracool-dwarf catalogues"
+    - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/eu_cds_tables.py
+      label: "Per-candidate rows of the catalogues that bear on the claim (Cosmic DAWN, Euclid SED fits, PS1, LS DR8)"
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/run_pilot.sh
       label: "Per-tile driver"
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/eu_entry_outputs.sh
@@ -368,6 +374,12 @@ reproduce:
       label: "Output: blue.txt"
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/brightout.txt
       label: "Output: brightout.txt"
+    - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/cds_check.txt
+      label: "Output: cds_check.txt"
+    - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/cds_tables.txt
+      label: "Output: cds_tables.txt"
+    - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/cds_targeted.txt
+      label: "Output: cds_targeted.txt"
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/checks.txt
       label: "Output: checks.txt"
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/dedupe.txt
@@ -445,8 +457,10 @@ known_check:
     - "Euclid DR1 photo-z / spectroscopy (PHZ, SPE products): none exist for these tiles"
     - "Legacy Surveys DR9 north (NOIRLab Data Lab TAP): used as an independent earlier epoch (Evidence), not as a list of known objects"
     - "Literature (web search, 2026-12-10; ADS not queried): no paper found on proper motions or parallaxes from Euclid deep-field multi-epoch catalogues or from Euclid + Roman. Nearest: Euclid Q1 ultracool dwarfs in the deep fields (Euclid + AllWISE proper motions; arXiv:2503.22559), the Euclid DR1 search for companions to Gaia-selected white dwarfs (arXiv:2611.36036), a proposal for a second Euclid epoch (arXiv:2510.23694)"
-    - "SIMBAD and VizieR: NOT CHECKED - on 2026-12-10 the CDS hosts returned 404 / Page unavailable, the CfA SIMBAD mirror returned 504, and the VizieR mirrors tried (CfA, IUCAA, NAOJ, China-VO, INASAN, IDIA) did not answer"
-  result: "No catalogue entry or spectrum for any of the 12 candidates in the sources reached; 'no Gaia DR3/DR4 counterpart' is established, 'new' is not until SIMBAD/VizieR are checked"
+    - "SIMBAD (CfA mirror, TAP; checked 2026-12-10, after publication, because the CDS hosts were down): no object within 5\" of any of the 12 candidates"
+    - "VizieR, all-catalogue cone of 2\" (CfA mirror): photometric catalogues (Euclid DR1 MER and EDF-N source lists, Legacy Surveys DR8, BASS DR3, SDSS, Pan-STARRS DR2) and three listings that bear on the claim (cds_check.txt, cds_tables.txt): (a) 8 of the 12 (#1, #3, #4, #5, #6, #7, #8, #10) are in the galaxy sample of the Cosmic DAWN stellar-mass-function paper (A&A 708, A104; J/A+A/708/A104), which keeps a source only if galaxy templates fit it better than its stellar templates (Pickles main-sequence stars, the four hot DA standards of Bohlin et al. 1995, brown dwarfs); the other 4 are in its table but not its sample (the table gives no reason per object); (b) 6 of the 12 have galaxy+AGN template fits in a Euclid SED table (J/A+A/712/A182; not limited to X-ray sources); (c) candidate 1 is a Legacy Surveys blue-horizontal-branch candidate in Amarante et al. 2024 (J/A+A/690/A166, 0.20\", P_BHB 0.23), which would put it at ~150 kpc, impossible with its 30 mas/yr motion. No spectral class or spectroscopic redshift for any of the 12"
+    - "VizieR, targeted 5\" cones (the all-catalogue cone has missed tables before): Gentile Fusillo et al. 2019 and 2021 Gaia white dwarfs, Kepler et al. 2016 and 2021 SDSS white dwarfs, Kleinman et al. 2013 SDSS DR7 white dwarfs, Best et al. 2018 PS1 ultracool dwarfs, Skrzypek et al. 2016 UKIDSS brown dwarfs, Carnero Rosell et al. 2019 DES ultracool dwarfs: no row; the BHB list above returns its row (cds_targeted.txt)"
+  result: "No catalogue identifies any of the 12 as a known star or white dwarf, and none has a spectrum. One SED-based classification pulls against the claim: the Cosmic DAWN fit prefers galaxy templates for 8 of the 12 (see Confidence). Candidate 1's BHB-candidate listing is ruled out by its proper motion"
 reported_to: "not yet"
 ---
 
@@ -507,6 +521,8 @@ At the stacked parallax (1.9 mas, i.e. about 532 pc, 397-806 pc at 1 sigma), a c
 
 Computed: the selection, the controls, recall, the Gaia comparison, the Legacy Surveys check and the parallax stack with its matched-subset null. Judgment: that the 12 are white dwarfs (the alternatives considered - quasars, compact galaxies, halo main-sequence stars - fail the motion, parallax or boundedness tests, but no spectrum exists). Weakest single candidate: #6 (blue tier, M_min 7.3): the Legacy Surveys see an extended source 0.9 mag brighter (r vs VIS) 0.64" away, so it may be a blend; it stays in the list because the rule is frozen. Weakest points overall: the parallax zero-point at the blue end rests on 235 Gaia stars bluer than VIS-J 0.5, only 33 of them bluer than 0, where half the candidates sit; no faint white dwarf with known motion was available as a positive control (the Legacy Surveys confirm the motions of 8 candidates, but not the two strict-tier ones, which are too faint for the Legacy Surveys); the strict tier (2 objects) comes from the post-inspection tile and the faintest magnitudes, where controls are thinnest; the blind tile alone gives the parallax at 1.5 sigma; candidate 12 (strict tier) has a brighter Roman neighbour at 1.14".
 
+**A published SED classification disagrees (added after publication).** 8 of the 12 (#1, #3, #4, #5, #6, #7, #8, #10) are in the galaxy sample of the Cosmic DAWN stellar-mass-function paper (Euclid Collaboration 2026, A&A 708, A104), which keeps a source only if its best galaxy template fits HSC + IRAC photometry better than its best stellar template. Five of those eight (#1, #3, #4, #5, #7) are displaced in the Legacy Surveys along their measured motion at 5.5-9.1 sigma, which no galaxy can be. A likely reason, not tested: that stellar set (COSMOS2020's: Pickles 1998, brown-dwarf models, and the four hot DA standards of Bohlin et al. 1995) has no cool white dwarf, and these candidates are much redder than hot DA stars (VIS-J -0.60 to +0.32); 2" IRAC photometry may also take in neighbours. For #6, #8 and #10 the motion check is blended or below 3.3 sigma, so for them the DAWN classification stands as an unresolved alternative. Fitting the DAWN photometry with cool white-dwarf models would settle it.
+
 ## Left out
 
 - **VIS-undetected sources** (candidate cold brown dwarfs): their NIR-only positions scatter by 14-19 mas/yr per axis (PLAN.md, amendment 3), and Roman-extended sources (galaxies) "move" as often as compact ones, so no VIS dropout is listed from the standard branch. They are covered only by the high-motion search.
@@ -518,7 +534,7 @@ Computed: the selection, the controls, recall, the Gaia comparison, the Legacy S
 ## Open questions
 
 - Spectra (Balmer lines or a featureless DC continuum) would confirm or refute each candidate; none exists in DESI DR1 or SDSS.
-- SIMBAD/VizieR checks (CDS was down), including the Euclid Q1/DR1 ultracool-dwarf lists.
+- Euclid Q1/DR1 white-dwarf and ultracool-dwarf lists not yet in VizieR (the VizieR and SIMBAD checks are in Known check).
 - A faint white dwarf of known motion in a Euclid deep field would give the positive control this search lacks.
 - Deeper earlier imaging (e.g. HSC or the Legacy Surveys' successors) could test the motions of the faintest candidates, including both strict-tier ones.
 - Euclid DR2 epochs and later Roman visits would give individual parallaxes at the 1-mas level.
@@ -530,4 +546,4 @@ Scripts are under `findings/code/euclid-roman-edfn-white-dwarf-candidates/`. Fro
 
 ## Corrections
 
-None yet.
+- 2026-12-10, after publication: SIMBAD and VizieR, which were unreachable when the entry was first published, were checked through the CfA mirrors (eu_cds.py, eu_cds2.py, eu_cds_tables.py; cds_check.txt, cds_targeted.txt, cds_tables.txt). No known-object identification. New: 8 of the 12 are in the Cosmic DAWN galaxy sample, an SED-based classification that pulls against the white-dwarf reading; added to Known check and Confidence. Candidate 1 is listed as a Legacy Surveys BHB candidate (P 0.23), which its proper motion rules out; the galaxy next to candidate 6 (already noted) is DESI J175012.18+644318.3 at z 0.26 in REGALADE (J/A+A/706/A284).

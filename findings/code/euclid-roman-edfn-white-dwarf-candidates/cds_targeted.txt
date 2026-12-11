@@ -1,0 +1,11 @@
+# Targeted VizieR cones, 5" around each of the 12 candidates (CfA mirror), 2026-12-11 00:37 UTC
+J/MNRAS/508/3877       Catalogue of white dwarfs in Gaia EDR3 (Gentile+, 2021)                | tables 1 | no row within 5"
+J/MNRAS/482/4570       Gaia DR2 white dwarf candidates (Gentile Fusillo+, 2019)               | tables 1 | no row within 5"
+J/MNRAS/507/4646       SDSS DR16 white dwarf and subdwarf stars (Kepler+, 2021)               | tables 1 | no row within 5"
+J/MNRAS/455/3413       New white dwarf and subdwarf stars in SDSS DR12 (Kepler+, 2016)        | tables 1 | no row within 5"
+J/ApJS/204/5                                                                                  | tables 1 | no row within 5"
+J/ApJS/234/1           Catalog of M, L, & T dwarfs from PS1 3{pi} Survey (Best+, 2018)        | tables 1 | no row within 5"
+J/A+A/589/A49          Photometric brown-dwarf classification (Skrzypek+, 2016)               | tables 1 | no row within 5"
+J/MNRAS/489/5301       DES Y3 substellar LT and M catalogs (Carnero Rosell+, 2019)            | tables 1 | no row within 5"
+J/A+A/690/A166                                                                                | tables 1 | RA 267.79944: 1 row(s), nearest 0.20"
+SUMMARY: candidates x catalogues with a row within 5": 1
