@@ -360,6 +360,10 @@ reproduce:
       label: "Targeted VizieR cones: white-dwarf and ultracool-dwarf catalogues"
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/eu_cds_tables.py
       label: "Per-candidate rows of the catalogues that bear on the claim (Cosmic DAWN, Euclid SED fits, PS1, LS DR8)"
+    - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/pf_ucd.py
+      label: "Targeted VizieR cones with a positive control per object table (the 2026-12-11 rerun; same script as in the PFAC T-dwarf entry)"
+    - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/eu_kepler21_full.py
+      label: "Kepler et al. 2021 matched whole (its VizieR positions come from rounded l, b)"
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/run_pilot.sh
       label: "Per-tile driver"
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/eu_entry_outputs.sh
@@ -380,6 +384,8 @@ reproduce:
       label: "Output: cds_tables.txt"
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/cds_targeted.txt
       label: "Output: cds_targeted.txt"
+    - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/cds_targeted_v2.txt
+      label: "Output: cds_targeted_v2.txt"
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/checks.txt
       label: "Output: checks.txt"
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/dedupe.txt
@@ -402,6 +408,8 @@ reproduce:
       label: "Output: hpm_select_cal.txt"
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/hpm_select_cal273.txt
       label: "Output: hpm_select_cal273.txt"
+    - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/kepler21_full.txt
+      label: "Output: kepler21_full.txt"
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/ls.txt
       label: "Output: ls.txt"
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/nbr.txt
@@ -459,7 +467,7 @@ known_check:
     - "Literature (web search, 2026-12-10; ADS not queried): no paper found on proper motions or parallaxes from Euclid deep-field multi-epoch catalogues or from Euclid + Roman. Nearest: Euclid Q1 ultracool dwarfs in the deep fields (Euclid + AllWISE proper motions; arXiv:2503.22559), the Euclid DR1 search for companions to Gaia-selected white dwarfs (arXiv:2611.36036), a proposal for a second Euclid epoch (arXiv:2510.23694)"
     - "SIMBAD (CfA mirror, TAP; checked 2026-12-10, after publication, because the CDS hosts were down): no object within 5\" of any of the 12 candidates"
     - "VizieR, all-catalogue cone of 2\" (CfA mirror): photometric catalogues (Euclid DR1 MER and EDF-N source lists, Legacy Surveys DR8, BASS DR3, SDSS, Pan-STARRS DR2) and three listings that bear on the claim (cds_check.txt, cds_tables.txt): (a) 8 of the 12 (#1, #3, #4, #5, #6, #7, #8, #10) are in the galaxy sample of the Cosmic DAWN stellar-mass-function paper (A&A 708, A104; J/A+A/708/A104), which keeps a source only if galaxy templates fit it better than its stellar templates (Pickles main-sequence stars, the four hot DA standards of Bohlin et al. 1995, brown dwarfs); the other 4 are in its table but not its sample (the table gives no reason per object); (b) 6 of the 12 have galaxy+AGN template fits in a Euclid SED table (J/A+A/712/A182; not limited to X-ray sources); (c) candidate 1 is a Legacy Surveys blue-horizontal-branch candidate in Amarante et al. 2024 (J/A+A/690/A166, 0.20\", P_BHB 0.23), which would put it at ~150 kpc, impossible with its 30 mas/yr motion. No spectral class or spectroscopic redshift for any of the 12"
-    - "VizieR, targeted 5\" cones (the all-catalogue cone has missed tables before): Gentile Fusillo et al. 2019 and 2021 Gaia white dwarfs, Kepler et al. 2016 and 2021 SDSS white dwarfs, Kleinman et al. 2013 SDSS DR7 white dwarfs, Best et al. 2018 PS1 ultracool dwarfs, Skrzypek et al. 2016 UKIDSS brown dwarfs, Carnero Rosell et al. 2019 DES ultracool dwarfs: no row; the BHB list above returns its row (cds_targeted.txt)"
+    - "VizieR, targeted 5\" cones (the all-catalogue cone has missed tables before), rerun on 2026-12-11 with a positive control for each object table (the same cone at the table's own first row must return that row) and with every reply required to echo its query position (cds_targeted_v2.txt; the first run, cds_targeted.txt, had no controls and saved no raw replies): Gentile Fusillo et al. 2019 and 2021 Gaia white dwarfs, Kepler et al. 2016 SDSS white dwarfs, Kleinman et al. 2013 SDSS DR7 white dwarfs, Best et al. 2018 PS1 ultracool dwarfs, Skrzypek et al. 2016 UKIDSS brown dwarfs, Carnero Rosell et al. 2019 DES ultracool dwarfs: no row; the BHB list above returns its row. The 12 move at most 53 mas/yr (Measured), less than 1.5\" since SDSS began imaging in 1998. Kepler et al. 2021 SDSS white dwarfs: VizieR derives this table's positions from Galactic l, b rounded to 0.1 deg, so a 5\" cone cannot test it; matched whole instead (2410 rows, positions parsed from their SDSS names): no row within 24.6 deg of any candidate (kepler21_full.txt)"
   result: "No catalogue identifies any of the 12 as a known star or white dwarf, and none has a spectrum. One SED-based classification pulls against the claim: the Cosmic DAWN fit prefers galaxy templates for 8 of the 12 (see Confidence). Candidate 1's BHB-candidate listing is ruled out by its proper motion"
 reported_to: "not yet"
 ---
@@ -542,8 +550,9 @@ Computed: the selection, the controls, recall, the Gaia comparison, the Legacy S
 
 ## Reproduce
 
-Scripts are under `findings/code/euclid-roman-edfn-white-dwarf-candidates/`. From a working folder with `tools/` (these scripts) and `eu/` (inputs): `eu_tiles.py` and `eu_ecat.py` (Euclid stacks and epochs), `eu_rcat.py` (Roman columns), then `run_pilot.sh <ecat_dir> <caldir> <ra0> <dec0>` per tile (calibration, fits, Gaia test, high-motion search and controls, AGN control, area, injections), `eu_std2.py` (selection), `eu_char.py`, `eu_wd.py`, `eu_checks.py`, `eu_plxtests.py`, `eu_plxscale.py`, `eu_gaianull.py`, `eu_nbr.py`, `eu_split.py`, `eu_gaia4.py`, `eu_ls.py`, `eu_envelope.py`, `eu_plxsub.py`, `eu_spec.py`, and finally `eu_entry_outputs.sh` and `eu_entry.py` (this page). Printed outputs of every check are attached as .txt files.
+Scripts are under `findings/code/euclid-roman-edfn-white-dwarf-candidates/`. From a working folder with `tools/` (these scripts) and `eu/` (inputs): `eu_tiles.py` and `eu_ecat.py` (Euclid stacks and epochs), `eu_rcat.py` (Roman columns), then `run_pilot.sh <ecat_dir> <caldir> <ra0> <dec0>` per tile (calibration, fits, Gaia test, high-motion search and controls, AGN control, area, injections), `eu_std2.py` (selection), `eu_char.py`, `eu_wd.py`, `eu_checks.py`, `eu_plxtests.py`, `eu_plxscale.py`, `eu_gaianull.py`, `eu_nbr.py`, `eu_split.py`, `eu_gaia4.py`, `eu_ls.py`, `eu_envelope.py`, `eu_plxsub.py`, `eu_spec.py`, and finally `eu_entry_outputs.sh` and `eu_entry.py` (this page). Printed outputs of every check are attached as .txt files. Known-object checks added after publication: `eu_cds.py`, `eu_cds2.py` and `eu_cds_tables.py` (usage in each), then `pf_ucd.py` and `eu_kepler21_full.py` (commands at the end of `eu_entry_outputs.sh`).
 
 ## Corrections
 
 - 2026-12-10, after publication: SIMBAD and VizieR, which were unreachable when the entry was first published, were checked through the CfA mirrors (eu_cds.py, eu_cds2.py, eu_cds_tables.py; cds_check.txt, cds_targeted.txt, cds_tables.txt). No known-object identification. New: 8 of the 12 are in the Cosmic DAWN galaxy sample, an SED-based classification that pulls against the white-dwarf reading; added to Known check and Confidence. Candidate 1 is listed as a Legacy Surveys BHB candidate (P 0.23), which its proper motion rules out; the galaxy next to candidate 6 (already noted) is DESI J175012.18+644318.3 at z 0.26 in REGALADE (J/A+A/706/A284).
+- 2026-12-11: The targeted VizieR cones (eu_cds2.py, cds_targeted.txt, run at 00:37 UTC) had no positive controls and kept no raw replies, so that run cannot show that each empty reply came from a query the mirror actually ran; during a VizieR outage later that night, the CfA mirror sent empty replies to queries it never ran. Rerun with a positive control for each object table and every reply required to echo its query position (pf_ucd.py; cds_targeted_v2.txt): same result. Kepler et al. 2021 had been listed as checked by a 5" cone, but VizieR derives that table's positions from Galactic l, b rounded to 0.1 deg, so the cone could not test it; it is now matched whole (eu_kepler21_full.py; kepler21_full.txt): no row within 24.6 deg of any candidate. Known check updated; conclusions unchanged.

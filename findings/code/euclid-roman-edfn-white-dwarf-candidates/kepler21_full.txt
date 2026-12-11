@@ -1,0 +1,15 @@
+# J/MNRAS/507/4646/table2 (Kepler+ 2021), downloaded whole from the CfA mirror 2026-12-11 03:44 UTC
+rows: 2410 under -out.max 99999 and 2410 under 149999 (complete); positions parsed from the SDSS name for 2410 of 2410; RA 0.030-359.961 deg, Dec -3.214 to +48.079 deg; RA order: not monotonic
+RA268.26829: nearest row 25.072 deg (171647.48+401333.87)
+RA267.88939: nearest row 24.665 deg (171647.48+401333.87)
+RA268.11052: nearest row 25.009 deg (171647.48+401333.87)
+RA267.79944: nearest row 24.645 deg (171647.48+401333.87)
+RA268.24642: nearest row 24.924 deg (171647.48+401333.87)
+RA268.49499: nearest row 25.066 deg (171647.48+401333.87)
+RA267.75129: nearest row 24.842 deg (171647.48+401333.87)
+RA267.88859: nearest row 24.906 deg (171647.48+401333.87)
+RA267.55080: nearest row 24.969 deg (171647.48+401333.87)
+RA268.81022: nearest row 25.079 deg (171647.48+401333.87)
+RA268.77780: nearest row 25.050 deg (171647.48+401333.87)
+RA269.49917: nearest row 25.091 deg (171647.48+401333.87)
+SUMMARY: 12 positions; nearest Kepler+ 2021 row to any of them 24.645 deg; rows within 5" of any: 0

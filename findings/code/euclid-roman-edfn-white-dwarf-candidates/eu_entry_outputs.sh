@@ -40,3 +40,9 @@ $P tools/eu_plxsub.py eu/ls/ls_movers.csv eu/cal eu/cal273 2>/dev/null > $O/plxs
 echo done4
 $P tools/eu_spec.py $O/blue_movers.csv eu/spec 2>/dev/null > $O/spec.txt
 echo done5
+# Added 2026-12-11 (known-object checks; CfA VizieR mirror, coordinates only): the targeted cones again, with a positive
+# control per object table (pf_ucd.py), and Kepler et al. 2021 matched whole (its VizieR positions come from rounded l, b).
+$P -c "import pandas as pd; B = pd.read_csv('$O/blue_movers.csv'); pd.DataFrame({'name': ['RA%.5f' % r for r in B.ra], 'ra': B.ra, 'dec': B.dec}).to_csv('$O/blue_movers_pos.csv', index=False)"
+$P tools/pf_ucd.py $O/blue_movers_pos.csv $O/cds_raw_v2 J/MNRAS/508/3877 J/MNRAS/482/4570 J/MNRAS/507/4646 J/MNRAS/455/3413 J/ApJS/204/5 J/ApJS/234/1 J/A+A/589/A49 J/MNRAS/489/5301 J/A+A/690/A166 > $O/cds_targeted_v2.txt
+$P tools/eu_kepler21_full.py $O/blue_movers_pos.csv $O/cds_raw_v2 > $O/kepler21_full.txt
+echo done6
