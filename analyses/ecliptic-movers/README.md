@@ -32,8 +32,10 @@ seen, is in `docs/01_relation_to_prior_work.md`.
 | 2026-12-11 | B: geometry, known objects, feasibility | **done**. Field sits on Neptune's L5 point (0.25° from the field centre in Neptune's orbital plane; 0.04° in longitude); Pluto 4.7° away. TNOs move 0.78–1.03″/h WSW (below the old search's 1″/h floor). Stacked 7σ depth ≈ AB 28.25–28.65 (R 28.3–29.0; single-exposure noise measured on pixels) → ~55–130 TNOs expected; Neptune Trojans 0.01–9 depending on the faint slope (identification ambiguous on a 1-day arc); ~80 asteroids with measured per-exposure capsule S/N ≥ 10 (≈0.3–5 km, sizes corrected 2026-12-11). Verdict: run the TNO search (primary) and L2 light curves; pilot L1 only. See `docs/03_phaseB_feasibility.md` |
 | 2026-12-11 | re-plan after prior-work check | Others have already searched for TNOs on these data (Barbaste, skydex `roman-1083-tnos-mpc-2026-12-10`; rpinho1 on Hugging Face): see `docs/01_relation_to_prior_work.md`. New order: (1) asteroid rotation, (2) the deep TNO / L5 work. Phase B asteroid sizes corrected (Δ interpolation bug: sizes were ~2× too small) |
 | 2026-12-11 | C1: rotation pre-registration | **committed before any light curve exists**: `docs/04_prereg_rotation.md`; frozen sample geometry `outputs/rotation_prereg/` |
+| 2026-12-11 | D (rotation): R1, R2 | done on the development set; candidate freeze 7dc61f7 |
+| 2026-12-11 | D (rotation): R3 | code frozen at 7dc61f7; full run on the 187 objects started |
 | — | C2: TNO / L5 pre-registration | not started; must be committed before any stack or difference image of a candidate is examined |
-| — | D: analysis | not started |
+| — | D: TNO / L5 analysis | not started |
 | — | E: results | not started |
 
 Nothing has been sent to the Minor Planet Center or posted publicly. Candidates and any MPC submission
