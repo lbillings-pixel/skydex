@@ -116,8 +116,23 @@ def to_pix(fr, gx, gy):
     return D @ fr.cpx, D @ fr.cpy
 
 
+PSF_CORE_R, PSF_MAXBAD, PSF_DIL, PSF_MIN = 4.0, 0.03, 2, 20
+
+
+def _psf_median(stamps, rr):
+    with np.errstate(all="ignore"):
+        P = np.nanmedian(np.array(stamps), axis=0)
+    P[~np.isfinite(P)] = 0.0
+    P[rr > 14] = 0.0
+    return P / P.sum()
+
+
 def build_psf(frames):
-    stamps = []
+    """Empirical PSF from bright isolated stars. Fix of 2026-12-11 (post-freeze crash, prereg section 11): a stamp may
+    hold flagged (NaN) pixels outside r = 4 px, up to 3% of r <= 13 px; they are filled with 0 for the sub-pixel shift,
+    then masked (dilated 2 px) and skipped in a per-pixel nanmedian. Stamps without flagged pixels are treated exactly
+    as before. Also returns the PSF of the clean stamps alone (the frozen rule) and their number."""
+    stamps, clean = [], []
     yy, xx = np.mgrid[-PSF_H:PSF_H + 1, -PSF_H:PSF_H + 1]
     rr = np.hypot(xx, yy)
     for fr in frames[:6]:
@@ -130,16 +145,23 @@ def build_psf(frames):
             if not (PSF_H + 2 <= xi < 4088 - PSF_H - 2 and PSF_H + 2 <= yi < 4088 - PSF_H - 2):
                 continue
             st = fr.img[yi - PSF_H:yi + PSF_H + 1, xi - PSF_H:xi + PSF_H + 1].astype(float)
-            if not np.isfinite(st).all():
+            bad = ~np.isfinite(st)
+            if bad[rr <= PSF_CORE_R].any() or bad[rr <= 13].mean() > PSF_MAXBAD:
                 continue
-            st = st - np.median(st[rr > 12])
-            st = ndimage.shift(st, (yi - y, xi - x), order=3, mode="constant")
+            st = st - np.median(st[(rr > 12) & ~bad])
+            st = ndimage.shift(np.where(bad, 0.0, st), (yi - y, xi - x), order=3, mode="constant")
             s = st[rr <= 13].sum()
+            if bad.any():
+                badm = ndimage.shift(ndimage.binary_dilation(bad, iterations=PSF_DIL).astype(float), (yi - y, xi - x), order=1) > 0
+                st[badm] = np.nan
             if s > 0:
                 stamps.append(st / s)
-    P = np.median(np.array(stamps), axis=0)
-    P[rr > 14] = 0.0
-    return P / P.sum(), len(stamps)
+                if not bad.any():
+                    clean.append(st / s)
+    if len(stamps) < PSF_MIN:
+        raise RuntimeError(f"only {len(stamps)} PSF stamps (< {PSF_MIN})")
+    P0 = _psf_median(clean, rr) if clean else np.full_like(rr, np.nan)
+    return _psf_median(stamps, rr), len(stamps), P0, len(clean)
 
 
 def main():
@@ -185,8 +207,9 @@ def main():
                 paths[r.iexp].unlink()
         t_dl = time.time() - t0
         frames.sort(key=lambda f: f.iexp)
-        psf, npsf = build_psf(frames)
+        psf, npsf, psf0, npsf0 = build_psf(frames)
         np.save(out / f"psf_d{det:02d}_b{block}.npy", psf)
+        np.save(out / f"psffrozenrule_d{det:02d}_b{block}.npy", psf0)      # clean stamps only; not read by pass B
         meta_ep = pd.DataFrame([{"iexp": f.iexp, "t_h": f.t, "conv": f.conv, "gt": f.gt, "sky": f.sky, "map_rms_px": f.map_rms_px,
                                  "x0": f.x0, "y0": f.y0, "px0": f.px0, "py0": f.py0,
                                  "cpx": json.dumps(f.cpx.tolist()), "cpy": json.dumps(f.cpy.tolist()),
@@ -282,7 +305,7 @@ def main():
                 continue
             np.savez(out / f"box_{oid}_d{det:02d}_b{block}.npz", null_offsets_px=np.array([0] + NULL_OFFSETS),
                      **{k: np.array(v) for k, v in rec.items()})
-        log.append({"det": det, "block": block, "n_frames": len(frames), "psf_stars": npsf, "t_download_s": round(t_dl),
+        log.append({"det": det, "block": block, "n_frames": len(frames), "psf_stars": npsf, "psf_stars_frozen_rule": npsf0, "t_download_s": round(t_dl),
                     "t_total_s": round(time.time() - t0), "map_rms_px_median": float(np.median([f.map_rms_px for f in frames]))})
         print(json.dumps(log[-1]), flush=True)
         del frames, byexp
