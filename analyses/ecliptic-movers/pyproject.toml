@@ -1,0 +1,31 @@
+[project]
+name = "ecliptic-movers"
+version = "0.1.0"
+description = "Moving-object search (KBOs, Neptune Trojans, asteroid rotation) in Roman commissioning Dataset K (PID 1083)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "romancal==1.2.0; sys_platform == 'linux'",  # Windows: no MSVC for galsim/stsci-stimage; run in WSL
+    "roman_datamodels",
+    "stcal; sys_platform == 'linux'",
+    "asdf",
+    "astropy",
+    "astroquery>=0.4.12",
+    "photutils",
+    "crds",
+    "numpy",
+    "scipy",
+    "pandas",
+    "pyarrow",
+    "fsspec",
+    "aiohttp",
+    "requests",
+    "matplotlib",
+    "romankit",
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'win32'", "sys_platform == 'linux'"]
+
+[tool.uv.sources]
+romankit = { path = "../_common", editable = true }

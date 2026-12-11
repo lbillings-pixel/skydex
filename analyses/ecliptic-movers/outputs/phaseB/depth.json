@@ -1,0 +1,48 @@
+{
+ "exposure_number": 6,
+ "F146": {
+  "n_sources": 175162,
+  "n_good_point": 56130,
+  "sigma1_formal_nJy": 10.815672874450684,
+  "m5_formal_AB": 27.067441130815414,
+  "m5_empirical_AB": [
+   26.749679134903396,
+   26.790966855067293
+  ],
+  "mag_at_snr5_median": 27.045021057128906,
+  "fwhm_bright_median_arcsec": 0.4800117611885071,
+  "segment_pixel_fraction": 0.10026660561561584,
+  "count_peak_mag": 26.625,
+  "density_per_arcmin2": 173.24581261066993
+ },
+ "F106": {
+  "n_sources": 134831,
+  "n_good_point": 45140,
+  "sigma1_formal_nJy": 19.680477142333984,
+  "m5_formal_AB": 26.41748593052597,
+  "m5_empirical_AB": [
+   26.09972393461395,
+   26.14101165477785
+  ],
+  "mag_at_snr5_median": 26.434085845947266,
+  "fwhm_bright_median_arcsec": 0.4408687353134155,
+  "segment_pixel_fraction": 0.060266926884651184,
+  "count_peak_mag": 26.125,
+  "density_per_arcmin2": 133.35601420461765
+ },
+ "F158": {
+  "n_sources": 143991,
+  "n_good_point": 53942,
+  "sigma1_formal_nJy": 20.684860229492188,
+  "m5_formal_AB": 26.363443512528473,
+  "m5_empirical_AB": [
+   26.045681516616455,
+   26.086969236780348
+  ],
+  "mag_at_snr5_median": 26.35280990600586,
+  "fwhm_bright_median_arcsec": 0.461219847202301,
+  "segment_pixel_fraction": 0.0756789967417717,
+  "count_peak_mag": 26.125,
+  "density_per_arcmin2": 142.41580824392832
+ }
+}

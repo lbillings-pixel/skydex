@@ -1,0 +1,31 @@
+MAST (all PUBLIC): 15502 files, 1.864 TB
+                       count   sum_GB  median_MB
+kind                                            
+uncal                   2160  1182.09     547.13
+cal                     2160   463.02     214.37
+segm                    2160   149.32      69.12
+reference file (CRDS)    325    50.47      67.31
+cat                     2160     7.84       3.46
+gw                        54     6.10     127.99
+preview                 2160     5.27       2.41
+thumb                   2160     0.22       0.10
+wcs                     2160     0.11       0.05
+face                       3     0.02       7.34
+access values: {'PUBLIC': 15502}
+
+S3 s3://stpubdata/roman/public/1083/ (Dataset K visits only): 13956 keys, 690.0 GB
+               count  sum_GB
+level kind                  
+L2    cal       2160  463.02
+      preview   2160    5.27
+      thumb     2160    0.22
+      wcs       2160    0.11
+L3    asn        166    0.00
+      coadd      166   53.06
+      preview    166    0.15
+      thumb      166    0.01
+L4    cat       2326    8.13
+      segm      2326  160.06
+
+L3 skycells: 166 cells; coadds per filter: {'f146': 166}
+last-modified range: 2026-12-09T02:10:53.000Z 2026-12-09T02:13:54.000Z

@@ -1,0 +1,34 @@
+{
+ "footprint_area_deg2": 0.26784736080550375,
+ "n_detectors": 18,
+ "footprint_extent_arcsec": [
+  3083.125538521377,
+  2062.756759965079
+ ],
+ "sbident_epochs_iexp": [
+  0,
+  23,
+  59,
+  96,
+  119
+ ],
+ "n_known_on_chip": 63,
+ "on_chip_by_class": {
+  "MBA": 60,
+  "MCA": 1,
+  "TNO": 1,
+  "IMB": 1
+ },
+ "n_slow_within_3deg": 106,
+ "slow_by_class": {
+  "TNO": 51,
+  "OMB": 27,
+  "MBA": 12,
+  "APO": 7,
+  "CEN": 6,
+  "AMO": 1,
+  "MCA": 1,
+  "COM": 1
+ },
+ "n_a29_31": 95
+}

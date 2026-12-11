@@ -32,9 +32,16 @@ def _soe(txt):
 
 
 def vectors(command: str, jd_list, center: str = "@10", units: str = "AU-D", ttype: str = "UT",
-            ref_plane: str = "FRAME"):
+            ref_plane: str = "FRAME", chunk: int = 40):
     """State vectors [x,y,z,vx,vy,vz] (ICRF unless ref_plane='ECLIPTIC') of `command` relative to `center`.
-    For Roman itself use command='-211'. Times are sorted by Horizons, so pass them sorted."""
+    For Roman itself use command='-211'. Times are sorted by Horizons, so pass them sorted.
+    Long time lists are sent in chunks (a long TLIST makes the API return HTTP 502)."""
+    jd_list = list(jd_list)
+    if len(jd_list) > chunk:
+        out = []
+        for i in range(0, len(jd_list), chunk):
+            out += vectors(command, jd_list[i:i + chunk], center, units, ttype, ref_plane, chunk)
+        return out
     q = {"format": "text", "COMMAND": f"'{command}'", "OBJ_DATA": "NO", "MAKE_EPHEM": "YES", "EPHEM_TYPE": "VECTORS",
          "CENTER": f"'{center}'", "REF_PLANE": ref_plane, "REF_SYSTEM": "ICRF", "VEC_TABLE": "2", "OUT_UNITS": f"'{units}'",
          "CSV_FORMAT": "YES", "VEC_LABELS": "NO", "TIME_TYPE": ttype,

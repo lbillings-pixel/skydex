@@ -1,0 +1,70 @@
+# Moving objects in Roman commissioning Dataset K (ecliptic stare, PID 1083)
+
+Two goals in one undithered 13.85 h stare at RA 303.12°, Dec −19.93° (ecliptic latitude 0.03°):
+
+1. **Shift-and-stack** detection of faint trans-Neptunian objects (and Neptune Trojans: the field sits on
+   Neptune's L5 point), with F106/F146/F158 colours.
+2. **Rotation light curves** of small main-belt asteroids from their trails, including sub-exposure
+   measurements from the L1 ramps.
+
+> **Commissioning data, prompt products only.**
+> - Taken **before final focus** and before payload alignment: point sources have a FWHM of ~0.46″,
+>   about 4 pixels.
+> - A **0.1 Hz attitude oscillation** is present in all three FACE files: 5–13 mas amplitude, with
+>   11–22 mas per-exposure jitter in the headers.
+> - Ice film on the detectors.
+> - Nonstandard configuration: one pointing, no dithers, three filters in sequence.
+> - romancal 1.2.0 / CRDS roman_0104.pmap.
+> - Ramp fitting moves much of a moving source's signal into `dumo` (over-aggressive jump detection).
+>
+> Sources and the full list: `docs/02_data_map.md` §1.
+
+**Earlier work in this project:** the catalogue-level asteroid search of these same data is live as
+`findings/roman-ecliptic-stare-asteroids.md`. Its relation to this analysis, and what has already been
+seen, is in `docs/01_relation_to_prior_work.md`.
+
+## Status
+
+| date (UTC) | phase | status |
+|---|---|---|
+| 2026-12-11 | A: orientation | done: STScI pages re-read for Dataset K; literature on faint TNOs, Neptune Trojans and small-asteroid spins gathered (`docs/03_phaseB_feasibility.md` §7); shared helpers in `analyses/_common/romankit` |
+| 2026-12-11 | B: geometry, known objects, feasibility | **done**. Field sits on Neptune L5 (0.04°); Pluto 4.7° away. TNOs move 0.78–1.03″/h WSW (below the old search's 1″/h floor). Stacked 7σ depth ≈ AB 28.2–28.6 (R 28.3–28.9) → ~55–120 TNOs expected; Neptune Trojans 0.01–8 depending on the faint slope (identification ambiguous on a 1-day arc); ~87 asteroids with S/N ≥ 20 light curves. Verdict: run the TNO search (primary) and L2 light curves; pilot L1 only. See `docs/03_phaseB_feasibility.md` |
+| — | C: pre-registration | not started; must be committed before any stack or difference image of a candidate is examined |
+| — | D: analysis | not started |
+| — | E: results | not started |
+
+Nothing has been sent to the Minor Planet Center or posted publicly. Candidates and any MPC submission
+wait for the user's go-ahead.
+
+## Layout
+
+| path | what |
+|---|---|
+| `docs/01_relation_to_prior_work.md` | the published entry, what is new, what was reused (shared Roman helpers) |
+| `docs/02_data_map.md` | verified dataset facts, file locations and volumes, staged plan |
+| `docs/03_phaseB_feasibility.md` | geometry, Neptune L5 / Pluto check, known objects, depth, yields, verdict |
+| `tools/` | every script that produced a number (run order below) |
+| `outputs/phaseB/` | their outputs |
+| `data/inputs.sha256` | checksums of external inputs |
+| `ENVIRONMENT.md`, `pyproject.toml`, `uv.lock` | environment and calibration context |
+
+## Reproduce Phase B
+
+```sh
+uv sync
+uv run --no-sync python -I tools/mast_products.py <inv>              # MAST rows + products, S3 listing
+uv run --no-sync python -I tools/volumes.py <inv> > outputs/phaseB/volumes.txt
+uv run --no-sync python -I tools/geometry.py <inv>/mast_exposures.ecsv outputs/phaseB
+uv run --no-sync python -I tools/known_objects.py outputs/phaseB <cache>   # SB Ident, SBDB, Horizons
+uv run --no-sync python -I tools/depth.py outputs/phaseB 6
+uv run --no-sync python -I tools/jitter.py <face_dir> outputs/phaseB
+git show origin/main:findings/code/roman-ecliptic-stare-asteroids/catalog.csv > <published_catalog.csv>
+uv run --no-sync python -I tools/yields.py outputs/phaseB <published_catalog.csv>
+```
+
+## Main references
+
+- STScI Roman documentation: "High-Cadence Time Series Datasets", "Commissioning data considerations",
+  the commissioning datasets overview, the WFI imaging MultiAccum tables (roman-docs.stsci.edu, read
+  2026-12-11).
+- The literature list is in `docs/03_phaseB_feasibility.md` §7.

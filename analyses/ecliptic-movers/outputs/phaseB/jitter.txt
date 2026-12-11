@@ -1,0 +1,14 @@
+FACE files (angles as stored; delta/epsilon/zeta appear to be radians: 1e-8 rad = 2.06 mas)
+r0108301001001001001_1_f146_face.asdf: span 2.54 h, 46460 valid samples, dt 0.198 s; delta_rms=5.08e-07, delta_peak_hz=0.1, delta_peak_amp=2.3e-08, epsilon_rms=5.39e-07, epsilon_peak_hz=0.1, epsilon_peak_amp=5.06e-08, zeta_rms=1.67e-06, zeta_peak_hz=0.1, zeta_peak_amp=1.6e-07; quality {'AQ_DOF_3': 46460, 'AQ_DEFAULT_BAD': 1}
+r0108301002001001001_1_f106_face.asdf: span 4.16 h, 75824 valid samples, dt 0.198 s; delta_rms=1.8e-07, delta_peak_hz=0.1, delta_peak_amp=2.78e-08, epsilon_rms=3.51e-07, epsilon_peak_hz=0.1, epsilon_peak_amp=5.98e-08, zeta_rms=1.05e-06, zeta_peak_hz=0.1, zeta_peak_amp=1.91e-07; quality {'AQ_DOF_3': 75824, 'AQ_DEFAULT_BAD': 1}
+r0108301003001001001_1_f158_face.asdf: span 4.25 h, 77509 valid samples, dt 0.198 s; delta_rms=2.59e-07, delta_peak_hz=0.1, delta_peak_amp=2.87e-08, epsilon_rms=3.67e-07, epsilon_peak_hz=0.1, epsilon_peak_amp=6.37e-08, zeta_rms=1.31e-06, zeta_peak_hz=0.1, zeta_peak_amp=2.41e-07; quality {'AQ_DOF_3': 77509, 'AQ_DEFAULT_BAD': 1}
+
+Per-exposure guide-star jitter from L2 headers (mas):
+     jitter_major                                          jitter_minor                                     
+            count   mean   std    min    50%    90%    max        count  mean   std   min   50%   90%    max
+filt                                                                                                        
+f106         48.0  13.51  1.32  11.34  13.45  15.41  16.66         48.0  8.08  1.35  5.63  8.03  9.86  10.58
+f146         24.0  12.41  2.20  11.03  11.96  13.01  22.33         24.0  7.32  2.41  5.62  6.73  8.01  18.01
+f158         48.0  13.42  1.65  11.03  13.03  15.17  20.90         48.0  9.14  1.12  7.04  9.03  9.95  15.13
+guide-window detectors: {'2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18': 120}
+jitter_quality: {'GUIDESTAR': 120}
