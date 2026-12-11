@@ -2,7 +2,8 @@
 usable rotation light curves. Inputs are measured here (depth.json, geometry.json, known_summary.json) or
 published (cited in docs/03_phaseB_feasibility.md); every assumption is a named parameter with a range.
 
-Usage: python -I yields.py <outputs/phaseB> <published catalog.csv of roman-ecliptic-stare-asteroids>
+Usage: python -I yields.py <outputs/phaseB> <published catalog.csv of roman-ecliptic-stare-asteroids> [p2_epochs.csv]
+(p2_epochs.csv: per-epoch photometry of the published tracks from the earlier pipeline, k_phot2.py; local work file)
 """
 import json
 import sys
@@ -15,7 +16,8 @@ RNG = np.random.default_rng(916)
 
 # --- depth --------------------------------------------------------------------------------------------
 N_EXP = {"F146": 24, "F106": 48, "F158": 48}
-EMP_SCALE = (1.29, 1.34)        # empty-sky capsule scatter / formal error (earlier K photometry, k_conf.py)
+EMP_SCALE = (1.0, 1.1)          # range applied to the MEASURED single-exposure noise (noise_check.py: PSF-weighted
+                                # flux scatter at empty positions of a difference image, one detector, two exposures)
 STACK_PENALTY = (0.0, 0.3)      # mag lost to template noise, imperfect PSF matching, correlated noise (assumed range)
 
 # --- colours: AB magnitude in each Roman band minus Cousins R (Vega) for a TNO --------------------------
@@ -45,17 +47,17 @@ def cum(Rlim, p, R_lo=15.0):
 
 
 def m5_stack(depth, filt, n, scale):
-    s1 = depth[filt]["sigma1_formal_nJy"] * scale
+    s1 = depth[filt]["sigma_point_psfweighted_diff_nJy"] * scale
     return -2.5 * np.log10(5 * s1 / np.sqrt(n)) + 31.4, s1 / np.sqrt(n)
 
 
 def main():
     out, catp = Path(sys.argv[1]), sys.argv[2]
-    depth = json.load(open(out / "depth.json"))
+    depth = json.load(open(out / "noise_check.json"))
     geo = json.load(open(out / "geometry.json"))
     known = json.load(open(out / "known_summary.json"))
     area = known["footprint_area_deg2"]
-    mask = {f: depth[f]["segment_pixel_fraction"] for f in N_EXP}
+    mask = {f: json.load(open(out / "depth.json"))[f]["segment_pixel_fraction"] for f in N_EXP}
     res = {"footprint_area_deg2": area, "mask_fraction_segments": mask}
 
     # ---- stacked depths (flux-equivalent, flat AB spectrum for the combined stack)
@@ -148,8 +150,8 @@ def main():
     # ---- asteroids: who has a usable rotation light curve?
     C = pd.read_csv(catp)
     C = C[C.tier == "pixel-confirmed"].copy()
-    s1 = {f: depth[f]["sigma1_formal_nJy"] * np.mean(EMP_SCALE) for f in N_EXP}
-    fwhm = np.mean([depth[f]["fwhm_bright_median_arcsec"] for f in N_EXP])
+    s1 = {f: depth[f]["sigma_point_psfweighted_diff_nJy"] * np.mean(EMP_SCALE) for f in N_EXP}
+    fwhm = np.mean([np.sqrt(depth[f]["NEA_px"]) * 0.11 for f in N_EXP])   # effective PSF width sqrt(NEA) (~0.4")
     rows = []
     for _, r in C.iterrows():
         L = r.rate_arcsec_h * 294.1 / 3600   # trail length per exposure, arcsec
@@ -168,6 +170,12 @@ def main():
     # (G = 0.15), D = 1329 km / sqrt(p_V) 10^(-H/5) for p_V = 0.06 (dark) and 0.25 (bright) (Masiero+2011 peaks).
     mb = rates[rates.r_au <= 5.2].sort_values("circ_rate")
     A["V_est"] = C["V_est"].to_numpy()
+    # measured: per-epoch capsule S/N (z2, r = 2 px on exposure - reference, data + dumo) from the earlier photometry
+    if len(sys.argv) > 3:
+        E = pd.read_csv(sys.argv[3])
+        E = E[E.member.astype(bool)] if "member" in E else E
+        z = E.groupby("oid")["z2"].agg(z2_median="median", n_epochs_measured="size")
+        A = A.merge(z, left_on="oid", right_index=True, how="left")
     A["r_est_au"] = np.interp(A.rate, mb.circ_rate, mb.r_au, left=np.nan, right=np.nan)
     A["Delta_est_au"] = np.interp(A.r_est_au, mb.r_au, mb.Delta_au)
     Rs = geo["roman"]["r_helio_au"]
@@ -202,6 +210,16 @@ def main():
     res["mba_counts"] = {"N_cum_measured": Ncum, "per_deg2_at_25": Ncum[25.0] / area, "slope_22.5_25": slope,
                          "extrapolated_N_in_field": extrap,
                          "note": "measured counts are lower limits fainter than ~25 (catalogue-search incompleteness)"}
+    if "z2_median" in A:
+        for lab, cond in {"measured capsule S/N (median z2) >= 10, arc >= 4 h": (A.z2_median >= 10) & (A.arc_h >= 4),
+                          "measured capsule S/N >= 20, arc >= 4 h": (A.z2_median >= 20) & (A.arc_h >= 4),
+                          "measured capsule S/N >= 5, arc >= 4 h": (A.z2_median >= 5) & (A.arc_h >= 4)}.items():
+            sub = A[cond]
+            tiers[lab] = {"n": int(cond.sum()), "known": int((cond & A.status.str.startswith("known")).sum()),
+                          "D_km_p25_range": [float(sub.D_km_p25.min()), float(sub.D_km_p25.max())],
+                          "D_km_p06_range": [float(sub.D_km_p06.min()), float(sub.D_km_p06.max())],
+                          "n_D_lt_1km_p25": int((sub.D_km_p25 < 1).sum()), "n_D_lt_1km_p06": int((sub.D_km_p06 < 1).sum())}
+        tiers["model_vs_measured_median_ratio"] = float(np.nanmedian(A.snr_best_block / A.z2_median))
     res["asteroids"] = {"n_tracks": int(len(A)), "tiers": tiers,
                         "mag_quartiles": A.mag_mean.quantile([0.1, 0.25, 0.5, 0.75, 0.9]).round(2).to_dict(),
                         "trail_arcsec_quartiles": A.trail_arcsec.quantile([0.1, 0.5, 0.9]).round(2).to_dict()}

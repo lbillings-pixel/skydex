@@ -33,13 +33,17 @@ What this analysis adds, and why the old result does not already answer it:
      been removed as stationary. For 30–50 au, the linking range was the limit.
 2. **Depth.** Single-exposure catalogues stop near 26–26.8 AB. Shift-and-stack of up to 120 exposures
    reaches ~2.5 mag deeper (Phase B).
-3. **Neptune L5.** The field's line of sight crosses Neptune's orbit 0.04° in heliocentric longitude from
+3. **Neptune L5.** The field's line of sight crosses Neptune's orbit 0.04° in heliocentric longitude (0.25° in
+   all, counting latitude in Neptune's orbital plane) from
    the L5 point (Phase B §2). The Trojan question was not part of the old entry.
 4. **Rotation.** The old entry measured mean magnitudes only.
 
 **Disclosure (for the pre-registration).** The 188 old tracks, their catalogue detections, three cutout
 images of K0087, and the pixel-confirmation statistics have been seen and are public. No shift-and-stack
-image and no difference image of a slow (< 1″/h) mover has been made or looked at. Any change to the
+image and no difference image of a slow (< 1″/h) mover has been made or looked at. Phase B's noise check
+(`tools/noise_check.py`) differenced two exposures per filter on WFI09, but only to measure flux
+scatter at random empty positions and to stack bright stars. It saved no image, and none was viewed.
+The asteroid S/N tiers use the old pipeline's per-epoch statistics (`z2`), not light curves. Any change to the
 classification of a published track (for example, a published "asteroid" that turns out to be
 distant) changes a live entry and needs the user's explicit go-ahead first.
 

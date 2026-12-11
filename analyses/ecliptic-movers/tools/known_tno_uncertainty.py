@@ -44,6 +44,7 @@ for n in names:
                  "ra_3sig_arcsec": s_ra, "dec_3sig_arcsec": s_dec, "pos_3sig_major_arcsec": smaj, "pos_3sig_minor_arcsec": smin,
                  "pos_3sig_pa": theta})
 U = pd.DataFrame(rows).merge(sel[["name", "class", "V", "rate", "a", "e", "i", "H", "arc_days"]] if len(sel) else sel, on="name", how="left")
-U["could_reach_field_3sig"] = (U.pos_3sig_major_arcsec / 3600 > U.sep_from_field_deg - 0.43)
+U["could_reach_field_3sig"] = np.where(U.pos_3sig_major_arcsec.isna(), "unknown (no covariance from Horizons)",
+                                       np.where(U.pos_3sig_major_arcsec / 3600 > U.sep_from_field_deg - 0.43, "yes", "no"))
 U.sort_values("sep_from_field_deg").to_csv(out / "known_tno_uncertainty.csv", index=False, float_format="%.4g")
 print(U.sort_values("sep_from_field_deg").to_string())

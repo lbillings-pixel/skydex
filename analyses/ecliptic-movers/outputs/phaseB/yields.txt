@@ -6,44 +6,44 @@
   "F158": 0.0756789967417717
  },
  "depth": {
-  "scale_1.29": {
-   "m5_F146_block": 28.516230907206797,
-   "m5_F146_single": 26.790966855067293,
-   "m5_F106_block": 28.242563201497333,
-   "m5_F106_single": 26.14101165477785,
-   "m5_F158_block": 28.188520783499833,
-   "m5_F158_single": 26.086969236780348,
-   "m5_all_flatAB": 28.931992164836124,
-   "m7_all_flatAB": 28.566672075640533
+  "scale_1.0": {
+   "m5_F146_block": 28.561434900529008,
+   "m5_F146_single": 26.8361708483895,
+   "m5_F106_block": 28.420004089802394,
+   "m5_F106_single": 26.31845254308291,
+   "m5_F158_block": 28.223189456468138,
+   "m5_F158_single": 26.121637909748657,
+   "m5_all_flatAB": 29.015230656589747,
+   "m7_all_flatAB": 28.64991056739415
   },
-  "scale_1.34": {
-   "m5_F146_block": 28.474943187042904,
-   "m5_F146_single": 26.749679134903396,
-   "m5_F106_block": 28.201275481333436,
-   "m5_F106_single": 26.09972393461395,
-   "m5_F158_block": 28.14723306333594,
-   "m5_F158_single": 26.045681516616455,
-   "m5_all_flatAB": 28.89070444467223,
-   "m7_all_flatAB": 28.525384355476636
+  "scale_1.1": {
+   "m5_F146_block": 28.457953187633446,
+   "m5_F146_single": 26.73268913549394,
+   "m5_F106_block": 28.31652237690683,
+   "m5_F106_single": 26.214970830187347,
+   "m5_F158_block": 28.119707743572576,
+   "m5_F158_single": 26.01815619685309,
+   "m5_all_flatAB": 28.911748943694185,
+   "m7_all_flatAB": 28.54642885449859
   }
  },
  "detection_depth_AB": {
   "combined_7sigma": [
-   28.225384355476635,
-   28.566672075640533
+   28.24642885449859,
+   28.64991056739415
   ],
   "per_block_5sigma": {
    "F146": [
-    28.174943187042903,
-    28.516230907206797
+    28.157953187633446,
+    28.561434900529008
    ],
    "F106": [
-    27.901275481333435,
-    28.242563201497333
+    28.016522376906828,
+    28.420004089802394
    ],
    "F158": [
-    27.84723306333594,
-    28.188520783499833
+    27.819707743572575,
+    28.223189456468138
    ]
   }
  },
@@ -101,7 +101,7 @@
     "n_D_lt_1km_p06": 61
    },
    "S/N>=10, arc>=4 h": {
-    "n": 127,
+    "n": 130,
     "known": 49,
     "D_km_p25_range": [
      0.08668516557089771,
@@ -111,8 +111,8 @@
      0.17694535326447955,
      2.3697311691341953
     ],
-    "n_D_lt_1km_p25": 117,
-    "n_D_lt_1km_p06": 101
+    "n_D_lt_1km_p25": 120,
+    "n_D_lt_1km_p06": 104
    },
    "S/N>=20, arc>=8 h": {
     "n": 77,
@@ -127,7 +127,50 @@
     ],
     "n_D_lt_1km_p25": 67,
     "n_D_lt_1km_p06": 53
-   }
+   },
+   "measured capsule S/N (median z2) >= 10, arc >= 4 h": {
+    "n": 80,
+    "known": 49,
+    "D_km_p25_range": [
+     0.1358280476129969,
+     1.1609264383895601
+    ],
+    "D_km_p06_range": [
+     0.2772578411752509,
+     2.3697311691341953
+    ],
+    "n_D_lt_1km_p25": 70,
+    "n_D_lt_1km_p06": 54
+   },
+   "measured capsule S/N >= 20, arc >= 4 h": {
+    "n": 54,
+    "known": 47,
+    "D_km_p25_range": [
+     0.20650925738878786,
+     1.1609264383895601
+    ],
+    "D_km_p06_range": [
+     0.4215352564696726,
+     2.3697311691341953
+    ],
+    "n_D_lt_1km_p25": 45,
+    "n_D_lt_1km_p06": 29
+   },
+   "measured capsule S/N >= 5, arc >= 4 h": {
+    "n": 121,
+    "known": 49,
+    "D_km_p25_range": [
+     0.07911630518664177,
+     1.1609264383895601
+    ],
+    "D_km_p06_range": [
+     0.1614954817013188,
+     2.3697311691341953
+    ],
+    "n_D_lt_1km_p25": 111,
+    "n_D_lt_1km_p06": 95
+   },
+   "model_vs_measured_median_ratio": 2.0976885273023447
   },
   "mag_quartiles": {
    "0.1": 21.56,
@@ -144,38 +187,38 @@
  }
 }
 
-TNO R limit range (np.float64(28.310384355476636), np.float64(28.94867207564053)), mid 28.63; effective area 0.2468 deg2; single-exposure F146 R limit 27.00
+TNO R limit range (np.float64(28.33142885449859), np.float64(29.03191056739415)), mid 28.68; effective area 0.2468 deg2; single-exposure F146 R limit 27.02
                                              LF   case  R_lim  Sigma_lt_R_deg2  N_expected
-0                       Bernstein+2004 all TNOs   R_lo  28.31           219.75       54.23
-1                       Bernstein+2004 all TNOs  R_mid  28.63           281.23       69.40
-2                       Bernstein+2004 all TNOs   R_hi  28.95           359.06       88.60
-3                          Fuentes+2009 (FGH09)   R_lo  28.31           334.19       82.46
-4                          Fuentes+2009 (FGH09)  R_mid  28.63           405.43      100.04
-5                          Fuentes+2009 (FGH09)   R_hi  28.95           488.34      120.50
-6                     Fuentes+2010 HST archival   R_lo  28.31           311.56       76.88
-7                     Fuentes+2010 HST archival  R_mid  28.63           391.26       96.55
-8                     Fuentes+2010 HST archival   R_hi  28.95           489.94      120.90
-9   Gladman+2001 unbroken (alpha 0.69, R0 23.5)   R_lo  28.31          2085.28      514.56
-10  Gladman+2001 unbroken (alpha 0.69, R0 23.5)  R_mid  28.63          3462.38      854.37
-11  Gladman+2001 unbroken (alpha 0.69, R0 23.5)   R_hi  28.95          5748.89     1418.58
+0                       Bernstein+2004 all TNOs   R_lo  28.33           223.37       55.12
+1                       Bernstein+2004 all TNOs  R_mid  28.68           292.73       72.23
+2                       Bernstein+2004 all TNOs   R_hi  29.03           382.56       94.40
+3                          Fuentes+2009 (FGH09)   R_lo  28.33           338.56       83.54
+4                          Fuentes+2009 (FGH09)  R_mid  28.68           418.14      103.18
+5                          Fuentes+2009 (FGH09)   R_hi  29.03           512.09      126.36
+6                     Fuentes+2010 HST archival   R_lo  28.33           316.30       78.05
+7                     Fuentes+2010 HST archival  R_mid  28.68           405.97      100.18
+8                     Fuentes+2010 HST archival   R_hi  29.03           519.34      128.15
+9   Gladman+2001 unbroken (alpha 0.69, R0 23.5)   R_lo  28.33          2156.18      532.06
+10  Gladman+2001 unbroken (alpha 0.69, R0 23.5)  R_mid  28.68          3761.42      928.16
+11  Gladman+2001 unbroken (alpha 0.69, R0 23.5)   R_hi  29.03          6561.73     1619.16
 
-NT cloud fraction in field (np.float64(0.0001746655642818114), np.float64(0.0002830135682962228)); H_lim 13.55-14.19
+NT cloud fraction in field (np.float64(0.0001746655642818114), np.float64(0.0002830135682962228)); H_lim 13.57-14.28
                                faint_slope   H_lim    N10  N_cloud_lt_Hlim  N_in_field_lo  N_in_field_hi
-0            no further increase (alpha 0)  13.553   70.0           70.000          0.011          0.018
-1            no further increase (alpha 0)  13.553  150.0          150.000          0.024          0.038
-2            no further increase (alpha 0)  13.553  245.0          245.000          0.039          0.062
-3            no further increase (alpha 0)  14.194   70.0           70.000          0.011          0.018
-4            no further increase (alpha 0)  14.194  150.0          150.000          0.024          0.038
-5            no further increase (alpha 0)  14.194  245.0          245.000          0.039          0.062
-6   Sheppard & Trujillo-like shallow (0.2)  13.553   70.0          359.434          0.056          0.092
-7   Sheppard & Trujillo-like shallow (0.2)  13.553  150.0          770.216          0.121          0.196
-8   Sheppard & Trujillo-like shallow (0.2)  13.553  245.0         1258.019          0.198          0.320
-9   Sheppard & Trujillo-like shallow (0.2)  14.194   70.0          482.922          0.076          0.123
-10  Sheppard & Trujillo-like shallow (0.2)  14.194  150.0         1034.832          0.163          0.264
-11  Sheppard & Trujillo-like shallow (0.2)  14.194  245.0         1690.226          0.266          0.430
-12        Lin+2021 faint divot slope (0.5)  13.553   70.0         4182.161          0.657          1.065
-13        Lin+2021 faint divot slope (0.5)  13.553  150.0         8961.774          1.408          2.282
-14        Lin+2021 faint divot slope (0.5)  13.553  245.0        14637.564          2.300          3.727
-15        Lin+2021 faint divot slope (0.5)  14.194   70.0         8750.737          1.375          2.228
-16        Lin+2021 faint divot slope (0.5)  14.194  150.0        18751.579          2.947          4.775
-17        Lin+2021 faint divot slope (0.5)  14.194  245.0        30627.579          4.813          7.799
+0            no further increase (alpha 0)  13.574   70.0           70.000          0.011          0.018
+1            no further increase (alpha 0)  13.574  150.0          150.000          0.024          0.038
+2            no further increase (alpha 0)  13.574  245.0          245.000          0.039          0.062
+3            no further increase (alpha 0)  14.277   70.0           70.000          0.011          0.018
+4            no further increase (alpha 0)  14.277  150.0          150.000          0.024          0.038
+5            no further increase (alpha 0)  14.277  245.0          245.000          0.039          0.062
+6   Sheppard & Trujillo-like shallow (0.2)  13.574   70.0          362.934          0.057          0.092
+7   Sheppard & Trujillo-like shallow (0.2)  13.574  150.0          777.716          0.122          0.198
+8   Sheppard & Trujillo-like shallow (0.2)  13.574  245.0         1270.270          0.200          0.323
+9   Sheppard & Trujillo-like shallow (0.2)  14.277   70.0          501.793          0.079          0.128
+10  Sheppard & Trujillo-like shallow (0.2)  14.277  150.0         1075.270          0.169          0.274
+11  Sheppard & Trujillo-like shallow (0.2)  14.277  245.0         1756.275          0.276          0.447
+12        Lin+2021 faint divot slope (0.5)  13.574   70.0         4284.726          0.673          1.091
+13        Lin+2021 faint divot slope (0.5)  13.574  150.0         9181.555          1.443          2.338
+14        Lin+2021 faint divot slope (0.5)  13.574  245.0        14996.540          2.357          3.819
+15        Lin+2021 faint divot slope (0.5)  14.277   70.0         9630.833          1.514          2.452
+16        Lin+2021 faint divot slope (0.5)  14.277  150.0        20637.500          3.243          5.255
+17        Lin+2021 faint divot slope (0.5)  14.277  245.0        33707.917          5.297          8.583

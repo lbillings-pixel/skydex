@@ -213,6 +213,20 @@ def main():
                          "los_minus_L5_helio_lon_deg": float(((lon30 - lamL5 + 180) % 360) - 180),
                          "L5_point_ra_dec_from_roman": [cL5.ra.deg, cL5.dec.deg],
                          "L5_point_sep_from_field_deg": float(cL5.separation(FIELD).deg), "D_at_rN_au": float(D30)}
+    # L5 in Neptune's own orbital plane: rotate Neptune's heliocentric position by -60 deg about h = r x v
+    rN_vec, vN_vec = np.array(N["pos_au"]), np.array(N["vel_au_d"])
+    k = unit(np.cross(rN_vec, vN_vec))
+    th = np.radians(-60.0)
+    L5p = rN_vec * np.cos(th) + np.cross(k, rN_vec) * np.sin(th) + k * (k @ rN_vec) * (1 - np.cos(th))
+    lonp, latp = ecl_lonlat(L5p)
+    cp = SkyCoord(*(L5p - R), representation_type="cartesian").represent_as("unitspherical")
+    cp = SkyCoord(cp.lon, cp.lat)
+    P_rN, _ = los_point(R, u_los, float(np.linalg.norm(L5p)))
+    helio_sep = float(np.degrees(np.arccos(np.clip(unit(P_rN) @ unit(L5p), -1, 1))))
+    res["neptune_L5"]["inplane_L5_helio_ecl_lon_lat"] = [float(lonp), float(latp)]
+    res["neptune_L5"]["inplane_L5_ra_dec_from_roman"] = [cp.ra.deg, cp.dec.deg]
+    res["neptune_L5"]["inplane_L5_sep_from_field_deg"] = float(cp.separation(FIELD).deg)
+    res["neptune_L5"]["inplane_L5_helio_angle_to_los_point_deg"] = helio_sep
     res["planets"] = planets
 
     # Rates: circular ecliptic prograde orbit, MC over population, bound envelope

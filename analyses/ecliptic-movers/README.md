@@ -8,8 +8,9 @@ Two goals in one undithered 13.85 h stare at RA 303.12°, Dec −19.93° (eclipt
    measurements from the L1 ramps.
 
 > **Commissioning data, prompt products only.**
-> - Taken **before final focus** and before payload alignment: point sources have a FWHM of ~0.46″,
->   about 4 pixels.
+> - Taken **before final focus** and before payload alignment. Point sources have a sharp core
+>   (FWHM ≈ 0.15″) but broad wings: only 64–73% of the light falls within 2 px (0.22″). The
+>   catalogue's `fwhm` column (0.44–0.48″) is a size inflated by those wings.
 > - A **0.1 Hz attitude oscillation** is present in all three FACE files: 5–13 mas amplitude, with
 >   11–22 mas per-exposure jitter in the headers.
 > - Ice film on the detectors.
@@ -28,7 +29,7 @@ seen, is in `docs/01_relation_to_prior_work.md`.
 | date (UTC) | phase | status |
 |---|---|---|
 | 2026-12-11 | A: orientation | done: STScI pages re-read for Dataset K; literature on faint TNOs, Neptune Trojans and small-asteroid spins gathered (`docs/03_phaseB_feasibility.md` §7); shared helpers in `analyses/_common/romankit` |
-| 2026-12-11 | B: geometry, known objects, feasibility | **done**. Field sits on Neptune L5 (0.04°); Pluto 4.7° away. TNOs move 0.78–1.03″/h WSW (below the old search's 1″/h floor). Stacked 7σ depth ≈ AB 28.2–28.6 (R 28.3–28.9) → ~55–120 TNOs expected; Neptune Trojans 0.01–8 depending on the faint slope (identification ambiguous on a 1-day arc); ~87 asteroids with S/N ≥ 20 light curves. Verdict: run the TNO search (primary) and L2 light curves; pilot L1 only. See `docs/03_phaseB_feasibility.md` |
+| 2026-12-11 | B: geometry, known objects, feasibility | **done**. Field sits on Neptune's L5 point (0.25° from the field centre in Neptune's orbital plane; 0.04° in longitude); Pluto 4.7° away. TNOs move 0.78–1.03″/h WSW (below the old search's 1″/h floor). Stacked 7σ depth ≈ AB 28.25–28.65 (R 28.3–29.0; single-exposure noise measured on pixels) → ~55–130 TNOs expected; Neptune Trojans 0.01–9 depending on the faint slope (identification ambiguous on a 1-day arc); ~80 asteroids with measured per-exposure capsule S/N ≥ 10. Verdict: run the TNO search (primary) and L2 light curves; pilot L1 only. See `docs/03_phaseB_feasibility.md` |
 | — | C: pre-registration | not started; must be committed before any stack or difference image of a candidate is examined |
 | — | D: analysis | not started |
 | — | E: results | not started |

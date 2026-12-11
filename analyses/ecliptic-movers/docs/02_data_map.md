@@ -41,7 +41,9 @@ Sources:
 
 **Commissioning caveats** (these apply to every product, and are repeated in the README):
 
-- taken before final focus: the catalogue FWHM of bright point sources is **0.44–0.48″**, about 4 pixels;
+- taken before final focus: a sharp core (profile FWHM ≈ 0.15″) with broad wings (64–73% of the light
+  within r = 2 px; noise-equivalent area 12–17 px). The catalogue `fwhm` column (0.44–0.48″) is inflated by
+  the wings (`outputs/phaseB/noise_check.json`);
 - the 0.1 Hz attitude oscillation;
 - an ice film on the detectors;
 - prompt products only (romancal 1.2.0, reprocessed);

@@ -75,7 +75,17 @@
    -19.960358775271942
   ],
   "L5_point_sep_from_field_deg": 0.04670453575428977,
-  "D_at_rN_au": 29.45801495985124
+  "D_at_rN_au": 29.45801495985124,
+  "inplane_L5_helio_ecl_lon_lat": [
+   302.66572766991857,
+   0.2759497273288781
+  ],
+  "inplane_L5_ra_dec_from_roman": [
+   303.0433589690044,
+   -19.683296896945297
+  ],
+  "inplane_L5_sep_from_field_deg": 0.2536370161833523,
+  "inplane_L5_helio_angle_to_los_point_deg": 0.25007350898405456
  },
  "planets": {
   "Neptune": {
