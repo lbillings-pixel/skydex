@@ -177,7 +177,8 @@ def main():
         z = E.groupby("oid")["z2"].agg(z2_median="median", n_epochs_measured="size")
         A = A.merge(z, left_on="oid", right_index=True, how="left")
     A["r_est_au"] = np.interp(A.rate, mb.circ_rate, mb.r_au, left=np.nan, right=np.nan)
-    A["Delta_est_au"] = np.interp(A.r_est_au, mb.r_au, mb.Delta_au)
+    mr = mb.sort_values("r_au")      # np.interp needs increasing x (mb is sorted by rate, not by r)
+    A["Delta_est_au"] = np.interp(A.r_est_au, mr.r_au, mr.Delta_au)
     Rs = geo["roman"]["r_helio_au"]
     cosa = (A.r_est_au ** 2 + A.Delta_est_au ** 2 - Rs ** 2) / (2 * A.r_est_au * A.Delta_est_au)
     alpha = np.arccos(cosa.clip(-1, 1))

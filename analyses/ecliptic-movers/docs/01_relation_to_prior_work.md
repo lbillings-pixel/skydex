@@ -47,6 +47,40 @@ The asteroid S/N tiers use the old pipeline's per-epoch statistics (`z2`), not l
 classification of a published track (for example, a published "asteroid" that turns out to be
 distant) changes a live entry and needs the user's explicit go-ahead first.
 
+## Work by others on the same data (found 2026-12-11, after Phase B was first committed)
+
+Phase B first compared only against the entry above. A check of skydex (all findings on `main`, all pull
+requests, issues) and of the sources those entries cite found substantial prior work on the TNO goal:
+
+- **Paul Barbaste (H Company), skydex entry `roman-1083-tnos-mpc-2026-12-10`** (macrogrants/skydex #89),
+  with the follow-up `second-batch` (#302, merged 2026-12-11).
+  - A shift-and-stack search of the L2 images over a grid of TNO-like velocities, with an
+    inverted-velocity null grid. The threshold is S/N ≥ 12 (37 real against 2 null detections).
+  - 450 injected sources: 98% recovered at AB 26–26.5 and 83% at 26.5–27.
+  - Seven TNO candidates sent to the MPC (station 289) on 2026-12-10, AB about 24.5–27.0. Six have arcs
+    of 9.5–13.3 h and a parallax ranging that rejects the ~8 au Centaur solution.
+  - Further peaks are reported but not submitted, so this work is active.
+- **rpinho1, Hugging Face dataset `rpinho1/roman-1083-ecl-moving-objects`** (CC-BY-4.0, outside skydex).
+  - 176 moving objects from detection linking: 48 known controls and 128 uncatalogued, of which 30 are
+    TNO candidates to about AB 26.
+  - Its dataset card notes the 8 au / 35–45 au rate degeneracy at this elongation.
+  - No efficiency tests, luminosity function, Neptune Trojan discussion or rotation periods.
+- **Consequences for this analysis:**
+  - KBO *discovery* brighter than AB ≈ 27 is done. A search here adds only fainter objects, and must
+    cross-match against and credit both lists.
+  - The ~37 existing TNO candidates outnumber the Phase B model's 12–22 brighter than R ≈ 26.5, so the
+    TNO yield model needs recalibrating. These candidates are also ready-made validation objects.
+  - Nobody has measured asteroid rotation, the Neptune L5 / Trojan question, an efficiency-corrected
+    faint slope, or L1 ramps on these data. With the user, the order was changed on 2026-12-11:
+    asteroid rotation first (`docs/04_prereg_rotation.md`), then the
+    deep TNO work.
+- **What has been seen:**
+  - The text and tables of both skydex entries, including the candidate rates in the entry's plot data.
+  - The Hugging Face dataset *card* only.
+  - Their images and the dataset's per-detection tables have not been opened.
+  - The dataset's per-detection photometry of main-belt objects will not be opened before the
+    rotation pipeline is frozen.
+
 ## Reused from earlier work
 
 - **Shared helpers** (`analyses/_common/romankit/`):

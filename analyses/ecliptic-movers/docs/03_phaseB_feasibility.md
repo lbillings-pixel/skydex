@@ -6,6 +6,12 @@ in `tools/` and a file in `outputs/phaseB/`.
 
 ## Verdict
 
+> **Superseded in part (2026-12-11).** After this verdict was written, a check found that others have
+> already searched these data for TNOs by shift-and-stack, to about AB 27, and sent candidates to the
+> MPC (`docs/01_relation_to_prior_work.md`). The TNO yield model also undercounts the ~37 candidates
+> already found. The order is now: asteroid rotation first, the deep TNO work later. The verdict below
+> is kept as written.
+
 **Goal 1, the deep TNO search, is clearly worth running and is the strongest part of this dataset.
 Goal 2, rotation light curves from L2 trails, is worth running as a secondary product. The L1-ramp
 extension should only be piloted.**
@@ -27,7 +33,7 @@ extension should only be piloted.**
   as "Trojan-consistent candidates", never as Trojans.
 - **Rotation.** About 80 asteroid tracks (49 known) have a measured per-exposure S/N ≥ 10 in the earlier
   capsule photometry over arcs ≥ 4 h; optimal photometry should roughly double that S/N. They are
-  roughly 0.14–2.4 km across depending on albedo, and most are sub-km. Expect ~1–10 rotators faster
+  roughly 0.3–2.4 km across if bright (p_V 0.25) or 0.6–4.9 km if dark (p_V 0.06). Expect ~1–10 rotators faster
   than 2.2 h, and periods for perhaps half the sample. This is useful, but not a large sample by the
   standards of ground surveys.
 - **Ramps.** The ramp-level extension needs romancal (not yet installed), ~0.55 GB per detector-exposure,
@@ -321,24 +327,28 @@ mean AB magnitude over the filters. Cumulative counts N(<m):
     two.
 - **Sizes:**
   - heliocentric distance from the rate (circular-orbit geometry, roughly ±20%);
-  - H from the entry's V estimate with an H-G phase function (phase angle ~20°);
+  - H from the entry's V estimate with an H-G phase function (phase angles 10–25°, median 19°);
+  - *corrected 2026-12-11:* the first version interpolated Δ over an unsorted table (Δ = 1.59 au for all,
+    most phase angles 0°), which made every size about 2× too small. The table below is corrected.
   - D = 1329 km / √p_V × 10^(−H/5), for p_V = 0.25 or 0.06 (the peaks in Masiero+2011).
 
 | tier | tracks | known | D range if p_V = 0.25 | D range if p_V = 0.06 | D < 1 km (p_V 0.25 / 0.06) |
 |---|---|---|---|---|---|
-| **measured** capsule S/N ≥ 10, arc ≥ 4 h | **80** | 49 | 0.14–1.2 km | 0.28–2.4 km | 70 / 54 |
-| measured capsule S/N ≥ 20, arc ≥ 4 h | 54 | 47 | 0.21–1.2 km | 0.42–2.4 km | 45 / 29 |
-| measured capsule S/N ≥ 5, arc ≥ 4 h | 121 | 49 | 0.08–1.2 km | 0.16–2.4 km | 111 / 95 |
-| model S/N ≥ 20, arc ≥ 4 h | 87 | 49 | 0.12–1.2 km | 0.24–2.4 km | 77 / 61 |
-| model S/N ≥ 20, arc ≥ 8 h | 77 | 44 | 0.13–1.2 km | 0.27–2.4 km | 67 / 53 |
+| **measured** capsule S/N ≥ 10, arc ≥ 4 h | **80** | 49 | 0.29–2.4 km | 0.59–4.9 km | 57 / 23 |
+| measured capsule S/N ≥ 20, arc ≥ 4 h | 54 | 47 | 0.33–2.4 km | 0.68–4.9 km | 32 / 3 |
+| measured capsule S/N ≥ 5, arc ≥ 4 h | 121 | 49 | 0.17–2.4 km | 0.34–4.9 km | 98 / 61 |
+| model S/N ≥ 20, arc ≥ 4 h | 87 | 49 | 0.26–2.4 km | 0.53–4.9 km | 64 / 29 |
+| model S/N ≥ 20, arc ≥ 8 h | 77 | 44 | 0.26–2.4 km | 0.53–4.9 km | 55 / 23 |
 
 **What to expect.**
 - Fraction of fast rotators (P < 2.2 h) at D ≈ 0.2–2 km: ~1% (Pan-STARRS super-fast rotators, Chang+2019)
   to ~11% (not debiased, Lo+2020).
 - So about **1–10 fast rotators among ~80 usable light curves**, and **0–1** genuinely below the spin
   barrier at D ≳ 0.3 km.
-- Periods up to ~2/3 of the arc (≲ 6–9 h) are measurable, so perhaps half the sample gets a period.
-  The rest get lower limits or amplitudes.
+- Periods up to ~2/3 of the arc (≲ 6–9 h) looked measurable here. The rotation pre-registration
+  (`docs/04_prereg_rotation.md`) is stricter: each filter is one contiguous block, so per-filter offsets
+  absorb slow variation, and a period counts only with a full cycle inside one block (P ≲ 4 h).
+  Longer periods become lower limits. Fewer objects will get a period than "half the sample".
 - The 310 s cadence resolves periods down to ~20 min (double-peaked).
 - L1 resultants (15 per 294 s ramp; the `nresultants: 16` mismatch is open) would push this to ~1–2 min.
   That matters only for super-fast rotators below ~200 m, which are rare among objects bright enough

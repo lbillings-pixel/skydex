@@ -1,0 +1,20 @@
+{
+ "n_tracks": 188,
+ "n_in_published": 188,
+ "geom_eligible_oldfit": 138,
+ "geom_eligible_upper": 185,
+ "geom_eligible_upper_published": 185,
+ "best_block_n_on_quartiles": {
+  "0.1": 34.4,
+  "0.25": 48.0,
+  "0.5": 48.0,
+  "0.75": 48.0,
+  "0.9": 48.0
+ },
+ "n_l2_files": 2160,
+ "volume_GB": 462.2,
+ "trail_px_per_exposure_range": [
+  0.9916877706823357,
+  27.510565883856415
+ ]
+}
