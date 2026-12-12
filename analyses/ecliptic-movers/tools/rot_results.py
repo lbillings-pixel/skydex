@@ -206,10 +206,17 @@ def main():
     kn = T[T.H_sbdb.notna() & T.selected]
     lines.append(f"H - H_sbdb over {len(kn)} selected known objects: median {np.median(kn.H - kn.H_sbdb):+.3f}, "
                  f"16-84% {np.percentile(kn.H - kn.H_sbdb, 16):+.3f} {np.percentile(kn.H - kn.H_sbdb, 84):+.3f}")
-    for o, dk in (("K0063", 2.05), ("K0113", 3.8), ("K0165", 4.9)):
+    for o, dk, pv in (("K0063", 2.05, 0.067), ("K0113", 3.8, 0.040), ("K0165", 4.9, 0.046)):
         if o in set(T.oid):
             x = T[T.oid == o].iloc[0]
-            lines.append(f"NEOWISE check {o}: D(p_V 0.06) = {x.D_km_p06:.2f} km vs {dk} km; H {x.H:.2f} (SBDB {x.H_sbdb})")
+            dpv = 1329 / np.sqrt(pv) * 10 ** (-x.H / 5)
+            lines.append(f"NEOWISE check {o}: D(p_V 0.06) = {x.D_km_p06:.2f} km; at the NEOWISE p_V {pv}: {dpv:.2f} km "
+                         f"vs {dk} km (ratio {dpv / dk:.2f}); H {x.H:.2f} (SBDB {x.H_sbdb})")
+    # scatter of the rate relation against Horizons for the known objects (sizes of unmatched objects)
+    j = HZ.join(PBs[["r_est_au", "Delta_est_au"]]).dropna(subset=["r_est_au"])
+    fac = (j.r_au * j.Delta_au) / (j.r_est_au * j.Delta_est_au)
+    lines.append(f"rate relation vs Horizons ({len(j)} known): D factor (true/estimated, from r Delta) median "
+                 f"{np.median(fac):.3f}, 16-84% {np.percentile(fac, 16):.3f}-{np.percentile(fac, 84):.3f}")
     # f_fast
     fr = []
     defs = [(s, nm, f"fast_{s}", e) for s in runs for nm, e in (("lookup", f"eps_{s}"), ("fast-claim sensitivity", f"eps_fc_{s}"))]

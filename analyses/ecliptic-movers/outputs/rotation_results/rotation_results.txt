@@ -2,9 +2,10 @@ S/N tercile edges 19.66 61.98; selected 105
 leak (slow labelled fast / slow, passing s2): {'B': (2, 374), 'frozen': (2, 374), 'A': (2, 374)}
 eps_fc factors: {"B": {"bright": 0.959, "faint": 1.0, "mid": 0.971}, "frozen": {"bright": 0.959, "faint": 0.931, "mid": 0.972}, "A": {"bright": 0.959, "faint": 0.929, "mid": 0.972}}
 H - H_sbdb over 50 selected known objects: median +0.025, 16-84% -0.196 +0.192
-NEOWISE check K0063: D(p_V 0.06) = 1.86 km vs 2.05 km; H 17.32 (SBDB 17.16)
-NEOWISE check K0113: D(p_V 0.06) = 2.67 km vs 3.8 km; H 16.54 (SBDB 16.26)
-NEOWISE check K0165: D(p_V 0.06) = 3.35 km vs 4.9 km; H 16.05 (SBDB 15.79)
+NEOWISE check K0063: D(p_V 0.06) = 1.86 km; at the NEOWISE p_V 0.067: 1.76 km vs 2.05 km (ratio 0.86); H 17.32 (SBDB 17.16)
+NEOWISE check K0113: D(p_V 0.06) = 2.67 km; at the NEOWISE p_V 0.04: 3.27 km vs 3.8 km (ratio 0.86); H 16.54 (SBDB 16.26)
+NEOWISE check K0165: D(p_V 0.06) = 3.35 km; at the NEOWISE p_V 0.046: 3.83 km vs 4.9 km (ratio 0.78); H 16.05 (SBDB 15.79)
+rate relation vs Horizons (45 known): D factor (true/estimated, from r Delta) median 0.984, 16-84% 0.819-1.138
 
 f_fast:
   B      lookup                             excl6=False D_p25 < 0.3 km   N= 20 n_fast=1 f=0.093 boot68 0.000-0.186 boot95 0.000-0.279 CP95(unw) 0.001-0.249 up95(0) nan corr 0.083 [K0181]

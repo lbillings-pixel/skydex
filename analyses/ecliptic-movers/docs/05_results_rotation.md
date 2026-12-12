@@ -17,9 +17,13 @@ Code: `tools/rot_cutouts.py`, `rot_phot.py`, `rot_select.py`, `rot_period.py` (R
 - **Periods (U ≥ 2):** 18 objects under the headline scheme (3 at U = 3, 15 at U = 2), all with P_rot = 0.6–4.0 h. Another
   25 are U = 1, 21 are lower limits (a significant trend within a segment, P ≳ T_seg; Δm 0.04–0.89 mag) and 41 are flat.
 - **One super-fast-rotator candidate (§7.3):** K0123 = 805180 (2016 CY371), P_rot = 1.813 ± 0.001 h, 0.26 mag,
-  U = 3, significant in all three segments, D = 0.81 km (p_V 0.25) to 1.65 km (p_V 0.06). See §4 for what it rests on.
+  U = 3, significant in all three segments, D = 0.81 km (p_V 0.25) to 1.65 km (p_V 0.06). It rests on a 3.5σ margin
+  in the peak count: with fewer peaks it would be a normal 3.63 h rotator, and every slow-labelled-fast injection in R2
+  was a U = 3 of this kind. About 0.4 such leaks are expected in its size bin (all shapes; 0 for double-peaked shapes). See §4.
 - **K0181** (unmatched): P_rot = 0.595 ± 0.002 h, 0.41 mag, U = 2 from one segment. D_p25 = 0.28 km is just under the
-  0.3 km cut, so it is not a candidate by the registered rule; for a dark surface (p_V 0.06) it would be 0.57 km.
+  0.3 km cut, so it is not a candidate by the registered rule. That is borderline: the size scatter from its
+  rate-relation distance is 0.23–0.32 km (16–84%), and it would be 0.57 km for a dark surface. 4 of its 20 null trails
+  peak at the same frequency, one short of the veto (§4).
 - **Fast-rotator fraction** (P < 2.2 h, amplitude ≥ 0.1 mag, efficiency-corrected, development set excluded):
   0.030 over all 102 objects (bootstrap 68%: 0.012–0.053), 0.015 at D_p25 ≥ 0.3 km (1 object of 80) and 0.09 at
   D_p25 < 0.3 km (1 of 20). Each bin rests on one object.
@@ -83,16 +87,25 @@ reading at half the period is not excluded at Δχ² 9 (inflated); "peaks ambigu
 
 **K0123 = 805180 (2016 CY371).** It passes every registered test: FAP far below the pool (empirical FAP at the
 3.4e-4 resolution floor), all six vetoes, significant in all three segments separately (7.6 rotations in 13.8 h),
-no aliases, no "P or P/2" flag. Peak count: harmonic 2 exceeds harmonic 1 by 3.5σ, against the 3σ ambiguity threshold.
-That is the weakest link: if it were ambiguous, the longer reading (2 × 1.81 = 3.63 h) would make it a normal rotator.
-Size: H = 17.58 from our photometry and Horizons geometry, D = 0.81 km (p_V 0.25) to 1.65 km (p_V 0.06), above the
-0.3 km cut either way. Its host is in the bright tercile, where pooled FAPs are optimistic by about 2.5× (§2); at its
-significance that does not matter. It needs independent photometry before any claim beyond "candidate".
+no aliases, no "P or P/2" flag (Δχ² between the double- and single-peaked readings 832). Peak count: the
+light curve is double-peaked, with harmonic 2 (0.073) above harmonic 1 (0.063, smear-corrected) by 3.5σ, against the 3σ
+ambiguity threshold. That is the weakest link. If the light curve had four peaks per rotation (a strong 4th harmonic), the
+rotation would be 2 × 1.81 = 3.63 h, a normal rotator. All four slow-labelled-fast injections of R2 were of exactly
+this kind: U = 3 with peak margins of 3.0–7.2σ. In R5, 2 of 374 slow injections that pass §2 were labelled fast, all with
+shapes that break the double-peaked convention. That gives about 0.4 expected leaks among the 79 slow objects of its size
+bin over all shapes, and 0 for double-peaked shapes. Null trails: 3 of 30 reach a raw (parametric) FAP ≤ 1e-2 and 1 of 30
+peaks at its frequency. Its host is in the bright tercile, where pooled FAPs are optimistic by about 2.5× (§2), but at its
+significance (Δχ² 560–680 in each segment) that does not matter. Size: H = 17.58 from our photometry and Horizons
+geometry, D = 0.81 km (p_V 0.25) to 1.65 km (p_V 0.06), above the 0.3 km cut either way. It needs independent
+photometry before any claim beyond "candidate".
 
-**K0181** (unmatched). P_rot = 0.595 ± 0.002 h (0.30 h single-peaked if the "P or P/2" reading holds), 0.41 mag,
-U = 2 from one segment, faint tercile (S/N 14), 20 null trails, none of which reaches FAP 1e-2. Its distance comes from
-the circular-orbit rate relation (±20% in r), so D_p25 = 0.28 km is uncertain at the level of the 0.3 km cut.
-Not a candidate under the registered rule; a spin far below the barrier if it is dark and larger than ~0.3 km.
+**K0181** (unmatched). P_rot = 0.595 ± 0.002 h, 0.41 mag, U = 2 from one segment, faint tercile (S/N 14). The light
+curve is almost a pure sinusoid at 0.30 h (harmonic 1 at 0.007 against harmonic 2 at 0.18), read as double-peaked.
+Of its 20 null trails, none reaches a raw FAP of 1e-2, but **4 peak at the same frequency**. The veto needs 5 (of 30
+registered; this object has only 20), so a frequency of instrumental origin is not excluded. Its distance comes from the
+circular-orbit rate relation. Against Horizons for 45 known objects, that relation gives sizes with 16–84% scatter of
+0.82–1.14, so D_p25 = 0.23–0.32 km, straddling the 0.3 km cut. Moved into the ≥ 0.3 km bin, it would give 2 fast
+objects of 81 there (f ≈ 0.038) and 0 of 19 below. Not a candidate under the registered rule.
 
 ## 5. Sizes
 
@@ -102,7 +115,8 @@ Not a candidate under the registered rule; a spin far below the barrier if it is
 - **Checks:** the flux scale matches the published catalogue to a median 0.01 mag per filter. H − H_SBDB over 50
   selected known objects: median +0.03 mag (16–84%: −0.20 to +0.19). NEOWISE: at the NEOWISE albedos, our sizes are
   14–22% smaller than NEOWISE's for K0063 (1.76 vs 2.05 km), K0113 (3.27 vs 3.8 km) and K0165 (3.83 vs 4.9 km), with our
-  H 0.16–0.28 mag fainter than SBDB's for these three.
+  H 0.16–0.28 mag fainter than SBDB's for these three. The rate relation used for unmatched objects, compared with
+  Horizons for 45 known objects: size factor median 0.98, 16–84% 0.82–1.14.
 
 ## 6. Fast-rotator fraction (§7.4)
 
