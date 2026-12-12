@@ -1,0 +1,188 @@
+oid,status,known_name,hf_id,hf_median_sep_arcsec,hf_n_common,catalog_status,dyn_class,speed_ashr,horiz_name
+K0001,unmatched,,,,0,,,,
+K0002,unmatched,,ROMAN-1083E-089,0.1258,16,uncataloged_roman_discovery,MBA_cand,9.626,
+K0003,unmatched,,ROMAN-1083E-072,0.5539,32,uncataloged_roman_discovery,MBA_cand,12.65,
+K0004,unmatched,,,,0,,,,
+K0005,unmatched,,ROMAN-1083E-040,0.5141,64,uncataloged_roman_discovery,MBA_cand,12.15,
+K0006,unmatched,,ROMAN-1083E-030,0.7642,81,uncataloged_roman_discovery,MBA_cand,11.53,
+K0007,unmatched,,,,0,,,,
+K0008,unmatched,,ROMAN-1083E-016,0.352,43,uncataloged_roman_discovery,Hilda/Trojan_cand,5.014,
+K0009,unmatched,,ROMAN-1083E-058,0.72,46,uncataloged_roman_discovery,MBA_cand,14.15,
+K0010,unmatched,,ROMAN-1083E-022,0.5419,93,uncataloged_roman_discovery,MBA_cand,7.338,
+K0011,unmatched,,ROMAN-1083E-036,0.6968,66,uncataloged_roman_discovery,MBA_cand,10.91,
+K0012,unmatched,,ROMAN-1083E-011,0.1861,62,uncataloged_roman_discovery,Hilda/Trojan_cand,6.646,
+K0013,unmatched,,ROMAN-1083E-020,0.5616,95,uncataloged_roman_discovery,MBA_cand,9.899,
+K0014,unmatched,,ROMAN-1083E-068,0.5791,36,uncataloged_roman_discovery,MBA_cand,11.14,
+K0015,unmatched,,ROMAN-1083E-017,0.08355,31,uncataloged_roman_discovery,Hilda/Trojan_cand,4.265,
+K0016,unmatched,,ROMAN-1083E-053,0.1271,47,uncataloged_roman_discovery,MBA_cand,5.908,
+K0017,unmatched,,,,0,,,,
+K0018,unmatched,,ROMAN-1083E-078,0.8719,27,uncataloged_roman_discovery,MBA_cand,20.33,
+K0019,unmatched,,,,0,,,,
+K0020,unmatched,,ROMAN-1083E-084,0.4356,25,uncataloged_roman_discovery,MBA_cand,9.761,
+K0021,unmatched,,,,0,,,,
+K0022,unmatched,,,,0,,,,
+K0023,unmatched,,,,0,,,,
+K0024,unmatched,,ROMAN-1083E-061,0.5929,42,uncataloged_roman_discovery,MBA_cand,13.39,
+K0025,known,236315 (2006 BJ34),,,0,,,,
+K0026,known,(2013 PH38),ROMAN-1083E-172,0.5278,42,known_positive_control,NEA/Hungaria/MarsX_cand,26.41,2013 PH38
+K0027,unmatched,,ROMAN-1083E-050,0.5245,54,uncataloged_roman_discovery,MBA_cand,12.13,
+K0028,unmatched,,ROMAN-1083E-088,0.1266,23,uncataloged_roman_discovery,MBA_cand,9.834,
+K0029,unmatched,,,,0,,,,
+K0030,unmatched,,,,0,,,,
+K0031,unmatched,,,,0,,,,
+K0032,unmatched,,,,0,,,,
+K0033,unmatched,,ROMAN-1083E-025,0.6151,85,uncataloged_roman_discovery,MBA_cand,9.409,
+K0034,unmatched,,ROMAN-1083E-093,0.04336,15,uncataloged_roman_discovery,MBA_cand,7.506,
+K0035,unmatched,,,,0,,,,
+K0036,unmatched,,ROMAN-1083E-045,0.4877,60,uncataloged_roman_discovery,MBA_cand,10.2,
+K0037,known,810876 (2021 HX17),ROMAN-1083E-152,0.1057,57,known_positive_control,MBA_cand,8.996,2021 HX17
+K0038,known,852216 (2008 SM62),ROMAN-1083E-164,0.1997,47,known_positive_control,MBA_cand,12.66,2008 SM62
+K0039,known,(2004 DN69),ROMAN-1083E-129,0.5368,108,known_uncertain_recovery,Hilda/Trojan_cand,6.408,2004 DN69
+K0040,unmatched,,,,0,,,,
+K0041,known,832050 (2010 AG142),ROMAN-1083E-166,0.3053,44,known_positive_control,MBA_cand,14.75,2010 AG142
+K0042,unmatched,,ROMAN-1083E-066,0.4591,39,uncataloged_roman_discovery,MBA_cand,15.28,
+K0043,unmatched,,ROMAN-1083E-044,0.3927,61,uncataloged_roman_discovery,MBA_cand,9.04,
+K0044,"known, orbit offset",(2020 BS153),ROMAN-1083E-130,0.3263,51,known_uncertain_recovery,MBA_cand,12.61,2020 BS153
+K0045,known,520366 (2014 HW162),ROMAN-1083E-139,0.5943,96,known_positive_control,MBA_cand,10.95,2014 HW162
+K0046,known,200747 (2001 VB119),ROMAN-1083E-171,0.8036,65,known_positive_control,NEA/Hungaria/MarsX_cand,23.54,2001 VB119
+K0047,known,81064 (2000 EG71),ROMAN-1083E-174,0.3021,36,known_positive_control,NEA/Hungaria/MarsX_cand,36.11,2000 EG71
+K0048,unmatched,,ROMAN-1083E-027,0.6558,84,uncataloged_roman_discovery,MBA_cand,6.037,
+K0049,unmatched,,ROMAN-1083E-073,0.4341,32,uncataloged_roman_discovery,MBA_cand,13.6,
+K0050,known,765874 (2014 BR77),ROMAN-1083E-138,0.4969,98,known_positive_control,MBA_cand,11.35,2014 BR77
+K0051,unmatched,,,,0,,,,
+K0052,unmatched,,,,0,,,,
+K0053,unmatched,,ROMAN-1083E-095,0.3698,20,uncataloged_roman_discovery,MBA_cand,9.433,
+K0054,unmatched,,ROMAN-1083E-010,0.3911,79,uncataloged_roman_discovery,Hilda/Trojan_cand,4.757,
+K0055,unmatched,,ROMAN-1083E-003,0.02651,22,uncataloged_roman_discovery,Centaur/SDO_cand,1.327,
+K0056,unmatched,,,,0,,,,
+K0057,unmatched,,ROMAN-1083E-081,0.2942,26,uncataloged_roman_discovery,MBA_cand,19.68,
+K0058,"known, orbit offset",(2021 RB235),ROMAN-1083E-047,0.3627,57,uncataloged_roman_discovery,MBA_cand,16.95,
+K0059,unmatched,,,,0,,,,
+K0060,unmatched,,,,0,,,,
+K0061,known,336578 (2009 SB173),ROMAN-1083E-157,0.6898,59,known_positive_control,MBA_cand,16.95,2009 SB173
+K0062,known,(2011 UX69),ROMAN-1083E-165,0.349,45,known_positive_control,MBA_cand,10.66,2011 UX69
+K0063,known,189674 (2001 SN22),ROMAN-1083E-148,0.7471,77,known_positive_control,MBA_cand,18.13,2001 SN22
+K0064,unmatched,,ROMAN-1083E-065,0.1895,37,uncataloged_roman_discovery,MBA_cand,6.87,
+K0065,unmatched,,,,0,,,,
+K0066,unmatched,,ROMAN-1083E-031,0.5768,77,uncataloged_roman_discovery,MBA_cand,8.719,
+K0067,unmatched,,ROMAN-1083E-063,0.4146,40,uncataloged_roman_discovery,MBA_cand,16.66,
+K0068,known,398855 (2013 CL50),ROMAN-1083E-142,0.7656,91,known_positive_control,MBA_cand,19.58,2013 CL50
+K0069,unmatched,,ROMAN-1083E-057,0.7417,46,uncataloged_roman_discovery,MBA_cand,13.73,
+K0070,unmatched,,ROMAN-1083E-021,0.5025,95,uncataloged_roman_discovery,MBA_cand,8.259,
+K0071,unmatched,,ROMAN-1083E-013,0.1692,49,uncataloged_roman_discovery,Hilda/Trojan_cand,5.429,
+K0072,unmatched,,ROMAN-1083E-005,0.2687,120,uncataloged_roman_discovery,Hilda/Trojan_cand,1.604,
+K0073,known,125356 (2001 VW62),ROMAN-1083E-133,0.615,119,known_positive_control,MBA_cand,7.555,2001 VW62
+K0074,known,649299 (2011 CW40),ROMAN-1083E-137,0.4878,104,known_positive_control,MBA_cand,9.129,2011 CW40
+K0075,known,484740 (2008 YH71),ROMAN-1083E-135,0.6103,107,known_positive_control,MBA_cand,8.502,2008 YH71
+K0076,known,(2017 BN187),ROMAN-1083E-134,0.5889,115,known_positive_control,MBA_cand,8.882,2017 BN187
+K0077,unmatched,,ROMAN-1083E-006,0.4037,112,uncataloged_roman_discovery,Hilda/Trojan_cand,3.53,
+K0078,unmatched,,ROMAN-1083E-029,0.6519,83,uncataloged_roman_discovery,MBA_cand,15.96,
+K0079,unmatched,,ROMAN-1083E-054,0.8194,51,uncataloged_roman_discovery,MBA_cand,11.3,
+K0080,known,577936 (2013 TG113),ROMAN-1083E-167,0.5277,35,known_positive_control,MBA_cand,11.23,2013 TG113
+K0081,known,273081 (2006 EP14),ROMAN-1083E-143,0.7954,89,known_positive_control,MBA_cand,12.01,2006 EP14
+K0082,unmatched,,ROMAN-1083E-028,0.4441,84,uncataloged_roman_discovery,MBA_cand,7.593,
+K0083,unmatched,,ROMAN-1083E-023,0.3624,88,uncataloged_roman_discovery,MBA_cand,6.725,
+K0084,unmatched,,ROMAN-1083E-032,0.3666,73,uncataloged_roman_discovery,MBA_cand,8.471,
+K0085,unmatched,,ROMAN-1083E-059,0.5765,42,uncataloged_roman_discovery,MBA_cand,10.95,
+K0086,known,615549 (2003 TK48),ROMAN-1083E-149,0.5999,73,known_positive_control,MBA_cand,16.09,2003 TK48
+K0087,unmatched,,ROMAN-1083E-048,0.3909,57,uncataloged_roman_discovery,MBA_cand,19.93,
+K0088,unmatched,,,,0,,,,
+K0089,unmatched,,,,0,,,,
+K0090,unmatched,,ROMAN-1083E-034,0.3595,68,uncataloged_roman_discovery,MBA_cand,12.44,
+K0091,known,(2021 PG41),ROMAN-1083E-140,0.5706,93,known_positive_control,MBA_cand,12.56,2021 PG41
+K0092,unmatched,,ROMAN-1083E-049,0.3907,55,uncataloged_roman_discovery,MBA_cand,6.872,
+K0093,unmatched,,ROMAN-1083E-077,0.1742,28,uncataloged_roman_discovery,MBA_cand,18.2,
+K0094,known,637700 (2015 KW368),ROMAN-1083E-160,0.7011,57,known_positive_control,MBA_cand,17.91,2015 KW368
+K0095,unmatched,,,,0,,,,
+K0096,unmatched,,ROMAN-1083E-074,0.1072,28,uncataloged_roman_discovery,MBA_cand,8.297,
+K0097,known,66213 (1999 CQ33),ROMAN-1083E-150,0.3904,70,known_positive_control,MBA_cand,13.28,1999 CQ33
+K0098,unmatched,,ROMAN-1083E-085,0.6644,25,uncataloged_roman_discovery,MBA_cand,16.85,
+K0099,unmatched,,ROMAN-1083E-060,0.1199,42,uncataloged_roman_discovery,MBA_cand,12.74,
+K0100,unmatched,,ROMAN-1083E-086,0.09295,23,uncataloged_roman_discovery,MBA_cand,13.9,
+K0101,known,2021 QS12,ROMAN-1083E-037,0.7881,66,uncataloged_roman_discovery,MBA_cand,14.45,
+K0102,unmatched,,ROMAN-1083E-079,0.6021,26,uncataloged_roman_discovery,MBA_cand,10.72,
+K0103,unmatched,,ROMAN-1083E-087,0.07112,15,uncataloged_roman_discovery,MBA_cand,11.99,
+K0104,known,507373 (2012 BG99),ROMAN-1083E-145,0.6803,83,known_positive_control,MBA_cand,12.2,2012 BG99
+K0105,unmatched,,ROMAN-1083E-046,0.7194,60,uncataloged_roman_discovery,MBA_cand,11.62,
+K0106,unmatched,,ROMAN-1083E-041,0.6827,64,uncataloged_roman_discovery,MBA_cand,13.08,
+K0107,unmatched,,ROMAN-1083E-001,0.3827,113,uncataloged_roman_discovery,Centaur/SDO_cand,2.327,
+K0108,known,404455 (2013 GB111),ROMAN-1083E-151,0.7994,69,known_positive_control,MBA_cand,11.92,2013 GB111
+K0109,known,305365 (2008 BA47),ROMAN-1083E-141,0.3843,92,known_positive_control,MBA_cand,8.302,2008 BA47
+K0110,unmatched,,ROMAN-1083E-035,0.5927,68,uncataloged_roman_discovery,MBA_cand,12.97,
+K0111,known,(2022 UQ134),ROMAN-1083E-136,0.4451,105,known_positive_control,MBA_cand,7.475,2022 UQ134
+K0112,unmatched,,ROMAN-1083E-083,0.06199,18,uncataloged_roman_discovery,MBA_cand,9.125,
+K0113,known,174510 (2003 BR68),ROMAN-1083E-154,0.7349,62,known_positive_control,MBA_cand,10.36,2003 BR68
+K0114,known,651102 (2012 VL83),ROMAN-1083E-158,0.3685,59,known_positive_control,MBA_cand,13.37,2012 VL83
+K0115,unmatched,,,,0,,,,
+K0116,unmatched,,ROMAN-1083E-071,0.407,34,uncataloged_roman_discovery,MBA_cand,12.02,
+K0117,known,(2019 RK87),ROMAN-1083E-168,0.673,33,known_positive_control,MBA_cand,20.18,2019 RK87
+K0118,known,58170 (1990 SB5),ROMAN-1083E-170,0.6585,68,known_positive_control,NEA/Hungaria/MarsX_cand,28.75,1990 SB5
+K0119,unmatched,,ROMAN-1083E-026,0.5424,85,uncataloged_roman_discovery,MBA_cand,11.47,
+K0120,unmatched,,ROMAN-1083E-080,0.09668,23,uncataloged_roman_discovery,MBA_cand,13.24,
+K0121,unmatched,,ROMAN-1083E-039,0.5419,66,uncataloged_roman_discovery,MBA_cand,14.88,
+K0122,known,286718 (2002 GL92),ROMAN-1083E-162,0.2506,52,known_positive_control,MBA_cand,12.49,2002 GL92
+K0123,known,805180 (2016 CY371),ROMAN-1083E-156,0.4545,60,known_positive_control,MBA_cand,18.92,2016 CY371
+K0124,unmatched,,ROMAN-1083E-062,0.832,38,uncataloged_roman_discovery,MBA_cand,16.46,
+K0125,unmatched,,ROMAN-1083E-055,0.08203,44,uncataloged_roman_discovery,MBA_cand,8.346,
+K0126,known,796440 (2009 UT192),ROMAN-1083E-147,0.6852,81,known_positive_control,MBA_cand,12.66,2009 UT192
+K0127,unmatched,,ROMAN-1083E-096,0.1825,20,uncataloged_roman_discovery,MBA_cand,13.79,
+K0128,unmatched,,ROMAN-1083E-019,0.5269,96,uncataloged_roman_discovery,MBA_cand,6.576,
+K0129,unmatched,,ROMAN-1083E-067,0.5631,38,uncataloged_roman_discovery,MBA_cand,15,
+K0130,unmatched,,ROMAN-1083E-056,0.3262,47,uncataloged_roman_discovery,MBA_cand,13.29,
+K0131,unmatched,,ROMAN-1083E-007,0.506,104,uncataloged_roman_discovery,Hilda/Trojan_cand,3.985,
+K0132,unmatched,,,,0,,,,
+K0133,unmatched,,,,0,,,,
+K0134,unmatched,,ROMAN-1083E-064,0.0789,31,uncataloged_roman_discovery,MBA_cand,6.255,
+K0135,unmatched,,,,0,,,,
+K0136,unmatched,,,,0,,,,
+K0137,unmatched,,,,0,,,,
+K0138,unmatched,,ROMAN-1083E-042,0.1475,60,uncataloged_roman_discovery,MBA_cand,6.671,
+K0139,unmatched,,ROMAN-1083E-069,0.6349,35,uncataloged_roman_discovery,MBA_cand,12.96,
+K0140,unmatched,,,,0,,,,
+K0141,unmatched,,ROMAN-1083E-018,0.5386,97,uncataloged_roman_discovery,MBA_cand,7.439,
+K0142,unmatched,,,,0,,,,
+K0143,known,337330 (2001 DC57),ROMAN-1083E-176,0.8106,22,known_positive_control,NEA/Hungaria/MarsX_cand,29.12,2001 DC57
+K0144,unmatched,,,,0,,,,
+K0145,unmatched,,ROMAN-1083E-038,0.6261,65,uncataloged_roman_discovery,MBA_cand,12.15,
+K0146,known,810750 (2021 GQ77),ROMAN-1083E-144,0.5957,88,known_positive_control,MBA_cand,10.79,2021 GQ77
+K0147,unmatched,,,,0,,,,
+K0148,unmatched,,,,0,,,,
+K0149,unmatched,,ROMAN-1083E-009,0.5201,86,uncataloged_roman_discovery,Hilda/Trojan_cand,8.55,
+K0150,unmatched,,,,0,,,,
+K0151,unmatched,,ROMAN-1083E-002,0.4438,103,uncataloged_roman_discovery,Centaur/SDO_cand,2.828,
+K0152,unmatched,,ROMAN-1083E-033,0.6442,74,uncataloged_roman_discovery,MBA_cand,13.11,
+K0153,known,689346 (2013 FW33),ROMAN-1083E-132,0.4366,95,known_positive_control,Hilda/Trojan_cand,4.86,2013 FW33
+K0154,known,689810 (2013 NJ52),ROMAN-1083E-159,0.2295,58,known_positive_control,MBA_cand,15.11,2013 NJ52
+K0155,known,376183 (2011 CS35),ROMAN-1083E-153,0.304,63,known_positive_control,MBA_cand,17.9,2011 CS35
+K0156,unmatched,,ROMAN-1083E-092,0.5952,22,uncataloged_roman_discovery,MBA_cand,16.2,
+K0157,unmatched,,,,0,,,,
+K0158,unmatched,,ROMAN-1083E-082,0.1553,24,uncataloged_roman_discovery,MBA_cand,17.43,
+K0159,unmatched,,ROMAN-1083E-075,0.1513,28,uncataloged_roman_discovery,MBA_cand,9.839,
+K0160,unmatched,,ROMAN-1083E-008,0.1989,96,uncataloged_roman_discovery,Hilda/Trojan_cand,2.244,
+K0161,known,220677 (2004 RY218),ROMAN-1083E-146,0.3084,81,known_positive_control,MBA_cand,13.81,2004 RY218
+K0162,unmatched,,ROMAN-1083E-024,0.2659,83,uncataloged_roman_discovery,MBA_cand,10.52,
+K0163,known,311089 (2004 FJ13),ROMAN-1083E-161,0.1965,53,known_positive_control,MBA_cand,15.67,2004 FJ13
+K0164,unmatched,,ROMAN-1083E-012,0.2414,50,uncataloged_roman_discovery,Hilda/Trojan_cand,5.541,
+K0165,known,248371 (2005 QA180),ROMAN-1083E-155,0.3042,60,known_positive_control,MBA_cand,12.21,2005 QA180
+K0166,known,322752 (2001 BN10),ROMAN-1083E-173,0.3855,40,known_positive_control,NEA/Hungaria/MarsX_cand,28.97,2001 BN10
+K0167,unmatched,,ROMAN-1083E-043,0.2677,63,uncataloged_roman_discovery,MBA_cand,8.361,
+K0168,known,816044 (2011 AV85),ROMAN-1083E-175,0.3586,28,known_positive_control,NEA/Hungaria/MarsX_cand,23.72,2011 AV85
+K0169,unmatched,,ROMAN-1083E-090,0.1402,21,uncataloged_roman_discovery,MBA_cand,13.47,
+K0170,unmatched,,ROMAN-1083E-070,0.2109,34,uncataloged_roman_discovery,MBA_cand,12.15,
+K0171,known,322154 (2010 WY51),ROMAN-1083E-163,0.2418,50,known_positive_control,MBA_cand,14.06,2010 WY51
+K0172,unmatched,,ROMAN-1083E-051,0.2474,53,uncataloged_roman_discovery,MBA_cand,14.13,
+K0173,unmatched,,,,0,,,,
+K0174,known,259234 (2003 BH51),,,0,,,,
+K0175,unmatched,,,,0,,,,
+K0176,unmatched,,,,0,,,,
+K0177,unmatched,,ROMAN-1083E-091,0.3088,18,uncataloged_roman_discovery,MBA_cand,15.91,
+K0178,unmatched,,ROMAN-1083E-015,0.07023,45,uncataloged_roman_discovery,Hilda/Trojan_cand,5.158,
+K0179,unmatched,,ROMAN-1083E-014,0.05658,47,uncataloged_roman_discovery,Hilda/Trojan_cand,5.087,
+K0180,known,(2025 EN15),ROMAN-1083E-131,0.114,22,known_uncertain_recovery,MBA_cand,19.31,2025 EN15
+K0181,unmatched,,,,0,,,,
+K0183,unmatched,,ROMAN-1083E-052,0.05294,38,uncataloged_roman_discovery,MBA_cand,7.373,
+K0184,unmatched,,,,0,,,,
+K0185,known,32271 (2000 PH4),ROMAN-1083E-169,0.1092,21,known_positive_control,MBA_cand,16.24,2000 PH4
+K0186,unmatched,,,,0,,,,
+K0187,possibly known,(2022 QE120),,,0,,,,
+K0188,"known, orbit offset",(2021 QK52),,,0,,,,

@@ -689,6 +689,12 @@ reproduce:
     label: 'Added 2026-12-10: output of itf_k0087.py (every K0087/P22qzt7 number quoted)'
   - path: findings/code/roman-ecliptic-stare-asteroids/mpcheck_missing_onfield.csv
     label: 'Added 2026-12-10: output of k_mpcheck3.py'
+  - path: findings/code/roman-ecliptic-stare-asteroids/hf_fast_pixcheck.py
+    label: 'Added 2026-12-12: pixel check of rpinho1''s fast movers ROMAN-1083E-097 and -098 (rule fixed before running)'
+  - path: findings/code/roman-ecliptic-stare-asteroids/hf_fast_pixcheck.csv
+    label: 'Added 2026-12-12: output of hf_fast_pixcheck.py (object and 12 control tracks each)'
+  - path: findings/code/roman-ecliptic-stare-asteroids/crossmatch_hf.csv
+    label: 'Added 2026-12-12: every track matched against rpinho1''s Hugging Face release (revision 07a344509baf)'
   repo: null
   data_inputs: 'Public Roman data at s3://stpubdata/roman/public/1083/ (anonymous): L4 *_cat.parquet for all 2,160 detector-exposures of the three visits (7.8 GB) and 409 L2 *_cal.asdf images (about 82 GB; the exposure and detector of each is in README.md); JPL SB Identification, JPL Horizons and IMCCE SkyBoT web services; the MPC Isolated Tracklet File (itf.txt.gz, downloaded 2026-12-10) and MPChecker.'
 credit:
@@ -753,7 +759,7 @@ Roman stared at one ecliptic field (latitude 0°, 114° from the Sun) for 13.8 h
 
 ## Left out
 
-- **Fast movers.** Above about 30″/h the search mostly fails: of 6 known asteroids predicted at 30-45″/h, 1 was linked (V = 20.1). The other 5 (2010 TW75, 2012 QD71, 2019 OZ37, 2019 QY133, 2019 RB43; V = 22.0-22.9) are plainly visible as 30-40 px trails at the predicted places.
+- **Fast movers.** Above about 30″/h the search mostly fails: of 6 known asteroids predicted at 30-45″/h, 1 was linked (V = 20.1). The other 5 (2010 TW75, 2012 QD71, 2019 OZ37, 2019 QY133, 2019 RB43; V = 22.0-22.9) are plainly visible as 30-40 px trails at the predicted places. Below 30″/h the linker also missed at least two faint uncatalogued movers that rpinho1's Hugging Face release lists: ROMAN-1083E-097 (22.4″/h) and -098 (23.3″/h). Both were found by rpinho1, not by us; the pixel check added on 2026-12-12 is in Corrections.
 - **Real movers refused by the acceptance rule.** In the sample of 287 refused tracklets (of 1,125 with at least 8 detections), 26 pass the pixel rule. Their median motion is 18″/h and 12 have fit scatter above the 0.20″ limit, which long trails exceed. Scaled up, roughly 100 real tracklets (fewer objects, since one object can leave several) are not in this catalogue. They were not matched against known asteroids.
 - **Slow movers.** Anything slower than about 1″/h is removed with the stationary sources; the ceiling of the search was 60″/h.
 - K0182, rejected as a static feature (kept in `catalog.csv`, flagged).
@@ -766,7 +772,7 @@ Roman stared at one ecliptic field (latitude 0°, 114° from the Sun) for 13.8 h
 - Do any of the 133 appear in other deep imaging of this field within a few days of 2026-09-30? That is the only way to turn a 14-hour arc into an orbit. The MPC's isolated-tracklet file gives one (K0087, above). At V = 25-26.6 most are beyond ground-based surveys; the 13 brighter than V = 24 are the ones worth trying.
 - May observations measured by a third party from public Roman data be reported to the MPC under Roman's observatory code (289)? The MPC documents found do not say, and the MPC's records hold no code-289 observations yet.
 - A second pass that accepts tracklets on the pixel test instead of the fit scatter should recover the fast movers; how many of those are unknown?
-- An independent linker run on the same catalogues should reproduce the 187 tracks.
+- An independent linker run on the same catalogues should reproduce the 187 tracks. Partly answered (2026-12-12): rpinho1's independent Hugging Face release, from the same catalogues, matches 141 of the 187 (see Corrections).
 
 ## Reproduce
 
@@ -776,3 +782,4 @@ Code, the full catalogue and every detection are in `findings/code/roman-eclipti
 
 - 2026-12-10: `data_inputs` showed an unfilled placeholder in place of the number of L2 images (409); fixed. Added the MPC Isolated Tracklet File and MPChecker checks to the known-object check, with the independent Pan-STARRS detection of K0087 (Evidence) and the lost-object caveat (Confidence); updated Open questions to match. Scripts and outputs for these checks are in the code folder (README, "Checks added 2026-12-10"). The count of 133 is unchanged.
 - 2026-12-10 (second update): `known_check` said the comparison of every track with the ITF tracklets included the observing site's position; only the K0087 match did, and the all-track comparison was made from the geocentre. The code README named `k_known.py` as the writer of `k/jpl_roman.csv`; it is `k_match.py`. No number changed.
+- 2026-12-12: **Earlier independent release acknowledged.** rpinho1 published 176 movers from the same stare on Hugging Face (rpinho1/roman-1083-ecl-moving-objects, 2026-12-09 19:45 UTC). That was before this entry, so the release has priority for the objects in both lists. It matches 141 of our 187 tracks (median separation ≤ 1″ over ≥ 5 shared detections): 50 known objects and 91 of our 133 unmatched candidates. Two objects appear in it as two entries each, split in time (our K0053 = -076 + -095; K0116 = -094 + -071). Its fast movers ROMAN-1083E-097 and -098 are not in our catalogue (see Left out). A pixel check fixed before running (`hf_fast_pixcheck.py`) stacks the difference images along each track and compares 12 control tracks offset from it. **-097 is real:** S/N 7.6 in the 65 exposures rpinho1's list does not use, against at most 2.3 for any control. **-098 is not shown by our rule:** S/N 6.1 in the exposures not used, but 2.6 in the 15 listed exposures, and one control track 200 px away reaches 12.1 (probably another source there). This does not refute -098. The count of 133 is unchanged; 46 of our 187 tracks are not in the release. Rotation periods for 18 of these tracks, including the candidate super-fast rotator 805180 (K0123), are in skydex.org/roman-ecliptic-stare-rotation.
