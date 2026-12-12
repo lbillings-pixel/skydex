@@ -10,7 +10,8 @@ trails). FAP: the pooled null maxima are fitted with P(max > x) = 1 - (1 - Q4(x)
 function and K = kappa * T_tot * (nu_max - nu_min) (kappa fitted by maximum likelihood).
 
 Usage: python -I rot_period.py <phot dir> <out dir> <jitter_exposures.csv> <k_exposures.csv> [oid,...|all]
-                               [--params injection_params.csv]
+                               [--params injection_params.csv] [--floor f] [--empirical-fap]
+--empirical-fap (2026-12-11): every FAP is recalibrated against the pooled null maxima (see fap_K).
 """
 import json
 import sys
@@ -122,9 +123,19 @@ def classify(r):
                "v_drop_worst_epoch": v_loo}
 
 
+EMP = {"null_raw": None}   # sorted parametric FAPs of the pooled null maxima, set with --empirical-fap
+
+
 def fap_K(x, K):
     q = stats.chi2.sf(x, 4)
-    return -np.expm1(K * np.log1p(-q)) if q < 1 else 1.0
+    p = -np.expm1(K * np.log1p(-q)) if q < 1 else 1.0
+    # empirical recalibration (deviation 2026-12-11, chosen by the user after the section 5.1 check failed, logged):
+    # every FAP is replaced by its rank among the pooled null maxima, (1 + #{null raw FAP <= p}) / (N + 1), so that
+    # every cut (1e-3 global, 1e-2 local and veto) holds its nominal rate on the nulls
+    ref = EMP["null_raw"]
+    if ref is not None:
+        p = (np.searchsorted(ref, p, side="right") + 1) / (len(ref) + 1)
+    return p
 
 
 def fit_kappa(nulls):
@@ -386,6 +397,10 @@ def main():
         o["trend_z_thr"] = z_thr_all
     print("pooled null trend z: n %d, 99.9%% %.2f" % (len(pool), z_thr_all))
     kappa = fit_kappa(nulls) if len(nulls) >= 20 else None
+    if "--empirical-fap" in sys.argv and kappa is not None:
+        raw = np.sort([fap_K(x, kappa * T * dn) for x, T, dn, *_ in nulls])
+        print("parametric null FAP <= 1e-3: %d of %d" % (int(np.sum(raw <= 1e-3)), len(raw)))
+        EMP["null_raw"] = raw
     rows = []
     for oid, o in objs.items():
         A, err_scale = o["A"], o["scale"]
