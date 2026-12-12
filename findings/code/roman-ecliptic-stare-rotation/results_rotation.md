@@ -3,7 +3,7 @@
 **Status:** written 2026-12-12 from the frozen pipeline (R3–R5) under the pre-registration
 `docs/04_prereg_rotation.md`. That document's §11 logs every deviation, including two crashes after the freeze,
 the failed FAP check and its remedy, and this note's plan. The rules in this note were fixed before the code that
-produced it was run (commit 1657ad9), but they are not blind: R4 periods had already been seen (§11). Published
+produced it was run (commit 152ec07), but they are not blind: R4 periods had already been seen (§11). Published
 2026-12-12, with the user's go-ahead, as the Skydex entry `roman-ecliptic-stare-rotation`. Nothing has been sent to
 ALCDEF or the Minor Planet Bulletin: drafts are in `outputs/rotation_results/k0123/` and `docs/drafts/` (see §9).
 

@@ -87,7 +87,7 @@ reproduce:
     label: "Pipeline: rot_crossmatch.py"
   - path: findings/code/roman-ecliptic-stare-rotation/rot_k0123_export.py
     label: "Pipeline: rot_k0123_export.py"
-  repo: https://github.com/lbillings-pixel/skydex/tree/6c4f417a2abe48d97a920d17e33f9ac373f271dd/analyses/ecliptic-movers
+  repo: https://github.com/lbillings-pixel/skydex/tree/3f6e27cf974fea1ed6b26fe5fe5235fec72fbeca/analyses/ecliptic-movers
   data_inputs: "Public Roman L2 *_cal.asdf images and L4 *_cat.parquet catalogues of program 1083 at s3://stpubdata/roman/public/1083/ (anonymous; 463 GB of _cal files streamed and deleted); track list from findings/code/roman-ecliptic-stare-asteroids/; JPL Horizons (observer 500@-211) and JPL SBDB; Hugging Face dataset rpinho1/roman-1083-ecl-moving-objects (revision 07a344509baf) for the cross-check."
 credit:
   observed_by: "NASA Nancy Grace Roman Space Telescope, WFI, program 1083 (STScI commissioning Dataset K); public data from MAST"
