@@ -1,0 +1,32 @@
+== V01: 10 mosaics with >= 10 frames at the comoving position
+vid      aor    epoch  cov  sep_comov_stat  sigma_uJy  flux_comov_uJy  snr_comov  flux_stat_uJy  snr_stat  inj_recovery
+V01 13576960 2005.356   48            7.55      14.25           11.59       0.72          -5.56     -0.36         1.000
+V01 46504960 2012.870   12            4.92      15.66          116.36       7.42         129.40      8.37         1.001
+V01 47934720 2013.444   28            4.72      11.75           -5.30      -0.38          -0.85      0.21         1.000
+V01 47935488 2013.686   47            4.63      12.20            7.60       0.81           3.22      0.43         1.000
+V01 47936000 2013.905   20            4.56      14.41           -7.68      -0.53           9.82      0.81         1.000
+V01 47936256 2013.927   44            4.55      16.38           -6.91      -0.55          -3.60     -0.15         1.001
+V01 48354816 2013.459   12            4.71      14.61          -10.52      -0.69          -6.99     -0.42         1.001
+V01  4875008 2004.246   36            7.93      11.49            0.18       0.10          11.42      1.23         1.000
+V01 52543232 2015.686   20            3.93      18.39          -13.29      -0.68            NaN       NaN         1.000
+V01 52543488 2015.732  192            3.92      17.69           23.86       1.67          36.42      2.15         1.000
+   combined: comoving flux 8.75 uJy (S/N 0.79); stationary 14.80 uJy (S/N 1.33); blank sigma 11.14 uJy (5 sigma [4.5] = 16.27); q02 -21.91 uJy
+   predicted cold companion [4.5] = 15.53 -> 110.76 uJy (9.9 sigma); measured - predicted = -102.00 uJy
+   injection at the comoving positions: recovered 119.39 uJy (1.08 of injected), excluded? False; epochs with comoving-stationary separation > 2": 10
+   VERDICT V01: excluded
+== V04: 7 mosaics with >= 10 frames at the comoving position
+vid      aor    epoch  cov  sep_comov_stat  sigma_uJy  flux_comov_uJy  snr_comov  flux_stat_uJy  snr_stat  inj_recovery
+V04 13576960 2005.356   23            7.55      13.64           -0.28       0.17           9.65      0.79         1.001
+V04 46504960 2012.870   47            4.92      13.54           -0.49       0.11          11.50      1.12         1.000
+V04 47935232 2013.637   49            4.65      14.90           29.65       2.08          42.95      2.97         1.000
+V04 47936000 2013.905   31            4.56      16.33            0.93       0.08          11.77      0.81         1.000
+V04 47936256 2013.927   19            4.55      16.72          -17.13      -0.96         -43.85     -2.59         1.000
+V04 52543232 2015.686  196            3.93      19.04           18.46       1.15          40.06      2.27         1.001
+V04 52543488 2015.732   48            3.92      22.73          -21.23      -0.82         -11.01     -0.35         1.001
+   combined: comoving flux 4.10 uJy (S/N 0.33); stationary 10.53 uJy (S/N 0.98); blank sigma 12.31 uJy (5 sigma [4.5] = 16.16); q02 -20.21 uJy
+   predicted cold companion [4.5] = 15.53 -> 110.76 uJy (9.0 sigma); measured - predicted = -106.66 uJy
+   injection at the comoving positions: recovered 114.99 uJy (1.04 of injected), excluded? False; epochs with comoving-stationary separation > 2": 7
+   VERDICT V04: excluded
+motion control: Gaia G=10.6 PM=62 mas/yr in 2 mosaics (epochs 2016.0-2016.0): median flux at PM-propagated positions 36849.0 uJy vs fixed 2026.93 position 35209.6 uJy; shift 0.7"
+motion control: Gaia G=16.6 PM=45 mas/yr in 8 mosaics (epochs 2004.3-2015.9): median flux at PM-propagated positions 1682.2 uJy vs fixed 2026.93 position 1625.7 uJy; shift 1.0"
+motion control: Gaia G=17.8 PM=45 mas/yr in 5 mosaics (epochs 2005.4-2015.7): median flux at PM-propagated positions 618.4 uJy vs fixed 2026.93 position 593.3 uJy; shift 1.0"

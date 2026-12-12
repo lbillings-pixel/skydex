@@ -1,0 +1,7 @@
+tier,stratum,N_z,N_control,parent_z,parent_control,expected_z,p_binom,P_ge,excess
+bright,3-5,0,0,521,5575,0.0,0.0855,1.0,False
+bright,5-10,0,0,3262,5575,0.0,0.3691,1.0,False
+faint,3-5,3,14,238,2574,1.29,0.0846,0.1695,False
+faint,5-10,3,14,1473,2574,8.01,0.364,0.9748,False
+secondary,3-5,56,372,258,2203,43.57,0.1048,0.0501,False
+secondary,5-10,204,372,1292,2203,218.17,0.3697,0.7918,False

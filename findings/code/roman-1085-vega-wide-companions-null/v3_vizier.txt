@@ -1,0 +1,20 @@
+I/355/gaiadr3 posctrl(G18.2 star):1 posctrl(CatWISE src):- | V01:0 V02:0 V03:0 V04:0 V05:0
+II/246/out posctrl(G18.2 star):1 posctrl(CatWISE src):- | V01:0 V02:0 V03:0 V04:0 V05:0
+II/328/allwise posctrl(G18.2 star):1 posctrl(CatWISE src):- | V01:0 V02:0 V03:0 V04:0 V05:0
+II/389/ps1_dr2 posctrl(G18.2 star):1 posctrl(CatWISE src):- | V01:0 V02:0 V03:2 V04:0 V05:1
+II/365/catwise posctrl(G18.2 star):0 posctrl(CatWISE src):0 | V01:0 V02:0 V03:0 V04:0 V05:0
+II/363/unwise posctrl(G18.2 star):0 posctrl(CatWISE src):0 | V01:0 V02:0 V03:0 V04:0 V05:0
+
+# Below: output of an earlier all-catalogue run (python, retries) that finished after the per-table run above and was
+# appended to this file. 'incomplete' means the cfa mirror cut the reply off. VI/42 is the constellation-boundary table,
+# which matches every position. V05's other rows are the separate star 2.1" SE.
+== V01 r=3": catalogues examined incomplete; tables with rows: 0
+== V02 r=3": catalogues examined 80; tables with rows: 1
+   VI/42/out: 1
+== V03 r=3": catalogues examined incomplete; tables with rows: 0
+== V04 r=3": catalogues examined incomplete; tables with rows: 0
+== V05 r=3": catalogues examined 85; tables with rows: 4
+   II/381/hlsp_ps1_tm: 1
+   II/389/ps1_dr2: 1
+   VI/42/out: 1
+   VII/292/north: 1

@@ -1,0 +1,11 @@
+== positive control (Vega, 10"): returned * alf Lyr (dS*) -- see session log
+== V01 (3")
+main_id,ra,dec,otype
+== V02 (3")
+main_id,ra,dec,otype
+== V03 (3")
+main_id,ra,dec,otype
+== V04 (3")
+main_id,ra,dec,otype
+== V05 (3")
+main_id,ra,dec,otype

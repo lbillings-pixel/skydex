@@ -1,0 +1,13 @@
+groups in zone: 98158
+S1 (ndet>=3, >=50% of coverage, >=2 Vega placements): 30090
+S2 (is_extended in < half the members; psf_flags = 0, waived for F146<16.5): 12706
+mask: Vega spike rays 2": 12556
+mask M2: >10" from Gaia G<14: 12483
+S4: F146 <= 24.5: 10352
+  parent by tier: {'bright': 5575, 'faint': 2574, 'secondary': 2203}
+S5 (f087: undetected with >=8 coverage, or colour >= cut): 390
+S6 (f062: undetected with >=8 coverage, or colour >= cut): 386
+  survivors, bright tier: 0
+  survivors, faint tier: 14
+  survivors, secondary tier: 372
+  survivors at 10-15': bright 0, faint 14, secondary 372
