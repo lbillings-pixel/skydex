@@ -221,7 +221,7 @@ def main():
         for excl in (False, True):
             base = T[T.selected & ~T.dev & (~T.disclosed if excl else True)]
             for nm, binm in (("D_p25 < 0.3 km", base.D_km_p25 < 0.3), ("D_p25 >= 0.3 km", base.D_km_p25 >= 0.3),
-                             ("all sizes", base.D_km_p25 > 0)):
+                             ("all sizes", pd.Series(True, index=base.index))):
                 B = base[binm]
                 N = len(B)
                 isf = B[fcol].fillna(False).astype(bool)
