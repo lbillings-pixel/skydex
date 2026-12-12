@@ -103,7 +103,7 @@ def main():
     for name, label in files:
         fm.append(f"  - path: findings/code/{ID}/{name}")
         fm.append(f"    label: {q(label)}")
-    fm.append("  repo: https://github.com/lbillings-pixel/skydex/tree/6c4f417a2abe48d97a920d17e33f9ac373f271dd/analyses/ecliptic-movers")
+    fm.append("  repo: https://github.com/lbillings-pixel/skydex/tree/b3e653ff54443d47afa8e1b2bf1caaf82eef6b2d/analyses/ecliptic-movers")
     fm.append("  data_inputs: " + q(
         "Public Roman L2 *_cal.asdf images and L4 *_cat.parquet catalogues of program 1083 at s3://stpubdata/roman/public/1083/ "
         "(anonymous; 463 GB of _cal files streamed and deleted); track list from findings/code/roman-ecliptic-stare-asteroids/; "
