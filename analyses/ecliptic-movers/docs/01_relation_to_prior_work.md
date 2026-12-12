@@ -81,6 +81,29 @@ requests, issues) and of the sources those entries cite found substantial prior 
   - The dataset's per-detection photometry of main-belt objects will not be opened before the
     rotation pipeline is frozen.
 
+### Update 2026-12-12: cross-match after the rotation results (R6)
+
+The Hugging Face tables (revision 07a344509baf) were opened only after R6. The plan and tests were fixed in
+`docs/04_prereg_rotation.md` §11 before any of its light curves were looked at. Results are in
+`docs/05_results_rotation.md` §8 and `outputs/rotation_results/crossmatch_*`.
+- **rpinho1 (Hugging Face):** 141 of our 187 pixel-confirmed tracks match one of its objects (median separation
+  ≤ 1″ over ≥ 5 detections; 50 known, 91 without a known orbit). Two more of its entries duplicate our tracks: K0053 is
+  split into ROMAN-1083E-076 and -095, and K0116 appears as both -071 and -094, overlapping in time. Its other 33
+  objects are the 30 TNO candidates, one Centaur/SDO candidate (0.63″/h), and two fast movers at 22–23″/h
+  (ROMAN-1083E-097, -098). Those two are in no tier of the live entry's catalogue; the live entry is not changed here.
+  46 of our tracks are not in the release.
+- **Other skydex entries on Program 1083** (origin/main, 2026-12-12; credited here, none overlaps our 187 tracks):
+  - Paul Barbaste (@Paulhb7), `roman-1083-tnos-mpc-2026-12-10`: 4 TNO candidates at 0.82–0.94″/h, sent to the MPC.
+  - Alhwyn Geonzon (@Alhwyn), `roman-1083-12-unlisted-movers`: 12 faint asteroid candidates (AB 24.7–25.6). Their own
+    check against our live entry found its closest track ≥ 85″ away. Also `roman-1083-deep-stack-tno-candidates`: 20 slow
+    movers at 0.74–1.03″/h.
+  - Belzedar94, `roman-1083-13-ultrafaint-tnos`, and Varun, `roman-1083-22-faint-kbo-candidates-pixel-stack`:
+    shift-and-stack TNO candidates (AB ≈ 27–28).
+  - Henry Paradiz (@hparadiz), `roman-1083-orion-capricornus-tracklets`: four Capricornus tracklets in this field. Three
+    are slow; the fast one, J201213.3−194129 (6.0″/h), is 84″ from our nearest track.
+  - All the TNO candidates move more slowly than our slowest track (1.28″/h), so they do not overlap the rotation
+    sample. They matter for the deep TNO stage.
+
 ## Reused from earlier work
 
 - **Shared helpers** (`analyses/_common/romankit/`):

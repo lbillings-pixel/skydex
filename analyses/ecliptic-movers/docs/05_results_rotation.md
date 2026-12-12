@@ -161,9 +161,33 @@ CP 95% on the count 0.006–0.084).
 - Colours are relative segment levels; the per-filter zero points come from the L2 photometric keywords.
 - The R3 cutouts were deleted after R5 (§11): any new photometry needs the 463 GB of `_cal` files again.
 
-## 8. Not done, and needs a go-ahead
+## 8. Cross-match with other work (2026-12-12)
+
+The plan and tests were fixed in §11 of the pre-registration before any light curve was examined. Credit and
+positions are in `docs/01_relation_to_prior_work.md`.
+- **Hugging Face release rpinho1/roman-1083-ecl-moving-objects:** 141 of our 187 tracks match. 17 of our 18 U ≥ 2
+  objects are in it; K0181 is not.
+- **Light-curve check on its photometry.** That photometry is the same exposures through an independent extraction,
+  from the L4 source catalogues.
+  - Its per-epoch scatter is about 3× ours (robust rms of null-model residuals: median 0.16 against 0.05, and ours
+    includes the light-curve signal), with about 30% fewer epochs. So the check is weak, and a non-confirmation means
+    little.
+  - **T1** (two harmonics at our period): p < 0.01 for 4 of 17 (K0058, K0109, K0126, K0163) and p < 0.05 for 9.
+  - **T2** (free period): the same period for 5 of 17 (K0058, K0086, K0118, K0126, K0163). No object gives a
+    significant different period.
+  - **K0123:** not confirmed (T1 p = 0.19; at its 0.26 mag amplitude, 50 HF epochs at 0.18 scatter give an
+    expected Δχ² of only about 11).
+- **Four-peak test** (harmonics 1–4 at 2 P_rot against 2 and 4 only):
+  - **K0123:** p = 0.35 on our photometry (Δχ² 0.16) and 0.37 on HF's. Nothing favours the 3.63 h reading, though
+    nothing excludes it either.
+  - **K0181:** p = 0.60 on ours.
+- **Skydex entries on Program 1083** (@Paulhb7, @Alhwyn, Belzedar94, Varun, @hparadiz): none overlaps the 187 tracks.
+  The TNO candidates all move at 0.74–1.03″/h, below our slowest track (1.28″/h). The faint asteroid candidates of
+  @Alhwyn and @hparadiz lie ≥ 84″ from our tracks.
+
+## 9. Not done, and needs a go-ahead
 
 - Any report to the MPC, ALCDEF or the Minor Planet Bulletin (K0123 in particular), any change to the live entry,
   and any skydex post or push of this branch.
-- The cross-match with the Hugging Face release rpinho1/roman-1083-ecl-moving-objects and with @Paulhb7's entries,
-  with credit, is allowed now that the code is frozen, but has not been started.
+- Telling rpinho1 about the duplicate entries (K0053 = ROMAN-1083E-076/095; K0116 = -071/-094), and adding HF's two
+  fast movers (-097, -098) to the live entry, both touch outside work and need a go-ahead.
