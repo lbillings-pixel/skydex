@@ -72,7 +72,9 @@ reading at half the period is not excluded at Δχ² 9 (inflated); "peaks ambigu
 
 - **Label counts of the 105 selected objects:** B: 3 U = 3, 15 U = 2, 25 U = 1, 21 lower limit, 41 flat. As frozen:
   3, 17, 32, 17, 36. Remedy A: 3, 16, 29, 17, 36 (4 demoted). No object gains a period under B.
-- 13 of the 18 are known objects; 10 are in the bright S/N tercile, 7 mid, 1 faint (K0181).
+- 15 of the 18 are known objects (two of them, K0044 and K0058, seen 19–46″ from their predicted places); 3 are
+  unmatched (K0087, K0119, K0181). 10 are in the bright S/N tercile, 7 mid, 1 faint (K0181). (Corrected 2026-12-12:
+  this line first said 13, counting only the status "known".)
 - No period is longer than 4.0 h: a period counts only if a full rotation fits in one segment (§4.3), so slow
   rotators appear as lower limits or flat.
 - **Reliability, from R5 injections:** a wrong rotation period at U = 3 in 4% (11/261) over all injected shapes and
@@ -181,7 +183,7 @@ positions are in `docs/01_relation_to_prior_work.md`.
   - **K0123:** p = 0.35 on our photometry (Δχ² 0.16) and 0.37 on HF's. Nothing favours the 3.63 h reading, though
     nothing excludes it either.
   - **K0181:** p = 0.60 on ours.
-- **Skydex entries on Program 1083** (@Paulhb7, @Alhwyn, Belzedar94, Varun, @hparadiz): none overlaps the 187 tracks.
+- **Skydex entries on Program 1083** (@Paulhb7, @Alhwyn, Belzedar94, Varun, @hparadiz, @Paureel): none overlaps the 187 tracks.
   The TNO candidates all move at 0.74–1.03″/h, below our slowest track (1.28″/h). The faint asteroid candidates of
   @Alhwyn and @hparadiz lie ≥ 84″ from our tracks.
 
@@ -189,5 +191,6 @@ positions are in `docs/01_relation_to_prior_work.md`.
 
 - Any report to the MPC, ALCDEF or the Minor Planet Bulletin (K0123 in particular), any change to the live entry,
   and any skydex post or push of this branch.
-- Telling rpinho1 about the duplicate entries (K0053 = ROMAN-1083E-076/095; K0116 = -071/-094), and adding HF's two
-  fast movers (-097, -098) to the live entry, both touch outside work and need a go-ahead.
+- 2026-12-12, user go-ahead given: tell rpinho1 about the two split objects (K0053 = ROMAN-1083E-076 + -095; K0116 =
+  -094 + -071, whose first point is 6.8″ off the track), and list HF's two fast movers (-097, -098) in the live entry
+  after a pixel check (`tools/hf_fast_pixcheck.py`).
