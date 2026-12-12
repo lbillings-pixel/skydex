@@ -103,7 +103,7 @@ def main():
     for name, label in files:
         fm.append(f"  - path: findings/code/{ID}/{name}")
         fm.append(f"    label: {q(label)}")
-    fm.append("  repo: null")
+    fm.append("  repo: https://github.com/lbillings-pixel/skydex/tree/6586dfdcba28f7be86426cfa19f16349a7359283/analyses/ecliptic-movers")
     fm.append("  data_inputs: " + q(
         "Public Roman L2 *_cal.asdf images and L4 *_cat.parquet catalogues of program 1083 at s3://stpubdata/roman/public/1083/ "
         "(anonymous; 463 GB of _cal files streamed and deleted); track list from findings/code/roman-ecliptic-stare-asteroids/; "
@@ -111,7 +111,7 @@ def main():
     fm.append("credit:")
     fm.append(f"  observed_by: {q('NASA Nancy Grace Roman Space Telescope, WFI, program 1083 (STScI commissioning Dataset K); public data from MAST')}")
     fm.append(f"  measured_by: {q('@lbillings-pixel with Claude (Anthropic)')}")
-    fm.append(f"  found_by: {q('@lbillings-pixel with Claude (Anthropic); independent photometry for the cross-check: rpinho1 (Hugging Face)')}")
+    fm.append(f"  found_by: {q('@lbillings-pixel with Claude (Anthropic)')}")
     fm.append("data:")
     fm.append(f"  survey: {q('Nancy Grace Roman Space Telescope, Wide Field Instrument')}")
     fm.append(f"  release: {q('Program 1083 L2/L4 products, public on MAST / s3://stpubdata (visits r0108301001-003)')}")
@@ -120,11 +120,13 @@ def main():
     fm.append("  date: '2026-12-12'")
     fm.append("  sources:")
     fm.append(f"  - {q('JPL SBDB API, phys-par (rotation period field, from the Asteroid Lightcurve Database): no period for any of the 15 known objects; positive control 1566 Icarus returns 2.2726 h')}")
+    fm.append(f"  - {q('ALCDEF database search (alcdef.org, updated 2026-12-12): no matches for 805180 or 2016 CY371; positive control 1566 Icarus returns 52 lightcurve blocks')}")
+    fm.append(f"  - {q('arXiv API full-text search for 2016 CY371 and for 805180 + asteroid: 0 results. A general web search was blocked (not checked)')}")
     fm.append(f"  - {q('Identity of the known objects: JPL SB Identification and Horizons, as in roman-ecliptic-stare-asteroids')}")
     fm.append(f"  - {q('Hugging Face release rpinho1/roman-1083-ecl-moving-objects (2026-12-09): same images, independent photometry, no periods published')}")
     fm.append(f"  - {q('Other Skydex entries on program 1083 (@Paulhb7, @Alhwyn, @Belzedar94, @twobitapps, @hparadiz, @Paureel): no overlap with the 187 tracks')}")
     fm.append(f"  - {q('Note: the automatic SkyBoT check is geocentric; from Roman (near L2) 805180 can be shifted by up to about 18 arcmin of parallax (0.01 au baseline at 1.87 au), so it need not be in that cone')}")
-    fm.append(f"  result: {q('No published rotation period found for any of the 18 objects.')}")
+    fm.append(f"  result: {q('No published rotation period found: for 805180 in JPL SBDB, ALCDEF or arXiv; for the other 14 known objects in JPL SBDB (3 objects are uncatalogued).')}")
     fm.append(f"reported_to: {q('not yet (ALCDEF light-curve file prepared, not submitted)')}")
     fm.append("---")
     body = f"""

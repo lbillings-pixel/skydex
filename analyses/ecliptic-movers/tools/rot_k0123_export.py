@@ -70,7 +70,7 @@ def main():
                   "CONTACTNAME=<SUBMITTER NAME>", "CONTACTINFO=[<SUBMITTER EMAIL>]",
                   "OBSERVERS=Roman Space Telescope program 1083 (STScI)", "FACILITY=Nancy Grace Roman Space Telescope",
                   "MPCCODE=289", "TELESCOPE=2.4m", "DETECTOR=WFI H4RG-10 (WFI" + f"{int(q.det.iloc[0]):02d})",
-                  "FILTER=C", "MAGBAND=V", "STANDARD=NONE", "DIFFERMAGS=TRUE", "DIFFZEROMAG=-99.9", "LTCAPP=NONE",
+                  "FILTER=C", "MAGBAND=<CHOOSE: no ALCDEF band matches Roman " + f + "; ask the ALCDEF maintainer>","STANDARD=NONE", "DIFFERMAGS=TRUE", "DIFFZEROMAG=-99.9", "LTCAPP=NONE",
                   "LTCTYPE=NONE", "REDUCEDMAGS=NONE", "DELIMITER=PIPE",
                   f"COMMENT=Roman WFI {f} (no ALCDEF code for this band); magnitudes relative to this block's mean",
                   "COMMENT=Forced trailed-PSF photometry on difference images of public L2 data (MAST, program 1083)",

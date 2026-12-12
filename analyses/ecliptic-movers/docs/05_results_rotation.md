@@ -3,9 +3,9 @@
 **Status:** written 2026-12-12 from the frozen pipeline (R3–R5) under the pre-registration
 `docs/04_prereg_rotation.md`. That document's §11 logs every deviation, including two crashes after the freeze,
 the failed FAP check and its remedy, and this note's plan. The rules in this note were fixed before the code that
-produced it was run (commit 1657ad9), but they are not blind: R4 periods had already been seen (§11). Local only:
-nothing has been sent to the MPC, ALCDEF or the Minor Planet Bulletin, the live skydex entry
-`roman-ecliptic-stare-asteroids` is unchanged, and nothing has been pushed.
+produced it was run (commit 1657ad9), but they are not blind: R4 periods had already been seen (§11). Published
+2026-12-12, with the user's go-ahead, as the Skydex entry `roman-ecliptic-stare-rotation`. Nothing has been sent to
+ALCDEF or the Minor Planet Bulletin: drafts are in `outputs/rotation_results/k0123/` and `docs/drafts/` (see §9).
 
 Code: `tools/rot_cutouts.py`, `rot_phot.py`, `rot_select.py`, `rot_period.py` (R3/R4), `rot_inject_params.py`,
 `rot_eps.py` (R5), `rot_horizons.py`, `rot_results.py` (R6). Tables: `outputs/rotation_results/`.
@@ -187,10 +187,12 @@ positions are in `docs/01_relation_to_prior_work.md`.
   The TNO candidates all move at 0.74–1.03″/h, below our slowest track (1.28″/h). The faint asteroid candidates of
   @Alhwyn and @hparadiz lie ≥ 84″ from our tracks.
 
-## 9. Not done, and needs a go-ahead
+## 9. Reporting (2026-12-12)
 
-- Any report to the MPC, ALCDEF or the Minor Planet Bulletin (K0123 in particular), any change to the live entry,
-  and any skydex post or push of this branch.
+- The user gave the go-ahead to publish on Skydex, push this branch, update the live entry, contact rpinho1 and
+  report K0123.
+- The MPC takes astrometry, not rotation periods. Light curves go to ALCDEF, and papers to the Minor Planet Bulletin.
+  Both need the submitter's own name and contact details, so they are prepared as drafts for the user to send.
 - 2026-12-12, user go-ahead given: tell rpinho1 about the two split objects (K0053 = ROMAN-1083E-076 + -095; K0116 =
   -094 + -071, whose first point is 6.8″ off the track), and list HF's two fast movers (-097, -098) in the live entry
   after a pixel check (`tools/hf_fast_pixcheck.py`).
