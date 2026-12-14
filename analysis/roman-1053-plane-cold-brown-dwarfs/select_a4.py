@@ -126,6 +126,11 @@ def load_tmass(tdir, C):
 
 
 def tmass_offsets(ref129, ref184, tm, ttree, C, R):
+    # amendment A5: only isolated (no F129 neighbour within 0.5 arcsec), point-like, S/N >= relcal_snr_min sources
+    ra0_, dec0_ = float(ref129.ra_u.median()), float(ref129.dec_u.median())
+    sel = isolated(ref129, xy(ref129, ra0_, dec0_)) & ~ref129.is_extended.astype(bool).values
+    sel &= (ref129.psf_flux / ref129.psf_flux_err >= C["relcal_snr_min"]).values
+    ref129 = ref129[sel].reset_index(drop=True)
     ra, dec = np.radians(ref129.ra_u.values), np.radians(ref129.dec_u.values)
     d, i = ttree.query(np.c_[np.cos(dec) * np.cos(ra), np.cos(dec) * np.sin(ra), np.sin(dec)], k=1)
     d = np.degrees(d) * 3600

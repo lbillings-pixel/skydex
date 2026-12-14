@@ -111,3 +111,11 @@ injection; spectral typing beyond "T4 and later"; the 1 single-pass cell.
       0.25 mag from the median over all checked cells; cells with fewer than 10 matches are searched and marked unchecked.
   (4) the 1062 control is re-run with the same code (PC1 must still pass); R1/R2 and the A3 tiers are recomputed on the
       new pairs. The claim and page will say that the calibration step was added after the first run.
+- A5 (2026-12-14 21:37 UTC, after the A4 run; seen: its calibration summary per region and Stage A counts by tier (15: 5/1/9); no
+  individual source viewed). The A4 absolute check matched every F129 source to 2MASS, so in crowded cells a 2MASS star
+  (2 arcsec resolution) was compared with one of several blended Roman sources: medians +1.2..+1.6 by region, versus
+  +1.02..+1.15 from isolated stars in calib_check_2mass.py, on which A4 was based; 363 cells were excluded for crowding,
+  not calibration. Fix: the absolute check uses only reference F129 sources with no F129 neighbour within 0.5 arcsec,
+  point-like, S/N >= 20 (the same stars as the relative calibration). No other change. This is the last change to
+  Stage A: anything found later is reported as a caveat, not fixed by another rerun. The A4 run is kept as
+  work/sel_1053_a4_superseded.
