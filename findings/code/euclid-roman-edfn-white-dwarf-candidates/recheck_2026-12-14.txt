@@ -1,0 +1,44 @@
+# Re-check of 2026-12-14 for the 12 white-dwarf candidates (CfA mirrors of SIMBAD and VizieR).
+# Written from the saved replies of that run; the queries were sent once and are not repeated by any attached script.
+
+== VizieR (asu-tsv), cone of 5" around each candidate
+catalogues: 9; tables: 19
+positive control per table: the same cone request at the position of the table's own first row must return that row
+  J/MNRAS/508/3877/maincat         control at RA_ICRS 0.00091 -4.81566: 1 row(s)        CHECKED
+  J/MNRAS/508/3877/sdssspec        control at RA_ICRS 0.00091 -4.81566: 1 row(s)        CHECKED
+  J/MNRAS/508/3877/rpm_ext         control at RA_ICRS 0.00448 -13.07877: 1 row(s)       CHECKED
+  J/MNRAS/482/4570/gaia2wd         control at RA_ICRS 6.40120 +12.72411: 1 row(s)       CHECKED
+  J/MNRAS/482/4570/gaiasdss        control at RAJ2000 6.40125 +12.72413: 1 row(s)       CHECKED
+  J/ApJS/276/53/table4             control at RAJ2000 339.07665 -0.90947: 1 row(s)      CHECKED
+  J/A+A/699/A3/table3              control at RA_ICRS 39.60404 -36.03978: 1 row(s)      CHECKED
+  J/A+A/701/A273/catalog           control at RAJ2000 116.67390 +39.65560: 1 row(s)     CHECKED
+  J/A+A/711/A70/catalog            control at RA_ICRS 0.33140 +58.20111: 1 row(s)       CHECKED
+  J/A+A/686/A171/tablea1           control at _RAJ2000 263.91608 +65.59492: 1 row(s)    CHECKED
+  J/A+A/686/A171/tablea2           control at _RAJ2000 266.03900 +64.11094: 1 row(s)    CHECKED
+  J/A+A/686/A171/tableb1           control at _RAJ2000 51.79937 -28.47319: 1 row(s)     CHECKED
+  J/A+A/686/A171/tableb2           control at _RAJ2000 52.61192 -28.94392: 1 row(s)     CHECKED
+  J/A+A/686/A171/tablec1           control at _RAJ2000 56.32971 -48.77883: 1 row(s)     CHECKED
+  J/A+A/686/A171/tablec2           control at _RAJ2000 56.39992 -49.12406: 1 row(s)     CHECKED
+  J/A+A/686/A171/tablec3           control at _RAJ2000 58.13262 -49.18317: 1 row(s)     CHECKED
+  J/A+A/711/A37/tablea1            control at RAJ2000 65.40878 -47.74794: 1 row(s)      CHECKED
+  J/A+A/711/A37/tablea3            control at RAJ2000 67.00499 -47.82145: 1 row(s)      CHECKED
+  J/A+A/713/A245/catalog           control at RA_ICRS 262.65984 +65.60835: 1 row(s)     CHECKED
+targets:
+  #1  RA 267.799439 Dec +64.355347  answered True  rows within 5": 0
+  #2  RA 268.810215 Dec +64.678330  answered True  rows within 5": 0
+  #3  RA 269.499170 Dec +64.593402  answered True  rows within 5": 0
+  #4  RA 267.889386 Dec +64.365188  answered True  rows within 5": 0
+  #5  RA 268.268292 Dec +64.741826  answered True  rows within 5": 0
+  #6  RA 267.550799 Dec +64.721939  answered True  rows within 5": 0
+  #7  RA 268.110524 Dec +64.695515  answered True  rows within 5": 0
+  #8  RA 268.494986 Dec +64.705865  answered True  rows within 5": 0
+  #9  RA 268.777804 Dec +64.652105  answered True  rows within 5": 0
+  #10 RA 267.888592 Dec +64.615941  answered True  rows within 5": 0
+  #11 RA 268.246416 Dec +64.589631  answered True  rows within 5": 0
+  #12 RA 267.751285 Dec +64.566390  answered True  rows within 5": 0
+summary: 19 of 19 tables checked with a positive control; 12 of 12 targets answered; 0 rows within 5"
+
+== SIMBAD (TAP), one 30" upload cone for 42 uploaded positions, 12 of them these candidates
+positive control: * alf Lyr at its own SIMBAD position, returned at 0.00" among 5 rows; control ok: True
+rows within 30" of any of the 12 candidates: 0
+rows within 5" of any of the 12 candidates: 0

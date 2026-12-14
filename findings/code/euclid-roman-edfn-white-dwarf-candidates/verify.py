@@ -1,4 +1,4 @@
-"""verify.py - recompute the numbers on the Skydex page euclid-roman-edfn-white-dwarf-candidates from its attachments.
+"""verify.py - check the numbers on the Skydex page euclid-roman-edfn-white-dwarf-candidates against its attachments.
 
 Usage: python -I -X utf8 verify.py <attachments folder> <entry .md>
 Standard library only. Each stated value is read from the page by a regular expression and each computed value from
@@ -67,14 +67,16 @@ for (i, ra, de, mode, vis, vj, pm, se, mm, tier, ls, dawn), r in zip(tab, B):
     bad += not ok
     if not ok: print("   mismatch in row", i)
 out(bad == 0, "csv", "table rows that differ from catalog.csv", bad, 0)
-dawn_rows = sorted(int(t[0]) for t in tab if t[11].strip() == "galaxy")
-m = re.search(r"galaxy sample\s+\(([#\d, ]+)\)", BODY)
+dawn_rows = sorted(int(t[0]) for t in tab if t[11].strip())
+m = re.search(r"of the 12 \(([#\d, ]+)\) are in table", BODY)
 out(m is not None and dawn_rows == sorted(int(x) for x in re.findall(r"#(\d+)", m.group(1))), "page", "DAWN column matches the list in Confidence", dawn_rows, m.group(1) if m else "NOT FOUND")
-num("page", "DAWN galaxies: count in the claim", len(dawn_rows), r"classes (\d+) of the 12 as galaxies")
-num("page", "DAWN galaxies: summary row", len(dawn_rows), r'value: "(\d+)/12 are galaxies')
+num("page", "DAWN galaxies: count in the claim", len(dawn_rows), r"has (\d+) of the 12 in its galaxy sample")
+num("page", "DAWN galaxies: summary row", len(dawn_rows), r'value: "(\d+)/12 in a published galaxy sample')
+num("page", "DAWN galaxies: known-check result", len(dawn_rows), r"Cosmic DAWN catalogue has (\d+) of the 12 in its galaxy sample")
 m2 = re.search(r"Cosmic DAWN galaxy sample \(tot True\): (\d+) of 12: ([#\d, ]+)", rd("cds_tables.txt"))
 dawn_out = sorted(int(x) for x in re.findall(r"#(\d+)", m2.group(2)))
 out(dawn_out == dawn_rows and int(m2.group(1)) == len(dawn_rows), "out", "DAWN galaxy-sample members (cds_tables.txt) match the table", dawn_out, dawn_rows)
+out('"selection of reliable objects"' in BODY and "selection of reliable objects in the DAWN PL Catalogue" in rd("cds_check.txt"), "out", "VizieR's description of the DAWN table (cds_check.txt)", "found", "quoted")
 
 # ---------------- Legacy Surveys ----------------
 sig = [f(r, "ls_dr9_sig_along") for r in B]
@@ -89,9 +91,36 @@ num("csv", "the marginal one: number", marg[0][0], r"The other one, #(\d+), is m
 num("csv", "the marginal one: sigma", marg[0][1], r"is marginal at ([\d.]+)σ", 1e-9)
 num("csv", "#8 sigma", sig[7], r"#8 is at ([\d.]+)σ", 1e-9)
 out([i + 1 for i, s in enumerate(sig) if s != s] == [6, 11, 12], "csv", "untestable in LS", [i + 1 for i, s in enumerate(sig) if s != s], "#6, #11 and #12")
-dg = [i for i in dawn_rows if sig[i - 1] > 5]
-out(len(dg) == 5 and "Five of those eight move" in BODY, "csv", "DAWN galaxies moving at > 5 sigma in LS", len(dg), "Five")
-out(sorted(set(dawn_rows) - set(dg)) == [6, 8, 10] and "For #6, #8 and #10" in BODY, "csv", "DAWN galaxies not above 5 sigma", sorted(set(dawn_rows) - set(dg)), "#6, #8 and #10")
+# the split of the DAWN eight: motion measured twice (ours and Legacy Surveys > 5 sigma) or once
+dg = [i for i in dawn_rows if sig[i - 1] > 5]; d3 = sorted(set(dawn_rows) - set(dg))
+ids = lambda pat: [int(x) for x in re.findall(r"#(\d+)", re.search(pat, TXT, re.S).group(1))] if re.search(pat, TXT, re.S) else None
+out([int(t[0]) for t in tab if t[11].strip() == "star (moves twice)"] == dg, "csv", "table: 'star (moves twice)' = DAWN rows above 5 sigma in LS", dg, "table")
+out([int(t[0]) for t in tab if t[11].strip() == "possible galaxy"] == d3, "csv", "table: 'possible galaxy' = the other DAWN rows", d3, "table")
+out(ids(r"\*Five are stars\* \(([#\d, ]+)\)") == dg and len(dg) == 5, "csv", "Confidence: the five", dg, ids(r"\*Five are stars\* \(([#\d, ]+)\)"))
+out(ids(r"\*Three may be galaxies\* \(([#\d, ]+)\)") == d3 and len(d3) == 3, "csv", "Confidence: the three", d3, ids(r"\*Three may be galaxies\* \(([#\d, ]+)\)"))
+out(ids(r"the other \d+ \(([#\d, ]+)\) rest on one measurement") == d3, "csv", "claim: the three", d3, ids(r"the other \d+ \(([#\d, ]+)\) rest on one measurement"))
+out(ids(r'dim: "Cosmic DAWN; ([#\d, ]+) may be galaxies') == d3, "csv", "summary row: the three", d3, ids(r'dim: "Cosmic DAWN; ([#\d, ]+) may be galaxies'))
+num("csv", "claim: measured twice", len(dg), r"(\d+) of those \d+ have their motion measured twice")
+num("csv", "summary row: move twice", len(dg), r"galaxy sample; (\d+) of them move twice")
+own = [f(r, "pm_masyr") / f(r, "sigma_eff_masyr") for r in B]
+base = get(r"baseline to Euclid ([\d.]+)-[\d.]+ yr; measured / predicted offset: median [\d.]+ \(robust scatter [\d.]+, n 9\)", rd("ls.txt"))
+o5 = [own[i - 1] for i in dg]; s5 = [sig[i - 1] for i in dg]; o3 = [own[i - 1] for i in d3]
+p5 = [abs(f(B[i - 1], "ls_dr9_offset_perp_mas")) for i in dg]; r5 = [f(B[i - 1], "ls_dr9_implied_baseline_yr") / base for i in dg]
+num("csv", "the five: our PM / sigma, lowest", min(o5), r"measured twice independently: here at ([\d.]+)–[\d.]+σ", 0.051)
+num("csv", "the five: our PM / sigma, highest", max(o5), r"measured twice independently: here at [\d.]+–([\d.]+)σ", 0.051)
+num("csv", "the five: LS sigma, lowest", min(s5), r"the Legacy Surveys at ([\d.]+)–[\d.]+σ", 1e-9)
+num("csv", "the five: LS sigma, highest", max(s5), r"the Legacy Surveys at [\d.]+–([\d.]+)σ", 1e-9)
+num("csv", "the five: largest LS offset across the motion (mas)", max(p5), r"at most (\d+) mas across it", 0.5)
+num("csv", "the five: LS offset / predicted, lowest", min(r5), r"and at ([\d.]+)–[\d.]+ of the predicted size", 0.0051)
+num("csv", "the five: LS offset / predicted, highest", max(r5), r"and at [\d.]+–([\d.]+) of the predicted size", 0.0051)
+num("csv", "the three: our PM / sigma, lowest", min(o3), r"our measurement alone \(([\d.]+)–[\d.]+σ\)", 0.051)
+num("csv", "the three: our PM / sigma, highest", max(o3), r"our measurement alone \([\d.]+–([\d.]+)σ\)", 0.051)
+out(sig[5] != sig[5] and "#6 is blended" in BODY, "csv", "#6 has no LS measurement", "none", "blended")
+num("csv", "#8 LS sigma (Confidence)", sig[7], r"#8 is at ([\d.]+)σ and #10", 1e-9)
+num("csv", "#10 LS sigma (Confidence)", sig[9], r"and #10 at ([\d.]+)σ with", 1e-9)
+num("csv", "#10 LS offset across the motion (mas)", abs(f(B[9], "ls_dr9_offset_perp_mas")), r"#10 at [\d.]+σ with (\d+) mas across", 0.5)
+num("page", "galaxies passed by the rule (summary row vs Confidence)", float(re.search(r'value: "(\d+)/\d+ galaxies', FM).group(1)), r"rule passed (\d+) of [\d,]+ galaxies")
+num("page", "  of how many", float(re.search(r'value: "\d+/(\d+) galaxies', FM).group(1)), r"rule passed \d+ of ([\d,]+) galaxies")
 
 # ---------------- parallax ----------------
 def wdrows(fn):
@@ -120,34 +149,58 @@ num("out", "  summary row", head, r"with a Gaia zero-point ([+-][\d.]+) \+-", 0.
 num("out", "zero-point applied (mas)", -zflat, r"adds a zero-point of ([+-−][\d.]+) mas", 1e-9)
 num("out", "share of the first figure that is zero-point (%)", 100 * -zflat / get(r"b_flat_blue\s+movers ([+-][\d.]+) \+-", pt), r"so (\d+)% of it is that correction", 0.5)
 num("out", "blue Gaia stars behind the zero-point (checks.txt)", get(r"VIS-J [+-][\d.]+ to [+-][\d.]+: n\s+(\d+)", rd("checks.txt")), r"from (\d+) blue Gaia stars")
-ex = []
+ex = []; tile = {}
 for fn in ("wd_cal.txt", "wd_cal273.txt"):
     t = rd(fn); zp = get(r"parallax zero-point ([+-][\d.]+) mas", t)
     c, ec = get(r"non-selected blue targets \(control\)\s+n\s+\d+\s+weighted mean parallax ([+-][\d.]+)", t), get(r"non-selected blue targets \(control\)\s+n\s+\d+\s+weighted mean parallax [+-][\d.]+ \+- ([\d.]+)", t)
     ex.append((c + zp, ec, int(get(r"non-selected blue targets \(control\)\s+n\s+(\d+)", t))))  # printed stacks carry the global zero-point; c + zp is raw
+    mv, emv = get(r"selected blue movers\s+n\s+\d+\s+weighted mean parallax ([+-][\d.]+)", t), get(r"selected blue movers\s+n\s+\d+\s+weighted mean parallax [+-][\d.]+ \+- ([\d.]+)", t)
+    tile[fn] = (mv - c, math.hypot(emv, ec), int(get(r"selected blue movers\s+n\s+(\d+)", t)))  # the zero-point cancels in the difference
 wx = [1 / e ** 2 for _, e, _ in ex]; ctl = sum(wi * v for wi, (v, _, _) in zip(wx, ex)) / sum(wx); ectl = 1 / math.sqrt(sum(wx)); nctl_plx = sum(n for _, _, n in ex)
 reg, ereg = raw - ctl, math.hypot(eraw, ectl)
-num("out", "movers minus stationary blue sources (body)", reg, r"gives \*\*([+-−][\d.]+) ± [\d.]+ mas\*\*", 0.006, fmt="%+.3f")
+num("out", "movers minus unselected blue sources, pooled (body)", reg, r"gives \*\*([+-−][\d.]+) ± [\d.]+ mas\*\*", 0.006, fmt="%+.3f")
 num("out", "  its error", ereg, r"gives \*\*[+-−][\d.]+ ± ([\d.]+) mas\*\*", 0.006, fmt="%.3f")
 num("out", "  claim", reg, r"blue sources by ([+-][\d.]+) \+- [\d.]+ mas", 0.006, fmt="%+.3f")
 num("out", "  summary row", reg, r'value: "([+-][\d.]+) \+- [\d.]+ mas above unselected', 0.006, fmt="%+.3f")
-num("out", "  corrections", reg, r"movers-minus-control test\s+\(([+-−][\d.]+) ± [\d.]+ mas\)", 0.006, fmt="%+.3f")
+num("out", "  corrections", reg, r"movers-minus-control difference\s+\(([+-−][\d.]+) ± [\d.]+ mas\)", 0.006, fmt="%+.3f")
+num("out", "  export pill", reg, r"parallax ([+-][\d.]+) \+- [\d.]+ mas above unselected blue sources \(raw", 0.006, fmt="%+.3f")
+num("out", "  export pill, its error", ereg, r"parallax [+-][\d.]+ \+- ([\d.]+) mas above unselected blue sources \(raw", 0.006, fmt="%.3f")
+num("out", "  export pill, raw stack", raw, r"above unselected blue sources \(raw ([+-][\d.]+) \+- [\d.]+\)", 0.006, fmt="%+.3f")
+out("registered test" not in TXT and "pooled" in BODY, "page", "the pooled figure is not called the registered test", "ok", "pooled")
 num("out", "stationary blue sources: raw stack", ctl, r"stack to ([+-−][\d.]+) ± [\d.]+ mas raw", 0.006, fmt="%+.3f")
 num("out", "  its error", ectl, r"stack to [+-−][\d.]+ ± ([\d.]+) mas raw", 0.006, fmt="%.3f")
 num("out", "  n", nctl_plx, r"The (\d+) blue point sources that were not selected")
-out("stacked parallax of selected blue movers minus stacked parallax" in rd("PLAN.md"), "out", "that test is the one written in PLAN.md", "found", "registered test")
-num("out", "matched-subset null mean (plxtests.txt)", get(r"b_flat_blue\s+movers [+-][\d.]+; matched control subsets: mean ([+-][\d.]+)", pt), r"of those give ([+-−][\d.]+) ± [\d.]+ mas\s+and none", 1e-9)
-num("out", "matched-subset null sd (plxtests.txt)", get(r"b_flat_blue\s+movers [+-][\d.]+; matched control subsets: mean [+-][\d.]+, sd ([\d.]+)", pt), r"of those give [+-−][\d.]+ ± ([\d.]+) mas\s+and none", 1e-9)
+PL = rd("PLAN.md")
+out("stacked parallax of selected blue movers minus stacked parallax" in PL and "FROZEN before any processing of tile 102158273 (blind confirmation)" in PL and "must be > 0" in PL,
+    "out", "PLAN.md Amendment 5 registers movers minus control > 0 for the blind tile", "found", "registered for the blind tile only")
+(tun, etun, ntun), (bli, ebli, nbli) = tile["wd_cal.txt"], tile["wd_cal273.txt"]
+num("out", "blind tile: movers minus control (wd_cal273.txt)", bli, r"where \d+ objects give ([+-−][\d.]+) ± [\d.]+ mas", 0.006, fmt="%+.3f")
+num("out", "  its error", ebli, r"where \d+ objects give [+-−][\d.]+ ± ([\d.]+) mas", 0.006, fmt="%.3f")
+num("out", "  objects", nbli, r"where (\d+) objects give")
+num("out", "tuned tile: movers minus control (wd_cal.txt)", tun, r"the tuned tile gives\s+([+-−][\d.]+) ± [\d.]+ mas", 0.006, fmt="%+.3f")
+num("out", "  its error", etun, r"the tuned tile gives\s+[+-−][\d.]+ ± ([\d.]+) mas", 0.006, fmt="%.3f")
+out("+%.2f +- %.2f and +%.2f +- %.2f" % (tun, etun, bli, ebli) in PL, "out", "both as written in PLAN.md", "+%.2f +- %.2f and +%.2f +- %.2f" % (tun, etun, bli, ebli), "PLAN.md")
+num("out", "matched-subset null mean (plxtests.txt)", get(r"b_flat_blue\s+movers [+-][\d.]+; matched control subsets: mean ([+-][\d.]+)", pt), r"unselected sources give ([+-−][\d.]+) ± [\d.]+ mas\s+and none", 1e-9)
+num("out", "matched-subset null sd (plxtests.txt)", get(r"b_flat_blue\s+movers [+-][\d.]+; matched control subsets: mean [+-][\d.]+, sd ([\d.]+)", pt), r"unselected sources give [+-−][\d.]+ ± ([\d.]+) mas\s+and none", 1e-9)
 out(get(r"b_flat_blue\s+movers [+-][\d.]+; matched control subsets: mean [+-][\d.]+, sd [\d.]+; fraction >= movers ([\d.]+)", pt) == 0.0, "out", "no matched subset reaches the candidates", "fraction 0", "none reaches")
-bl, ebl = stack([p for p in P if p[2] == "wd_cal273.txt"], zflat)
-num("out", "blind tile alone", bl, r"blind tile alone \(3 objects\): ([+-−][\d.]+) ± [\d.]+ mas", 0.02, fmt="%+.3f")
-num("out", "  its error", ebl, r"blind tile alone \(3 objects\): [+-−][\d.]+ ± ([\d.]+) mas", 0.02, fmt="%.3f")
 num("out", "distance at the excess (pc)", 1000 / reg, r"puts them near (\d+) pc", 0.5)
 num("out", "  near limit", 1000 / (reg + ereg), r"pc \((\d+)–\d+ pc at 1σ\)", 0.5)
 num("out", "  far limit", 1000 / (reg - ereg), r"pc \(\d+–(\d+) pc at 1σ\)", 0.5)
 Mv = [f(r, "VIS_AB") - 5 * math.log10(1000 / reg / 10) for r in B]
 num("csv", "M_VIS range, bright end", min(Mv), r"M_VIS ([\d.]+)–[\d.]+, the luminosity", 0.051)
 num("csv", "M_VIS range, faint end", max(Mv), r"M_VIS [\d.]+–([\d.]+), the luminosity", 0.051)
+out("assumes the unselected sources have zero\nparallax; the parallax scale for blue sources is untested" in BODY, "page", "Inferred states its assumption", "found", "stated")
+# Inferred as first posted (from the Gaia-zero-point figure), quoted in Corrections
+hp = get(r"b_flat_blue\s+movers ([+-][\d.]+) \+-", pt)
+co = r"Inferred: (\d+) pc \((\d+)–(\d+)\), M_VIS ([\d.]+)–([\d.]+) became (\d+) pc \((\d+)–(\d+)\),\s+([\d.]+)–([\d.]+),"
+mo = re.search(co, BODY)
+if not mo: out(False, "out", "Corrections: Inferred before and after", "-", "NOT FOUND")
+else:
+    g = [float(x) for x in mo.groups()]
+    Mo = [f(r, "VIS_AB") - 5 * math.log10(1000 / hp / 10) for r in B]
+    want = [1000 / hp, 1000 / (hp + ehead), 1000 / (hp - ehead), min(Mo), max(Mo), 1000 / reg, 1000 / (reg + ereg), 1000 / (reg - ereg), min(Mv), max(Mv)]
+    tol = [0.5, 0.6, 1.6, 0.051, 0.051, 0.5, 0.5, 0.5, 0.051, 0.051]
+    out(all(abs(a - b) <= t for a, b, t in zip(want, g, tol)), "out", "Corrections: Inferred before and after", " ".join("%.4g" % w for w in want), " ".join(mo.groups()))
 
 # ---------------- M_min if the blue proper motions are high ----------------
 def mmin(r, k=1.0):
@@ -176,11 +229,35 @@ num("out", "Gaia stars made stationary (gaianull.txt)", get(r"total: 0 of (\d+) 
 num("page", "galaxies through the rule (summary row vs body)", float(re.search(r'value: "\d+/(\d+) galaxies', FM).group(1)), r"against ([\d,]+) galaxies")
 num("page", "galaxies selected (summary row vs body)", float(re.search(r'value: "(\d+)/\d+ galaxies', FM).group(1)), r"galaxies \((\d+) selected\)")
 pl = rd("PLAN.md")
-obs, pred = get(r"Standard: selected (\d+) vs predicted ~\d+", pl), get(r"selected 96 -> ~(\d+) per deg2", pl) * get(r"standard area ([\d.]+) deg2, high-motion area", pl)
+n272, a272, a273 = get(r"standard area [\d.]+ deg2\): selected (\d+) ->", pl), get(r"PREDICTIONS from tile 272 \(standard area ([\d.]+) deg2\)", pl), get(r"standard area ([\d.]+) deg2, high-motion area", pl)
+obs, pred = get(r"Standard: selected (\d+) vs predicted ~\d+", pl), n272 * a273 / a272
 num("out", "movers selected on the blind tile (PLAN.md)", obs, r"selected (\d+) movers on the blind tile")
 num("out", "predicted (PLAN.md: density x area)", pred, r"against about (\d+) predicted", 0.6)
-num("out", "Poisson z of the miss", (obs - pred) / math.sqrt(pred), r"a\s+miss of about (\d+)σ", 0.5)
+zb = (obs - pred) / math.sqrt(pred + n272 * (a273 / a272) ** 2)
+num("out", "miss in sigma, Poisson error of count and prediction", zb, r"a\s+miss of ([\d.]+)σ with the counting error", 0.051)
+num("out", "  corrections", zb, r'"outside 2 sigma", is ([\d.]+)σ\.', 0.051)
 num("out", "blind-tile movers with Gaia motions (PLAN.md)", get(r"(\d+) of the 67 have Gaia PMs and all agree", pl), r"All (\d+) of them with Gaia motions agree")
+
+# ---------------- front matter and the 2026-12-14 re-check ----------------
+num("csv", "fastest candidate (known check)", max(pms), r"The 12 move at most (\d+) mas/yr", 0.5)
+num("csv", "  corrections", max(pms), r'"at most 53 mas/yr" now reads (\d+)', 0.5)
+e5 = math.hypot(f(B[4], "pmra_euclid_only"), f(B[4], "pmdec_euclid_only"))
+out(abs(max(math.hypot(f(r, "pmra_euclid_only"), f(r, "pmdec_euclid_only")) for r in B) - 53) < 0.5, "csv", "53 mas/yr is the largest Euclid-only motion", "%.1f" % e5, "53 was a Euclid-only value")
+out(re.search(r"^claim_type: new discovery \(candidates\)$", FM, re.M) is not None and re.search(r"^status: candidate$", FM, re.M) is not None, "page", "claim type and status", "found", "new discovery (candidates); candidate")
+sd = re.search(r'^short_description: "(.*)"$', FM, re.M).group(1)
+out("unconfirmed white-dwarf candidates" in sd and "stars" not in sd and "pc" not in sd, "page", "short description: no 'stars', no distance", "ok", sd[:40] + "...")
+rc = rd("recheck_2026-12-14.txt")
+nchk = len(re.findall(r"^  J/\S+\s+control at .*: 1 row\(s\)\s+CHECKED$", rc, re.M))
+ncat = len(set(re.findall(r"^  (J/[^/]+/[^/]+/[^/\s]+)/\S+\s+control", rc, re.M)))
+ntar = len(re.findall(r'^  #\d+\s+RA [\d.]+ Dec [+-][\d.]+  answered True  rows within 5": 0$', rc, re.M))
+num("out", "re-check: VizieR tables with a positive control (recheck file)", nchk, r'no row within 5\\" in (\d+) tables of \d+ catalogues')
+num("out", "re-check: catalogues", ncat, r'no row within 5\\" in \d+ tables of (\d+) catalogues')
+out(ntar == 12, "out", "re-check: candidates answered with 0 rows within 5 arcsec", ntar, 12)
+tp = {(t[1], t[2]) for t in tab}
+out({(a, b) for a, b in re.findall(r"^  #\d+\s+RA ([\d.]+) Dec ([+-][\d.]+)", rc, re.M)} == tp, "out", "re-check: positions are the table's", "12 match" , 12)
+out("control ok: True" in rc and 'rows within 5" of any of the 12 candidates: 0' in rc, "out", "re-check: SIMBAD control returned, 0 within 5 arcsec", "found", "no object within 5\"")
+out('known_check:\n  date: "2026-12-14"' in FM and "recheck_2026-12-14.txt" in FM.split("reproduce:")[1] and "`recheck_2026-12-14.txt`" in BODY, "page", "re-check dated, attached and in Corrections", "ok", "2026-12-14")
+out("was not a rebuild" in BODY and "has not been rerun" in BODY, "page", "Reproduce says the correction was not a rebuild", "found", "stated")
 
 # ---------------- Gaia IDs ----------------
 G = list(csv.DictReader(open(os.path.join(att, "gaia_ids.csv"), encoding="utf-8")))
