@@ -79,6 +79,15 @@ def main():
     r4 = [r for r in rows(o53 / "recall_1053_a5_R1.csv") if r["total_recall_c-0.56"] not in ("", "nan", "NaN")]
     c4 = [float(r["colour_recall_c-0.56"]) for r in r4]; t4 = [float(r["total_recall_c-0.56"]) for r in r4]
     chk("T4 recall", f"colour recall is only {min(c4):.2f}-{max(c4):.2f} ({min(t4):.2f}-{max(t4):.2f} with crowding)")
+    bl = json.loads((o53 / "b4_loss_1053.json").read_text())
+
+    def pct(d):
+        f = [l / n for n, l in zip(d["n"], d["lost"]) if n]
+        return 100 * min(f), 100 * max(f), 100 * sum(d["lost"]) / sum(d["n"])
+    a_, r_ = pct(bl["all_cells"]), pct(bl["region_294p21"])
+    chk("B4 point-source loss", f"it removes {a_[0]:.1f}-{a_[1]:.1f}% per 1-mag F129 bin (16-22.5) across all {bl['cells_used']:,} cells "
+        f"({a_[2]:.1f}% overall) and {r_[0]:.1f}-{r_[1]:.1f}% in the {bl['cells_294p21']} cells of region 294p21 ({r_[2]:.1f}% overall")
+    chk("B4 either-visit rule", "reject if the F184 catalogue entry is flagged extended in either visit")
     cal = rows(o53 / "calib_cells.csv")
     searched = [r["cell"][:6] for r in cal if r["status"].startswith("ok")]
     sb = rows(o53 / "stageB.csv")

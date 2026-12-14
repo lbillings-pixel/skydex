@@ -16,10 +16,10 @@ from PIL import Image
 SLUG = "roman-1053-plane-cold-brown-dwarfs"
 CODE = ["select.py", "select_a4.py", "fetch_cats.py", "recon_schema.py", "synth_colours.py", "synth_colours.csv", "control_1062.py",
         "purity_1062.py", "recall.py", "calib_check_2mass.py", "tmass_tiles.py", "b0_tmass_colour.py", "b0b_aper_colour.py",
-        "b1_cutouts.py", "b2_known.py", "b2b_gaia.py", "b3_motion.py", "b4_f184_morph.py", "stageB_summary.py", "locus_check.py", "make_packet.py", "RULES.json",
+        "b1_cutouts.py", "b2_known.py", "b2b_gaia.py", "b3_motion.py", "b4_f184_morph.py", "b4_loss.py", "stageB_summary.py", "locus_check.py", "make_packet.py", "RULES.json",
         "CALIB.json"]
 OUT53 = ["cutflow.json", "passes.csv", "calib_cells.csv", "stageA.csv", "recall_1053_a5_R1.csv", "recall_1053_a5_R2.json",
-         "b0_tmass_colour.csv", "b0b_aper_colour.csv", "b2_known.csv", "b2b_gaia.csv", "prior_claim_query_log.jsonl", "b3_motion.csv", "b4_f184_morph_1053.csv", "stageB.csv", "stageB_summary.json",
+         "b0_tmass_colour.csv", "b0b_aper_colour.csv", "b2_known.csv", "b2b_gaia.csv", "prior_claim_query_log.jsonl", "b3_motion.csv", "b4_f184_morph_1053.csv", "b4_loss_1053.json", "stageB.csv", "stageB_summary.json",
          "locus_check.json", "locus_cells.csv"]
 OUT62 = ["cutflow.json", "stageA.csv", "b4_f184_morph_1062.csv", "control_1062_a5.json", "control_1062_a5.csv", "purity_1062_a5.csv"]
 CELL_DEG2 = (5000 * 0.055 / 3600) ** 2
@@ -73,6 +73,11 @@ def main():
     sb = pd.read_csv(o53 / "stageB.csv")
     summ = json.loads((o53 / "stageB_summary.json").read_text())
     loc = json.loads((o53 / "locus_check.json").read_text())
+    bl = json.loads((o53 / "b4_loss_1053.json").read_text())
+    def pct(d):
+        f = [l / n for n, l in zip(d["n"], d["lost"]) if n]
+        return 100 * min(f), 100 * max(f), 100 * sum(d["lost"]) / sum(d["n"])
+    bla, blr = pct(bl["all_cells"]), pct(bl["region_294p21"])
     r1 = pd.read_csv(o53 / "recall_1053_a5_R1.csv")
     r2 = json.loads((o53 / "recall_1053_a5_R2.json").read_text())
     c62 = json.loads((o62 / "control_1062_a5.json").read_text())
@@ -139,7 +144,8 @@ def main():
         "b4_1062_rejected": int(b462.reject_B4.sum()), "b4_1062_lost_confirmed": lost62, "purity_1062_tiers": pt,
         "r1_range": rec_rng, "r1_colour_min": round(rec_col, 2), "r1_total": [round(x, 2) for x in rec_tot],
         "r2_expected": r2["expected_chance_two_pass"], "r2_observed": r2["observed_two_pass_same_sample"],
-        "veto_blind_frac": loc_v["f_normal_not_vetoable"], "cluster_280m12": clus,
+        "veto_blind_frac": loc_v["f_normal_not_vetoable"],
+        "b4_point_loss_pct_all": [round(x, 1) for x in bla], "b4_point_loss_pct_294p21": [round(x, 1) for x in blr], "cluster_280m12": clus,
     }
     (att / "numbers.json").write_text(json.dumps(N, indent=1, default=str))
 
@@ -189,7 +195,7 @@ def main():
             {"label": "Positive control (program 1062)", "value": f"known T7 dwarf selected (c = {N['pc1_cA']} / {N['pc1_cB']}) and kept by the F184 test; {N['pc2_selected']} of {N['pc2_recoverable']} recoverable published candidates selected",
              "dim": f"tier purity vs published list: tier 1 {pt[1][0]}/{pt[1][1]}, tier 2 {pt[2][0]}/{pt[2][1]}, tier 3 {pt[3][0]}/{pt[3][1]}; the F184 test removes {N['b4_1062_rejected']} sources not in, and {lost62} in, the final candidate list of Cao et al."},
             {"label": "Recall (noise resampling)", "value": f"colour recall >= {N['r1_colour_min']} for F129-F184 = -0.9 at F129 {rec_rng[0]:.0f}-{rec_rng[1]:.1f}; with crowding losses {N['r1_total'][0]}-{N['r1_total'][1]}",
-             "dim": "no image-level injection; losses to the edge and F184 tests not included"},
+             "dim": f"no image-level injection; edge losses not included; the F184 test removes a further {bla[0]:.1f}-{bla[1]:.1f}% of point sources ({blr[0]:.1f}-{blr[1]:.1f}% in region 294p21)"},
             {"label": "Known-object checks", "value": prior["summary"], "dim": f"run on the {n_pass} sources that passed the image and 2MASS checks"},
         ],
         "credit": {"found_by": "@lbillings-pixel with Claude (Anthropic)", "measured_by": "@lbillings-pixel with Claude (Anthropic), on the public Roman products",
@@ -200,6 +206,11 @@ def main():
     }
     import yaml  # noqa: E402
     head = yaml.safe_dump(fm, sort_keys=False, allow_unicode=False, width=200)
+    import os  # noqa: E402
+    tip = os.environ.get("SKYDEX_PUB_TIP", "")  # public analysis-branch tip, known only after the run branch is final
+    if tip and not re.fullmatch(r"[0-9a-f]{40}", tip):
+        sys.exit("SKYDEX_PUB_TIP must be a full 40-character commit hash")
+    code_line = (f"\nCode and history: https://github.com/lbillings-pixel/skydex/tree/{tip}/analysis/{SLUG}\n" if tip else "")
     body = f"""
 ## Result
 No credible methane T dwarf in {cut['cells_searched']:,} sky cells of program 1053. Every one of the {len(sb)} sources selected by colour in both
@@ -224,7 +235,10 @@ mechanism, not demonstrated here, is that a broad F184 entry gets too little PSF
 - The F184-flag test (B4) was added after red-team review showed that every survivor shared the signature. It can only
   remove sources and it keeps the 1062 T7. Without it, {n_pass} colour sources would remain, {n_pass12} of them as blue as tier 1-2.
 - Recall covers colour noise and crowding only. A real T dwarf blended in F184 would also be rejected; no image-level
-  injection was run.
+  injection was run. The B4 rule (reject if the F184 catalogue entry is flagged extended in either visit) also removes
+  real point sources: of isolated, point-like F129 stars with S/N >= 10, it removes {bla[0]:.1f}-{bla[1]:.1f}% per 1-mag F129 bin
+  (16-22.5) across all {bl['cells_used']:,} cells ({bla[2]:.1f}% overall) and {blr[0]:.1f}-{blr[1]:.1f}% in the {bl['cells_294p21']} cells of
+  region 294p21 ({blr[2]:.1f}% overall; b4_loss.py). Recall is lower by about that fraction.
 - The two visits are minutes apart at one pointing, so they are not independent against detector-level effects.
 - The 66 s F062 veto cannot see {100 * N['veto_blind_frac']:.0f}% of normal stars at F129 19-21 here.
 - {clus['survivors']} of the {n_pass} sources that passed the image and 2MASS checks were in region 280m12 ({clus['cells_searched']} of {cut['cells_searched']} cells; Poisson p = {clus['poisson_p_ge']}).
@@ -244,7 +258,7 @@ Pre-registered before any 1053 colour was formed; amendments A1-A9 are dated in 
 
 ## Reproduce
 `python verify.py attachments entry.md` recomputes the headline numbers from the attached tables (stdlib, < 5 s).
-"""
+{code_line}"""
     (pk / "entry.md").write_text("---\n" + head + "---\n" + body, encoding="utf-8", newline="\n")
     print(json.dumps(N, default=str)[:900])
 
