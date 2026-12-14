@@ -55,8 +55,9 @@ def main():
         sys.exit("set SKYDEX_REDACT_NAMES (comma-separated personal names to redact from the published prereg copy)")
     pre = (a / "docs" / "prereg.md").read_bytes().replace(b"\r\n", b"\n")
     red, n = re.subn(r"\b(" + "|".join(re.escape(x.strip()) for x in names) + r")\b", "the operator", pre.decode("utf-8"))
-    note = (f"<!-- Published copy: a personal name replaced by 'the operator' ({n} places), otherwise byte-identical to the "
-            f"run-branch file with sha256 {hashlib.sha256(pre).hexdigest()}. The header time '~19:00' is wrong; amendment A1 "
+    note = (f"<!-- Published copy: a personal name replaced by 'the operator' ({n} places) and any run-branch commit hashes "
+            f"replaced by their public-branch equivalents; otherwise identical to the run-branch file with sha256 "
+            f"{hashlib.sha256(pre).hexdigest()}. The header time '~19:00' is wrong; amendment A1 "
             f"gives the real times (commit 18:22 UTC). SUP-001 is an internal period label. -->\n")
     (att / "code" / "docs" / "prereg.md").write_text(note + red, encoding="utf-8", newline="\n")
     for sub, files in (("search_1053", OUT53), ("control_1062_a5", OUT62)):
