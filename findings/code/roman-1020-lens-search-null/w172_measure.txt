@@ -1,3 +1,4 @@
+NOTE added 2026-12-14: this cell has east at -x, so every SKY position angle below is mirrored east-west (true PA = 360 - printed PA). Array-frame angles, radii and colours stand.
 sub-pixel centre from inner isophotes (F158, F184, F213 at 0.5 and 0.25 of peak): (+0.009, +0.017)" = (+0.16, +0.31) px from the F158 peak pixel
 pixel 0.055", 71.1 nJy per data unit if MJy/sr. Calibration check: F158 sum r<3" = 18.94 AB (given catalogue F158 18.81)
 galaxy shape, F184 moments r<0.8": q 0.91, PA 166 deg (array frame)

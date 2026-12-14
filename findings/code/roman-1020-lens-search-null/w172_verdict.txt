@@ -1,3 +1,4 @@
+NOTE added 2026-12-14: this cell has east at -x, so every SKY position angle below is mirrored east-west (true PA = 360 - printed PA). Array-frame angles, radii and colours stand.
 w172 (RA 247.20846574, Dec +75.13183242, cell 248p76x51y44) - independent zoom-and-vet, 2026-12-14. Pixels only; no network, no catalogue.
 Numbers are from w172_measure.txt, w172_f062shape.txt, w172_ridgefit.txt (scripts w172_views.py, w172_diag.py, w172_measure.py,
 w172_f062shape.py, w172_ridgefit.py). Angles are array-frame (atan2(dy, dx), y up); sky PA = 90 - angle, orientation BORROWED from

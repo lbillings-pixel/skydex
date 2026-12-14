@@ -2,7 +2,7 @@
 id: roman-1020-lens-search-null
 name: "Roman program 1020 strong-lens search: none claimed; two later candidates missed"
 short_description: "Lens search around 13,717 galaxies in early Roman images claimed none; it missed a candidate @montnyc later published"
-claim: "A pixel search of 936 Roman WFI program-1020 sky cells (4.5 deg2) around 13,717 bright smooth galaxies claimed no galaxy-scale strong lens. It is not a clean null: one galaxy it scored highly and graded C (w172) was published independently as the strong-lens candidate Roman J162850.04+750754.6 by @montnyc, and Hendrik's candidate 1020_A lies in searched cells but outside the search's design. Injected lenses put round-3 recall at 0.24 (at most 0.31) for lensed arcs brighter than F158 23.5 and near zero for fainter ones, among scored galaxies; 15-29% of eligible galaxies in the searched cells were never scored. w175 remains a weak, unconfirmed candidate."
+claim: "A pixel search of 936 Roman WFI program-1020 sky cells (4.5 deg2) around 13,717 bright smooth galaxies claimed no galaxy-scale strong lens. It is not a clean null: one galaxy it scored highly and graded C (w172) was published independently as the strong-lens candidate Roman J162850.04+750754.6 by @montnyc, and Hendrik's candidate 1020_A lies in searched cells but outside the search's design. Injected lenses put round-3 recall at 0.24 (optimistic; at most 0.31) for lensed arcs brighter than F158 23.5 and near zero for fainter ones, among scored galaxies; 15-29% of eligible galaxies in the searched cells were never scored. w175 remains a weak, unconfirmed candidate."
 claim_type: null-result
 kind: strong-lens-search-null-result
 moving: false
@@ -30,7 +30,7 @@ identifiers:
 summary_rows:
   - label: searched
     value: "936 sky cells, 4.51 deg2"
-    dim: "13,717 unique galaxies scored · F158 16.5-20.5 · 15-29% of eligible galaxies never scored"
+    dim: "13,717 unique galaxies kept of 16,124 rows scored · F158 16.5-20.5 · 15-29% of eligible galaxies never scored"
   - label: score recall
     value: "0.44 (arcs < 23.5) · 0.09 (fainter)"
     dim: "round 3, 3,966 injected SIS lenses, theta_E 0.5-2.0\""
@@ -214,17 +214,17 @@ reported_to: "not yet"
 
 ## Evidence
 
-**Search.** One pixel search in two rounds over Roman WFI program-1020 L3 sky cells: round 2 (259 cells picked by a depth and linear-feature rule; the development round) and round 3 (the other 677 cells passing that rule). Unique area 4.51 deg2; round 3 adds 3.07. Targets are smooth galaxies with F158 16.5-20.5, half-light radius 0.25-1.5", ellipticity < 0.45 and an F087 match: 16,124 scored, 13,717 kept after star and edge vetoes.
+**Search.** One pixel search in two rounds over Roman WFI program-1020 L3 sky cells: round 2 (259 cells picked by a depth and linear-feature rule; the development round) and round 3 (the other 677 cells passing that rule). Unique area 4.51 deg2; round 3 adds 3.07. Targets are smooth galaxies with F158 16.5-20.5, half-light radius 0.25-1.5", ellipticity < 0.45 and an F087 match: 16,124 target rows scored, 13,717 unique galaxies kept after star and edge vetoes.
 
-**Method.** F087 is PSF-matched to F158 and a scaled F158 subtracted; blue excess at 0.45-3.0" is scored for arcs. The cut (arc score >= 16.6) was set in round 2 and frozen for round 3. Claude graded passing targets A/B/C/N on shuffled sheets that also held injected lenses; B's were zoomed and measured.
+**Method.** F087 is PSF-matched to F158 and a scaled F158 subtracted; blue excess at 0.45-3.0" is scored for arcs. The cut (arc score >= 16.6) was set in round 2 and frozen for round 3. Claude graded passing targets A/B/C/N on shuffled sheets that also held injected lenses; B's were zoomed.
 
 **Recall** (round 3; 3,966 injected SIS lenses, theta_E 0.5-2.0", arcs F158 22-25.5; hosts that pass alone excluded). Score recall is 0.436 for arcs brighter than 23.5 and 0.091 fainter. Eye recall is 17/31 for bright arcs (95% interval 0.38-0.71) and 0/8 for faint (upper limit 0.32); every A grade went to an injection, so the viewing was not effectively blind and eye recall is optimistic. Combined recall for bright arcs: 0.24, at most 0.31; 0.10 over all injected arcs.
 
-**Never scored.** Recall covers scored galaxies only. `o3_targets.py` kept one row per galaxy over all cells before the cells were chosen, so a galaxy in a searched cell could be assigned to an overlapping cell that was never fetched. That lost 15-29% of eligible galaxies inside searched cells (2,889-6,487): at least the catalogue rows passing the cuts minus every possible repeat, at most the listed galaxies that project into a searched cell (`dedup_audit.txt`).
+**Never scored.** Recall covers scored galaxies only. `o3_targets.py` kept one row per galaxy over all cells before the cells were chosen, so a galaxy in a searched cell could be assigned to an overlapping cell that was never fetched. That lost 15-29% of eligible galaxies inside searched cells (2,889-6,487; bounds in `dedup_audit.txt`). The loss is uneven: 11 of 26 fields have none, and at the upper count 6 have more never scored than scored (`dedup_audit_fields.csv`).
 
 ## Measured
 
-**Grades.** 0 A, 13 B (12 galaxies), 83 C; no B was vetted as a lens. Measured B features other than w175 are bluer than their galaxies but bow only 0.03-0.46 as much as a galaxy-centred arc would. The estimator reads low (0.29-0.97 on synthetic centred arcs modelled on w172's, `w172_sagcheck.txt`), so w123 (0.46) is not securely straight; the others (at most 0.14) fall below that range, which was not tested at their radii and spans. v112 and v395 could not be measured. Only 6 of round 3's 50 C's were zoomed.
+**Grades.** 0 A, 13 B (12 galaxies), 83 C; no B was vetted as a lens. Measured B features other than w175 are bluer than their galaxies but bow only 0.03-0.46 as much as a galaxy-centred arc would. The estimator reads low (0.29-0.97 on synthetic centred arcs modelled on w172's, `w172_sagcheck.txt`), so w123 (0.46) is not securely straight; the others (at most 0.14) fall below that range, which was not tested at their radii and spans. v112 and v395 could not be measured; w063, w068 and w355 were set aside by eye as edge-on galaxies (thin straight features) and not measured. Round 2 also noted v054, a C, as weak: a knotty ring at about 0.6" centred on its galaxy, which a curvature test cannot separate from an Einstein ring (judgment: a star-forming ring). Only 6 of round 3's 50 C's were zoomed.
 
 **w172, passed over.** The galaxy at RA 247.20847, Dec +75.13183 (F158 18.81) scored 116.9 (rank 38 of 6,488 kept round-3 targets), was graded C ("small curved residuals around the core") and so never zoomed. It is Roman J162850.04+750754.6, published independently as a strong-lens candidate by @montnyc (`roman-j162850-750754`) about six hours after this entry. A re-vet from the saved stamps on 2026-12-14 grades it B: three blue tangential features at 0.60", 0.79" and 1.07", 1.4-1.8 mag bluer than the galaxy in F062-F158. Neither an SIS lens nor a plain ring or spiral fits them; @montnyc's lens model was not tested here. Their page puts our miss down to the colour match in cell 248p76x44y49; the galaxy was scored in the overlapping cell 248p76x51y44 and lost at grading.
 
@@ -243,12 +243,12 @@ Counts, areas and recall are computed; recall holds for this injection model onl
 - **1020_A** (Hendrik, `roman-wfi-lens-candidates-hendrik`; RA 141.13832, Dec +26.75652) lies in searched cells 142p27x40y40 and 142p27x60y40. Its galaxy was not a target (nearest target 7.9" away; the cut that removed it was not checked), and its red arc at 3.5" is outside the scorer's design (blue excess within 3.0").
 - **Colour match.** 1,113 of 25,097 catalogue rows (4.4%) passing the other cuts had no F087 source within 3 px. One is Jacobs+2019 table 5 (RA 329.0754583, Dec -47.9528806), the only entry of 8 lens catalogues inside a searched cell.
 - **Also unseen:** arcs fainter than F158 23.5; lens galaxies fainter than 20.5, elongated or within 20" of a bright star; the 1,747 of 2,683 cells not searched. Round 2's recall is not quoted (its score was developed on its own cells).
-- **Pixel scale.** Scripts assumed 0.056"/px, the WCS gives 0.055: radii other than w175's are about 2% large.
+- **Pixel scale.** Scripts assumed 0.056"/px, the WCS gives 0.055: radii other than w175's and w172's are about 2% large.
 
 ## Open questions
 
 - Spectra of w172 and w175.
-- Score the never-scored and colour-match-lost galaxies; zoom the remaining C's; test the sagitta estimator at each vetted feature's radius and span.
+- Score the never-scored and colour-match-lost galaxies; zoom the remaining C's; test the sagitta estimator at each feature's radius.
 - Injections with clumpy sources and a wider colour range.
 
 ## Reproduce

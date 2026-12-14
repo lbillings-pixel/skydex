@@ -44,3 +44,5 @@ expected r3 (union area) before losses; after combined recall and never-scored r
 w172: cell, k, arc, rank of kept r3, grade, F158, ra, dec = ('248p76x51y44', '889950_270475', np.float64(116.9), 38, 'C', np.float64(18.81), np.float64(247.208466), np.float64(75.131832))    [o3/r3view_key.csv, o3/r3_grades_full.csv, o3/r3_real.csv, o3/targets.csv]
 w172 features r, F062-F158 bluer (mag, sig), F087-F158 bluer; min pixel-noise S/N = ({'f1': (np.float64(0.791), [1.7, 8.7, 0.53]), 'f2': (np.float64(1.073), [1.77, 26.1, 0.66]), 'f3': (np.float64(0.603), [1.39, 4.0, 0.31])}, 20)    [o3/audit/w172_features.csv, w172_measure.txt]
 sagitta estimator on synthetic concentric arcs: ratio min, max, n; vetted ratios = (0.29, 0.97, 16, {'w123': 0.46, 'w213': 0.14, 'w246': 0.07, 'w424': 0.13, 'v006': 0.11, 'v204': 0.03})    [o3/audit/w172_sagcheck.txt, o3/r3_vet.txt]
+fields; with none never scored; with more never scored than scored (upper count) = (26, 11, 6)    [o3/dedup_audit_fields.csv]
+round-3 B's zoomed but not measured (grade notes: thin, straight) = ['w063', 'w068', 'w355']    [o3/r3_grades_full.csv, o3/r3_vet.txt, o3/r3_zoomlist.csv]
