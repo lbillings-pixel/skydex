@@ -1,0 +1,352 @@
+{
+ "date": "2026-12-14",
+ "simbad": {
+  "method": "TAP upload cone of 30 arcsec around each of the 26 positions of catalog.csv, plus a control position (Vega, read from SIMBAD)",
+  "control_returned_itself": true,
+  "match_radius_arcsec": 3.0,
+  "matches_within_3_arcsec": [],
+  "objects_within_30_arcsec": [
+   {
+    "id": "tdwarf:261p72x32y68_2136",
+    "main_id": "WISE J174232.11+731004.8",
+    "otype": "G",
+    "ra": "265.6336878810425",
+    "dec": "73.16804844457556",
+    "coo_bibcode": "2020yCat.1350....0G",
+    "sep_arcsec": "28.54024541891603"
+   }
+  ]
+ },
+ "vizier": {
+  "method": "cone of 5 arcsec around each position in every table below; a table counts as checked only if a control cone at one of its own rows returned that row",
+  "tables_checked": [
+   "I/355/gaiadr3",
+   "J/A+A/686/A171/tablea1",
+   "J/A+A/686/A171/tablea2",
+   "J/A+A/686/A171/tableb1",
+   "J/A+A/686/A171/tableb2",
+   "J/A+A/686/A171/tablec1",
+   "J/A+A/686/A171/tablec2",
+   "J/A+A/686/A171/tablec3",
+   "J/A+A/695/A195/table2",
+   "J/A+A/711/A37/tablea1",
+   "J/A+A/711/A37/tablea3",
+   "J/A+A/713/A245/catalog",
+   "J/AJ/161/42/table1",
+   "J/AJ/166/103/tablea1",
+   "J/ApJS/234/1/dwarfs",
+   "J/ApJS/253/7/plx",
+   "J/ApJS/253/7/table1",
+   "J/ApJS/253/7/table11",
+   "J/ApJS/253/7/table4",
+   "J/ApJS/253/7/tablea1",
+   "J/other/ApSS/371.85/catalog"
+  ],
+  "tables_not_checked_no_control": [
+   "II/365/catwise",
+   "J/AJ/161/42/refs",
+   "J/AJ/166/103/refs",
+   "J/ApJS/234/1/refs",
+   "J/ApJS/253/7/refs",
+   "J/ApJS/253/7/table10",
+   "J/ApJS/253/7/table12",
+   "J/ApJS/253/7/table14",
+   "J/ApJS/253/7/table16",
+   "J/ApJS/253/7/table2",
+   "J/ApJS/253/7/table8",
+   "J/ApJS/253/7/table9"
+  ],
+  "tables": {
+   "II/365/catwise": {
+    "control": "no positioned row (table has no positions or no rows returned)",
+    "checked": false
+   },
+   "J/ApJS/234/1/refs": {
+    "control": "no positioned row (table has no positions or no rows returned)",
+    "checked": false
+   },
+   "J/ApJS/253/7/table2": {
+    "control": "no positioned row (table has no positions or no rows returned)",
+    "checked": false
+   },
+   "J/ApJS/253/7/table8": {
+    "control": "no positioned row (table has no positions or no rows returned)",
+    "checked": false
+   },
+   "J/ApJS/253/7/table9": {
+    "control": "no positioned row (table has no positions or no rows returned)",
+    "checked": false
+   },
+   "J/ApJS/253/7/table10": {
+    "control": "no positioned row (table has no positions or no rows returned)",
+    "checked": false
+   },
+   "J/ApJS/253/7/table12": {
+    "control": "no positioned row (table has no positions or no rows returned)",
+    "checked": false
+   },
+   "J/ApJS/253/7/table14": {
+    "control": "no positioned row (table has no positions or no rows returned)",
+    "checked": false
+   },
+   "J/ApJS/253/7/table16": {
+    "control": "no positioned row (table has no positions or no rows returned)",
+    "checked": false
+   },
+   "J/ApJS/253/7/refs": {
+    "control": "no positioned row (table has no positions or no rows returned)",
+    "checked": false
+   },
+   "J/AJ/161/42/refs": {
+    "control": "no positioned row (table has no positions or no rows returned)",
+    "checked": false
+   },
+   "J/AJ/166/103/refs": {
+    "control": "no positioned row (table has no positions or no rows returned)",
+    "checked": false
+   },
+   "I/355/gaiadr3": {
+    "control": "at RA_ICRS 79.04312 +89.97259: 1 row(s)",
+    "checked": true
+   },
+   "J/ApJS/234/1/dwarfs": {
+    "control": "at RAJ2000 0.05640 +25.90539: 1 row(s)",
+    "checked": true
+   },
+   "J/ApJS/253/7/tablea1": {
+    "control": "at _RA 0.05644 +25.90502: 1 row(s)",
+    "checked": true
+   },
+   "J/ApJS/253/7/table1": {
+    "control": "at _RA 6.86237 -1.35075: 1 row(s)",
+    "checked": true
+   },
+   "J/ApJS/253/7/table4": {
+    "control": "at RA_ICRS 1.32370 +37.62218: 19 row(s)",
+    "checked": true
+   },
+   "J/ApJS/253/7/plx": {
+    "control": "at RA_ICRS 1.32467 +37.62195: 1 row(s)",
+    "checked": true
+   },
+   "J/ApJS/253/7/table11": {
+    "control": "at _RA 0.05644 +25.90502: 1 row(s)",
+    "checked": true
+   },
+   "J/AJ/161/42/table1": {
+    "control": "at _RA 0.05644 +25.90502: 1 row(s)",
+    "checked": true
+   },
+   "J/A+A/686/A171/tablea1": {
+    "control": "at _RAJ2000 263.91608 +65.59492: 1 row(s)",
+    "checked": true
+   },
+   "J/A+A/686/A171/tablea2": {
+    "control": "at _RAJ2000 266.03900 +64.11094: 1 row(s)",
+    "checked": true
+   },
+   "J/A+A/686/A171/tableb1": {
+    "control": "at _RAJ2000 51.79937 -28.47319: 1 row(s)",
+    "checked": true
+   },
+   "J/A+A/686/A171/tableb2": {
+    "control": "at _RAJ2000 52.61192 -28.94392: 1 row(s)",
+    "checked": true
+   },
+   "J/A+A/686/A171/tablec1": {
+    "control": "at _RAJ2000 56.32971 -48.77883: 1 row(s)",
+    "checked": true
+   },
+   "J/A+A/686/A171/tablec2": {
+    "control": "at _RAJ2000 56.39992 -49.12406: 1 row(s)",
+    "checked": true
+   },
+   "J/A+A/686/A171/tablec3": {
+    "control": "at _RAJ2000 58.13262 -49.18317: 1 row(s)",
+    "checked": true
+   },
+   "J/A+A/711/A37/tablea1": {
+    "control": "at RAJ2000 65.40878 -47.74794: 1 row(s)",
+    "checked": true
+   },
+   "J/A+A/711/A37/tablea3": {
+    "control": "at RAJ2000 67.00499 -47.82145: 1 row(s)",
+    "checked": true
+   },
+   "J/A+A/713/A245/catalog": {
+    "control": "at RA_ICRS 262.65984 +65.60835: 1 row(s)",
+    "checked": true
+   },
+   "J/A+A/695/A195/table2": {
+    "control": "at RA_ICRS 19.56830 -72.65497: 1 row(s)",
+    "checked": true
+   },
+   "J/AJ/166/103/tablea1": {
+    "control": "at _RA 0.05644 +25.90502: 1 row(s)",
+    "checked": true
+   },
+   "J/other/ApSS/371.85/catalog": {
+    "control": "at RA_ICRS 0.85607 -29.28590: 1 row(s)",
+    "checked": true
+   }
+  },
+  "targets": {
+   "261p72x41y66_311": {
+    "answered": true,
+    "ra": 263.190054,
+    "dec": 73.079062,
+    "hits": []
+   },
+   "261p72x39y69_515": {
+    "answered": true,
+    "ra": 263.871502,
+    "dec": 73.292381,
+    "hits": []
+   },
+   "261p72x42y67_764": {
+    "answered": true,
+    "ra": 262.926587,
+    "dec": 73.162999,
+    "hits": []
+   },
+   "261p72x40y69_845": {
+    "answered": true,
+    "ra": 263.481162,
+    "dec": 73.341498,
+    "hits": []
+   },
+   "261p72x38y67_1298": {
+    "answered": true,
+    "ra": 264.092587,
+    "dec": 73.156755,
+    "hits": []
+   },
+   "261p72x42y64_5994": {
+    "answered": true,
+    "ra": 262.900017,
+    "dec": 72.945765,
+    "hits": []
+   },
+   "261p72x35y66_1274": {
+    "answered": true,
+    "ra": 264.804479,
+    "dec": 73.056088,
+    "hits": []
+   },
+   "261p72x32y66_1495": {
+    "answered": true,
+    "ra": 265.483553,
+    "dec": 73.068061,
+    "hits": []
+   },
+   "261p72x35y66_1238": {
+    "answered": true,
+    "ra": 264.680779,
+    "dec": 73.04257,
+    "hits": []
+   },
+   "261p72x35y69_1720": {
+    "answered": true,
+    "ra": 264.896604,
+    "dec": 73.304228,
+    "hits": []
+   },
+   "261p72x35y70_1472": {
+    "answered": true,
+    "ra": 264.910683,
+    "dec": 73.358905,
+    "hits": []
+   },
+   "261p72x37y65_2125": {
+    "answered": true,
+    "ra": 264.366497,
+    "dec": 72.982827,
+    "hits": []
+   },
+   "261p72x34y68_1578": {
+    "answered": true,
+    "ra": 265.114433,
+    "dec": 73.190254,
+    "hits": []
+   },
+   "261p72x43y68_1098": {
+    "answered": true,
+    "ra": 262.827259,
+    "dec": 73.232284,
+    "hits": []
+   },
+   "261p72x40y66_2312": {
+    "answered": true,
+    "ra": 263.610011,
+    "dec": 73.071034,
+    "hits": []
+   },
+   "261p72x40y68_2682": {
+    "answered": true,
+    "ra": 263.42681,
+    "dec": 73.261939,
+    "hits": []
+   },
+   "261p72x36y65_2596": {
+    "answered": true,
+    "ra": 264.486233,
+    "dec": 72.995464,
+    "hits": []
+   },
+   "261p72x37y67_2686": {
+    "answered": true,
+    "ra": 264.40592,
+    "dec": 73.121566,
+    "hits": []
+   },
+   "261p72x35y71_768": {
+    "answered": true,
+    "ra": 264.845321,
+    "dec": 73.401555,
+    "hits": []
+   },
+   "261p72x39y70_2413": {
+    "answered": true,
+    "ra": 263.723718,
+    "dec": 73.408333,
+    "hits": []
+   },
+   "261p72x39y67_3769": {
+    "answered": true,
+    "ra": 263.731365,
+    "dec": 73.160781,
+    "hits": []
+   },
+   "261p72x43y66_2466": {
+    "answered": true,
+    "ra": 262.775477,
+    "dec": 73.0965,
+    "hits": []
+   },
+   "261p72x36y67_4773": {
+    "answered": true,
+    "ra": 264.441165,
+    "dec": 73.146443,
+    "hits": []
+   },
+   "261p72x43y66_2740": {
+    "answered": true,
+    "ra": 262.81871,
+    "dec": 73.132408,
+    "hits": []
+   },
+   "261p72x32y68_2136": {
+    "answered": true,
+    "ra": 265.635547,
+    "dec": 73.175958,
+    "hits": []
+   },
+   "261p72x34y64_3321": {
+    "answered": true,
+    "ra": 264.895544,
+    "dec": 72.952075,
+    "hits": []
+   }
+  }
+ }
+}

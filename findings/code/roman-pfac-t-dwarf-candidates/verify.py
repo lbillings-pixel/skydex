@@ -100,15 +100,15 @@ nP_ = sum(1 for r in C if PM[r["name"]]["hendrik_label"])
 check("Horava's list: how many of the 26 it holds (body, summary row, claim)", [len(inH)] * 3,
       [(grab(r"Its list of 24 holds (\d+) of our 26") or [None])[0], (grab(r'value: "(\d+) of 26 in M. Horava\'s list') or [None])[0], (grab(r"first listed (\d+) of the 26") or [None])[0]])
 check("largest separation of a Horava match (arcsec) is below 0.05 (1 = yes)", int(max(fl(PM[r["name"]]["horava_sep_arcsec"]) for r in inH) < 0.05), 1)
-q = re.search(r"- (\d+) candidates in no earlier list: ([\w, ]+)\.", BODY)
-check("candidates in no earlier list: number and names", [len(noH)] + sorted(noH), ([fl(q.group(1))] + sorted(q.group(2).split(", "))) if q else None)
-check("candidates in no earlier list are also absent from the @pmcao final catalogue (number present)", sum(1 for r in C if r["short"] in noH and PM[r["name"]]["pmcao_in_final_catalogue"] == "True"), 0)
+q = re.search(r"- (\d+) candidates not in his list \([^)]*\): ([\w, ]+)\. ", BODY)
+check("candidates not in Horava's list: number and names", [len(noH)] + sorted(noH), ([fl(q.group(1))] + sorted(q.group(2).split(", "))) if q else None)
+check("candidates not in Horava's list are also absent from the @pmcao final catalogue (number present)", sum(1 for r in C if r["short"] in noH and PM[r["name"]]["pmcao_in_final_catalogue"] == "True"), 0)
 check("Horava's entries for 311, 515, 764: grade A with a T-dwarf prism spectrum; no spectrum; 'contaminated' (1 = yes each)",
       [int(PM[b311["name"]]["horava_grade"] == "A" and "T-dwarf" in PM[b311["name"]]["horava_spectrum"]),
        int([PM[r["name"]]["horava_spectrum"] for r in C if r["short"] == "39y69_515"][0] == ""),
        int("contaminated by overlapping traces" in [PM[r["name"]]["horava_spectrum"] for r in C if r["short"] == "42y67_764"][0])], [1, 1, 1])
 check("@pmcao: of the 26 in its stage-A list, in its final catalogue (body)", [nA_, nF_], [(grab(r"has (\d+) of the 26 in its stage-A list and none in its final catalogue", BODY) or [None])[0], 0])
-check("@pmcao stage-A count in the summary row", nA_, grab(r"(\d+) of 26 in @pmcao's stage-A list"))
+check("@pmcao stage-A count in the summary row", nA_, grab(r"(\d+) of 26 in @pmcao's later stage-A list"))
 check("difference-imaging entry: of the 26 under 'P' labels", nP_, grab(r"lists (\d+) of the 26 under \"P\" labels"))
 check("smallest number of F158 dates of a candidate", min(int(PM[r["name"]]["f158_dates"]) for r in C), grab(r"detected in F158 on at least (\d+) dates"))
 # the Measured table, row by row
@@ -158,10 +158,94 @@ q5 = [r for r in LO if "Q5" in r["reason"]]
 c229 = [r for r in q5 if r["name"].endswith("40y64_229")]
 check("left_out.csv: 40y64_229 fails only the constancy cut and is not in the catalogue (1 = yes)",
       int(len(c229) == 1 and c229[0]["reason"].startswith("fails only Q5") and not any(r["short"] == "40y64_229" for r in C)), 1 if "40y64_229, which is Horava's Roman J173353.8+725707" in BODY else None)
-rf = rd("recall_folded.txt")
-m = re.search(r"T4-T9: expected passing stage 1 = ([\d.]+) \(.*?: ([\d.]+) - ([\d.]+); with the flux scale.*?: ([\d.]+) - ([\d.]+)\)", rf)
-check("expected number of T4-T9 at stage 1, its widest range, and the number found", [round(fl(m.group(1)), 1), round(fl(m.group(4)), 1), round(fl(m.group(5)), 1), len(S2)],
-      grab(r"\*\*Expected number:\*\* ([\d.]+) T4-T9 dwarfs at stage 1 \(range ([\d.]+)-([\d.]+)\), against (\d+) found"), 0.0501)
+EXP = r"T4-T9: expected passing stage 1 = ([\d.]+) \(.*?: ([\d.]+) - ([\d.]+); with the flux scale.*?: ([\d.]+) - ([\d.]+)\)"
+m = re.search(EXP, rd("recall_folded_ab.txt")); m0 = re.search(EXP, rd("recall_folded.txt"))
+exn = [round(fl(m.group(1)), 1), round(fl(m.group(4)), 1), round(fl(m.group(5)), 1)]; exo = [round(fl(m0.group(1)), 1), round(fl(m0.group(4)), 1), round(fl(m0.group(5)), 1)]
+check("expected number of T4-T9 at stage 1 on the AB scale (recall_folded_ab.txt), its widest range, and the number found", exn + [len(S2)],
+      grab(r"\*\*Expected number:\*\* ([\d.]+) T4-T9 dwarfs at stage 1 \(range ([\d.]+)-([\d.]+); `recall_folded_ab.txt`\)\. (\d+) sources pass stage 1, above that range"), 0.0501)
+check("summary row: found at stage 1, expected, range", [len(S2)] + exn, grab(r'value: "(\d+) at stage 1 vs ([\d.]+) expected"\s+dim: "T4-T9, range ([\d.]+)-([\d.]+):'), 0.0501)
+check("Corrections: expected number, old (recall_folded.txt) -> new", exo + exn, grab(r"Expected T4-T9 at stage 1: ([\d.]+) \(([\d.]+)-([\d.]+)\) -> ([\d.]+) \(([\d.]+)-([\d.]+)\)"), 0.0501)
+check("the stage-1 count is above the new range and the 26 kept are inside it (1 = yes each)", [int(len(S2) > exn[2]), int(exn[1] < len(C) < exn[2])], [1, 1])
+
+# ---------------------------------------------------------------- distances on the AB system
+TPL = {r["spt"]: r for r in rows("templates_ab.csv")}
+dM = [fl(r["M_F129"]) - fl(r["M_F129_vega_zero_point"]) for r in TPL.values() if r["M_F129"] != "nan"]
+qab = grab(r"Dupuy & Liu 2012 M_J moved to AB by \+([\d.]+) mag")
+check("templates_ab.csv: templates with an absolute magnitude; smallest and largest M(AB) - M(old) (mag)", [len(dM), round(min(dM), 3), round(max(dM), 3)], [24] + [qab[0] if qab else None] * 2, 1e-6)
+K = 10 ** (-dM[0] / 5)
+check("distance factor old/new and its value in ab_fix.txt and in the Corrections", [round(1 / K, 2), round(K, 4)],
+      [(grab(r"Distances were too large by a factor (\d+\.\d+)") or [None])[0], fl(re.search(r"distance factor = ([\d.]+)", rd("ab_fix.txt")).group(1))], 1e-6)
+bad_d = 0; worst = 0.0
+for r in C:
+    t_ = "T%d" % int(float(re.match(r"T([\d.]+)", r["phot_type_best"]).group(1)))   # pf_type.py: integer subtype of the best library spectrum
+    d_ = 10 ** ((fl(r["F129_AB"]) - fl(TPL[t_]["M_F129"])) / 5 + 1)
+    worst = max(worst, abs(d_ / fl(r["d_pc_best"]) - 1))
+    bad_d += abs(d_ - fl(r["d_pc_best"])) > 1.0
+check("catalog.csv distances recomputed from F129 (AB) and templates_ab.csv: candidates off by more than 1 pc", bad_d, 0)
+m_old = fl(TPL["T6"]["M_F129_vega_zero_point"]); d_old = 10 ** ((fl(b311["F129_AB"]) - m_old) / 5 + 1)
+qd = grab(r"41y66_311: (\d+) -> (\d+) pc \(range (\d+)-(\d+) -> (\d+)-(\d+)\)")
+check("Corrections: 41y66_311 old distance (recomputed with the old magnitude) -> new; new range", [round(d_old), fl(b311["d_pc_best"]), fl(b311["d_pc_lo"]), fl(b311["d_pc_hi"])],
+      [qd[0], qd[1], qd[4], qd[5]] if qd else None)
+check("Corrections: old range of 41y66_311 times the factor gives the new range (to 1 pc)", [fl(b311["d_pc_lo"]), fl(b311["d_pc_hi"])], [qd[2] * K, qd[3] * K] if qd else None, 1.0)
+
+# ---------------------------------------------------------------- Horava's table (attached, his work): the match recomputed
+HVT = rows("horava_candidates.csv")
+hm = {}
+for r in C:
+    dd = sorted((_sep(fl(r["ra_deg"]), fl(r["dec_deg"]), fl(h["ra"]), fl(h["dec"])), h["name"]) for h in HVT)
+    if dd[0][0] < 0.5:
+        hm[r["name"]] = dd[0][1]
+check("recomputed from horava_candidates.csv (0.5 arcsec): his rows, of our 26 in his list, not in his list, his not ours", [len(HVT), len(hm), len(C) - len(hm), len(HVT) - len(set(hm.values()))],
+      [(grab(r"Its list of (\d+) holds") or [None])[0], len(inH), (grab(r"(\d+) candidates not in his list \(") or [None])[0], (grab(r"(\d+) of Horava's 24 are not in our list") or [None])[0]])
+check("prior_match.csv agrees with the recomputed match (rows that differ)", sum(1 for r in C if PM[r["name"]]["horava_name"] != hm.get(r["name"], "")), 0)
+h311 = [h for h in HVT if h["name"] == hm[b311["name"]]][0]
+check("Horava's row for 41y66_311: proper motion (mas/yr), sigma as measured, sigma after parallax", [round(fl(h311["app_pm"])), fl(h311["app_sigma"]), fl(h311["pm_plx_sigma"])],
+      grab(r"a proper motion \((\d+) mas/yr, ([\d.]+) sigma as measured, ([\d.]+) sigma after his parallax correction\)"), 1e-6)
+qh = grab(r"41y66_311: (\d+) pc \(range (\d+)-(\d+)\); Horava gives (\d+) \(([\d-]+)\)")
+check("Measured: 41y66_311 distance and range; Horava's distance and range for the same object", [fl(b311["d_pc_best"]), fl(b311["d_pc_lo"]), fl(b311["d_pc_hi"]), fl(h311["d_pc_T6"]), h311["d_pc_T5_T7"]], qh)
+check("our distance for 41y66_311 is within 5% of Horava's (1 = yes)", int(abs(fl(b311["d_pc_best"]) / fl(h311["d_pc_T6"]) - 1) < 0.05), 1)
+
+# ---------------------------------------------------------------- the 7 not in Horava's list
+out7 = [r for r in C if r["name"] not in hm]
+n_pm = sum(1 for r in out7 if PM[r["name"]]["pmcao_stageA_name"]); n_no = sum(1 for r in out7 if not PM[r["name"]]["pmcao_stageA_name"] and not PM[r["name"]]["hendrik_label"])
+tA, tB, tC = (sum(1 for r in out7 if r["tier"] == t) for t in "ABC")
+check("not in Horava's list: tiers A, B, C (claim and body)", [tA, tB, tC] * 2,
+      (grab(r"not in his list \((\d+) tier A, (\d+) B, (\d+) C; photometry only\)", FM) or [None] * 3) + (grab(r"not in his list \((\d+) tier A, (\d+) B, (\d+) C; photometry only\)", BODY) or [None] * 3))
+check("not in Horava's list: in @pmcao's stage-A list, in no list (body)", [n_pm, n_no], grab(r"\. (\d+) of them \([^)]*\) are in @pmcao's later stage-A list; (\d+) are in no list we found", BODY))
+check("the same in the known-objects result and the summary row", [len(out7), n_pm, n_no, len(out7), n_no],
+      (grab(r"(\d+) are not in Horava's list; (\d+) of those are in @pmcao's later stage-A list; (\d+) are in no list we found", FM) or [None] * 3) + (grab(r"(\d+) not in Horava's list \((\d+) in no list\)", FM) or [None] * 2))
+dB = sorted(fl(r["chi2_galaxy_any"]) - fl(r["chi2_T_templates"]) for r in out7 if r["tier"] == "B")
+check("the tier-B ones: chi2 of the best galaxy model minus chi2 of the T fit", [round(x, 1) for x in dB], grab(r"the best galaxy model is within chi2 ([\d.]+), ([\d.]+) and ([\d.]+) of the T fit"), 0.051)
+
+# ---------------------------------------------------------------- our proper motions
+pmt = rd("pm.txt"); pmp = rd("pm_parallax.txt")
+r311 = re.search(r"^\s*261p72x41y66_311\s+A\s+(.*)$", pmt, re.M).group(1).split()
+g1 = re.search(r"^  galaxy\s+n=\s*\d+\s+mux\s+\S+ \+-\s+\S+\s+muy\s+\+([\d.]+) \+-", pmt, re.M); g2 = re.search(r"^  galaxy\s+n=\s*\d+\s+mux\s+\S+\s+muy\s+\+([\d.]+)\s*$", pmp, re.M)
+check("pm.txt, pm_parallax.txt: span (d), motion of 41y66_311 (mas/yr), % of null draws above it, galaxy drift (S/N-matched, all)",
+      [round(fl(r311[1])), round(fl(r311[3])), round(100 * fl(r311[11])), round(fl(g2.group(1))), round(fl(g1.group(1)))],
+      grab(r"Over (\d+) days 41y66_311 moves (\d+) mas/yr in our frames, but (\d+)% of null draws move more, and resolved galaxies drift (\d+)-(\d+) mas/yr"))
+
+# ---------------------------------------------------------------- limits of the two new prism types
+u7 = rd("spec_s10_764_unblind_log.txt"); u5 = rd("spec_s10_515_unblind_log.txt"); c7 = json.loads(rd("spec_s10_764_unblind_config.json"))
+s7 = re.search(r"^  roll 1088: (\d+) exposures; 1250-nm bin: predicted \d+ nJy, blank noise \d+ nJy -> S/N ([\d.]+)", u7, re.M)
+fx = __import__("ast").literal_eval(re.search(r"^synthetic / catalogue flux: (\{.*?\})$", u7, re.M).group(1))
+f88 = [v for k, v in fx.items() if k.startswith("1088")]
+check("42y67_764, program 1088: exposures, measured S/N, predicted S/N, flux ratios (min, max)", [fl(s7.group(1)), fl(s7.group(2)), c7["snr"]["1088"], round(min(f88), 2), round(max(f88), 2)],
+      [1 if "program-1088 visit is one 190 s exposure" in BODY else None] + (grab(r"measured S/N ([\d.]+) at 1250 nm, below the rule's 5 \(the rule used the predicted ([\d.]+)\); its synthetic-to-catalogue flux ratios are (\d\.\d+)-(\d\.\d+)") or [None] * 4), 1e-6)
+red = lambda u, k: fl(re.search(r"^  %s: best \S+ \(red chi2 ([\d.]+)\)" % k, u, re.M).group(1)); best = lambda u, k: re.search(r"^  %s: best (\S+) \(red" % k, u, re.M).group(1).replace(".0", "")
+check("39y69_515: reduced chi2 in program 1084, combined, limit", [red(u5, "1084"), red(u5, "all"), fl(re.search(r"red chi2 [\d.]+ \(max ([\d.]+)\)", u5).group(1))],
+      grab(r"program-1084 fit has reduced chi2 ([\d.]+) \(([\d.]+) combined; limit ([\d.]+)\)"), 1e-6)
+check("best standards per visit (1088/1084): 39y69_515, 42y67_764", [best(u5, "1088") + "/" + best(u5, "1084"), best(u7, "1088") + "/" + best(u7, "1084")],
+      grab(r"Best standards per visit: (T\d/T\d) and (T\d/T\d)\."))
+
+# ---------------------------------------------------------------- re-query of 2026-12-14
+rq = json.loads(rd("requery_2026-12-14.json"))
+tg = rq["vizier"]["targets"]
+check("requery_2026-12-14.json: positions queried, positions that differ from catalog.csv, unanswered, VizieR matches, SIMBAD matches within 3 arcsec, SIMBAD control (1 = returned)",
+      [len(tg), sum(1 for r in C if r["name"] not in tg or abs(tg[r["name"]]["ra"] - fl(r["ra_deg"])) > 1e-6 or abs(tg[r["name"]]["dec"] - fl(r["dec_deg"])) > 1e-6),
+       sum(1 for v in tg.values() if not v["answered"]), sum(len(v["hits"]) for v in tg.values()), len(rq["simbad"]["matches_within_3_arcsec"]), int(rq["simbad"]["control_returned_itself"])], [len(C), 0, 0, 0, 0, 1])
+check("VizieR tables with a passed control (known-objects result)", sum(1 for v in rq["vizier"]["tables"].values() if v["checked"]), grab(r"and (\d+) VizieR tables \(5 arcsec"))
+check("CatWISE is among the tables without a control, as the entry says (1 = yes)", int("II/365/catwise" in rq["vizier"]["tables_not_checked_no_control"]), 1 if "CatWISE was not re-queried" in FM else None)
 cs = rd("contam_sed.txt"); cp = rd("contam_sed_prior.txt")
 check("model grids: plausible galaxy models, quasar models", [fl(re.search(r"physical subset: (\d+) of", cp).group(1)), fl(re.search(r"quasars: (\d+) models", cs).group(1))],
       grab(r"against ([\d,]+) plausible galaxy and ([\d,]+) quasar models"))
@@ -263,11 +347,11 @@ check("PLAN.md clock stamp of the first spectrum result, as quoted in the Correc
 check("PLAN.md clock stamps are out of order: the later amendment S10 is stamped earlier than the result it uses (1 = yes)", int(t10.group(1) < t311.group(1)), 1)
 nw = len(BODY.split()); qw = grab(r"to about ([\d,]+); the earlier text")
 check("body length in words (to 30)", nw, qw[0] if qw else None, 30)
-print("NOTE  not checkable from the attachments: the time of Horava's Zenodo record (10.5281/zenodo.25061490, created 2026-12-10 16:35 UTC), its proper-motion significance, "
+print("NOTE  not checkable from the attachments: the time of Horava's Zenodo record (10.5281/zenodo.25061490, created 2026-12-10 16:35 UTC), the AB - Vega offset of MKO J (0.938 mag, quoted from Hewett et al. 2006), "
       "the merge time of this entry, and the commit time 2026-12-11 07:46 UTC quoted in the Corrections.")
-print("NOTE  most PASS lines compare the entry with attached outputs. Recomputed here from attached data: everything from catalog.csv, stage2.csv, left_out.csv, the zero-flux chi2 of the "
+print("NOTE  most PASS lines compare the entry with attached outputs. Recomputed here from attached data: everything from catalog.csv, stage2.csv, left_out.csv, the distances, the match with Horava's table, the zero-flux chi2 of the "
       "spectra, the exposure counts and all sha256 hashes. The delta-chi2 values are only read from the attached result files.")
 print("NOTE  not recomputable from the attachments: template chi2 values (SpeX standards and model grids are not attached), the stage-1 catalogue cuts, the recall simulation, "
-      "the size null, the extraction itself (raw prism frames), and the Horava match (his table is not attached; prior_match.csv holds the result).")
+      "the size null, the proper-motion fits, the extraction itself (raw prism frames), and the queries of 2026-12-14 (their saved answers are attached).")
 print(f"\n{npass} PASS, {nfail} FAIL")
 sys.exit(1 if nfail else 0)

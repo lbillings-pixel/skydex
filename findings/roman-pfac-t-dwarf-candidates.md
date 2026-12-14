@@ -2,8 +2,8 @@
 id: roman-pfac-t-dwarf-candidates
 name: "26 T-dwarf candidates in the Roman PFAC deep field"
 batch_count: 26
-short_description: "26 T-dwarf candidates in Roman's PFAC field: 19 also in an earlier list; 2 new prism types and 7 new candidates"
-claim: "Independent recovery, with additions: a colour selection frozen before any candidate was viewed gives 26 photometric T-dwarf candidates in the Roman PFAC deep field. M. Horava (Zenodo 10.5281/zenodo.25061490, 2026-12-10) first reported the brightest, 41y66_311, as a T dwarf and first listed 19 of the 26; our prism reduction independently gives T6. New here: prism types T5 and T7 for 39y69_515 and 42y67_764 (one reduction each) and 7 candidates in no earlier list."
+short_description: "26 T-dwarf candidates in Roman's PFAC field: 19 already in M. Horava's list; 2 new prism types, 7 not in his list"
+claim: "Independent recovery, with additions: a colour selection frozen before any candidate was viewed gives 26 photometric T-dwarf candidates in the Roman PFAC deep field. M. Horava (Zenodo 10.5281/zenodo.25061490, 2026-12-10) first reported the brightest, 41y66_311, as a T dwarf and first listed 19 of the 26; our prism reduction independently gives T6. New here: prism types T5 and T7 for 39y69_515 and 42y67_764 (one reduction each); 7 candidates not in his list (2 tier A, 3 B, 2 C; photometry only)."
 claim_type: independent recovery
 kind: brown-dwarf-candidates
 moving: false
@@ -37,8 +37,8 @@ summary_rows:
     value: "26 (9 + 15 + 2)"
     dim: "tier A: F158 < 25, stellar sizes · B: fainter, all five bands · C: no F087 data"
   - label: brightest
-    value: "41y66_311: T6 prism type, ~213 pc; first reported by M. Horava"
-    dim: "F129 22.04 · distance from its photometric type T6, range 126-344 pc"
+    value: "41y66_311: T6 prism type, ~139 pc; first reported by M. Horava"
+    dim: "F129 22.04 · distance from its photometric type T6, range 82-223 pc"
   - label: galaxies / quasars
     value: "tier A: chi2 worse by >= 18 / >= 109"
     dim: "1,040,400 plausible galaxy and 9,000 quasar models vs T templates; tier C not separable without F087"
@@ -46,17 +46,17 @@ summary_rows:
     value: "21/26 in the stellar r50 window"
     dim: "7.6 expected for compact sources of the same F158 (exact P 2.0e-9); window chosen after inspection"
   - label: expected count
-    value: "43 at stage 1 vs 34.7"
-    dim: "T4-T9 expected (range 7.5-81.8); 26 after stage 2"
+    value: "43 at stage 1 vs 16.7 expected"
+    dim: "T4-T9, range 5.0-37.2: more pass stage 1 than the range allows; the 26 kept are inside it"
   - label: known objects
     value: "none listed"
     dim: "SIMBAD, Gaia DR3, CatWISE2020, 5 ultracool-dwarf catalogues (positive controls pass); VizieR all-catalogue 26/26 answered"
   - label: spectra
     value: "41y66_311 T6, 39y69_515 T5, 42y67_764 T7 (+- 1)"
     dim: "Roman prism, 2 visits each, one reduction; a T standard best in each visit, delta-chi2 >= 303 vs every non-T template; 6 more tier A attempted, no decision; 17 not attempted"
-  - label: earlier records
+  - label: other records
     value: "19 of 26 in M. Horava's list (2026-12-10)"
-    dim: "Zenodo 10.5281/zenodo.25061490; 17 of 26 in @pmcao's stage-A list (2026-12-12), none in its final catalogue; 7 in no earlier list"
+    dim: "Zenodo 10.5281/zenodo.25061490, earlier than this entry; 17 of 26 in @pmcao's later stage-A list (2026-12-12), none in its final catalogue; 7 not in Horava's list (4 in no list)"
 viewer_data:
   export_pill: "Roman PFAC deep field · 26 T-dwarf candidates · 19 also in an earlier list · prism types T6, T5, T7"
   plot:
@@ -1455,6 +1455,22 @@ reproduce:
       label: "Output (S10 spectra): spec_s10_fm_p1088w18g10_widths.csv"
     - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1088w18g10_width.txt
       label: "Output (S10 spectra): spec_s10_fm_p1088w18g10_width.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/ab_fix.py
+      label: "Audit 2026-12-14: ab_fix.py, moves the template absolute magnitudes from the Vega zero point of MKO J to AB (+0.938 mag)"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/ab_fix.txt
+      label: "Audit 2026-12-14: output of ab_fix.py"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/templates_ab.csv
+      label: "Audit 2026-12-14: synthetic colours and absolute F129 of the SpeX standards, old (Vega zero point) and corrected (AB)"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/recall_folded_ab.txt
+      label: "Audit 2026-12-14: expected number of T dwarfs, pf_recall.py rerun with templates_ab.csv; replaces recall_folded.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/horava_candidates.csv
+      label: "Earlier record: data/derived/candidates.csv from M. Horava, Zenodo 10.5281/zenodo.25061490 (v1.0.1), unmodified; not our work, see horava_ATTRIBUTION.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/horava_ATTRIBUTION.txt
+      label: "Attribution and licence note for horava_candidates.csv"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/requery_2026-12-14.json
+      label: "Audit 2026-12-14: SIMBAD and VizieR re-query of the 26 positions, with controls"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/q5_compact.py
+      label: "Audit 2026-12-14: q5_compact.py, writes q5_compact.txt (needs the source table, which is not attached)"
     - path: findings/code/roman-pfac-t-dwarf-candidates/q5_compact.txt
       label: "Audit 2026-12-14: fraction of point-like sources removed by the constancy cut, by F158 magnitude (q5_compact.py)"
     - path: findings/code/roman-pfac-t-dwarf-candidates/verify.py
@@ -1527,7 +1543,7 @@ known_check:
     - "Zenodo (searched 2026-12-14; not searched before the first posting): record 10.5281/zenodo.25061490 by M. Horava, created 2026-12-10 16:35 UTC, about 12 h before this entry was merged, reports 41y66_311 as the T dwarf Roman J173245.6+730444 (about T6; prism and grism spectra; proper motion) and lists 23 further candidates. 19 of our 26 are in its 24 rows (prior_match.csv)"
     - "Skydex (2026-12-14): roman-wfi-t-dwarf-candidates (@pmcao, 2026-12-12) has 17 of the 26 in its catalogue-level stage-A list and none in its final catalogue; roman-pfac-diff-transients-hendrik (@Ginandstocks) lists 6 of the 26 under 'P' labels in its cross-match file"
     - "Literature (arXiv abstract searches, 2026-12-10/11): arXiv:2612.08216 gives synthetic Roman colours of brown dwarfs; arXiv:2611.31352 simulates quasar selection with the Roman grism, including separation from M/L/T dwarfs, and names no PFAC object"
-  result: "SIMBAD, VizieR, Gaia and CatWISE list none of the 26 (expected at these magnitudes; re-queried 2026-12-14 for SIMBAD and VizieR). One earlier record does: M. Horava's Zenodo record has 19 of them, including the brightest. 7 are in no list we found."
+  result: "SIMBAD, Gaia, CatWISE and the ultracool-dwarf catalogues list none of the 26 (expected at these magnitudes). SIMBAD (3 arcsec) and 21 VizieR tables (5 arcsec; Gaia DR3 and ultracool-dwarf catalogues, each with a control) were queried again on 2026-12-14: no match (requery_2026-12-14.json); CatWISE was not re-queried. One earlier record does list them: M. Horava's Zenodo record has 19, including the brightest. 7 are not in Horava's list; 3 of those are in @pmcao's later stage-A list; 4 are in no list we found."
 reported_to: "not yet"
 ---
 
@@ -1535,19 +1551,19 @@ reported_to: "not yet"
 
 A colour selection in Roman's PFAC deep field (program 1084, 0.40 deg2), frozen before any candidate was viewed, gives **26 photometric T-dwarf candidates** (tiers A 9, B 15, C 2).
 
-**This is not the first report.** M. Horava's Zenodo record [10.5281/zenodo.25061490](https://doi.org/10.5281/zenodo.25061490) (2026-12-10 16:35 UTC, about 12 h before this entry was merged) reports the brightest (41y66_311 = Roman J173245.6+730444) as a T dwarf of about T6, with prism and grism spectra and a proper motion (13 sigma in his table). Its list of 24 holds 19 of our 26. We did not search Zenodo before posting.
+**This is not the first report.** M. Horava's Zenodo record [10.5281/zenodo.25061490](https://doi.org/10.5281/zenodo.25061490) (2026-12-10 16:35 UTC, about 12 h before this entry was merged) reports the brightest (41y66_311 = Roman J173245.6+730444) as a T dwarf of about T6, with prism and grism spectra and a proper motion. Its list of 24 holds 19 of our 26. We did not search Zenodo before posting.
 
 **What is ours:**
 - an independent recovery of those 19, and an independent prism reduction of 41y66_311 that also gives T6;
-- prism types for 39y69_515 (T5) and 42y67_764 (T7). Horava has no spectrum of the first and calls the second "partly T-like, contaminated by overlapping traces";
-- 7 candidates in no earlier list: 40y69_845, 38y67_1298, 39y67_3769, 36y67_4773, 43y66_2740, 32y68_2136, 34y64_3321.
+- prism types for 39y69_515 (T5) and 42y67_764 (T7). Horava's table lists no spectrum for the first and calls the second "partly T-like, contaminated by overlapping traces";
+- 7 candidates not in his list (2 tier A, 3 B, 2 C; photometry only): 40y69_845, 38y67_1298, 39y67_3769, 36y67_4773, 43y66_2740, 32y68_2136, 34y64_3321. 3 of them (1298, 3769 and 4773) are in @pmcao's later stage-A list; 4 are in no list we found.
 
-@pmcao's later `roman-wfi-t-dwarf-candidates` (2026-12-12) has 17 of the 26 in its stage-A list and none in its final catalogue. `prior_match.csv` gives every match.
+@pmcao's later `roman-wfi-t-dwarf-candidates` (2026-12-12) has 17 of the 26 in its stage-A list and none in its final catalogue (`prior_match.csv`).
 
 ## Evidence
 
 - **Selection** (PLAN.md): methane colours and a red optical slope. 1,605,560 five-band sources, 43 pass the catalogue cuts, 28 pass forced photometry, 26 remain after two vetoes.
-- **Expected number:** 34.7 T4-T9 dwarfs at stage 1 (range 7.5-81.8), against 43 found.
+- **Expected number:** 16.7 T4-T9 dwarfs at stage 1 (range 5.0-37.2; `recall_folded_ab.txt`). 43 sources pass stage 1, above that range; the 26 kept are inside it.
 - **Galaxies and quasars:** against 1,040,400 plausible galaxy and 9,000 quasar models, every tier-A candidate fits a T template better, by chi2 >= 18 and >= 109. "Plausible" is a judgment. 2 of tier B fit some galaxy model at least as well, and tier C (no F087 data) cannot be separated from emission-line galaxies.
 - **Size:** 21 of 26 have a half-light radius in the stellar window (0.115-0.135"), against 7.6 expected for compact sources of the same brightness (P 2.0e-9). The window was chosen after inspection.
 - **Prism spectra** (rules and code hashed before each spectrum was seen; two visits each):
@@ -1558,34 +1574,36 @@ A colour selection in Roman's PFAC deep field (program 1084, 0.40 deg2), frozen 
 
 ## Measured
 
-Types and distances are photometric (SpeX library fits; Dupuy & Liu 2012 magnitudes). Tier A is shown; all 26, with positions, photometry, errors and fits, are in `catalog.csv` and `prior_match.csv`.
+Types and distances are photometric (SpeX library fits; Dupuy & Liu 2012 M_J moved to AB by +0.938 mag, `ab_fix.py`). 41y66_311: 139 pc (range 82-223); Horava gives 135 (98-163). Tier A is shown; all 26 are in `catalog.csv`.
 
 | tier | name | F129 | type | d (pc) | Horava grade | @pmcao stage A |
 |---|---|---|---|---|---|---|
-| A | 41y66_311 | 22.04 | T6 | 213 | A | yes |
-| A | 39y69_515 | 23.08 | T6 | 344 | B | yes |
-| A | 42y67_764 | 23.09 | T6 | 346 | C | no |
-| A | 40y69_845 | 23.54 | T6 | 427 | no | no |
-| A | 38y67_1298 | 24.28 | T4 | 780 | no | yes |
-| A | 42y64_5994 | 24.48 | T6 | 658 | C | yes |
-| A | 35y66_1274 | 24.49 | T5 | 781 | C | yes |
-| A | 32y66_1495 | 24.52 | T5 | 793 | C | no |
-| A | 35y66_1238 | 24.70 | T5 | 861 | C | yes |
+| A | 41y66_311 | 22.04 | T6 | 139 | A | yes |
+| A | 39y69_515 | 23.08 | T6 | 224 | B | yes |
+| A | 42y67_764 | 23.09 | T6 | 225 | C | no |
+| A | 40y69_845 | 23.54 | T6 | 277 | no | no |
+| A | 38y67_1298 | 24.28 | T4 | 507 | no | yes |
+| A | 42y64_5994 | 24.48 | T6 | 427 | C | yes |
+| A | 35y66_1274 | 24.49 | T5 | 507 | C | yes |
+| A | 32y66_1495 | 24.52 | T5 | 515 | C | no |
+| A | 35y66_1238 | 24.70 | T5 | 559 | C | yes |
 
 Prism types: 41y66_311 T6, 39y69_515 T5, 42y67_764 T7, each +- 1 subtype.
 
 ## Confidence
 
-- **41y66_311 is a T dwarf:** two independent reductions agree, and Horava adds a grism spectrum and a proper motion.
+- **41y66_311 is a T dwarf:** two independent reductions agree, and Horava adds a grism spectrum and a proper motion (125 mas/yr, 13.2 sigma as measured, 9.1 sigma after his parallax correction).
 - **39y69_515 and 42y67_764:** each rests on our one reduction of one dataset. Earlier versions of this page called all three "spectroscopically confirmed". Our note on the first result said the object "remains a CANDIDATE until a spectrum with independent data (or proper motion) confirms it"; a later note withdrew that sentence. Both were written after the spectrum was seen (PLAN.md). We now use "confirmed" only for 41y66_311, because of the independent record.
 - **The other 6 of tier A** rest on photometry and size; **tier B** on colours only; **tier C** is weak.
-- We measured no distance or proper motion. The 7 new candidates have no spectrum.
+- **Our own proper-motion attempt was unusable.** Over 61 days 41y66_311 moves 58 mas/yr in our frames, but 21% of null draws move more, and resolved galaxies drift 33-42 mas/yr (`pm.txt`, `pm_parallax.txt`). We measured no parallax.
+- **The 7 not in Horava's list** have no usable spectrum (40y69_845's is inconclusive). For the 3 in tier B the best galaxy model is within chi2 0.5, 2.5 and 3.9 of the T fit; the 2 in tier C have no F087 data.
 
 ## Left out and limits
 
 - **The constancy cut removes real point sources:** 16% of point-like sources (half-light radius 0.10-0.15") at F158 23-24, 29% at 22-23 and 42% at 21-22 (`q5_compact.txt`). 40y64_229, which is Horava's Roman J173353.8+725707 (grade B, "prism: tentative T-like (S/N~28)"), fails only that cut and is not in our 26 (`left_out.csv`). 5 of Horava's 24 are not in our list.
 - **Latent images** were not tested. Every candidate is detected in F158 on at least 4 dates.
 - **Spectral templates** (SpeX via SPLAT; the galaxy and quasar grids) are not attached, so `verify.py` checks the template fits only against the saved logs.
+- **Prism of 42y67_764 and 39y69_515:** 42y67_764's program-1088 visit is one 190 s exposure with measured S/N 4.8 at 1250 nm, below the rule's 5 (the rule used the predicted 5.6); its synthetic-to-catalogue flux ratios are 0.78-1.21. 39y69_515's program-1084 fit has reduced chi2 5.52 (3.58 combined; limit 4.0). Best standards per visit: T6/T5 and T6/T7.
 - **Prism of 41y66_311:** 10 of 12 program-1088 exposures were not used (1 flagged SUSPECT by the pipeline, 6 outside the stars that calibrate the trace, 3 failing the star-width or star-flux rules). At blank positions that visit's noise is underestimated by up to 3.3x in chi2 (193 over 58 bins).
 - 80 skycells processed with romancal 1.0.x (0.28 deg2) were set aside before selection. No K band; no injection of fake T dwarfs into the pixels.
 - `roman-pfac-diff-transients-hendrik` (@Ginandstocks) lists 6 of the 26 under "P" labels in its cross-match file. We do not know what the labels mean.
@@ -1602,4 +1620,5 @@ Prism types: 41y66_311 T6, 39y69_515 T5, 42y67_764 T7, each +- 1 subtype.
   - **"Confirmed"** is withdrawn for 39y69_515 and 42y67_764 (see Confidence).
   - **Numbers.** Program-1088 exposures flagged SUSPECT: 0 -> 1. Blank-position noise: "3.4x over 57 bins" -> 3.3x over 58. 40y69_845 program-1088 delta-chi2: +144 -> +143.5.
   - **Clock times in PLAN.md are unreliable.** The commit that published the first spectrum is stamped 2026-12-11 07:46 UTC, but the plan dates that result "~14:10 UTC". PLAN.md is left unchanged because its prefixes are hashed; their order is unaffected.
-  - **Added:** the limits from the constancy cut and latents, `verify.py`, `prior_match.csv`, `q5_compact.txt`. The text was cut from about 8,750 words to about 1,150; the earlier text is in the page history.
+  - **Distances were too large by a factor 1.54.** The absolute magnitudes were on the Vega zero point of MKO J, the photometry is AB, and the 0.938 mag between them (Hewett et al. 2006) was missing. 41y66_311: 213 -> 139 pc (range 126-344 -> 82-223). Expected T4-T9 at stage 1: 34.7 (7.5-81.8) -> 16.7 (5.0-37.2), so the 43 found are now above the range. Selection and types use colours only and are unchanged. PLAN.md, STEELMAN.md, `pf_templates.py` and `recall_folded.txt` keep the old values.
+  - **Added:** the limits above, `verify.py`, the audit files, and Horava's table (`horava_candidates.csv`: his work, see `horava_ATTRIBUTION.txt`). The text was cut from about 8,750 words to about 1,410; the earlier text is in the page history.

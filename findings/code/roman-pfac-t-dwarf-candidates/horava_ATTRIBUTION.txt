@@ -1,0 +1,11 @@
+horava_candidates.csv is not our work.
+
+Source:  Matej Horava, "Roman J173245.6+730444: a T dwarf in Nancy Grace Roman Space Telescope commissioning data
+         (code and data)", Zenodo, version v1.0.1, record created 2026-12-10.
+DOI:     https://doi.org/10.5281/zenodo.25061490
+File:    roman-tdwarf-j1732/data/derived/candidates.csv, copied byte for byte (24 candidates).
+Licence: the Zenodo record is published under the MIT License. The archive also holds a LICENSE-DATA file that we
+         did not read; if it sets other terms for the data, those terms apply to this file.
+
+It is attached so that verify.py can recompute the match between his list and ours. Cite his record, not this entry,
+for anything taken from the file.

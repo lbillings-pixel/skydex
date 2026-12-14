@@ -58,13 +58,22 @@ assert set(g88) == set(C.name), "g1088 table does not cover the 26"
 C["grism_exposures"] = [g88[n][0] for n in C.name]; C["grism_s"] = [g88[n][2] for n in C.name]; C["prism_exposures"] = [g88[n][3] for n in C.name]
 sptn = lambda s: float(re.match(r"T(\d+(?:\.\d+)?)", s).group(1))
 C["widened"] = C.n_ok <= 3
+# audit 2026-12-14: absolute magnitudes moved to the AB system (ab_fix.py). d = 10**((m - M)/5 + 1), so every distance scales by one factor
+AB_VEGA_J = 0.938
+_ta = pd.read_csv("pf/audit12/templates_ab.csv"); _dm = (_ta.M_F129 - _ta.M_F129_vega_zero_point).dropna()
+assert len(_dm) == 24 and (abs(_dm - AB_VEGA_J) < 1e-9).all(), _dm
+KD = 10 ** (-AB_VEGA_J / 5)
+C_OLD = C[["name", "d_pc", "d_lo_wide", "d_hi_wide", "Z_pc"]].copy()
+C["Z_pc"] = (C.Z_pc - 27) * KD + 27  # Z = d sin b + 27
+for c_ in ("d_pc", "d_lo", "d_hi", "d_lo_wide", "d_hi_wide"):
+    C[c_] = C[c_] * KD
 
 # ---------- parsed check outputs ----------
 sel = txt("select.txt")
 n_src = grab(r"five-band area, deduplicated\s+(\d+)", sel, int); n_s1 = grab(r"C4 F087-F129\s+(\d+)", sel, int)
 assert n_s1 == len(S2) == 43
 n_auto = int(S2.pass_auto.sum())
-rf = txt("recall_folded.txt")
+rf_old = txt("recall_folded.txt"); rf = open("pf/audit12/recall_folded_ab.txt", encoding="utf-8").read()  # pf_recall.py rerun with templates_ab.csv
 ex = [float(x) for x in grab(r"T4-T9: expected passing stage 1 = ([0-9.]+) \(H 119-324 pc, thick 0-12%: ([0-9.]+) - ([0-9.]+); with the flux scale \+-0.25 mag \(A9\): ([0-9.]+) - ([0-9.]+)\)", rf, n=0).groups()]
 ct = txt("contam.txt"); leak_c = grab(r"compact:.*?expected false entries ~ ([0-9.]+)", ct); leak_e = grab(r"extended:.*?expected false entries ~ ([0-9.]+)", ct)
 sz = txt("size_null.txt")
@@ -199,7 +208,7 @@ cat = pd.DataFrame({
     "prism_exposures_1088": C.prism_exposures, "note": C.note.fillna("")})
 codedir = os.path.join(repo, "findings", "code", ID); assetdir = os.path.join(repo, "findings", "assets", ID)
 os.makedirs(codedir, exist_ok=True); os.makedirs(assetdir, exist_ok=True)
-cat.to_csv(os.path.join(codedir, "catalog.csv"), index=False)
+cat.to_csv(os.path.join(codedir, "catalog.csv"), index=False, lineterminator="\n")
 LO.to_csv(os.path.join(codedir, "left_out.csv"), index=False)
 pd.concat([late, e88])[["visit", "exp", "filt", "start", "exptime", "exptype", "target_ra", "target_dec"]].to_csv(
     os.path.join(codedir, "exposures_extract.csv"), index=False)
@@ -1064,12 +1073,51 @@ assert (n_hv, n_pa, n_pf, n_hen, len(HV)) == (19, 17, 0, 6, 24), (n_hv, n_pa, n_
 ours_only = [short(n_) for n_ in hv_out.name]
 assert sorted(x.split("_")[1] for x in ours_only) == sorted(["845", "1298", "3769", "4773", "2740", "2136", "3321"]), ours_only
 hv_only = len(HV) - n_hv
+no_list = hv_out[(hv_out.pmcao_stageA_name == "") & (hv_out.hendrik_label == "")]
+n_none = len(no_list); n_out_pm = int((hv_out.pmcao_stageA_name != "").sum())
+assert (n_none, n_out_pm) == (4, 3) and set(hv_out[hv_out.hendrik_label != ""].name) <= set(hv_out[hv_out.pmcao_stageA_name != ""].name), (n_none, n_out_pm)
+out_t = {t_: int((hv_out.tier == t_).sum()) for t_ in "ABC"}; assert out_t == {"A": 2, "B": 3, "C": 2}, out_t
+_outB = C[C.name.isin(hv_out.name) & (C.tier == "B")].dchi2_gal_any.sort_values()          # chi2(best galaxy model) - chi2(T fit)
+assert len(_outB) == 3 and _outB.min() > 0 and _outB.max() < 4, _outB
+# distances: old (Vega zero point) and corrected (AB)
+old311 = C_OLD[C_OLD.name == lead["name"]].iloc[0]
+ex_old = [float(x) for x in grab(r"T4-T9: expected passing stage 1 = ([0-9.]+) \(H 119-324 pc, thick 0-12%: ([0-9.]+) - ([0-9.]+); with the flux scale \+-0.25 mag \(A9\): ([0-9.]+) - ([0-9.]+)\)", rf_old, n=0).groups()]
+assert ex[0] < ex_old[0] and n_s1 > ex[4] and ex[3] < len(C) < ex[4], (ex, ex_old)
+open(os.path.join(codedir, "ab_fix.txt"), "w", encoding="utf-8", newline="\n").write(open(f"{AUD}/ab_fix.txt", encoding="utf-8").read().replace("\r\n", "\n"))
+assert abs(KD - grab(r"distance factor = ([\d.]+)", open(f"{AUD}/ab_fix.txt", encoding="utf-8").read())) < 1e-4
+# our own proper motions (pf_pm.py, pf_pm_parallax.py)
+pmt, pmp = txt("pm.txt"), txt("pm_parallax.txt")
+_pm311 = grab(r"^\s*%s\s+A\s+\d+\s+[\d.]+\s+[\d.]+\s+([\d.]+)\s+\S+\s+\S+\s+\S+\s+\d+\s+[\d.]+\s+[\d.]+\s+[\d.]+\s+([\d.]+)" % lead["name"], pmt, n=0)
+pm311, pm311_null = float(_pm311.group(1)), float(_pm311.group(2))
+gal_all = grab(r"^  galaxy\s+n=\s*\d+\s+mux\s+\S+ \+-\s+\S+\s+muy\s+\+([\d.]+) \+-", pmt)
+gal_snr = grab(r"^  galaxy\s+n=\s*\d+\s+mux\s+\S+\s+muy\s+\+([\d.]+)\s*$", pmp)
+pm_days = grab(r"^\s*%s\s+A\s+\d+\s+([\d.]+)" % lead["name"], pmt)
+# prism limits of the two new types
+assert a7["nexp"]["1088"] == 1 and a7["snr_un"]["1088"] < 5 <= float(a7["cfg"]["snr"]["1088"]), (a7["nexp"], a7["snr_un"], a7["cfg"]["snr"])
+f7 = [v for k, v in a7["flux"].items() if k.startswith("1088")]
+assert a5["sc"]["1084"]["red"] > a5["red_max"] >= a5["sc"]["all"]["red"]
+vis = lambda x: "/".join(x["sc"][r_]["bT"].replace(".0", "") for r_ in ("1088", "1084"))
+# re-query of 2026-12-14 (SIMBAD TAP upload cone and VizieR cones; outputs of the audit, the 26 positions read from catalog.csv)
+_sb = json.load(open(f"{AUD}/requery_simbad_all.json", encoding="utf-8")); _vz = json.load(open(f"{AUD}/requery_vizier.json", encoding="utf-8"))
+assert _sb["control_ok"] and _sb["hits_within_finding_radius"]["tdwarf"] == [] and set(_vz["targets"]) == set(C.name)
+assert all(v["answered"] and v["hits"] == [] for v in _vz["targets"].values())
+_sb30 = [r_ for r_ in _sb["rows_within_30arcsec"] if r_["id"].startswith("tdwarf:")]
+vz_ok = sorted(k for k, v in _vz["tables"].items() if v["checked"]); vz_no = sorted(k for k, v in _vz["tables"].items() if not v["checked"])
+assert "I/355/gaiadr3" in vz_ok and "II/365/catwise" in vz_no and len(_sb30) == 1
+rq = dict(date="2026-12-14",
+          simbad=dict(method="TAP upload cone of 30 arcsec around each of the 26 positions of catalog.csv, plus a control position (Vega, read from SIMBAD)",
+                      control_returned_itself=_sb["control_ok"], match_radius_arcsec=3.0, matches_within_3_arcsec=[], objects_within_30_arcsec=_sb30),
+          vizier=dict(method="cone of %g arcsec around each position in every table below; a table counts as checked only if a control cone at one of its own rows returned that row" % _vz["radius_arcsec"],
+                      tables_checked=vz_ok, tables_not_checked_no_control=vz_no, tables=_vz["tables"], targets=_vz["targets"]))
+json.dump(rq, open(os.path.join(codedir, "requery_2026-12-14.json"), "w", encoding="utf-8", newline="\n"), indent=1)
+_rqs = json.dumps(rq); assert not re.search(r"(?i)[a-z]:[\\/]|/users/|/home/|@", _rqs)
 hrow = lambda n_: PM[PM.name.str.endswith(n_)].iloc[0]
 h311, h515, h764 = hrow("_311"), hrow("_515"), hrow("_764")
 assert h311.horava_name == "Roman J173245.6+730444" and h311.horava_grade == "A" and "T-dwarf" in h311.horava_spectrum
 assert h515.horava_spectrum == "" and "contaminated" in h764.horava_spectrum
 hv311 = HV[HV.name == h311.horava_name].iloc[0]
 hv229 = HV[HV.name == "Roman J173353.8+725707"].iloc[0]
+assert abs(lead.d_pc / float(hv311.d_pc_T6) - 1) < 0.05, (lead.d_pc, hv311.d_pc_T6)          # cross-check against Horava's distance for the same object and type
 assert "40y64_229" in q5c_txt, q5c_txt
 min_dates = int(PM.f158_dates.min()); assert min_dates >= 3
 q5pt = grab(r"point-source locus \(r50 0\.10-0\.15, F158 < 24\): n=(\d+), Q5 pass ([\d.]+)", txt("select.txt"), str, 0)
@@ -1092,8 +1140,9 @@ assert plan.index("remains a CANDIDATE until a spectrum with") < plan.index("WOR
 claim12 = (f"Independent recovery, with additions: a colour selection frozen before any candidate was viewed gives 26 photometric T-dwarf candidates in the "
            f"Roman PFAC deep field. M. Horava (Zenodo 10.5281/zenodo.25061490, 2026-12-10) first reported the brightest, "
            f"{short(lead['name'])}, as a T dwarf and first listed {n_hv} of the 26; our prism reduction independently gives {sp_T}. "
-           f"New here: prism types {a5['T']} and {a7['T']} for {a5['sh']} and {a7['sh']} (one reduction each) and {len(ours_only)} candidates in no earlier list.")
-sdesc12 = f"26 T-dwarf candidates in Roman's PFAC field: 19 also in an earlier list; 2 new prism types and 7 new candidates"
+           f"New here: prism types {a5['T']} and {a7['T']} for {a5['sh']} and {a7['sh']} (one reduction each); {len(ours_only)} candidates not in his list "
+           f"({out_t['A']} tier A, {out_t['B']} B, {out_t['C']} C; photometry only).")
+sdesc12 = f"26 T-dwarf candidates in Roman's PFAC field: {n_hv} already in M. Horava's list; 2 new prism types, {len(ours_only)} not in his list"
 assert len(sdesc12) <= 120 and len(claim12.split()) <= 80, (len(sdesc12), len(claim12.split()))
 head, _old_body = md.split("\n---\n\n## Evidence", 1)
 
@@ -1108,11 +1157,15 @@ hsub(r"^short_description: .*$", f'short_description: "{sdesc12}"')
 hsub(r"^claim: .*$", f'claim: "{claim12}"')
 hsub(r"^claim_type: new discovery$", "claim_type: independent recovery")
 hsub(r"^  - label: lead candidate\n    value: .*$", f"  - label: brightest\n    value: \"{short(lead['name'])}: {sp_T} prism type, ~{lead.d_pc:.0f} pc; first reported by M. Horava\"")
+assert f"range {lead.d_lo_wide:.0f}-{lead.d_hi_wide:.0f} pc" in head, "summary row range is not the corrected one"
 hsub(r"^(  - label: spectra\n    value: .*\n    dim: ).*$",
      f"  - label: spectra\n    value: \"{short(lead['name'])} {sp_T}, {a5['sh']} {a5['T']}, {a7['sh']} {a7['T']} (+- 1)\"\n"
      f"    dim: \"Roman prism, 2 visits each, one reduction; a T standard best in each visit, delta-chi2 >= {fl(min(sp_min_roll, s10_min)):.0f} vs every non-T template; 6 more tier A attempted, no decision; 17 not attempted\"\n"
-     f"  - label: earlier records\n    value: \"{n_hv} of 26 in M. Horava's list (2026-12-10)\"\n"
-     f"    dim: \"Zenodo 10.5281/zenodo.25061490; {n_pa} of 26 in @pmcao's stage-A list (2026-12-12), none in its final catalogue; {len(ours_only)} in no earlier list\"")
+     f"  - label: other records\n    value: \"{n_hv} of 26 in M. Horava's list (2026-12-10)\"\n"
+     f"    dim: \"Zenodo 10.5281/zenodo.25061490, earlier than this entry; {n_pa} of 26 in @pmcao's later stage-A list (2026-12-12), none in its final catalogue; {len(ours_only)} not in Horava's list ({n_none} in no list)\"")
+hsub(r"^  - label: expected count\n    value: .*\n    dim: .*$",
+     f"  - label: expected count\n    value: \"{n_s1} at stage 1 vs {ex[0]:.1f} expected\"\n"
+     f"    dim: \"T4-T9, range {ex[3]:.1f}-{ex[4]:.1f}: more pass stage 1 than the range allows; the 26 kept are inside it\"")
 hsub(r"^  export_pill: .*$", f"  export_pill: \"Roman PFAC deep field · 26 T-dwarf candidates · {n_hv} also in an earlier list · prism types {sp_T}, {a5['T']}, {a7['T']}\"")
 hsub(r"^  date: \"2026-12-11\"$", '  date: "2026-12-14"')
 hsub(r"^(  found_by: \"Claude \(Anthropic\), in a Claude Code session directed by @lbillings-pixel)\"$",
@@ -1122,7 +1175,7 @@ hsub(r"^    - \"Literature and Skydex \(arXiv abstract searches.*$",
      f"    - \"Skydex (2026-12-14): roman-wfi-t-dwarf-candidates (@pmcao, 2026-12-12) has {n_pa} of the 26 in its catalogue-level stage-A list and none in its final catalogue; roman-pfac-diff-transients-hendrik (@Ginandstocks) lists {n_hen} of the 26 under 'P' labels in its cross-match file\"\n"
      f"    - \"Literature (arXiv abstract searches, 2026-12-10/11): arXiv:2612.08216 gives synthetic Roman colours of brown dwarfs; arXiv:2611.31352 simulates quasar selection with the Roman grism, including separation from M/L/T dwarfs, and names no PFAC object\"")
 hsub(r"^  result: \"No catalogue checked lists any of the 26\..*$",
-     f"  result: \"SIMBAD, VizieR, Gaia and CatWISE list none of the 26 (expected at these magnitudes; re-queried 2026-12-14 for SIMBAD and VizieR). One earlier record does: M. Horava's Zenodo record has {n_hv} of them, including the brightest. {len(ours_only)} are in no list we found.{pend_result}\"")
+     f"  result: \"SIMBAD, Gaia, CatWISE and the ultracool-dwarf catalogues list none of the 26 (expected at these magnitudes). SIMBAD (3 arcsec) and {len(vz_ok)} VizieR tables (5 arcsec; Gaia DR3 and ultracool-dwarf catalogues, each with a control) were queried again on 2026-12-14: no match (requery_2026-12-14.json); CatWISE was not re-queried. One earlier record does list them: M. Horava's Zenodo record has {n_hv}, including the brightest. {len(ours_only)} are not in Horava's list; {n_out_pm} of those are in @pmcao's later stage-A list; {n_none} are in no list we found.{pend_result}\"")
 assert "confirmed" not in sdesc12 + head.split("summary_rows:")[1].split("viewer_data:")[0], "front matter still says confirmed"
 
 tab12 = "\n".join(
@@ -1133,19 +1186,19 @@ body12 = f"""
 
 A colour selection in Roman's PFAC deep field (program 1084, {area:.2f} deg2), frozen before any candidate was viewed, gives **26 photometric T-dwarf candidates** (tiers A {nA}, B {nB}, C {nCt}).
 
-**This is not the first report.** M. Horava's Zenodo record [10.5281/zenodo.25061490](https://doi.org/10.5281/zenodo.25061490) (2026-12-10 16:35 UTC, about 12 h before this entry was merged) reports the brightest ({short(lead['name'])} = Roman J173245.6+730444) as a T dwarf of about T6, with prism and grism spectra and a proper motion ({hv311.app_sigma:.0f} sigma in his table). Its list of 24 holds {n_hv} of our 26. We did not search Zenodo before posting.
+**This is not the first report.** M. Horava's Zenodo record [10.5281/zenodo.25061490](https://doi.org/10.5281/zenodo.25061490) (2026-12-10 16:35 UTC, about 12 h before this entry was merged) reports the brightest ({short(lead['name'])} = Roman J173245.6+730444) as a T dwarf of about T6, with prism and grism spectra and a proper motion. Its list of 24 holds {n_hv} of our 26. We did not search Zenodo before posting.
 
 **What is ours:**
 - an independent recovery of those {n_hv}, and an independent prism reduction of {short(lead['name'])} that also gives {sp_T};
-- prism types for {a5['sh']} ({a5['T']}) and {a7['sh']} ({a7['T']}). Horava has no spectrum of the first and calls the second "partly T-like, contaminated by overlapping traces";
-- {len(ours_only)} candidates in no earlier list: {", ".join(ours_only)}.
+- prism types for {a5['sh']} ({a5['T']}) and {a7['sh']} ({a7['T']}). Horava's table lists no spectrum for the first and calls the second "partly T-like, contaminated by overlapping traces";
+- {len(ours_only)} candidates not in his list ({out_t['A']} tier A, {out_t['B']} B, {out_t['C']} C; photometry only): {", ".join(ours_only)}. {n_out_pm} of them ({andjoin([short(n_).split("_")[1] for n_ in hv_out[hv_out.pmcao_stageA_name != ""].name])}) are in @pmcao's later stage-A list; {n_none} are in no list we found.
 
-@pmcao's later `roman-wfi-t-dwarf-candidates` (2026-12-12) has {n_pa} of the 26 in its stage-A list and none in its final catalogue. `prior_match.csv` gives every match.
+@pmcao's later `roman-wfi-t-dwarf-candidates` (2026-12-12) has {n_pa} of the 26 in its stage-A list and none in its final catalogue (`prior_match.csv`).
 
 ## Evidence
 
 - **Selection** (PLAN.md): methane colours and a red optical slope. {n_src:,} five-band sources, {n_s1} pass the catalogue cuts, {n_auto} pass forced photometry, 26 remain after two vetoes.
-- **Expected number:** {ex[0]:.1f} T4-T9 dwarfs at stage 1 (range {ex[3]:.1f}-{ex[4]:.1f}), against {n_s1} found.
+- **Expected number:** {ex[0]:.1f} T4-T9 dwarfs at stage 1 (range {ex[3]:.1f}-{ex[4]:.1f}; `recall_folded_ab.txt`). {n_s1} sources pass stage 1, above that range; the 26 kept are inside it.
 - **Galaxies and quasars:** against {n_phys:,} plausible galaxy and {n_qso:,} quasar models, every tier-A candidate fits a T template better, by chi2 >= {fl(dgA_pl.min()):.0f} and >= {fl(dqA.min()):.0f}. "Plausible" is a judgment. {len(amb_neg)} of tier B fit some galaxy model at least as well, and tier C (no F087 data) cannot be separated from emission-line galaxies.
 - **Size:** {szc_all[0]} of 26 have a half-light radius in the stellar window (0.115-0.135"), against {szc_all[2]} expected for compact sources of the same brightness (P {fp(ex_c[0])}). The window was chosen after inspection.
 - **Prism spectra** (rules and code hashed before each spectrum was seen; two visits each):
@@ -1156,7 +1209,7 @@ A colour selection in Roman's PFAC deep field (program 1084, {area:.2f} deg2), f
 
 ## Measured
 
-Types and distances are photometric (SpeX library fits; Dupuy & Liu 2012 magnitudes). Tier A is shown; all 26, with positions, photometry, errors and fits, are in `catalog.csv` and `prior_match.csv`.
+Types and distances are photometric (SpeX library fits; Dupuy & Liu 2012 M_J moved to AB by +{AB_VEGA_J} mag, `ab_fix.py`). {short(lead['name'])}: {lead.d_pc:.0f} pc (range {lead.d_lo_wide:.0f}-{lead.d_hi_wide:.0f}); Horava gives {float(hv311.d_pc_T6):.0f} ({hv311.d_pc_T5_T7}). Tier A is shown; all 26 are in `catalog.csv`.
 
 | tier | name | F129 | type | d (pc) | Horava grade | @pmcao stage A |
 |---|---|---|---|---|---|---|
@@ -1166,16 +1219,18 @@ Prism types: {short(lead['name'])} {sp_T}, {a5['sh']} {a5['T']}, {a7['sh']} {a7[
 
 ## Confidence
 
-- **{short(lead['name'])} is a T dwarf:** two independent reductions agree, and Horava adds a grism spectrum and a proper motion.
+- **{short(lead['name'])} is a T dwarf:** two independent reductions agree, and Horava adds a grism spectrum and a proper motion ({float(hv311.app_pm):.0f} mas/yr, {float(hv311.app_sigma):.1f} sigma as measured, {float(hv311.pm_plx_sigma):.1f} sigma after his parallax correction).
 - **{a5['sh']} and {a7['sh']}:** each rests on our one reduction of one dataset. Earlier versions of this page called all three "spectroscopically confirmed". Our note on the first result said the object "remains a CANDIDATE until a spectrum with independent data (or proper motion) confirms it"; a later note withdrew that sentence. Both were written after the spectrum was seen (PLAN.md). We now use "confirmed" only for {short(lead['name'])}, because of the independent record.
 - **The other {nA - 3} of tier A** rest on photometry and size; **tier B** on colours only; **tier C** is weak.
-- We measured no distance or proper motion. The {len(ours_only)} new candidates have no spectrum.
+- **Our own proper-motion attempt was unusable.** Over {pm_days:.0f} days {short(lead['name'])} moves {pm311:.0f} mas/yr in our frames, but {pm311_null:.0%} of null draws move more, and resolved galaxies drift {gal_snr:.0f}-{gal_all:.0f} mas/yr (`pm.txt`, `pm_parallax.txt`). We measured no parallax.
+- **The {len(ours_only)} not in Horava's list** have no usable spectrum ({st3['845']['sh']}'s is inconclusive). For the {out_t['B']} in tier B the best galaxy model is within chi2 {_outB.iloc[0]:.1f}, {_outB.iloc[1]:.1f} and {_outB.iloc[2]:.1f} of the T fit; the {out_t['C']} in tier C have no F087 data.
 
 ## Left out and limits
 
 - **The constancy cut removes real point sources:** {q5b[23]:.0%} of point-like sources (half-light radius 0.10-0.15") at F158 23-24, {q5b[22]:.0%} at 22-23 and {q5b[21]:.0%} at 21-22 (`q5_compact.txt`). 40y64_229, which is Horava's Roman J173353.8+725707 (grade B, "{hv229.spectrum}"), fails only that cut and is not in our 26 (`left_out.csv`). {hv_only} of Horava's 24 are not in our list.
 - **Latent images** were not tested. Every candidate is detected in F158 on at least {min_dates} dates.
 - **Spectral templates** (SpeX via SPLAT; the galaxy and quasar grids) are not attached, so `verify.py` checks the template fits only against the saved logs.
+- **Prism of {a7['sh']} and {a5['sh']}:** {a7['sh']}'s program-1088 visit is one 190 s exposure with measured S/N {a7['snr_un']['1088']:.1f} at 1250 nm, below the rule's 5 (the rule used the predicted {a7['cfg']['snr']['1088']}); its synthetic-to-catalogue flux ratios are {min(f7):.2f}-{max(f7):.2f}. {a5['sh']}'s program-1084 fit has reduced chi2 {a5['sc']['1084']['red']:.2f} ({a5['sc']['all']['red']:.2f} combined; limit {a5['red_max']:.1f}). Best standards per visit: {vis(a5)} and {vis(a7)}.
 - **Prism of {short(lead['name'])}:** {sum(sp_drop)} of {sp_prog['1088'][0]} program-1088 exposures were not used ({sp_drop[0]} flagged SUSPECT by the pipeline, {sp_drop[1]} outside the stars that calibrate the trace, {sp_drop[2]} failing the star-width or star-flux rules). At blank positions that visit's noise is underestimated by up to {blank88[0]:.1f}x in chi2 ({blank88[1]} over {blank88[2]} bins).
 - 80 skycells processed with romancal 1.0.x ({area10:.2f} deg2) were set aside before selection. No K band; no injection of fake T dwarfs into the pixels.
 - `roman-pfac-diff-transients-hendrik` (@Ginandstocks) lists {n_hen} of the 26 under "P" labels in its cross-match file. We do not know what the labels mean.
@@ -1192,7 +1247,8 @@ Prism types: {short(lead['name'])} {sp_T}, {a5['sh']} {a5['T']}, {a7['sh']} {a7[
   - **"Confirmed"** is withdrawn for {a5['sh']} and {a7['sh']} (see Confidence).
   - **Numbers.** Program-1088 exposures flagged SUSPECT: 0 -> {sp_drop[0]}. Blank-position noise: "3.4x over 57 bins" -> {blank88[0]:.1f}x over {blank88[2]}. {st3['845']['sh']} program-1088 delta-chi2: +144 -> +{d845:.1f}.
   - **Clock times in PLAN.md are unreliable.** The commit that published the first spectrum is stamped 2026-12-11 07:46 UTC, but the plan dates that result "~14:10 UTC". PLAN.md is left unchanged because its prefixes are hashed; their order is unaffected.
-  - **Added:** the limits from the constancy cut and latents, `verify.py`, `prior_match.csv`, `q5_compact.txt`. The text was cut from about 8,750 words to about {{WORDS}}; the earlier text is in the page history.
+  - **Distances were too large by a factor {1 / KD:.2f}.** The absolute magnitudes were on the Vega zero point of MKO J, the photometry is AB, and the {AB_VEGA_J} mag between them (Hewett et al. 2006) was missing. {short(lead['name'])}: {old311.d_pc:.0f} -> {lead.d_pc:.0f} pc (range {old311.d_lo_wide:.0f}-{old311.d_hi_wide:.0f} -> {lead.d_lo_wide:.0f}-{lead.d_hi_wide:.0f}). Expected T4-T9 at stage 1: {ex_old[0]:.1f} ({ex_old[3]:.1f}-{ex_old[4]:.1f}) -> {ex[0]:.1f} ({ex[3]:.1f}-{ex[4]:.1f}), so the {n_s1} found are now above the range. Selection and types use colours only and are unchanged. PLAN.md, STEELMAN.md, `pf_templates.py` and `recall_folded.txt` keep the old values.
+  - **Added:** the limits above, `verify.py`, the audit files, and Horava's table (`horava_candidates.csv`: his work, see `horava_ATTRIBUTION.txt`). The text was cut from about 8,750 words to about {{WORDS}}; the earlier text is in the page history.
 """
 n_words = len(body12.split())
 body12 = body12.replace("{WORDS}", f"{round(n_words, -1):,}")
@@ -1319,6 +1375,18 @@ if S11:
     for f_ in ("q5_compact.py", "q5_compact.txt"):
         b = open(f"{AUD}/{f_}", encoding="utf-8").read(); assert not LEAK.search(b) and not PATHY.search(b)
         open(os.path.join(codedir, f_), "w", encoding="utf-8", newline="\n").write(b)
+    for f_, l_ in (("ab_fix.py", "Audit 2026-12-14: ab_fix.py, moves the template absolute magnitudes from the Vega zero point of MKO J to AB (+0.938 mag)"),
+                   ("ab_fix.txt", "Audit 2026-12-14: output of ab_fix.py"),
+                   ("templates_ab.csv", "Audit 2026-12-14: synthetic colours and absolute F129 of the SpeX standards, old (Vega zero point) and corrected (AB)"),
+                   ("recall_folded_ab.txt", "Audit 2026-12-14: expected number of T dwarfs, pf_recall.py rerun with templates_ab.csv; replaces recall_folded.txt"),
+                   ("horava_candidates.csv", "Earlier record: data/derived/candidates.csv from M. Horava, Zenodo 10.5281/zenodo.25061490 (v1.0.1), unmodified; not our work, see horava_ATTRIBUTION.txt"),
+                   ("horava_ATTRIBUTION.txt", "Attribution and licence note for horava_candidates.csv"),
+                   ("requery_2026-12-14.json", "Audit 2026-12-14: SIMBAD and VizieR re-query of the 26 positions, with controls"),
+                   ("q5_compact.py", "Audit 2026-12-14: q5_compact.py, writes q5_compact.txt (needs the source table, which is not attached)")):
+        if f_ != "requery_2026-12-14.json":
+            b = open(f"{AUD}/{f_}", encoding="utf-8").read(); assert not LEAK.search(b) and not PATHY.search(b), f_
+            open(os.path.join(codedir, f_), "w", encoding="utf-8", newline="\n").write(b.replace("\r\n", "\n"))
+        files += f"    - path: findings/code/{ID}/{f_}\n      label: \"{l_}\"\n"
     files += f"    - path: findings/code/{ID}/q5_compact.txt\n      label: \"Audit 2026-12-14: fraction of point-like sources removed by the constancy cut, by F158 magnitude (q5_compact.py)\"\n"
     files += f"    - path: findings/code/{ID}/verify.py\n      label: \"Check (2026-12-14): verify.py, standard library only; compares the page with the attached files\"\n"
     files += f"    - path: findings/code/{ID}/prior_match.csv\n      label: \"Audit 2026-12-14: the 26 candidates against the earlier lists of M. Horava (Zenodo), @pmcao and @Ginandstocks\"\n"
