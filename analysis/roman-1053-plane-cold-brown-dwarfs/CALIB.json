@@ -1,0 +1,12 @@
+{
+ "ref_visit": "earliest among the visits with the shortest exposure time (within exp_tol_frac) per cell and filter",
+ "exp_tol_frac": 0.02,
+ "second_visit": "the next visit in time after the reference, same cell and filter",
+ "relcal_match_arcsec": 0.15,
+ "relcal_snr_min": 20.0,
+ "relcal_min_stars": 30,
+ "abs_tmass_match_arcsec": 0.5,
+ "abs_tmass_J_range": [12.0, 15.5],
+ "abs_max_dev_mag": 0.25,
+ "abs_min_matches": 10
+}

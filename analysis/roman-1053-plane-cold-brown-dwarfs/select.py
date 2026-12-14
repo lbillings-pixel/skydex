@@ -55,7 +55,7 @@ def build_passes(index):
 
 
 def read(cdir, cell, visit, filt):
-    if visit is None:
+    if visit is None or (isinstance(visit, float) and np.isnan(visit)):  # no visit in this filter (stored as NaN)
         return None
     t = pq.read_table(cdir / cell / f"{visit}_{filt}.parquet").to_pandas()
     if not len(t) or "ra_psf" not in t:

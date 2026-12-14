@@ -94,3 +94,20 @@ injection; spectral typing beyond "T4 and later"; the 1 single-pass cell.
   -0.90 < c_max <= -0.55, tier 3 > -0.55. Tier 3 is listed but not claimed as candidates; the claim counts tiers 1 and 2
   separately and quotes the 1062 purity per tier (with its small numbers, and that Cao's list is itself candidates).
   Contaminants at high latitude (compact galaxies) differ from those in the plane; this is a caveat, not a correction.
+- A4 (2026-12-14 21:19 UTC, AFTER the first 1053 Stage A run; chosen by the operator as option (a)). What had been seen: the Stage A cut-flow and
+  count (207 merged), per-region pass-to-pass F129 offsets (m_A - m_B = -0.2..-1.4 mag, flat with magnitude), median
+  colours per pass, and the per-region offsets of each visit against 2MASS (calib_check_2mass.py: first 66 s F129 visits
+  +1.02..+1.15 vs J in all 8 regions; 132.7 s visits and 280m03's second pass +1.26..+2.53). No individual Stage A source
+  was looked at. Finding: catalogue fluxes of some visits are off by 0.2-1.6 mag, and nearest-time pairing made both passes
+  share one F184 visit in 6 of 8 regions, so the first run is invalid (kept as work/sel_1053_invalid, reported).
+  Change (select_a4.py, CALIB.json; RULES.json unchanged and still hash-checked):
+  (1) per cell and filter, the reference visit is the earliest of those with the shortest exposure time; the second
+      visit is the next one in time. Pass A = reference F129, F184, F062; pass B = second F129, second F184, reference F062.
+  (2) the second visit is put on the reference's scale: offset = median(m_second - m_ref) over sources matched within
+      0.15 arcsec with S/N >= 20 in both and no neighbour within 0.5 arcsec (F129 also point-like in both); fewer than 30
+      such sources -> cell not searched. Fluxes and errors of the second visit are scaled by 10^(0.4 offset).
+  (3) absolute check of the reference visits: per cell, median(m129_ref - J) and median(m184_ref - H) against 2MASS
+      (AA quality, Cflg 00, 12 < J < 15.5, match 0.5 arcsec); a cell is not searched if either deviates by more than
+      0.25 mag from the median over all checked cells; cells with fewer than 10 matches are searched and marked unchecked.
+  (4) the 1062 control is re-run with the same code (PC1 must still pass); R1/R2 and the A3 tiers are recomputed on the
+      new pairs. The claim and page will say that the calibration step was added after the first run.
