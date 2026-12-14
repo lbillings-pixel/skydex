@@ -378,6 +378,10 @@ reproduce:
       label: "Check: the numbers on the page against catalog.csv and the printed outputs (standard library only)"
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/recheck_2026-12-14.txt
       label: "SIMBAD and VizieR re-check of 2026-12-14, with positive controls"
+    - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/dawn_totsamp.txt
+      label: "Cosmic DAWN table totsamp: VizieR's description and the rows of the 12 candidates"
+    - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/eu_dawnrows.py
+      label: "Script: writes dawn_totsamp.txt from the saved VizieR replies"
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/gaia_ids.csv
       label: "Gaia DR3 / DR4 rows behind the source IDs in catalog.csv, and the white dwarfs named on the page"
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/eu_entry_correct.py
@@ -511,21 +515,21 @@ reported_to: "not yet"
 
 | # | RA | Dec | tile | VIS | VIS−J | PM (mas/yr) | M_min | tier | Legacy Surveys, along −PM | DAWN galaxy sample: our reading |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 267.799439 | +64.355347 | tuned | 21.60 | -0.56 | 30.4 ± 4.2 | 7.4 | blue | +198 mas, 7.1σ | star (moves twice) |
+| 1 | 267.799439 | +64.355347 | tuned | 21.60 | -0.56 | 30.4 ± 4.2 | 7.4 | blue | +198 mas, 7.1σ | star |
 | 2 | 268.810215 | +64.678330 | blind | 21.62 | -0.23 | 50.0 ± 3.5 | 9.1 | probable | +296 mas, 10.6σ |  |
-| 3 | 269.499170 | +64.593402 | blind | 21.69 | -0.18 | 29.9 ± 4.1 | 7.4 | blue | +153 mas, 5.5σ | star (moves twice) |
-| 4 | 267.889386 | +64.365188 | tuned | 22.10 | +0.22 | 45.1 ± 4.3 | 9.1 | probable | +294 mas, 9.1σ | star (moves twice) |
-| 5 | 268.268292 | +64.741826 | tuned | 22.44 | +0.19 | 49.2 ± 3.5 | 9.9 | probable | +296 mas, 8.0σ | star (moves twice) |
+| 3 | 269.499170 | +64.593402 | blind | 21.69 | -0.18 | 29.9 ± 4.1 | 7.4 | blue | +153 mas, 5.5σ | star |
+| 4 | 267.889386 | +64.365188 | tuned | 22.10 | +0.22 | 45.1 ± 4.3 | 9.1 | probable | +294 mas, 9.1σ | star |
+| 5 | 268.268292 | +64.741826 | tuned | 22.44 | +0.19 | 49.2 ± 3.5 | 9.9 | probable | +296 mas, 8.0σ | star |
 | 6 | 267.550799 | +64.721939 | tuned | 22.51 | -0.32 | 22.3 ± 3.5 | 7.3 | blue | blended | possible galaxy |
-| 7 | 268.110524 | +64.695515 | tuned | 22.61 | +0.24 | 41.8 ± 3.5 | 9.6 | probable | +270 mas, 6.8σ | star (moves twice) |
+| 7 | 268.110524 | +64.695515 | tuned | 22.61 | +0.24 | 41.8 ± 3.5 | 9.6 | probable | +270 mas, 6.8σ | star |
 | 8 | 268.494986 | +64.705865 | tuned | 22.82 | -0.27 | 25.6 ± 3.6 | 8.2 | probable | +126 mas, 2.9σ | possible galaxy |
 | 9 | 268.777804 | +64.652105 | blind | 22.83 | -0.60 | 42.9 ± 3.6 | 9.8 | probable | +253 mas, 5.7σ |  |
 | 10 | 267.888592 | +64.615941 | tuned | 23.44 | +0.33 | 24.0 ± 3.5 | 8.6 | probable | +193 mas, 3.2σ | possible galaxy |
 | 11 | 268.246416 | +64.589631 | tuned | 24.60 | +0.31 | 30.4 ± 3.7 | 10.5 | strict | not detected |  |
 | 12 | 267.751285 | +64.566390 | tuned | 24.97 | +0.03 | 25.4 ± 3.8 | 10.2 | strict | other source |  |
 
-Positions are at the Euclid epoch (about 2024.6). The last column is filled for the 8 in the Cosmic DAWN galaxy
-sample (see Confidence). All 163 movers are in `catalog.csv`. No object moving faster than 0.2″/yr was found.
+Positions are at the Euclid epoch (about 2024.6). The last column is filled for the 8 flagged in the Cosmic DAWN
+table (see Confidence). All 163 movers are in `catalog.csv`. No object moving faster than 0.2″/yr was found.
 
 ## Inferred
 
@@ -536,9 +540,10 @@ parallax; the parallax scale for blue sources is untested. Individual distances 
 ## Confidence
 
 - **No spectra** exist for any of the 12 (DESI DR1, SDSS DR18).
-- **A published classification disagrees for eight.** 8 of the 12 (#1, #3, #4, #5, #6, #7, #8, #10) are in table
-  `totsamp` of the Cosmic DAWN catalogue (A&A 708, A104), which VizieR describes as a "selection of reliable objects"
-  and we read as that paper's galaxy sample. It rests on photometry, not motion.
+- **A published classification disagrees for eight.** All 12 are in table `totsamp` of the Cosmic DAWN catalogue
+  (A&A 708, A104; VizieR: "selection of reliable objects"). 8 (#1, #3, #4, #5, #6, #7, #8, #10) have its flag `tot` ("total
+  sample") set, which we read as that paper's galaxy sample (`dawn_totsamp.txt`). Its star-forming and quiescent flags
+  are both set for all eight, which we cannot explain.
   - *Five are stars* (#1, #3, #4, #5, #7). Their motion is measured twice independently: here at 7.3–14.1σ, and in
     the Legacy Surveys at 5.5–9.1σ, in the same direction (at most 22 mas across it)
     and at 0.76–0.97 of the predicted size. A galaxy does not move.
@@ -586,7 +591,8 @@ the numbers on this page against `catalog.csv` and the printed outputs.
 - 2026-12-14, after an audit:
   - The claim now states the DAWN listing and the lack of spectra, positive control and image inspection. The claim
     type is "new discovery (candidates)"; the short description no longer says stars at about 500 pc.
-  - DAWN: of the eight, five have motion measured twice (stars) and three once (possible galaxies).
+  - DAWN: of the eight, five have motion measured twice (stars) and three once (possible galaxies); the table's
+    rows and VizieR's description are attached (`dawn_totsamp.txt`).
   - Parallax: the raw stack (+0.48 ± 0.64 mas) and the pooled movers-minus-control difference
     (+2.17 ± 0.65 mas) are now given; +1.88 ± 0.64 mas was mostly a zero-point correction.
   - Inferred: 532 pc (397–806), M_VIS 13.0–16.3 became 461 pc (355–658),

@@ -68,7 +68,7 @@ for (i, ra, de, mode, vis, vj, pm, se, mm, tier, ls, dawn), r in zip(tab, B):
     if not ok: print("   mismatch in row", i)
 out(bad == 0, "csv", "table rows that differ from catalog.csv", bad, 0)
 dawn_rows = sorted(int(t[0]) for t in tab if t[11].strip())
-m = re.search(r"of the 12 \(([#\d, ]+)\) are in table", BODY)
+m = re.search(r"\d+ \(([#\d, ]+)\) have its flag `tot`", BODY)
 out(m is not None and dawn_rows == sorted(int(x) for x in re.findall(r"#(\d+)", m.group(1))), "page", "DAWN column matches the list in Confidence", dawn_rows, m.group(1) if m else "NOT FOUND")
 num("page", "DAWN galaxies: count in the claim", len(dawn_rows), r"has (\d+) of the 12 in its galaxy sample")
 num("page", "DAWN galaxies: summary row", len(dawn_rows), r'value: "(\d+)/12 in a published galaxy sample')
@@ -76,7 +76,14 @@ num("page", "DAWN galaxies: known-check result", len(dawn_rows), r"Cosmic DAWN c
 m2 = re.search(r"Cosmic DAWN galaxy sample \(tot True\): (\d+) of 12: ([#\d, ]+)", rd("cds_tables.txt"))
 dawn_out = sorted(int(x) for x in re.findall(r"#(\d+)", m2.group(2)))
 out(dawn_out == dawn_rows and int(m2.group(1)) == len(dawn_rows), "out", "DAWN galaxy-sample members (cds_tables.txt) match the table", dawn_out, dawn_rows)
-out('"selection of reliable objects"' in BODY and "selection of reliable objects in the DAWN PL Catalogue" in rd("cds_check.txt"), "out", "VizieR's description of the DAWN table (cds_check.txt)", "found", "quoted")
+dw = rd("dawn_totsamp.txt")
+out('"selection of reliable objects"' in BODY and "#Title: selection of reliable objects in the DAWN PL Catalogue" in dw and "selection of reliable objects in the DAWN PL Catalogue" in rd("cds_check.txt"), "out", "VizieR's title of the DAWN table (dawn_totsamp.txt, cds_check.txt)", "found", "quoted")
+out('`tot` ("total\n  sample")' in BODY and "#Column\ttot\t(A5)\tCategory boolean for the total sample" in dw, "out", "VizieR's description of column tot (dawn_totsamp.txt)", "found", "quoted")
+out(rd("cds_check.txt").count("J/A+A/708/A104/totsamp") == 12 and "All 12 are in table `totsamp`" in BODY, "out", "all 12 candidates have a row in the table (cds_check.txt)", rd("cds_check.txt").count("J/A+A/708/A104/totsamp"), "All 12")
+drow = {int(x[0]): (x[1], x[2], x[3:]) for x in re.findall(r"^\s*(\d+)\s+[\d.]+\s+\d+\s+([\d.]+)\s+([+-][\d.]+)\s+edfn\s+(True|False)\s+(True|False)\s+(True|False)$", dw, re.M)}
+out(len(drow) == 12 and sorted(i for i, v in drow.items() if v[2][0] == "True") == dawn_rows, "out", "rows with tot True (dawn_totsamp.txt) match the table", sorted(i for i, v in drow.items() if v[2][0] == "True"), dawn_rows)
+out(len(drow) == 12 and all(3600 * math.hypot((float(drow[i + 1][0]) - f(r, "ra_deg")) * math.cos(math.radians(f(r, "dec_deg"))), float(drow[i + 1][1]) - f(r, "dec_deg")) < 0.5 for i, r in enumerate(B)), "csv", "each DAWN row is within 0.5 arcsec of its candidate", "12 of 12" if len(drow) == 12 else len(drow), 12)
+out(all(v[2] == ("True", "True", "True") for i, v in drow.items() if i in dawn_rows) and "star-forming and quiescent flags\n  are both set for all eight" in BODY, "out", "sf and q both True for the eight", "8 of 8", "both set for all eight")
 
 # ---------------- Legacy Surveys ----------------
 sig = [f(r, "ls_dr9_sig_along") for r in B]
@@ -94,7 +101,7 @@ out([i + 1 for i, s in enumerate(sig) if s != s] == [6, 11, 12], "csv", "untesta
 # the split of the DAWN eight: motion measured twice (ours and Legacy Surveys > 5 sigma) or once
 dg = [i for i in dawn_rows if sig[i - 1] > 5]; d3 = sorted(set(dawn_rows) - set(dg))
 ids = lambda pat: [int(x) for x in re.findall(r"#(\d+)", re.search(pat, TXT, re.S).group(1))] if re.search(pat, TXT, re.S) else None
-out([int(t[0]) for t in tab if t[11].strip() == "star (moves twice)"] == dg, "csv", "table: 'star (moves twice)' = DAWN rows above 5 sigma in LS", dg, "table")
+out([int(t[0]) for t in tab if t[11].strip() == "star"] == dg, "csv", "table: 'star' = DAWN rows above 5 sigma in LS", dg, "table")
 out([int(t[0]) for t in tab if t[11].strip() == "possible galaxy"] == d3, "csv", "table: 'possible galaxy' = the other DAWN rows", d3, "table")
 out(ids(r"\*Five are stars\* \(([#\d, ]+)\)") == dg and len(dg) == 5, "csv", "Confidence: the five", dg, ids(r"\*Five are stars\* \(([#\d, ]+)\)"))
 out(ids(r"\*Three may be galaxies\* \(([#\d, ]+)\)") == d3 and len(d3) == 3, "csv", "Confidence: the three", d3, ids(r"\*Three may be galaxies\* \(([#\d, ]+)\)"))
@@ -255,8 +262,8 @@ num("out", "re-check: catalogues", ncat, r'no row within 5\\" in \d+ tables of (
 out(ntar == 12, "out", "re-check: candidates answered with 0 rows within 5 arcsec", ntar, 12)
 tp = {(t[1], t[2]) for t in tab}
 out({(a, b) for a, b in re.findall(r"^  #\d+\s+RA ([\d.]+) Dec ([+-][\d.]+)", rc, re.M)} == tp, "out", "re-check: positions are the table's", "12 match" , 12)
-out("control ok: True" in rc and 'rows within 5" of any of the 12 candidates: 0' in rc, "out", "re-check: SIMBAD control returned, 0 within 5 arcsec", "found", "no object within 5\"")
-out('known_check:\n  date: "2026-12-14"' in FM and "recheck_2026-12-14.txt" in FM.split("reproduce:")[1] and "`recheck_2026-12-14.txt`" in BODY, "page", "re-check dated, attached and in Corrections", "ok", "2026-12-14")
+out("control ok: True" in rc and "the control, these 12 candidates" in rc and 'rows within 5" of any of the 12 candidates: 0' in rc, "out", "re-check: SIMBAD control returned, 0 within 5 arcsec", "found", "no object within 5\"")
+out('known_check:\n  date: "2026-12-14"' in FM and "recheck_2026-12-14.txt" in FM.split("reproduce:")[1] and "`recheck_2026-12-14.txt`" in BODY and "dawn_totsamp.txt" in FM.split("reproduce:")[1], "page", "re-check dated, attached and in Corrections", "ok", "2026-12-14")
 out("was not a rebuild" in BODY and "has not been rerun" in BODY, "page", "Reproduce says the correction was not a rebuild", "found", "stated")
 
 # ---------------- Gaia IDs ----------------

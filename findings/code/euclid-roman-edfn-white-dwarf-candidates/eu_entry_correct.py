@@ -8,8 +8,10 @@ changes only what the correction needs:
   2. The page: short description, claim, claim type, status, summary rows, export pill and known-check entries in the
      front matter; the body rewritten (shorter), with every number below computed here from catalog.csv and the
      attached printed outputs.
-  3. recheck_2026-12-14.txt (the SIMBAD and VizieR re-check of that date) copied into the attachments.
-Usage (from the working folder, with eu/gaia_1042.csv, eu/gaia4/dr4_*.csv and eu/recheck_2026-12-14.txt present):
+  3. recheck_2026-12-14.txt (the SIMBAD and VizieR re-check of that date) and dawn_totsamp.txt (eu_dawnrows.py)
+     copied into the attachments.
+Usage (from the working folder, with eu/gaia_1042.csv, eu/gaia4/dr4_*.csv, eu/recheck_2026-12-14.txt and
+eu/dawn_totsamp.txt present):
     python -I tools/eu_entry_correct.py <repo_root>"""
 import sys, os, re, csv, math, glob, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -120,7 +122,12 @@ DAWN = {int(x) for x in re.findall(r"#(\d+)", re.search(r"Cosmic DAWN galaxy sam
 assert len(DAWN) == 8
 dawn_txt = ", ".join(f"#{i}" for i in sorted(DAWN)); dawn5 = sorted(i for i in DAWN if sig[i - 1] > 5); dawn_rest = sorted(DAWN - set(dawn5))
 assert dawn5 == [1, 3, 4, 5, 7] and dawn_rest == [6, 8, 10]
-assert "selection of reliable objects in the DAWN PL Catalogue" in rd("cds_check.txt")
+assert rd("cds_check.txt").count("totsamp") == 12  # all twelve are in the table; the eight have its flag tot set
+dw = open("eu/dawn_totsamp.txt", encoding="utf-8").read()
+assert "#Title: selection of reliable objects in the DAWN PL Catalogue" in dw and "Category boolean for the total sample" in dw
+drow = {int(m[0]): m[1:] for m in re.findall(r"^\s*(\d+)\s+[\d.]+\s+\d+\s+[\d.]+\s+[+-][\d.]+\s+edfn\s+(True|False)\s+(True|False)\s+(True|False)$", dw, re.M)}
+assert len(drow) == 12 and {i for i, v in drow.items() if v[0] == "True"} == DAWN
+assert all(v == ("True", "True", "True") for i, v in drow.items() if i in DAWN)
 own = [f(r, "pm_masyr") / f(r, "sigma_eff_masyr") for r in B]                      # significance of our own motion
 base = grab(r"baseline to Euclid ([\d.]+)-[\d.]+ yr; measured / predicted offset: median [\d.]+ \(robust scatter [\d.]+, n 9\)", rd("ls.txt"))
 ratio = [f(r, "ls_dr9_implied_baseline_yr") / base for r in B]                      # Legacy Surveys offset / predicted
@@ -136,7 +143,7 @@ def lscell(i, r):
     return {6: "blended", 11: "not detected", 12: "other source"}[i]
 trow = "\n".join(
     f"| {i} | {f(r, 'ra_deg'):.6f} | {f(r, 'dec_deg'):+.6f} | {'blind' if r['tile_mode'] == 'blind' else 'tuned'} | {f(r, 'VIS_AB'):.2f} | {f(r, 'VIS_minus_J'):+.2f} | "
-    f"{f(r, 'pm_masyr'):.1f} ± {f(r, 'sigma_eff_masyr'):.1f} | {f(r, 'M_VIS_min_bound'):.1f} | {r['wd_tier']} | {lscell(i, r)} | {'star (moves twice)' if i in dawn5 else 'possible galaxy' if i in DAWN else ''} |"
+    f"{f(r, 'pm_masyr'):.1f} ± {f(r, 'sigma_eff_masyr'):.1f} | {f(r, 'M_VIS_min_bound'):.1f} | {r['wd_tier']} | {lscell(i, r)} | {'star' if i in dawn5 else 'possible galaxy' if i in DAWN else ''} |"
     for i, r in enumerate(B, 1))
 
 claim = (f"In two Euclid Deep Field North tiles (0.31 deg2), Euclid DR1's 26 epochs plus Roman commissioning images give proper motions for 163 point sources. "
@@ -173,8 +180,8 @@ body = f"""
 |---|---|---|---|---|---|---|---|---|---|---|
 {trow}
 
-Positions are at the Euclid epoch (about 2024.6). The last column is filled for the {len(DAWN)} in the Cosmic DAWN galaxy
-sample (see Confidence). All 163 movers are in `catalog.csv`. No object moving faster than 0.2″/yr was found.
+Positions are at the Euclid epoch (about 2024.6). The last column is filled for the {len(DAWN)} flagged in the Cosmic DAWN
+table (see Confidence). All 163 movers are in `catalog.csv`. No object moving faster than 0.2″/yr was found.
 
 ## Inferred
 
@@ -185,9 +192,10 @@ parallax; the parallax scale for blue sources is untested. Individual distances 
 ## Confidence
 
 - **No spectra** exist for any of the 12 (DESI DR1, SDSS DR18).
-- **A published classification disagrees for eight.** {len(DAWN)} of the 12 ({dawn_txt}) are in table
-  `totsamp` of the Cosmic DAWN catalogue (A&A 708, A104), which VizieR describes as a "selection of reliable objects"
-  and we read as that paper's galaxy sample. It rests on photometry, not motion.
+- **A published classification disagrees for eight.** All 12 are in table `totsamp` of the Cosmic DAWN catalogue
+  (A&A 708, A104; VizieR: "selection of reliable objects"). {len(DAWN)} ({dawn_txt}) have its flag `tot` ("total
+  sample") set, which we read as that paper's galaxy sample (`dawn_totsamp.txt`). Its star-forming and quiescent flags
+  are both set for all eight, which we cannot explain.
   - *Five are stars* ({num5}). Their motion is measured twice independently: here at {min(o5):.1f}–{max(o5):.1f}σ, and in
     the Legacy Surveys at {min(s5):.1f}–{max(s5):.1f}σ, in the same direction (at most {max(p5):.0f} mas across it)
     and at {min(r5):.2f}–{max(r5):.2f} of the predicted size. A galaxy does not move.
@@ -235,7 +243,8 @@ the numbers on this page against `catalog.csv` and the printed outputs.
 - 2026-12-14, after an audit:
   - The claim now states the DAWN listing and the lack of spectra, positive control and image inspection. The claim
     type is "new discovery (candidates)"; the short description no longer says stars at about 500 pc.
-  - DAWN: of the eight, five have motion measured twice (stars) and three once (possible galaxies).
+  - DAWN: of the eight, five have motion measured twice (stars) and three once (possible galaxies); the table's
+    rows and VizieR's description are attached (`dawn_totsamp.txt`).
   - Parallax: the raw stack ({raw:+.2f} ± {eraw:.2f} mas) and the pooled movers-minus-control difference
     ({reg:+.2f} ± {ereg:.2f} mas) are now given; {head:+.2f} ± {ehead:.2f} mas was mostly a zero-point correction.
   - Inferred: {old_d[0]:.0f} pc ({old_d[1]:.0f}–{old_d[2]:.0f}), M_VIS {min(Mv_old):.1f}–{max(Mv_old):.1f} became {dmid:.0f} pc ({dlo:.0f}–{dhi:.0f}),
@@ -280,6 +289,8 @@ rep('  result: "No catalogue identifies',
 rep('the Cosmic DAWN fit prefers galaxy templates for 8 of the 12 (see Confidence).', f'the Cosmic DAWN catalogue has 8 of the 12 in its galaxy sample; 5 of those move in two independent measurements, the other 3 ({num3}) may be galaxies (see Confidence).')
 att = [("verify.py", "Check: the numbers on the page against catalog.csv and the printed outputs (standard library only)"),
        ("recheck_2026-12-14.txt", "SIMBAD and VizieR re-check of 2026-12-14, with positive controls"),
+       ("dawn_totsamp.txt", "Cosmic DAWN table totsamp: VizieR's description and the rows of the 12 candidates"),
+       ("eu_dawnrows.py", "Script: writes dawn_totsamp.txt from the saved VizieR replies"),
        ("gaia_ids.csv", "Gaia DR3 / DR4 rows behind the source IDs in catalog.csv, and the white dwarfs named on the page"),
        ("eu_entry_correct.py", "Script: the correction of 2026-12-14 (exact Gaia IDs, shorter page)"),
        ("eu_ids.py", "Script: exact Gaia source IDs")]
@@ -292,9 +303,10 @@ ins = "".join(f"\n{m.group(1)}- path: findings/code/{ID}/{n}\n{m.group(2)}label:
 fm = fm[:m.end()] + ins + fm[m.end():]
 open(page, "w", encoding="utf-8", newline="\n").write(fm + "\n---\n" + body)
 here = os.path.dirname(os.path.abspath(__file__))
-for n in ("eu_entry_correct.py", "eu_ids.py", "eu_entry.py"):
+for n in ("eu_entry_correct.py", "eu_ids.py", "eu_entry.py", "eu_dawnrows.py"):
     shutil.copyfile(os.path.join(here, n), os.path.join(code, n))
 open(os.path.join(code, "recheck_2026-12-14.txt"), "w", encoding="utf-8", newline="\n").write(rc)
+open(os.path.join(code, "dawn_totsamp.txt"), "w", encoding="utf-8", newline="\n").write(dw)
 if os.path.exists(os.path.join(here, "eu_verify.py")):  # verify.py is kept under this name beside the other tools
     shutil.copyfile(os.path.join(here, "eu_verify.py"), os.path.join(code, "verify.py"))
-print(f"raw {raw:+.3f} +- {eraw:.3f}; registered {reg:+.3f} +- {ereg:.3f}; head {head} zflat {zflat}; controls {g21}+{agn}; z blind {zblind:.2f} ({zblind0:.2f} without the prediction's error); tiles {tun:+.3f} +- {etun:.3f}, {bli:+.3f} +- {ebli:.3f}; dM {min(dm):.2f}-{max(dm):.2f}; body words {len(body.split())}")
+print(f"raw {raw:+.3f} +- {eraw:.3f}; pooled difference {reg:+.3f} +- {ereg:.3f}; head {head} zflat {zflat}; controls {g21}+{agn}; z blind {zblind:.2f} ({zblind0:.2f} without the prediction's error); tiles {tun:+.3f} +- {etun:.3f}, {bli:+.3f} +- {ebli:.3f}; dM {min(dm):.2f}-{max(dm):.2f}; body words {len(body.split())}")

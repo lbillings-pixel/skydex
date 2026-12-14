@@ -38,7 +38,7 @@ targets:
   #12 RA 267.751285 Dec +64.566390  answered True  rows within 5": 0
 summary: 19 of 19 tables checked with a positive control; 12 of 12 targets answered; 0 rows within 5"
 
-== SIMBAD (TAP), one 30" upload cone for 42 uploaded positions, 12 of them these candidates
+== SIMBAD (TAP), one 30" upload cone for 42 uploaded positions: the control, these 12 candidates and 29 positions of three other entries
 positive control: * alf Lyr at its own SIMBAD position, returned at 0.00" among 5 rows; control ok: True
 rows within 30" of any of the 12 candidates: 0
 rows within 5" of any of the 12 candidates: 0
