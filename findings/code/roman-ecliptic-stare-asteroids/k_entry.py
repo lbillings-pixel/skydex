@@ -1,6 +1,6 @@
 """Write the Skydex entry (markdown, assets, code folder) from the pipeline outputs.
 
-Usage: python -I k_entry.py <repo_root>
+Usage: python -I k_entry.py <repo_root> [claim_type]
 Every number in the text comes from k/out2/summary.json, k/final2_full.parquet or, since the correction of 2026-12-14,
 crossmatch_hf.csv (already in the entry's code folder) and the three tables in k/xl written by k_xlists.py and k_shufsum.py.
 """
@@ -69,6 +69,7 @@ kept = [("hf_fast_pixcheck.py", "Added 2026-12-12: pixel check of rpinho1's fast
 xl = [("only_here.csv", "Added 2026-12-14: the 42 unmatched tracks that are in no other list"),
       ("xlists_match.csv", "Added 2026-12-14: output of k_xlists.py, one row per other list"),
       ("shuffle_runs.csv", "Added 2026-12-14: output of k_shufsum.py"),
+      ("prediction_test_42.csv", "Added 2026-12-14: for each of the 42, exposures without a catalogue detection, the signal there, and whether it got more exposures after the first run"),
       ("verify.py", "Added 2026-12-14: checks the numbers on this page against the attached files (standard library only)")]
 outputs = [("itf_field.csv", "Added 2026-12-10: the 4 ITF tracklets near the field (MPC 80-column fields)"),
            ("itf_k0087.txt", "Added 2026-12-10: output of itf_k0087.py (every K0087/P22qzt7 number quoted)"),
@@ -105,17 +106,29 @@ pa_ok = (float(ok.pa.min()), float(ok.pa.max()))
 n_test42 = int((only.n_nonmember >= 2).sum())
 assert int(((only.n_nonmember >= 2) & (only.Z_nonmember >= 3)).sum()) == n_test42
 AREA = 0.281
+# the four of the 42 outside the prediction test, and the tracks given more exposures after the first run (README, step 3)
+MORE13 = ["K0001", "K0023", "K0034", "K0055", "K0115", "K0132", "K0147", "K0164", "K0174", "K0176", "K0178", "K0181", "K0182"]
+notest = only[only.n_nonmember < 2].sort_values("oid")
+more42 = sorted(set(MORE13) & set(only.oid))
+assert weak.oid in set(notest.oid) and int(weak.n_nonmember) == 1 and len(notest) == N42 - n_test42
+PT = pd.DataFrame({"oid": only.oid, "exposures_without_catalogue_detection": only.n_nonmember.astype(int),
+                   "signal_there_sigma": only.Z_nonmember.round(2), "in_prediction_test": (only.n_nonmember >= 2).map({True: "yes", False: "no"}),
+                   "more_exposures_after_first_run": only.oid.isin(MORE13).map({True: "yes", False: "no"})}).sort_values("oid")
+PT.to_csv("k/xl/prediction_test_42.csv", index=False, lineterminator="\n")
+V42 = float(only.V_est.median())
+MEN = "10.5281/zenodo.25025693"
 
+CLAIM_TYPE = sys.argv[2] if len(sys.argv) > 2 else f"new discovery ({N42} candidates) and independent recovery ({N91})"
 meta = {
     "id": ID,
     "name": f"{N42} Faint Asteroid Candidates in a Roman Ecliptic Stare",
     "batch_count": int(N42),
-    "short_description": f"{N42} faint asteroid candidates in no catalogue or other list, plus {N91} independent recoveries, from one Roman stare",
-    "claim": (f"{N42} candidate asteroids with no match in JPL SB Identification or IMCCE SkyBoT and in no other public list of movers in these data as of 2026-12-14, "
+    "short_description": f"{N42} faint asteroid candidates in neither of two catalogues nor {len(XL)} other lists, plus {N91} independent recoveries, Roman stare",
+    "claim": (f"{N42} candidate asteroids with no match in JPL SB Identification or IMCCE SkyBoT (queried 2026-12-09/10) and in none of {len(XL)} other public lists of movers in these data compared on 2026-12-14, "
               f"each tracked for {only.span.min():.1f}-{only.span.max():.1f} h ({int(nb[1])} of them in one filter block only, median arc {one.span.median():.1f} h) and seen as a moving source in difference images, "
               f"in the Roman WFI ecliptic stare of 2026-09-30 (program 1083). The same search independently recovers {N91} uncatalogued objects first released by rpinho1 on 2026-12-09, and {NK} known asteroids. "
               "Single-night arcs: no orbits, no designations, and most are too faint to follow up."),
-    "claim_type": "new discovery",
+    "claim_type": CLAIM_TYPE,
     "status": "candidate",
     "kind": "asteroid-candidates",
     "moving": True,
@@ -136,7 +149,7 @@ meta = {
         {"label": "recovered", "value": f"{N91} uncatalogued objects released first by rpinho1", "dim": f"and {NK} known asteroids"},
         {"label": f"the {N42}", "value": f"{only.mag_mean.min():.1f}-{only.mag_mean.max():.1f} AB (median {only.mag_mean.median():.1f})",
          "dim": f"{only.rate.min():.1f}-{only.rate.max():.1f} arcsec/h · {int(nb[1])} seen in one filter block only (median arc {one.span.median():.1f} h)"},
-        {"label": "controls", "value": f"{int(SH.chance_tracks.sum())} chance tracks in {len(SH)} time-shuffled runs ({SH.chance_tracks.sum() / len(SH):.1f} per run)", "dim": f"against {len(C)} in the real data · 0 tracks moving west"},
+        {"label": "controls", "value": f"{int(SH.tracks.sum())} tracks in {len(SH)} time-shuffled runs, {int(SH.slow_real_sources.sum())} of them slow real objects and {int(SH.chance_tracks.sum())} chance ({SH.chance_tracks.sum() / len(SH):.1f} per run)", "dim": f"against {len(C)} in the real data · 0 tracks moving west"},
         {"label": "field", "value": "RA 303.12° · Dec -19.93°", "dim": "ecliptic latitude 0° · 0.28 deg² · 120 x 294 s over 13.8 h · no dithers"},
     ],
     "viewer_data": {
@@ -173,12 +186,12 @@ meta = {
     "known_check": {
         "date": "2026-12-14",
         "sources": [
-            "JPL Small-Body Identification API, two-pass, observer placed at Roman's heliocentric position (JPL Horizons, spacecraft -211), three epochs (2026-09-30 16:23, 23:14 and 2026-10-01 06:08 UTC), box +/-0.8 x 0.6 deg, no magnitude limit",
-            "IMCCE SkyBoT cone search, 1 deg radius, geocentric, same three epochs, each position shifted by the Earth-to-Roman parallax (SkyBoT does not accept Roman as an observer)",
-            "Velocity-led search of the same JPL lists for known objects up to 20 arcmin from their predicted place",
+            "JPL Small-Body Identification API, two-pass, observer placed at Roman's heliocentric position (JPL Horizons, spacecraft -211), three epochs (2026-09-30 16:23, 23:14 and 2026-10-01 06:08 UTC), box +/-0.8 x 0.6 deg, no magnitude limit (queried 2026-12-09/10)",
+            "IMCCE SkyBoT cone search, 1 deg radius, geocentric, same three epochs, each position shifted by the Earth-to-Roman parallax (SkyBoT does not accept Roman as an observer) (queried 2026-12-09/10)",
+            "Velocity-led search of the same JPL lists (as queried 2026-12-09/10) for known objects up to 20 arcmin from their predicted place",
             "MPC Isolated Tracklet File (downloaded 2026-12-10), every observation within about 4 deg of the field from 2026-09-15 to 10-15, compared with every track for Roman-observatory distances 0.2-8 au (from the geocentre; the observing site's position was added for the K0087 match): 4 tracklets, all Pan-STARRS (F52) on 2026-10-01. Re-checked 2026-12-14 with the MPC observation-status service: all four, including P22qzt7 (= K0087), are still unlinked",
-            "MPC MPChecker, 50 arcmin radius, 2026-09-30.97 UT, code 289 (MPChecker returns geocentric positions for it, so each object was projected into Roman's view for distances 1.2-5 au): of the objects not in the JPL list, three can fall on the footprint; one is 2021 QS12 (already matched, via SkyBoT) and two are lost objects with 3- and 4-day arcs (2018 BM128, 2014 HM323), each similar in motion to several unmatched tracks",
-            f"Other lists of movers in this stare, compared position by position on 2026-12-14 (xlists_match.csv): rpinho1 (Hugging Face 2026-12-09 19:45 UTC; Zenodo 10.5281/zenodo.25075226) holds {N91} of the {N} unmatched tracks; Meneguzzo (Zenodo 10.5281/zenodo.25047554) holds one of those {N91}, K0006; Mathur (10.5281/zenodo.25105944), Prakash (10.5281/zenodo.25090987) and the Skydex entries roman-1083-12-unlisted-movers, roman-1083-deep-stack-tno-candidates, roman-1083-13-ultrafaint-tnos, roman-1083-tnos-mpc-2026-12-10 and roman-1083-orion-capricornus-tracklets hold none",
+            "MPC MPChecker (queried 2026-12-10), 50 arcmin radius, 2026-09-30.97 UT, code 289 (MPChecker returns geocentric positions for it, so each object was projected into Roman's view for distances 1.2-5 au): of the objects not in the JPL list, three can fall on the footprint; one is 2021 QS12 (already matched, via SkyBoT) and two are lost objects with 3- and 4-day arcs (2018 BM128, 2014 HM323), each similar in motion to several unmatched tracks",
+            f"Other lists of movers in this stare, compared position by position on 2026-12-14 (xlists_match.csv): rpinho1 (Hugging Face 2026-12-09 19:45 UTC; Zenodo 10.5281/zenodo.25075226) holds {N91} of the {N} unmatched tracks; Meneguzzo (Zenodo {MEN}, version 1, created 2026-12-09 23:02 UTC, after rpinho1's release and before this entry's first posting on 2026-12-10 07:48 UTC; compared using the text of version 2, 10.5281/zenodo.25047554) holds one of those {N91}, K0006; Mathur (10.5281/zenodo.25105944), Prakash (10.5281/zenodo.25090987) and the Skydex entries roman-1083-12-unlisted-movers, roman-1083-deep-stack-tno-candidates, roman-1083-13-ultrafaint-tnos, roman-1083-tnos-mpc-2026-12-10 and roman-1083-orion-capricornus-tracklets hold none",
             "MPC published observations of 15 of the known objects, queried 2026-12-14: no line from Roman (code 289)",
             "NOT checked: no search of other telescopes' archives for the same objects. Lost objects with short arcs cannot be excluded by position, so the two above are examples, not a complete list",
         ],
@@ -197,8 +210,8 @@ body = f"""
 
 Roman stared at one ecliptic field for 13.8 hours on 2026-09-30. A search of the pipeline's source catalogues finds {len(ok)} moving objects, each confirmed in difference images: {NK} known asteroids and {N} that match no known object.
 
-- **{N91} of the {N} were released first by rpinho1** (Hugging Face, 2026-12-09 19:45 UTC; Zenodo 10.5281/zenodo.25075226), before this entry (2026-12-10). They are independent recoveries here, not discoveries.
-- **{N42} are in no other public list** of movers in these data as of 2026-12-14. They are the fainter, shorter tracks: {int(nb[1])} were seen in one filter block only (median arc {one.span.median():.1f} h), {int(nb[2])} in two and {int(nb[3])} in three.
+- **{N91} of the {N} were released first by rpinho1** (Hugging Face, 2026-12-09 19:45 UTC; Zenodo 10.5281/zenodo.25075226), before this entry (2026-12-10 07:48 UTC). They are independent recoveries here, not discoveries.
+- **{N42} are in no other public list** found ({len(XL)} compared on 2026-12-14). They are the fainter, shorter tracks: {int(nb[1])} were seen in one filter block only (median arc {one.span.median():.1f} h), {int(nb[2])} in two and {int(nb[3])} in three.
 
 All are single-night arcs with no orbits and no designations.
 
@@ -208,10 +221,10 @@ All are single-night arcs with no orbits and no designations.
 - **Control: shuffled time.** The same search with exposure times shuffled inside each block was run with {len(SH)} seeds and gives {', '.join(str(x) for x in SH.tracks)} tracks. {int(SH.slow_real_sources.sum())} of those {int(SH.tracks.sum())} are slow objects (about 0.8″/h) that survive the shuffle; all {int(SH.slow_sources_in_rpinho1_list.sum())} are in rpinho1's list. The other {int(SH.chance_tracks.sum())} are chance: {SH.chance_tracks.sum() / len(SH):.1f} per run, each with {int(SH.max_detections_of_chance_tracks[SH.chance_tracks > 0].min())}-{int(SH.max_detections_of_chance_tracks.max())} detections in one block. The real data give {len(C)}.
 - **Control: direction.** All {len(ok)} confirmed tracks move toward position angles {pa_ok[0]:.0f}°-{pa_ok[1]:.0f}°. None moves west, though the search had no preferred direction.
 - **Known asteroids recovered blind.** Of {rec['slow_predicted']} known asteroids predicted on a detector and moving slower than 30″/h, {rec['slow_found']} were found, down to V = {rec['slow_found_faintest_V']:.1f} (median offset {S['known_sep']['0.5']:.2f}″).
-- **Pixels.** Each track was measured on difference images at the predicted position. {len(ok)} of {len(C)} pass the rule (stacked signal at least 5σ, at least two epochs above 2σ). The one failure, K0182, is a diffraction spike. The same measurement on empty sky passes for {pc['control_tracks_passing']} of {pc['control_tracks']:,} control tracks.
-- **Prediction test.** In exposures where the catalogue did not detect the object, the track alone says where to look. All {nm['unmatched']['Z_ge3']} unmatched objects with two or more such exposures show flux there above 3σ, including {n_test42} of the {N42}.
+- **Pixels.** Each track was measured on difference images at the predicted position. {len(ok)} of {len(C)} pass the rule (stacked signal at least 5σ, at least two epochs above 2σ). The one failure, K0182, is a diffraction spike. The same measurement on empty sky passes for {pc['control_tracks_passing']} of {pc['control_tracks']:,} control tracks. After the first run the rule's cosmic-ray clip was revised twice and {len(MORE13)} marginal tracks were given more exposures (`README.md`); {len(more42)} of the {len(MORE13)} are among the {N42} ({", ".join(more42)}).
+- **Prediction test.** In exposures where the catalogue did not detect the object, the track alone says where to look. All {nm['unmatched']['Z_ge3']} unmatched objects with two or more such exposures show flux there above 3σ, including {n_test42} of the {N42} (`prediction_test_42.csv`).
 - **Independent release.** rpinho1's list of {int(XL.set_index('list').objects['Pinho'])} objects, made from the same catalogues, matches 141 of the {len(ok)} tracks: 50 known and {N91} unmatched (`crossmatch_hf.csv`). It labels two of our known matches, K0058 (2021 RB235) and K0101 (2021 QS12), as uncatalogued.
-- **Other lists.** K0006, one of the {N91}, is also the "fast find" of Meneguzzo (Zenodo 10.5281/zenodo.25047554), who reports sending positions to the Minor Planet Center on 2026-12-09. No object of {len(XL)} lists sits on any of the {N42}; the nearest position is {xmin.separation_arcsec:.0f}″ away. Extrapolating each track over the whole stare to list objects with the same motion ({int(XL.same_motion_pairs_whole_stare.sum())} pairs) gives none closer than {xfar.separation_arcsec_2:.0f}″ (`xlists_match.csv`).
+- **Other lists.** K0006, one of the {N91}, is also the "fast find" of Meneguzzo (Zenodo {MEN}, version 1, created 2026-12-09 23:02 UTC: after rpinho1's release, before this entry), who reports sending positions to the Minor Planet Center on 2026-12-09. We compared the text of version 2 (10.5281/zenodo.25047554), which has the same abstract. No object of {len(XL)} lists sits on any of the {N42}; the nearest position is {xmin.separation_arcsec:.0f}″ away. Extrapolating each track over the whole stare to list objects with the same motion ({int(XL.same_motion_pairs_whole_stare.sum())} pairs) gives none closer than {xfar.separation_arcsec_2:.0f}″ (`xlists_match.csv`).
 
 ## Measured
 
@@ -222,14 +235,14 @@ All are single-night arcs with no orbits and no designations.
 
 ## Inferred
 
-- **Predicted V** of the {N} unmatched objects: {V1:.1f}-{V9:.1f} (median {V5:.1f}), from V - AB of the matched asteroids (scatter about {vo['f146']['scatter']:.1f} mag).
+- **Predicted V** of the {N} unmatched objects: {V1:.1f}-{V9:.1f} (median {V5:.1f}; the {N42} alone: median {V42:.1f}), from V - AB of the matched asteroids (scatter about {vo['f146']['scatter']:.1f} mag).
 - **Size (assumption).** At the median distance of the matched objects ({r_h:.2f} au from the Sun), V = {V5:.1f} means H = {H(V5):.1f}, about {1000 * D(V5, 0.15):.0f} m across for albedo 0.15. A 14-hour arc gives no distance.
 - **Sky density.** {len(ok)} movers in {AREA} deg² is about {round(len(ok) / AREA, -1):.0f} per deg², at solar elongation 113°. Completeness was not measured.
 
 ## Confidence
 
 - **That the tracks are real movers:** high for tracks with many detections. The shuffled runs predict about one chance track of 8-9 detections among the {len(C)}. {len(few)} of the {N42} ({", ".join(few.oid)}) have 9 or fewer detections and rest on the pixel check. {len(short)} unmatched tracks have 13 or fewer detections in a single block, and all are among the {N42}.
-- **Weakest track:** {weak.oid} ({int(weak.n)} detections over {weak.span:.2f} h, pixel signal {weak.Z:.1f}σ in {int(weak.n_epochs)} epochs).
+- **Weakest track:** {weak.oid} ({int(weak.n)} detections over {weak.span:.2f} h, pixel signal {weak.Z:.1f}σ in {int(weak.n_epochs)} epochs). It is one of {len(notest)} of the {N42} not covered by the prediction test (one such exposure, {weak.Z_nonmember:.1f}σ); the others are {", ".join(o for o in notest.oid if o != weak.oid)}.
 - **"In no other list" is not "new".** Lost objects with arcs of a few days cannot be excluded by position; two (2018 BM128, 2014 HM323) could be on the field.
 
 ## Left out
@@ -247,7 +260,7 @@ All are single-night arcs with no orbits and no designations.
 
 - 2026-12-10 (twice): added the MPC Isolated Tracklet File and MPChecker checks and K0087's Pan-STARRS detection; fixed a placeholder and two statements.
 - 2026-12-12: acknowledged rpinho1's earlier release and added a pixel check of its two fast movers.
-- 2026-12-14: after an audit with an independent reviewer, the headline, claim and count now say {N42} candidates in no other list plus {N91} independent recoveries, in place of "{N} candidates". Also corrected: the shuffled-time control was too optimistic (three runs gave {ctl['shuf1']}, {ctl['shuf2']}, {ctl['shuf3']} tracks; {len(SH)} runs give {SH.chance_tracks.sum() / len(SH):.1f} chance tracks per run); the fit scatter is for curved fits; solar elongation is 113°, not 114°; the direction range no longer includes the rejected K0182. Added: the comparison with {len(XL)} other lists, Meneguzzo's earlier report of K0006, K0049's stray detection, the weakest track and `verify.py`. Text shortened.
+- 2026-12-14: after an audit with an independent reviewer, the headline, claim and count now say {N42} candidates in no other list plus {N91} independent recoveries, in place of "{N} candidates". Also corrected: the shuffled-time control was too optimistic (three runs gave {ctl['shuf1']}, {ctl['shuf2']}, {ctl['shuf3']} tracks; {len(SH)} runs give {SH.chance_tracks.sum() / len(SH):.1f} chance tracks per run); the fit scatter is for curved fits; solar elongation is 113°, not 114°; the direction range no longer includes the rejected K0182; the sky density uses 0.281 deg² (about 670 per deg², was 665). Added: the comparison with {len(XL)} other lists, Meneguzzo's report of K0006 (after rpinho1's release, before this entry), K0049's stray detection, the weakest track and `verify.py`. Text shortened.
 """
 os.makedirs(os.path.join(root, code), exist_ok=True)
 os.makedirs(os.path.join(root, assets), exist_ok=True)
@@ -261,7 +274,7 @@ for f, _ in scripts:
     shutil.copy(os.path.join("tools", f), os.path.join(root, code, f))
 for f, _ in outputs:
     shutil.copy(os.path.join("k", f), os.path.join(root, code, f))
-for f in ("only_here.csv", "xlists_match.csv", "shuffle_runs.csv"):
+for f in ("only_here.csv", "xlists_match.csv", "shuffle_runs.csv", "prediction_test_42.csv"):
     shutil.copy(os.path.join("k/xl", f), os.path.join(root, code, f))
 shutil.copy("tools/verify_asteroids.py", os.path.join(root, code, "verify.py"))
 for f, _ in kept:
@@ -269,7 +282,7 @@ for f, _ in kept:
 shutil.copy("tools/README_entry.md", os.path.join(root, code, "README.md"))
 # the repository stores these attachments with LF line ends; local copies made on Windows may carry CRLF
 for f in ["catalog.csv", "detections_unmatched.csv", "detections_known.csv", "summary.json", "README.md", "verify.py",
-          "only_here.csv", "xlists_match.csv", "shuffle_runs.csv"] + [f for f, _ in scripts + outputs]:
+          "only_here.csv", "xlists_match.csv", "shuffle_runs.csv", "prediction_test_42.csv"] + [f for f, _ in scripts + outputs]:
     q = os.path.join(root, code, f)
     b = open(q, "rb").read()
     if b"\r\n" in b:

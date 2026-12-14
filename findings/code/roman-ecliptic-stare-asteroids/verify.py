@@ -39,6 +39,7 @@ PIX = rd("hf_fast_pixcheck.csv")
 ONLY = rd("only_here.csv")
 XL = rd("xlists_match.csv")
 SH = rd("shuffle_runs.csv")
+PT = rd("prediction_test_42.csv")
 
 npass = nfail = 0
 
@@ -201,8 +202,8 @@ check("the 42: brightness, motion, single-block, median arc", rf"value: {NUM}-{N
       [min(m42), max(m42), q(m42, .5), min(t["rate"] for t in T42), max(t["rate"] for t in T42), nb[1], q(one, .5)], text=FM)
 chance = sum(int(r["chance_tracks"]) for r in SH)
 west = sum(1 for r in CAT if float(r["pa_deg"]) > 180)
-check("controls: chance tracks, runs, per run, real, west", rf"value: (\d+) chance tracks in (\d+) time-shuffled runs \({NUM} per run\)\s+dim: against (\d+) in the real data · (\d+) tracks moving west",
-      [chance, len(SH), chance / len(SH), len(CAT), west], text=FM)
+check("controls: tracks, runs, slow real, chance, per run, real, west", rf"value: (\d+) tracks in (\d+) time-shuffled runs, (\d+) of them slow real objects and (\d+) chance \({NUM} per run\)\s+dim: against (\d+) in the real data · (\d+) tracks moving west",
+      [sum(int(r["tracks"]) for r in SH), len(SH), sum(int(r["slow_real_sources"]) for r in SH), chance, chance / len(SH), len(CAT), west], text=FM)
 check("field: exposures, span h", rf"(\d+) x 294 s over {NUM} h", [len(times), span_h], text=FM)
 check("export_pill", rf"export_pill: (\d+) movers in one {NUM} h Roman stare · (\d+) in no other list", [len(OK), span_h, n42], text=FM)
 check("scale_label K0087 rate", rf"K0087 moves {NUM}\"/h", [TR["K0087"]["rate"]], text=FM)
@@ -305,7 +306,8 @@ cb = S["cat_bias_by_trail"]
 check("catalogue flux bias by trail length", rf"is {NUM} for trails under 5 px and {NUM} above 20 px", [cb["(0, 5]"], cb["(20, 40]"]], "(json)", text=BODY)
 vu = [float(r["V_est"]) for r in UN]
 vm = S["V_minus_mag_known"]
-check("predicted V of unmatched: count, range, median, scatter", rf"of the (\d+) unmatched objects: {NUM}-{NUM} \(median {NUM}\).*?\(scatter about {NUM} mag\)", [len(UN), min(vu), max(vu), q(vu, .5), vm["f146"]["scatter"]], text=BODY)
+check("predicted V of unmatched: count, range, median, scatter", rf"of the (\d+) unmatched objects: {NUM}-{NUM} \(median {NUM}; the (\d+) alone: median {NUM}\).*?\(scatter about {NUM} mag\)",
+      [len(UN), min(vu), max(vu), q(vu, .5), n42, q([float(r["V_est"]) for r in O42], .5), vm["f146"]["scatter"]], text=BODY)
 g = grab(rf"\({NUM} au from the Sun\), V = {NUM} means H = {NUM}, about (\d+) m across for albedo {NUM}", BODY)
 check("median heliocentric distance of matched", rf"\({NUM} au from the Sun\)", [S["known_helio_au"]["0.5"]], "(json)", text=BODY)
 if g is None:
@@ -326,6 +328,26 @@ short = [r for r in UN if r["n_blocks"] == "1" and int(r["n_det"]) <= 13]
 check("short single-block unmatched tracks", r"(\d+) unmatched tracks have 13 or fewer detections in a single block, and all are among the (\d+)", [len(short), n42], text=BODY)
 out(all(r["oid"] not in inhf for r in short), "all of them are among the only-here tracks", "all", sum(1 for r in short if r["oid"] not in inhf))
 wk = min(O42, key=lambda r: float(r["pix_Z"]))
+print("== prediction test and later exposures for the 42 (prediction_test_42.csv; made from the pipeline's full table, not recomputable here)")
+out(sorted(r["oid"] for r in PT) == sorted(r["oid"] for r in O42), "prediction_test_42.csv lists exactly the only-here tracks", n42, len(PT))
+pin = [r for r in PT if int(r["exposures_without_catalogue_detection"]) >= 2]
+pout = sorted(r["oid"] for r in PT if int(r["exposures_without_catalogue_detection"]) < 2)
+out(all(r["in_prediction_test"] == ("yes" if r in pin else "no") for r in PT) and all(float(r["signal_there_sigma"]) >= 3 for r in pin),
+    "tested tracks have two or more such exposures and signal >= 3 sigma", "all", min(float(r["signal_there_sigma"]) for r in pin), "(table)")
+check("prediction test: of the 42", r"including (\d+) of the (\d+) \(`prediction_test_42\.csv`\)", [len(pin), n42], "(table)", text=BODY)
+g = grab(rf"It is one of (\d+) of the (\d+) not covered by the prediction test \(one such exposure, {NUM}σ\); the others are ((?:K\d+(?:, | and )?)+)\.", BODY)
+pw = {r["oid"]: r for r in PT}[wk["oid"]]
+out(g is not None and int(g[0]) == len(pout) and int(g[1]) == n42 and int(pw["exposures_without_catalogue_detection"]) == 1 and close(g[2], float(pw["signal_there_sigma"]))
+    and sorted(re.findall(r"K\d+", g[3]) + [wk["oid"]]) == pout, "weakest track is outside the prediction test; the others outside", "/".join(g) if g else "NOT FOUND",
+    f"{pout}, {pw['signal_there_sigma']}", "(table)")
+more = sorted(r["oid"] for r in PT if r["more_exposures_after_first_run"] == "yes")
+g = grab(r"(\d+) marginal tracks were given more exposures \(`README\.md`\); (\d+) of the (\d+) are among the (\d+) \(((?:K\d+(?:, )?)+)\)", BODY)
+readme = open(os.path.join(A, "README.md"), encoding="utf-8").read()
+m13 = re.search(r"for 13 tracks that\s+were marginal.*?:\s*((?:K\d+,?\s*)+)", readme, re.S)
+r13 = sorted(re.findall(r"K\d+", m13.group(1))) if m13 else []
+out(g is not None and int(g[0]) == int(g[2]) == len(r13) == 13 and int(g[1]) == len(more) and int(g[3]) == n42 and sorted(g[4].split(", ")) == more
+    and more == sorted(o for o in r13 if o in {r["oid"] for r in O42}), "tracks given more exposures after the first run (README list) that are among the 42",
+    "/".join(g) if g else "NOT FOUND", more)
 g = grab(rf"\*\*Weakest track:\*\* (K\d+) \((\d+) detections over {NUM} h, pixel signal {NUM}σ in (\d+) epochs\)", BODY)
 out(g is not None and g[0] == wk["oid"] and int(g[1]) == int(wk["n_det"]) and close(g[2], TR[wk["oid"]]["span"]) and close(g[3], float(wk["pix_Z"])) and int(g[4]) == int(wk["pix_epochs"])
     and float(wk["pix_Z"]) == min(float(r["pix_Z"]) for r in OK), "weakest track (lowest pixel signal of all confirmed tracks)", "/".join(g) if g else "NOT FOUND",
@@ -343,6 +365,9 @@ s97, s98 = float(P[("097", 0.0, "other")]["snr"]), float(P[("098", 0.0, "other")
 out("shows -097 but not, by our rule, -098" in BODY and s97 > 5 and s97 > 2 * c97 and c98 > s98, "pixel check of rpinho1's fast movers: -097 stands clear of its controls, -098 does not",
     "-097 yes, -098 no", f"-097 S/N {s97:.1f} vs controls <= {c97:.1f}; -098 S/N {s98:.1f} vs a control at {c98:.1f}")
 check("Corrections 2026-12-14: counts", r"now say (\d+) candidates in no other list plus (\d+) independent recoveries, in place of \"(\d+) candidates\"", [n42, n91, len(UN)], text=BODY)
+check("front matter: lists compared in claim, short_description", r"short_description: .*?nor (\d+) other lists.*?claim: .*?queried 2026-12-09/10\) and in none of (\d+) other public lists", [len(XL), len(XL)], text=FM)
+check("summary: lists compared", r"in no other public list\*\* found \((\d+) compared on 2026-12-14\)", [len(XL)], text=BODY)
+out(FM.count("queried 2026-12-09/10") >= 4 and "as of 2026-12-14" not in TXT, "catalogue query dates are stated; no blanket 'as of 2026-12-14'", ">= 4 mentions", FM.count("queried 2026-12-09/10"))
 check("Corrections 2026-12-14: other lists", r"comparison with (\d+) other lists", [len(XL)], text=BODY)
 print("INFO       not checkable from the attachments: the release times of other lists, their contents (not redistributed), and the MPC replies of 2026-12-14")
 

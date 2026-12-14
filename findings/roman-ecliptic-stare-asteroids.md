@@ -2,9 +2,9 @@
 id: roman-ecliptic-stare-asteroids
 name: 42 Faint Asteroid Candidates in a Roman Ecliptic Stare
 batch_count: 42
-short_description: 42 faint asteroid candidates in no catalogue or other list, plus 91 independent recoveries, from one Roman stare
-claim: '42 candidate asteroids with no match in JPL SB Identification or IMCCE SkyBoT and in no other public list of movers in these data as of 2026-12-14, each tracked for 0.8-13.8 h (29 of them in one filter block only, median arc 1.9 h) and seen as a moving source in difference images, in the Roman WFI ecliptic stare of 2026-09-30 (program 1083). The same search independently recovers 91 uncatalogued objects first released by rpinho1 on 2026-12-09, and 54 known asteroids. Single-night arcs: no orbits, no designations, and most are too faint to follow up.'
-claim_type: new discovery
+short_description: 42 faint asteroid candidates in neither of two catalogues nor 9 other lists, plus 91 independent recoveries, Roman stare
+claim: '42 candidate asteroids with no match in JPL SB Identification or IMCCE SkyBoT (queried 2026-12-09/10) and in none of 9 other public lists of movers in these data compared on 2026-12-14, each tracked for 0.8-13.8 h (29 of them in one filter block only, median arc 1.9 h) and seen as a moving source in difference images, in the Roman WFI ecliptic stare of 2026-09-30 (program 1083). The same search independently recovers 91 uncatalogued objects first released by rpinho1 on 2026-12-09, and 54 known asteroids. Single-night arcs: no orbits, no designations, and most are too faint to follow up.'
+claim_type: new discovery (42 candidates) and independent recovery (91)
 status: candidate
 kind: asteroid-candidates
 moving: true
@@ -43,7 +43,7 @@ summary_rows:
   value: 23.6-26.2 AB (median 25.4)
   dim: 4.8-23.0 arcsec/h · 29 seen in one filter block only (median arc 1.9 h)
 - label: controls
-  value: 13 chance tracks in 11 time-shuffled runs (1.2 per run)
+  value: 27 tracks in 11 time-shuffled runs, 14 of them slow real objects and 13 chance (1.2 per run)
   dim: against 188 in the real data · 0 tracks moving west
 - label: field
   value: RA 303.12° · Dec -19.93°
@@ -706,6 +706,8 @@ reproduce:
     label: 'Added 2026-12-14: output of k_xlists.py, one row per other list'
   - path: findings/code/roman-ecliptic-stare-asteroids/shuffle_runs.csv
     label: 'Added 2026-12-14: output of k_shufsum.py'
+  - path: findings/code/roman-ecliptic-stare-asteroids/prediction_test_42.csv
+    label: 'Added 2026-12-14: for each of the 42, exposures without a catalogue detection, the signal there, and whether it got more exposures after the first run'
   - path: findings/code/roman-ecliptic-stare-asteroids/verify.py
     label: 'Added 2026-12-14: checks the numbers on this page against the attached files (standard library only)'
   repo: null
@@ -721,12 +723,12 @@ data:
 known_check:
   date: '2026-12-14'
   sources:
-  - JPL Small-Body Identification API, two-pass, observer placed at Roman's heliocentric position (JPL Horizons, spacecraft -211), three epochs (2026-09-30 16:23, 23:14 and 2026-10-01 06:08 UTC), box +/-0.8 x 0.6 deg, no magnitude limit
-  - IMCCE SkyBoT cone search, 1 deg radius, geocentric, same three epochs, each position shifted by the Earth-to-Roman parallax (SkyBoT does not accept Roman as an observer)
-  - Velocity-led search of the same JPL lists for known objects up to 20 arcmin from their predicted place
+  - JPL Small-Body Identification API, two-pass, observer placed at Roman's heliocentric position (JPL Horizons, spacecraft -211), three epochs (2026-09-30 16:23, 23:14 and 2026-10-01 06:08 UTC), box +/-0.8 x 0.6 deg, no magnitude limit (queried 2026-12-09/10)
+  - IMCCE SkyBoT cone search, 1 deg radius, geocentric, same three epochs, each position shifted by the Earth-to-Roman parallax (SkyBoT does not accept Roman as an observer) (queried 2026-12-09/10)
+  - Velocity-led search of the same JPL lists (as queried 2026-12-09/10) for known objects up to 20 arcmin from their predicted place
   - 'MPC Isolated Tracklet File (downloaded 2026-12-10), every observation within about 4 deg of the field from 2026-09-15 to 10-15, compared with every track for Roman-observatory distances 0.2-8 au (from the geocentre; the observing site''s position was added for the K0087 match): 4 tracklets, all Pan-STARRS (F52) on 2026-10-01. Re-checked 2026-12-14 with the MPC observation-status service: all four, including P22qzt7 (= K0087), are still unlinked'
-  - 'MPC MPChecker, 50 arcmin radius, 2026-09-30.97 UT, code 289 (MPChecker returns geocentric positions for it, so each object was projected into Roman''s view for distances 1.2-5 au): of the objects not in the JPL list, three can fall on the footprint; one is 2021 QS12 (already matched, via SkyBoT) and two are lost objects with 3- and 4-day arcs (2018 BM128, 2014 HM323), each similar in motion to several unmatched tracks'
-  - 'Other lists of movers in this stare, compared position by position on 2026-12-14 (xlists_match.csv): rpinho1 (Hugging Face 2026-12-09 19:45 UTC; Zenodo 10.5281/zenodo.25075226) holds 91 of the 133 unmatched tracks; Meneguzzo (Zenodo 10.5281/zenodo.25047554) holds one of those 91, K0006; Mathur (10.5281/zenodo.25105944), Prakash (10.5281/zenodo.25090987) and the Skydex entries roman-1083-12-unlisted-movers, roman-1083-deep-stack-tno-candidates, roman-1083-13-ultrafaint-tnos, roman-1083-tnos-mpc-2026-12-10 and roman-1083-orion-capricornus-tracklets hold none'
+  - 'MPC MPChecker (queried 2026-12-10), 50 arcmin radius, 2026-09-30.97 UT, code 289 (MPChecker returns geocentric positions for it, so each object was projected into Roman''s view for distances 1.2-5 au): of the objects not in the JPL list, three can fall on the footprint; one is 2021 QS12 (already matched, via SkyBoT) and two are lost objects with 3- and 4-day arcs (2018 BM128, 2014 HM323), each similar in motion to several unmatched tracks'
+  - 'Other lists of movers in this stare, compared position by position on 2026-12-14 (xlists_match.csv): rpinho1 (Hugging Face 2026-12-09 19:45 UTC; Zenodo 10.5281/zenodo.25075226) holds 91 of the 133 unmatched tracks; Meneguzzo (Zenodo 10.5281/zenodo.25025693, version 1, created 2026-12-09 23:02 UTC, after rpinho1''s release and before this entry''s first posting on 2026-12-10 07:48 UTC; compared using the text of version 2, 10.5281/zenodo.25047554) holds one of those 91, K0006; Mathur (10.5281/zenodo.25105944), Prakash (10.5281/zenodo.25090987) and the Skydex entries roman-1083-12-unlisted-movers, roman-1083-deep-stack-tno-candidates, roman-1083-13-ultrafaint-tnos, roman-1083-tnos-mpc-2026-12-10 and roman-1083-orion-capricornus-tracklets hold none'
   - 'MPC published observations of 15 of the known objects, queried 2026-12-14: no line from Roman (code 289)'
   - 'NOT checked: no search of other telescopes'' archives for the same objects. Lost objects with short arcs cannot be excluded by position, so the two above are examples, not a complete list'
   result: 50 tracks match a known asteroid within 5 arcsec and 1 arcsec/h (median separation 0.07 arcsec); 3 match a known short-arc asteroid in motion but 19-46 arcsec from its predicted place; 1 is a possible match; 133 have no known object within 60 arcsec moving at a similar rate. Of those 133, 91 were released first by rpinho1 and 42 are in no other list found. One of the 91, K0087, is the unlinked Pan-STARRS tracklet P22qzt7 in the MPC Isolated Tracklet File (an independent detection, not a known orbit).
@@ -737,8 +739,8 @@ reported_to: not yet
 
 Roman stared at one ecliptic field for 13.8 hours on 2026-09-30. A search of the pipeline's source catalogues finds 187 moving objects, each confirmed in difference images: 54 known asteroids and 133 that match no known object.
 
-- **91 of the 133 were released first by rpinho1** (Hugging Face, 2026-12-09 19:45 UTC; Zenodo 10.5281/zenodo.25075226), before this entry (2026-12-10). They are independent recoveries here, not discoveries.
-- **42 are in no other public list** of movers in these data as of 2026-12-14. They are the fainter, shorter tracks: 29 were seen in one filter block only (median arc 1.9 h), 9 in two and 4 in three.
+- **91 of the 133 were released first by rpinho1** (Hugging Face, 2026-12-09 19:45 UTC; Zenodo 10.5281/zenodo.25075226), before this entry (2026-12-10 07:48 UTC). They are independent recoveries here, not discoveries.
+- **42 are in no other public list** found (9 compared on 2026-12-14). They are the fainter, shorter tracks: 29 were seen in one filter block only (median arc 1.9 h), 9 in two and 4 in three.
 
 All are single-night arcs with no orbits and no designations.
 
@@ -748,10 +750,10 @@ All are single-night arcs with no orbits and no designations.
 - **Control: shuffled time.** The same search with exposure times shuffled inside each block was run with 11 seeds and gives 0, 1, 1, 0, 3, 7, 1, 8, 2, 3, 1 tracks. 14 of those 27 are slow objects (about 0.8″/h) that survive the shuffle; all 14 are in rpinho1's list. The other 13 are chance: 1.2 per run, each with 8-9 detections in one block. The real data give 188.
 - **Control: direction.** All 187 confirmed tracks move toward position angles 9°-134°. None moves west, though the search had no preferred direction.
 - **Known asteroids recovered blind.** Of 46 known asteroids predicted on a detector and moving slower than 30″/h, 45 were found, down to V = 24.1 (median offset 0.07″).
-- **Pixels.** Each track was measured on difference images at the predicted position. 187 of 188 pass the rule (stacked signal at least 5σ, at least two epochs above 2σ). The one failure, K0182, is a diffraction spike. The same measurement on empty sky passes for 2 of 1,498 control tracks.
-- **Prediction test.** In exposures where the catalogue did not detect the object, the track alone says where to look. All 124 unmatched objects with two or more such exposures show flux there above 3σ, including 38 of the 42.
+- **Pixels.** Each track was measured on difference images at the predicted position. 187 of 188 pass the rule (stacked signal at least 5σ, at least two epochs above 2σ). The one failure, K0182, is a diffraction spike. The same measurement on empty sky passes for 2 of 1,498 control tracks. After the first run the rule's cosmic-ray clip was revised twice and 13 marginal tracks were given more exposures (`README.md`); 7 of the 13 are among the 42 (K0001, K0023, K0115, K0132, K0147, K0176, K0181).
+- **Prediction test.** In exposures where the catalogue did not detect the object, the track alone says where to look. All 124 unmatched objects with two or more such exposures show flux there above 3σ, including 38 of the 42 (`prediction_test_42.csv`).
 - **Independent release.** rpinho1's list of 176 objects, made from the same catalogues, matches 141 of the 187 tracks: 50 known and 91 unmatched (`crossmatch_hf.csv`). It labels two of our known matches, K0058 (2021 RB235) and K0101 (2021 QS12), as uncatalogued.
-- **Other lists.** K0006, one of the 91, is also the "fast find" of Meneguzzo (Zenodo 10.5281/zenodo.25047554), who reports sending positions to the Minor Planet Center on 2026-12-09. No object of 9 lists sits on any of the 42; the nearest position is 9″ away. Extrapolating each track over the whole stare to list objects with the same motion (183 pairs) gives none closer than 82″ (`xlists_match.csv`).
+- **Other lists.** K0006, one of the 91, is also the "fast find" of Meneguzzo (Zenodo 10.5281/zenodo.25025693, version 1, created 2026-12-09 23:02 UTC: after rpinho1's release, before this entry), who reports sending positions to the Minor Planet Center on 2026-12-09. We compared the text of version 2 (10.5281/zenodo.25047554), which has the same abstract. No object of 9 lists sits on any of the 42; the nearest position is 9″ away. Extrapolating each track over the whole stare to list objects with the same motion (183 pairs) gives none closer than 82″ (`xlists_match.csv`).
 
 ## Measured
 
@@ -762,14 +764,14 @@ All are single-night arcs with no orbits and no designations.
 
 ## Inferred
 
-- **Predicted V** of the 133 unmatched objects: 22.4-26.6 (median 25.2), from V - AB of the matched asteroids (scatter about 0.2 mag).
+- **Predicted V** of the 133 unmatched objects: 22.4-26.6 (median 25.2; the 42 alone: median 25.6), from V - AB of the matched asteroids (scatter about 0.2 mag).
 - **Size (assumption).** At the median distance of the matched objects (2.63 au from the Sun), V = 25.2 means H = 20.5, about 272 m across for albedo 0.15. A 14-hour arc gives no distance.
 - **Sky density.** 187 movers in 0.281 deg² is about 670 per deg², at solar elongation 113°. Completeness was not measured.
 
 ## Confidence
 
 - **That the tracks are real movers:** high for tracks with many detections. The shuffled runs predict about one chance track of 8-9 detections among the 188. 4 of the 42 (K0001, K0004, K0115, K0148) have 9 or fewer detections and rest on the pixel check. 13 unmatched tracks have 13 or fewer detections in a single block, and all are among the 42.
-- **Weakest track:** K0004 (9 detections over 0.77 h, pixel signal 5.8σ in 3 epochs).
+- **Weakest track:** K0004 (9 detections over 0.77 h, pixel signal 5.8σ in 3 epochs). It is one of 4 of the 42 not covered by the prediction test (one such exposure, 3.9σ); the others are K0007, K0052, K0056.
 - **"In no other list" is not "new".** Lost objects with arcs of a few days cannot be excluded by position; two (2018 BM128, 2014 HM323) could be on the field.
 
 ## Left out
@@ -787,4 +789,4 @@ All are single-night arcs with no orbits and no designations.
 
 - 2026-12-10 (twice): added the MPC Isolated Tracklet File and MPChecker checks and K0087's Pan-STARRS detection; fixed a placeholder and two statements.
 - 2026-12-12: acknowledged rpinho1's earlier release and added a pixel check of its two fast movers.
-- 2026-12-14: after an audit with an independent reviewer, the headline, claim and count now say 42 candidates in no other list plus 91 independent recoveries, in place of "133 candidates". Also corrected: the shuffled-time control was too optimistic (three runs gave 0, 1, 1 tracks; 11 runs give 1.2 chance tracks per run); the fit scatter is for curved fits; solar elongation is 113°, not 114°; the direction range no longer includes the rejected K0182. Added: the comparison with 9 other lists, Meneguzzo's earlier report of K0006, K0049's stray detection, the weakest track and `verify.py`. Text shortened.
+- 2026-12-14: after an audit with an independent reviewer, the headline, claim and count now say 42 candidates in no other list plus 91 independent recoveries, in place of "133 candidates". Also corrected: the shuffled-time control was too optimistic (three runs gave 0, 1, 1 tracks; 11 runs give 1.2 chance tracks per run); the fit scatter is for curved fits; solar elongation is 113°, not 114°; the direction range no longer includes the rejected K0182; the sky density uses 0.281 deg² (about 670 per deg², was 665). Added: the comparison with 9 other lists, Meneguzzo's report of K0006 (after rpinho1's release, before this entry), K0049's stray detection, the weakest track and `verify.py`. Text shortened.
