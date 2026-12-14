@@ -1,0 +1,31 @@
+{
+ "PC1_known_T7": [
+  {
+   "name": "RUC J035232.0-491058.7",
+   "status": "known",
+   "cao_m_f129": 19.41,
+   "nearest_pair_arcsec": 0.0049308808540632545,
+   "in_pairs": true,
+   "m129_A": 19.63027572631836,
+   "c_A": -1.337799072265625,
+   "c_B": -1.3867607116699219,
+   "sig_c_A": 0.0065839034505188465,
+   "failed_A": [],
+   "failed_B": [],
+   "selected": true
+  }
+ ],
+ "PC1_pass": true,
+ "PC2_cao_edfs1062_total": 34,
+ "PC2_with_both_pass_SN10_pair": 16,
+ "PC2_selected": 9,
+ "PC2_recall": 0.562,
+ "PC2_failed_rule_counts_A": {
+  "D1": 4,
+  "K1": 4,
+  "K2": 4,
+  "D2": 1
+ },
+ "stageA_total_1062": 19,
+ "stageA_not_in_cao": 9
+}

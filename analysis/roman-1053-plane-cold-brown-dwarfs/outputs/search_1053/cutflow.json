@@ -1,0 +1,38 @@
+{
+ "cells_with_passes": 1188,
+ "cells_skipped_no_visits": 3,
+ "calib_status": {
+  "ok": 908,
+  "ok (abs unchecked)": 133,
+  "relcal: too few stars": 66,
+  "abs F129 off": 60,
+  "abs F184 off": 21
+ },
+ "abs129_median": 1.1143152313232427,
+ "abs184_median": 1.6403146057128906,
+ "cells_searched": 1041,
+ "f129_rows": 39879629,
+ "sn_ok_pairs": 15855888,
+ "sequential": {
+  "A_D1": 17016300,
+  "A_D1D2": 16776455,
+  "A_D1D2Q1": 12127535,
+  "A_D1D2Q1Q2": 10413612,
+  "A_+K1": 4917,
+  "A_+K2": 4912,
+  "A_+V1": 1713,
+  "B_D1": 12546115,
+  "B_D1D2": 12455971,
+  "B_D1D2Q1": 3821719,
+  "B_D1D2Q1Q2": 3506590,
+  "B_+K1": 8573,
+  "B_+K2": 8571,
+  "B_+V1": 1701
+ },
+ "stageA_merged": 19,
+ "stageA_by_tier": {
+  "1": 7,
+  "2": 2,
+  "3": 10
+ }
+}

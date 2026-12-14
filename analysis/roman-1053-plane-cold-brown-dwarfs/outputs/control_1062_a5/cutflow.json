@@ -1,0 +1,35 @@
+{
+ "cells_with_passes": 334,
+ "cells_skipped_no_visits": 16,
+ "calib_status": {
+  "ok (abs unchecked)": 210,
+  "relcal: too few stars": 124
+ },
+ "abs129_median": NaN,
+ "abs184_median": NaN,
+ "cells_searched": 210,
+ "f129_rows": 1117187,
+ "sn_ok_pairs": 216558,
+ "sequential": {
+  "A_D1": 419388,
+  "A_D1D2": 309139,
+  "A_D1D2Q1": 77152,
+  "A_D1D2Q1Q2": 76129,
+  "A_+K1": 2058,
+  "A_+K2": 1893,
+  "A_+V1": 103,
+  "B_D1": 418065,
+  "B_D1D2": 307402,
+  "B_D1D2Q1": 75328,
+  "B_D1D2Q1Q2": 74374,
+  "B_+K1": 1945,
+  "B_+K2": 1810,
+  "B_+V1": 1292
+ },
+ "stageA_merged": 19,
+ "stageA_by_tier": {
+  "1": 6,
+  "2": 7,
+  "3": 6
+ }
+}

@@ -119,3 +119,13 @@ injection; spectral typing beyond "T4 and later"; the 1 single-pass cell.
   point-like, S/N >= 20 (the same stars as the relative calibration). No other change. This is the last change to
   Stage A: anything found later is reported as a caveat, not fixed by another rerun. The A4 run is kept as
   work/sel_1053_a4_superseded.
+- A6 (2026-12-14 21:53 UTC). Two kill tests added AFTER the A5 Stage A table (19 sources: positions, magnitudes, colours, cells) was
+  seen; they can only remove candidates. B0 (b0_tmass_colour.py): a 2MASS counterpart within 1.5 arcsec with J-H above the
+  largest J-H of any well-measured UltracoolSheet T dwarf (1.15), or F184 disagreeing with 2MASS H by > 0.75 mag after the
+  calibration median, rejects. Written after looking at the two 2MASS-matched sources; the threshold is post hoc. B0b
+  (b0b_aper_colour.py): aperture (aper01, aperture-corrected per cell) F129-F184 colour >= -0.10 in either pass rejects (a
+  PSF-fit failure makes the blue colour). Written after B0 was seen. Caveat: aperture fluxes are themselves unreliable in
+  crowded fields (isolated normal stars show a PSF-minus-aperture F184 tail with 16th percentile -1.35 mag at F184 = 17),
+  so B0b is weak in the passing direction. The pre-registered B1-B3 still run on all 19 Stage A sources, so their results
+  do not depend on B0/B0b. Seen and to be reported, not acted on: 9 of 19 sources fall in region 280m12 (166 of 1041
+  searched cells), and the F184 - H offset grows for H < 12.5 (F184 non-linear or saturating for bright stars).
