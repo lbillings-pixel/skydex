@@ -47,7 +47,7 @@ summary_rows:
     dim: "7.6 expected for compact sources of the same F158 (exact P 2.0e-9); window chosen after inspection"
   - label: expected count
     value: "43 at stage 1 vs 16.7 expected"
-    dim: "T4-T9, range 5.0-37.2: more pass stage 1 than the range allows; the expectation stops at stage 1"
+    dim: "T4-T9, range 5.0-37.2: above the range (T9 not modelled); 17 of the 43 were removed at stage 2, and the 26 kept lie inside it"
   - label: known objects
     value: "none listed"
     dim: "SIMBAD, Gaia DR3, CatWISE2020, 5 ultracool-dwarf catalogues (positive controls pass); VizieR all-catalogue 26/26 answered"
@@ -1610,7 +1610,7 @@ Prism types: 41y66_311 T6, 39y69_515 T5, 42y67_764 T7, each +- 1 subtype.
 
 ## Reproduce
 
-`pf_entry.py` builds this page from the pipeline tables. `verify.py <this folder> <entry .md>` (standard library only) checks the page against the attached files.
+`pf_entry.py` builds this page from the pipeline tables. Run order: the scripts in the order listed under `reproduce.files`; then `ab_fix.py pf/templates.csv pf/audit12/templates_ab.csv`, `pf_recall.py` again with `templates_ab.csv` in place of `templates.csv` (output `recall_folded_ab.txt`), and `pf_entry.py` last. The pipeline tables are not attached. `verify.py <this folder> <entry .md>` (standard library only) checks the page against the attached files.
 
 ## Corrections
 

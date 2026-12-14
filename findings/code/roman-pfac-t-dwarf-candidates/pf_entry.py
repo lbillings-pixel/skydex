@@ -1165,7 +1165,7 @@ hsub(r"^(  - label: spectra\n    value: .*\n    dim: ).*$",
      f"    dim: \"Zenodo 10.5281/zenodo.25061490, earlier than this entry; {n_pa} of 26 in @pmcao's later stage-A list (2026-12-12), none in its final catalogue; {len(ours_only)} not in Horava's list ({n_none} in no list)\"")
 hsub(r"^  - label: expected count\n    value: .*\n    dim: .*$",
      f"  - label: expected count\n    value: \"{n_s1} at stage 1 vs {ex[0]:.1f} expected\"\n"
-     f"    dim: \"T4-T9, range {ex[3]:.1f}-{ex[4]:.1f}: more pass stage 1 than the range allows; the expectation stops at stage 1\"")
+     f"    dim: \"T4-T9, range {ex[3]:.1f}-{ex[4]:.1f}: above the range (T9 not modelled); 17 of the 43 were removed at stage 2, and the 26 kept lie inside it\"")
 hsub(r"^  export_pill: .*$", f"  export_pill: \"Roman PFAC deep field · 26 T-dwarf candidates · {n_hv} also in an earlier list · prism types {sp_T}, {a5['T']}, {a7['T']}\"")
 hsub(r"^  date: \"2026-12-11\"$", '  date: "2026-12-14"')
 hsub(r"^(  found_by: \"Claude \(Anthropic\), in a Claude Code session directed by @lbillings-pixel)\"$",
@@ -1237,7 +1237,7 @@ Prism types: {short(lead['name'])} {sp_T}, {a5['sh']} {a5['T']}, {a7['sh']} {a7[
 
 ## Reproduce
 
-`pf_entry.py` builds this page from the pipeline tables. `verify.py <this folder> <entry .md>` (standard library only) checks the page against the attached files.
+`pf_entry.py` builds this page from the pipeline tables. Run order: the scripts in the order listed under `reproduce.files`; then `ab_fix.py pf/templates.csv pf/audit12/templates_ab.csv`, `pf_recall.py` again with `templates_ab.csv` in place of `templates.csv` (output `recall_folded_ab.txt`), and `pf_entry.py` last. The pipeline tables are not attached. `verify.py <this folder> <entry .md>` (standard library only) checks the page against the attached files.
 
 ## Corrections
 
