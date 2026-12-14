@@ -16,12 +16,12 @@ from PIL import Image
 SLUG = "roman-1053-plane-cold-brown-dwarfs"
 CODE = ["select.py", "select_a4.py", "fetch_cats.py", "recon_schema.py", "synth_colours.py", "synth_colours.csv", "control_1062.py",
         "purity_1062.py", "recall.py", "calib_check_2mass.py", "tmass_tiles.py", "b0_tmass_colour.py", "b0b_aper_colour.py",
-        "b1_cutouts.py", "b2_known.py", "b2b_gaia.py", "b3_motion.py", "stageB_summary.py", "locus_check.py", "make_packet.py", "RULES.json",
+        "b1_cutouts.py", "b2_known.py", "b2b_gaia.py", "b3_motion.py", "b4_f184_morph.py", "stageB_summary.py", "locus_check.py", "make_packet.py", "RULES.json",
         "CALIB.json"]
 OUT53 = ["cutflow.json", "passes.csv", "calib_cells.csv", "stageA.csv", "recall_1053_a5_R1.csv", "recall_1053_a5_R2.json",
-         "b0_tmass_colour.csv", "b0b_aper_colour.csv", "b2_known.csv", "b2b_gaia.csv", "prior_claim_query_log.jsonl", "b3_motion.csv", "stageB.csv", "stageB_summary.json",
+         "b0_tmass_colour.csv", "b0b_aper_colour.csv", "b2_known.csv", "b2b_gaia.csv", "prior_claim_query_log.jsonl", "b3_motion.csv", "b4_f184_morph_1053.csv", "stageB.csv", "stageB_summary.json",
          "locus_check.json", "locus_cells.csv"]
-OUT62 = ["cutflow.json", "stageA.csv", "control_1062_a5.json", "control_1062_a5.csv", "purity_1062_a5.csv"]
+OUT62 = ["cutflow.json", "stageA.csv", "b4_f184_morph_1062.csv", "control_1062_a5.json", "control_1062_a5.csv", "purity_1062_a5.csv"]
 CELL_DEG2 = (5000 * 0.055 / 3600) ** 2
 
 
@@ -72,154 +72,148 @@ def main():
     cut62 = json.loads((o62 / "cutflow.json").read_text())
     b0 = pd.read_csv(o53 / "b0_tmass_colour.csv")
     j = pd.read_csv(o53 / "b1" / "b1_judgements.csv")
-
-    cand = sb[sb.survives & (sb.tier <= 2)].sort_values("ra_A").reset_index(drop=True)
-    t3 = sb[sb.survives & (sb.tier == 3)]
-    cand["name"] = [desig(r, d) for r, d in zip(cand.ra_A, cand.dec_A)]
+    b4 = pd.read_csv(o53 / "b4_f184_morph_1053.csv")
+    b462 = pd.read_csv(o62 / "b4_f184_morph_1062.csv")
+    loc_v = loc["veto_leak"]
+    sb["name"] = [desig(r, d) for r, d in zip(sb.ra_A, sb.dec_A)]
     pur["tier"] = [tier(x, y) for x, y in zip(pur.c_A, pur.c_B)]
     pt = {t: (int(pur[pur.tier == t].in_cao_final.sum()), int((pur.tier == t).sum())) for t in (1, 2, 3)}
     ok = r1.dropna(subset=["total_recall_c-0.9"])
     rec_tot = (float(ok["total_recall_c-0.9"].min()), float(ok["total_recall_c-0.9"].max()))
     rec_col = float(ok["colour_recall_c-0.9"].min())
     rec_rng = (float(ok.f129_lo.min()), float(ok.f129_hi.max()))
-    sc = {x["cell"]: x for x in loc["survivor_cells"]}
-    ratios = [sc[c]["blue_frac_both"] / loc["all_cells_median_blue_frac_both"] for c in cand.cell]
-    clus = loc["clustering_by_region"]["280m12"]
-    b0r = b0[b0.reject_B0]
-    edge = int(j.b1_reason.str.contains("edge").sum() * 1)
     edge_rej = int((j.b1_reject & j.b1_reason.str.contains("edge")).sum())
     blend_rej = int((j.b1_reject & j.b1_reason.str.contains("blend")).sum())
     area = cut["cells_searched"] * CELL_DEG2
     pc1 = c62["PC1_known_T7"][0]
-    regions = sorted(set(cand.cell.str[:6]))
-    cc = pd.read_csv(o53 / "calib_cells.csv"); cc["reg"] = cc.cell.str[:6]
-    g = cc.groupby("reg")[["dm129", "dm184"]].median()
-    relcal_rng = (float(g.min().min()), float(g.max().max()))
-    dH = (float(b0r.d184_vs_H.min()), float(b0r.d184_vs_H.max()))
-    veto_blind = loc["veto_leak"]["f_normal_not_vetoable"]
-    cand_cells = ", ".join(sorted(cand.cell))
+    rj = b4[b4.reject_B4]
+    fw = pd.concat([rj.fwhm184_ratio_A, rj.fwhm184_ratio_B])
+    t7 = b462.loc[(b462.c_A.round(2) == round(pc1["c_A"], 2)) & (b462.c_B.round(2) == round(pc1["c_B"], 2))].iloc[0]
+    b462["in_cao_final"] = pur.in_cao_final.values
+    lost62 = int((b462.reject_B4 & b462.in_cao_final).sum())
+    clus = loc["clustering_by_region"]["280m12"]
     ep = float(pd.read_csv(o53 / "b3_motion.csv").roman_epoch.median())
     RU = json.loads((att / "code" / "RULES.json").read_text())
 
+    def reason(r):
+        if r.b1_reject:
+            return "B1: " + r.b1_reason.split(";")[0]
+        if r.reject_B4:
+            extra = "; also 2MASS: reddened star, F184 flux wrong" if r.reject_B0 else ""
+            vis = "both visits" if (r.ext184_A and r.ext184_B) else "one visit"
+            return f"B4: F184 extended in {vis} (FWHM {r.fwhm184_ratio_A:.1f}x/{r.fwhm184_ratio_B:.1f}x field){extra}"
+        return "survives"
+    sb["why"] = sb.apply(reason, axis=1)
+    n_pass = int(sb.survives.sum()); n_pass12 = int((sb.survives & (sb.tier <= 2)).sum())
     N = {
-        "cells_searched": cut["cells_searched"], "cells_with_passes": cut["cells_with_passes"],
-        "area_deg2_upper": round(area, 2), "f129_rows": cut["f129_rows"], "two_pass_pairs": cut["sn_ok_pairs"],
-        "stageA": int(len(sb)), "stageA_tiers": [int((sb.tier == t).sum()) for t in (1, 2, 3)],
-        "rejected_B0": summ["rejected_B0"], "rejected_B0b": summ["rejected_B0b"], "rejected_B1": summ["rejected_B1"],
-        "b1_edge": edge_rej, "b1_blend": blend_rej, "rejected_B2": summ["rejected_B2_known"],
-        "survivors": int(sb.survives.sum()), "candidates_tier12": int(len(cand)), "tier3_listed": int(len(t3)),
+        "cells_searched": cut["cells_searched"], "cells_with_passes": cut["cells_with_passes"], "area_deg2_upper": round(area, 2),
+        "two_pass_pairs": cut["sn_ok_pairs"], "stageA": int(len(sb)), "stageA_tiers": [int((sb.tier == t).sum()) for t in (1, 2, 3)],
+        "b1_rejected": int(sb.b1_reject.sum()), "b1_edge": edge_rej, "b1_blend": blend_rej, "b4_rejected": int(sb.reject_B4.sum()),
+        "b0_rejected": int(sb.reject_B0.sum()), "survivors_final": int(sb.survives_final.sum()),
+        "b4_fwhm_ratio_range": [round(float(fw.min()), 2), round(float(fw.max()), 2)],
         "pc1_pass": bool(c62["PC1_pass"]), "pc1_cA": round(pc1["c_A"], 2), "pc1_cB": round(pc1["c_B"], 2),
+        "pc1_b4_kept": not bool(t7.reject_B4), "pc1_fwhm_ratio": [float(t7.fwhm184_ratio_A), float(t7.fwhm184_ratio_B)],
         "pc2_selected": c62["PC2_selected"], "pc2_recoverable": c62["PC2_with_both_pass_SN10_pair"],
-        "purity_1062_tiers": pt, "stageA_1062": cut62["stageA_merged"],
+        "b4_1062_rejected": int(b462.reject_B4.sum()), "b4_1062_lost_confirmed": lost62, "purity_1062_tiers": pt,
         "r1_range": rec_rng, "r1_colour_min": round(rec_col, 2), "r1_total": [round(x, 2) for x in rec_tot],
         "r2_expected": r2["expected_chance_two_pass"], "r2_observed": r2["observed_two_pass_same_sample"],
-        "cluster_280m12": clus, "blue_tail_ratio": [round(min(ratios)), round(max(ratios))],
-        "b0_JH": [float(x) for x in b0r.J_H], "b0_dH": [float(x) for x in b0r.d184_vs_H],
-        "relcal_region_range": [round(x, 2) for x in relcal_rng], "veto_blind_frac": veto_blind,
+        "veto_blind_frac": loc_v["f_normal_not_vetoable"], "cluster_280m12": clus,
     }
     (att / "numbers.json").write_text(json.dumps(N, indent=1, default=str))
 
-    # assets: WebP of the B1 panels for the tier 1-2 candidates
     assets = pk / "assets"
     if assets.exists():
         shutil.rmtree(assets)
     assets.mkdir()
+    show = sb[sb.survives].sort_values("tier").head(3)
     imgs = []
-    for _, r in cand.iterrows():
+    for _, r in show.iterrows():
         src = a / "outputs" / "search_1053" / "b1" / f"b1_{int(r.idx):02d}.png"
-        dst = assets / f"cutouts_{r['name'].split()[1]}.webp"
+        dst = assets / f"rejected_{r['name'].split()[1]}.webp"
         Image.open(src).convert("RGB").save(dst, "WEBP", quality=80)
-        imgs.append((dst.name, r["name"]))
+        imgs.append((dst.name, r["name"], r.why))
 
-    rows_md = "\n".join(
-        f"| {r['name']} | {r.ra_A:.5f} | {r.dec_A:+.5f} | {r.cell} | {r.m129_A:.2f} | {r.m184_A:.2f} | {r.c_A:.2f} / {r.c_B:.2f} | {int(r.tier)} |"
-        for _, r in cand.iterrows())
-    t3_md = ", ".join(f"{desig(r.ra_A, r.dec_A)} (F129 {r.m129_A:.2f}, c {r.c_A:.2f}/{r.c_B:.2f})" for _, r in t3.sort_values("ra_A").iterrows())
-    names = ", ".join(cand.name)
-    prior_line = prior["summary"]
-    claim = (f"{len(cand)} point sources in the Roman program 1053 Galactic-plane fields ({cut['cells_searched']:,} sky cells, "
-             f"l = 20-57 deg, |b| < 3 deg) have the F129-F184 colours of methane T dwarfs in two visits taken minutes apart, pass "
-             f"image, 2MASS and catalogue checks, and are in no catalogue searched ({names}). They are weak photometric "
-             f"candidates: all {len(cand)} lie in adjacent sky cells of region {', '.join(regions)}, where bright isolated stars show a "
-             f"blue F129-F184 tail {N['blue_tail_ratio'][0]}-{N['blue_tail_ratio'][1]} times the survey median, so a local "
-             f"photometric systematic is not excluded; there are no spectra, no informative motion test (too faint for CatWISE, "
-             f"UKIDSS GPS could not be queried), and the selection rests on one colour because the 66 s F062 veto is shallow.")
+    tab = "\n".join(f"| {r['name']} | {r.cell} | {r.m129_A:.2f} | {r.c_A:.2f} / {r.c_B:.2f} | {int(r.tier)} | {r.why} |"
+                    for _, r in sb.sort_values(["tier", "m129_A"]).iterrows())
+    claim = (f"Null result: a search of {cut['cells_searched']:,} Roman program 1053 Galactic-plane sky cells (at most {area:.2f} deg2, "
+             f"l = 20-57 deg, |b| < 3 deg; {cut['sn_ok_pairs']:,} sources matched between two visits) for methane T dwarfs by "
+             f"F129-F184 colour finds no credible candidate. All {len(sb)} two-visit colour selections are artefacts: "
+             f"{edge_rej} at sky-cell edges, {blend_rej} blend, and {N['b4_rejected']} with F184 profiles "
+             f"{N['b4_fwhm_ratio_range'][0]:.1f}-{N['b4_fwhm_ratio_range'][1]:.1f} times broader than field stars, which the known T7 "
+             f"dwarf recovered in the program 1062 control does not show; that F184-breadth rejection was added after the results "
+             f"(logged). Colour recall for a T dwarf with F129-F184 = -0.9 is at least {N['r1_colour_min']} at F129 "
+             f"{rec_rng[0]:.0f}-{rec_rng[1]:.1f} but {N['r1_total'][0]}-{N['r1_total'][1]} after crowding losses; no image-level "
+             f"injection was run and UKIDSS GPS could not be queried.")
     fm = {
         "id": SLUG,
-        "name": "Roman 1053 Galactic plane: three weak photometric T-dwarf candidates",
-        "short_description": f"Methane-colour search of {cut['cells_searched']:,} Roman 1053 sky cells: {len(cand)} weak T-dwarf candidates, clustered; systematics not excluded",
-        "claim": claim, "claim_type": "candidate detection", "status": "candidate", "kind": "brown-dwarf-candidates",
+        "name": "Roman 1053 Galactic plane: no methane T dwarfs found by F129-F184 colour",
+        "short_description": f"Methane-colour T-dwarf search of {cut['cells_searched']:,} Roman 1053 plane sky cells: null; all {len(sb)} selections artefacts",
+        "claim": claim, "claim_type": "null-result", "status": "candidate", "kind": "brown-dwarf-search-limits",
         "moving": False, "discoverer": "@lbillings-pixel with Claude (Anthropic)", "discovered_date": "2026-12-14",
         "viewer": "figure",
         "images": {"cutout": None, "cutout_label": None,
-                   "cutouts": [{"src": f"findings/assets/{SLUG}/{n}", "label": f"{nm}: F062/F129/F184 cutouts (6 arcsec) in both visits and 30 arcsec F129/F184 context; red circle at the catalogue position"} for n, nm in imgs],
+                   "cutouts": [{"src": f"findings/assets/{SLUG}/{n}", "label": f"{nm} (rejected; {w}): F062/F129/F184 6 arcsec cutouts in both visits and 30 arcsec context"} for n, nm, w in imgs],
                    "crosshair": False, "fov_arcsec": 6.0, "survey": "auto",
-                   "figure": f"findings/assets/{SLUG}/{imgs[0][0]}", "figure_caption": f"B1 image check for {imgs[0][1]}"},
+                   "figure": f"findings/assets/{SLUG}/{imgs[0][0]}", "figure_caption": f"Image check for {imgs[0][1]}, the bluest source to pass the image check; rejected for a broad F184 profile"},
         "coords": {"ra_deg": None, "dec_deg": None, "epoch_mjd": None},
-        "identifiers": ["Roman WFI program 1053"] + list(cand.name),
+        "identifiers": ["Roman WFI program 1053"],
         "summary_rows": [
-            {"label": "Searched", "value": f"{cut['cells_searched']:,} sky cells (<= {area:.2f} deg2, cells overlap); {cut['sn_ok_pairs']:,} F129 S/N >= 10 sources matched between the two visits",
-             "dim": "public L4 per-visit catalogues; second visit recalibrated per cell to the first (amendments A4, A5)"},
-            {"label": "Selection funnel", "value": f"Stage A {len(sb)} (tiers {N['stageA_tiers'][0]}/{N['stageA_tiers'][1]}/{N['stageA_tiers'][2]}) -> {N['survivors']} survive kill tests -> {len(cand)} tier 1-2 candidates (+{len(t3)} tier 3 listed, not claimed)",
-             "dim": f"B1 rejects {N['rejected_B1']} ({edge_rej} at sky-cell edges, {blend_rej} blend); post-hoc 2MASS test rejects {N['rejected_B0']} reddened stars with failed F184 photometry"},
-            {"label": "Positive control (program 1062)", "value": f"known T7 dwarf selected (c = {N['pc1_cA']} / {N['pc1_cB']}); {N['pc2_selected']} of {N['pc2_recoverable']} recoverable published candidates selected",
-             "dim": f"1062 tier purity vs published list: tier 1 {pt[1][0]}/{pt[1][1]}, tier 2 {pt[2][0]}/{pt[2][1]}, tier 3 {pt[3][0]}/{pt[3][1]}"},
-            {"label": "Recall (1053, noise resampling)", "value": f"colour recall >= {N['r1_colour_min']} for a c = -0.9 dwarf at F129 {rec_rng[0]:.0f}-{rec_rng[1]:.1f}; with crowding losses {N['r1_total'][0]}-{N['r1_total'][1]}",
-             "dim": "no image-level injection"},
-            {"label": "Warning signs", "value": f"{clus['survivors']} of {N['survivors']} survivors in region 280m12 ({clus['cells_searched']} of {cut['cells_searched']} cells; expected {clus['expected']}, Poisson p = {clus['poisson_p_ge']}); chance two-visit count expected {N['r2_expected']} vs {N['r2_observed']} Stage A",
-             "dim": "visits minutes apart share pointing, so per-pixel systematics repeat; the independence assumption behind the chance estimate fails"},
-            {"label": "Known-object checks", "value": f"{prior_line}", "dim": "SIMBAD (5 arcsec), UltracoolSheet v2.1.0 (30 arcsec), CatWISE2020 via IRSA (15 arcsec); UKIDSS GPS not checked"},
+            {"label": "Searched", "value": f"{cut['cells_searched']:,} sky cells (<= {area:.2f} deg2, cells overlap); {cut['sn_ok_pairs']:,} F129 S/N >= 10 sources matched between two visits",
+             "dim": "public L4 per-visit catalogues; second visit recalibrated per cell to the first, first visit checked against isolated 2MASS stars"},
+            {"label": "Outcome", "value": f"Stage A {len(sb)} (tiers {N['stageA_tiers'][0]}/{N['stageA_tiers'][1]}/{N['stageA_tiers'][2]}); image check rejects {N['b1_rejected']} ({edge_rej} sky-cell edge, {blend_rej} blend); F184 breadth rejects the other {N['b4_rejected']}; survivors {N['survivors_final']}",
+             "dim": "F184-breadth test added after results (amendment A9); it keeps the 1062 T7"},
+            {"label": "Positive control (program 1062)", "value": f"known T7 dwarf selected (c = {N['pc1_cA']} / {N['pc1_cB']}) and kept by the F184 test; {N['pc2_selected']} of {N['pc2_recoverable']} recoverable published candidates selected",
+             "dim": f"tier purity vs published list: tier 1 {pt[1][0]}/{pt[1][1]}, tier 2 {pt[2][0]}/{pt[2][1]}, tier 3 {pt[3][0]}/{pt[3][1]}; the F184 test removes {N['b4_1062_rejected']} unconfirmed and {lost62} confirmed 1062 sources"},
+            {"label": "Recall (noise resampling)", "value": f"colour recall >= {N['r1_colour_min']} for F129-F184 = -0.9 at F129 {rec_rng[0]:.0f}-{rec_rng[1]:.1f}; with crowding losses {N['r1_total'][0]}-{N['r1_total'][1]}",
+             "dim": "no image-level injection; losses to the edge and F184 tests not included"},
+            {"label": "Known-object checks", "value": prior["summary"], "dim": f"run on the {n_pass} sources that passed the image check"},
         ],
         "credit": {"found_by": "@lbillings-pixel with Claude (Anthropic)", "measured_by": "@lbillings-pixel with Claude (Anthropic), on the public Roman products",
-                   "observed_by": "Nancy Grace Roman Space Telescope WFI program 1053; data processed and served by the Roman Science Operations Center at STScI. Comparison data: 2MASS PSC, CatWISE2020 (IRSA), SIMBAD, UltracoolSheet v2.1.0 (Best et al., Zenodo 15802304), Sanghi et al. 2024 synthetic photometry (Zenodo 11199779)."},
+                   "observed_by": "Nancy Grace Roman Space Telescope WFI program 1053 (and 1062 as control); data processed and served by the Roman Science Operations Center at STScI. Comparison data: 2MASS PSC, CatWISE2020 (IRSA), Gaia DR3, SIMBAD, UltracoolSheet v2.1.0 (Zenodo 15802304), Sanghi et al. 2024 synthetic photometry (Zenodo 11199779)."},
         "data": {"survey": "Roman Space Telescope WFI public data, program 1053 (and 1062 as control)", "release": "Public bucket L4 per-visit catalogues and L3 coadds, as listed on 2026-12-14"},
-        "reproduce": {"command": "See attachments/code: fetch_cats.py, tmass_tiles.py, select_a4.py, recall.py, b0*/b1/b2/b3, stageB_summary.py, locus_check.py; verify.py recomputes the headline numbers",
-                      "data_inputs": "Roman public bucket L4 catalogues (F062, F129, F184) and L3 coadd byte ranges; 2MASS PSC (CfA VizieR); SIMBAD (CfA TAP); CatWISE2020 (IRSA TAP)"},
+        "reproduce": {"command": "See attachments/code (fetch_cats, tmass_tiles, select_a4, recall, b0-b4, stageB_summary, locus_check); verify.py recomputes the headline numbers",
+                      "data_inputs": "Roman public bucket L4 catalogues (F062, F129, F184) and L3 coadd byte ranges; 2MASS PSC and Gaia DR3 (CfA VizieR); SIMBAD (CfA TAP); CatWISE2020 (IRSA TAP)"},
     }
     import yaml  # noqa: E402
     head = yaml.safe_dump(fm, sort_keys=False, allow_unicode=False, width=200)
     body = f"""
-## Claim in one line
-{len(cand)} weak photometric T-dwarf candidates, all in one small patch of region 280m12; a local photometric systematic is
-the leading alternative and is not excluded.
+## Result
+No credible methane T dwarf in {cut['cells_searched']:,} sky cells of program 1053. Every one of the {len(sb)} sources selected by colour in both
+visits is explained by an artefact. The commonest blue impostor here is a source whose F184 catalogue entry is broad
+(is_extended in both visits): its F184 PSF flux comes out low, so F129-F184 looks methane-blue.
 
-## Candidates (tier 1-2; Roman epoch {ep:.2f})
-| Name | RA (deg) | Dec (deg) | cell | F129 | F184 | F129-F184 visit 1 / 2 | tier |
-|---|---|---|---|---|---|---|---|
-{rows_md}
-
-Tier 3 (F129-F184 > -0.55 in a visit; listed, not claimed; 0 of {pt[3][1]} tier 3 sources were confirmed in the 1062 control): {t3_md}.
+## All Stage A sources and why each was rejected (Roman epoch {ep:.2f})
+| Name | cell | F129 | F129-F184 visit 1 / 2 | tier | rejected by |
+|---|---|---|---|---|---|
+{tab}
 
 ## Evidence
-- Selection (pre-registered, RULES.json unchanged): point source, isolated within {RU['blend_radius_arcsec']} arcsec, F129 S/N >= {RU['snr_f129_min']:g},
-  F184 S/N >= {RU['snr_f184_min']:g}, F129-F184 < {RU['k1_c_max']} and < {RU['k2_c_plus_2sig_max']} at 2 sigma, no F062 detection brighter than
-  F129 + {RU['v1_f062_minus_f129_min']:g}, in each of two visits.
-- Program 1062 control through the same code: the known T7 dwarf is selected; {N['pc2_selected']} of {N['pc2_recoverable']} published candidates
-  with a two-visit match are selected. Tier 1-2 purity in 1062 was {pt[1][0] + pt[2][0]}/{pt[1][1] + pt[2][1]}, but 1062 is a sparse high-latitude field.
-- Kill tests: image check on L3 coadds (both visits, three filters); 2MASS colours; aperture photometry; SIMBAD,
-  UltracoolSheet and CatWISE cones; CatWISE motion.
+- Pre-registered selection (RULES.json unchanged): point source in F129, isolated within {RU['blend_radius_arcsec']} arcsec, F129 S/N >= {RU['snr_f129_min']:g},
+  F184 S/N >= {RU['snr_f184_min']:g}, F129-F184 < {RU['k1_c_max']} and < {RU['k2_c_plus_2sig_max']} at 2 sigma, no F062 detection brighter than F129 + {RU['v1_f062_minus_f129_min']:g}, in each of two visits.
+- Program 1062 control through the same code: the known T7 dwarf is selected (F184 FWHM {N['pc1_fwhm_ratio'][0]:.2f}x/{N['pc1_fwhm_ratio'][1]:.2f}x field, not extended);
+  {N['pc2_selected']} of {N['pc2_recoverable']} published candidates with a two-visit match are selected.
+- Calibration: the second visit is recalibrated per cell to the first; the first is checked against isolated 2MASS stars.
+- Kill tests: image check on L3 coadds (both visits, three filters); F184 morphology; 2MASS colours; aperture photometry;
+  SIMBAD, UltracoolSheet, CatWISE and Gaia DR3 cones; CatWISE motion.
 
-## Measured
-Per-cell recalibration of the second visit (region medians {relcal_rng[0]:.2f}-{relcal_rng[1]:.2f} mag) and an absolute check of the first
-visit against isolated 2MASS stars (cells deviating > 0.25 mag excluded): {'; '.join(f'{k} {v}' for k, v in cut['calib_status'].items())} cells.
-
-## Inferred, and why it is weak
-- Bright isolated stars in the candidate cells are blue (F129-F184 < -0.40 in both visits) {N['blue_tail_ratio'][0]}-{N['blue_tail_ratio'][1]}
-  times as often as in the median cell. The 2MASS test shows how such colours arise for bright stars: F184 PSF fluxes {dH[0]:.1f}-{dH[1]:.1f}
-  mag too faint (saturated cores). Whether a related effect reaches F129 = 20 is not known.
-- {clus['survivors']} of {N['survivors']} survivors fall in region 280m12, and the {len(cand)} candidates sit in sky cells {cand_cells}.
-- The two visits are minutes apart at one pointing, so they are not independent against detector-level systematics.
-- The F062 veto (66 s) cannot see {100 * veto_blind:.0f}% of normal stars at F129 19-21 here; the selection rests on F129-F184 alone.
+## Caveats
+- The F184-breadth test (B4) was added after red-team review showed that every survivor shared the signature. It can only
+  remove sources and it keeps the 1062 T7. Without it, {n_pass} colour sources would remain, {n_pass12} of them as blue as tier 1-2.
+- Recall covers colour noise and crowding only. A real T dwarf blended in F184 would also be rejected; no image-level
+  injection was run.
+- The two visits are minutes apart at one pointing, so they are not independent against detector-level effects.
+- The 66 s F062 veto cannot see {100 * N['veto_blind_frac']:.0f}% of normal stars at F129 19-21 here.
+- {clus['survivors']} of the {n_pass} sources that passed the image check were in region 280m12 ({clus['cells_searched']} of {cut['cells_searched']} cells; Poisson p = {clus['poisson_p_ge']}).
 
 ## Left out / not checked
-UKIDSS GPS (CfA mirror 504/cut short, CDS 404) and hence motion for all but CatWISE-bright sources; spectra; image-level
-injection; F184 dropouts (Y dwarfs); L and early-T dwarfs; the {cut['cells_with_passes'] - cut['cells_searched']} cells excluded by calibration.
+UKIDSS GPS (mirror failures) and so motion below CatWISE depth; unWISE, VVV and GitHub in the prior-claim check; spectra;
+image-level injection; F184 dropouts (Y dwarfs); L and early-T dwarfs; the {cut['cells_with_passes'] - cut['cells_searched']} cells excluded by calibration.
 A first run without recalibration was invalid (large visit-to-visit zero-point offsets) and is not used.
 
 ## Pre-registration and amendments
-Pre-registered before any 1053 selection; amendments A1-A7 (timing fix, empty catalogues, tiers, recalibration, isolated-star
-absolute check, two post-hoc kill tests, data-source changes) are dated in attachments/code/docs/prereg.md. The post-hoc
-2MASS test is decisive for one tier 1 source; the post-hoc aperture test removed nothing the image check had not.
+Pre-registered before any 1053 colour was formed; amendments A1-A9 are dated in attachments/code/docs/prereg.md: A4-A5
+(recalibration) after the first Stage A counts, A6 and A9 (2MASS, aperture and F184 tests) after the Stage A table, A7-A8
+(data sources, Gaia) after Stage B. The outcome label moved from "candidate detection" to the pre-registered null result.
 
 ## Prior work
 {prior['detail']}
@@ -228,7 +222,7 @@ absolute check, two post-hoc kill tests, data-source changes) are dated in attac
 `python verify.py attachments entry.md` recomputes the headline numbers from the attached tables (stdlib, < 5 s).
 """
     (pk / "entry.md").write_text("---\n" + head + "---\n" + body, encoding="utf-8", newline="\n")
-    print(json.dumps(N, default=str)[:600])
+    print(json.dumps(N, default=str)[:900])
 
 
 if __name__ == "__main__":

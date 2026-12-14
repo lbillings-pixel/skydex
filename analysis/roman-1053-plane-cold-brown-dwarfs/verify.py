@@ -1,7 +1,5 @@
-"""Recompute the headline numbers of the roman-1053-plane-cold-brown-dwarfs entry from its attachments (stdlib only).
-
-Usage: python verify.py <attachments dir> <entry.md>
-Prints PASS/FAIL per number; exits 1 on any FAIL.
+"""Recompute the headline numbers of the roman-1053-plane-cold-brown-dwarfs entry (null result) from its attachments.
+Stdlib only. Usage: python verify.py <attachments dir> <entry.md>. Prints PASS/FAIL per number; exits 1 on any FAIL.
 """
 import csv
 import json
@@ -20,8 +18,12 @@ def tier(a, b):
     return 1 if m <= -0.90 else (2 if m <= -0.55 else 3)
 
 
+def T(x):
+    return str(x).strip() == "True"
+
+
 def main():
-    att, entry = Path(sys.argv[1]), Path(sys.argv[2]).read_text(encoding="utf-8")
+    att, entry = Path(sys.argv[1]), " ".join(Path(sys.argv[2]).read_text(encoding="utf-8").split())  # YAML folds long lines
     o53, o62 = att / "outputs" / "search_1053", att / "outputs" / "control_1062_a5"
     checks = []
 
@@ -29,52 +31,54 @@ def main():
         checks.append((name, text in entry, text))
 
     cut = json.loads((o53 / "cutflow.json").read_text())
-    sa = rows(o53 / "stageA.csv")
-    tiers = [tier(r["c_A"], r["c_B"]) for r in sa]
-    chk("cells searched", f"{cut['cells_searched']:,} sky cells")
-    chk("Stage A count and tiers", f"Stage A {len(sa)} (tiers {tiers.count(1)}/{tiers.count(2)}/{tiers.count(3)})")
-    sb = rows(o53 / "stageB.csv")
-    surv = [r for r in sb if r["survives"] == "True"]
-    c12 = [r for r in surv if int(r["tier"]) <= 2]
-    chk("survivors", f"-> {len(surv)} survive kill tests -> {len(c12)} tier 1-2 candidates")
-    chk("claim count", f"{len(c12)} point sources in the Roman program 1053")
-    for r in c12:
-        chk(f"candidate position {r['cell']}", f"| {float(r['ra_A']):.5f} | {float(r['dec_A']):+.5f} | {r['cell']} |")
     area = cut["cells_searched"] * (5000 * 0.055 / 3600) ** 2
-    chk("area upper bound", f"<= {area:.2f} deg2")
+    chk("cells, area, pairs", f"{cut['cells_searched']:,} Roman program 1053 Galactic-plane sky cells (at most {area:.2f} deg2")
+    chk("two-visit pairs", f"{cut['sn_ok_pairs']:,} sources matched between two visits")
+    sa = rows(o53 / "stageA.csv")
+    ti = [tier(r["c_A"], r["c_B"]) for r in sa]
+    chk("Stage A count and tiers", f"Stage A {len(sa)} (tiers {ti.count(1)}/{ti.count(2)}/{ti.count(3)})")
+    j = rows(o53 / "b1" / "b1_judgements.csv")
+    b1 = sum(T(r["b1_reject"]) for r in j)
+    edge = sum(T(r["b1_reject"]) and "edge" in r["b1_reason"] for r in j)
+    blend = sum(T(r["b1_reject"]) and "blend" in r["b1_reason"] for r in j)
+    chk("B1 rejections", f"image check rejects {b1} ({edge} sky-cell edge, {blend} blend)")
+    b4 = rows(o53 / "b4_f184_morph_1053.csv")
+    rej4 = {int(r["idx"]) for r in b4 if T(r["reject_B4"])}
+    rej1 = {int(r["idx"]) for r in j if T(r["b1_reject"])}
+    chk("B4 rejections", f"F184 breadth rejects the other {len(rej4 - rej1)}")
+    survivors = len(sa) - len(rej1 | rej4)
+    checks.append(("no survivors (B1 or B4 rejects every Stage A source)", survivors == 0, "survivors == 0"))
+    chk("survivor count in entry", f"survivors {survivors}")
+    fw = [float(r[k]) for r in b4 if T(r["reject_B4"]) for k in ("fwhm184_ratio_A", "fwhm184_ratio_B")]
+    chk("F184 FWHM ratio range", f"{min(fw):.1f}-{max(fw):.1f} times broader than field stars")
     c62 = json.loads((o62 / "control_1062_a5.json").read_text())
     t7 = c62["PC1_known_T7"][0]
-    checks.append(("PC1 known T7 selected", bool(c62["PC1_pass"]) and t7["selected"], "PC1_pass"))
+    b462 = rows(o62 / "b4_f184_morph_1062.csv")
+    t7row = [r for r in b462 if abs(float(r["c_A"]) - t7["c_A"]) < 0.006 and abs(float(r["c_B"]) - t7["c_B"]) < 0.006]
+    checks.append(("PC1 T7 selected and kept by B4", bool(c62["PC1_pass"]) and len(t7row) == 1 and not T(t7row[0]["reject_B4"]), "T7 kept"))
     chk("PC1 colours", f"c = {round(t7['c_A'], 2)} / {round(t7['c_B'], 2)}")
     chk("PC2", f"{c62['PC2_selected']} of {c62['PC2_with_both_pass_SN10_pair']} recoverable")
     pur = rows(o62 / "purity_1062_a5.csv")
     pt = {}
     for t in (1, 2, 3):
         sel = [r for r in pur if tier(r["c_A"], r["c_B"]) == t]
-        pt[t] = (sum(r["in_cao_final"] == "True" for r in sel), len(sel))
+        pt[t] = (sum(T(r["in_cao_final"]) for r in sel), len(sel))
     chk("1062 tier purity", f"tier 1 {pt[1][0]}/{pt[1][1]}, tier 2 {pt[2][0]}/{pt[2][1]}, tier 3 {pt[3][0]}/{pt[3][1]}")
-    r2 = json.loads((o53 / "recall_1053_a5_R2.json").read_text())
-    chk("R2", f"expected {r2['expected_chance_two_pass']} vs {r2['observed_two_pass_same_sample']} Stage A")
-    # clustering in 280m12 recomputed from calib_cells (searched cells) and survivors
+    lost = sum(T(b["reject_B4"]) and T(p["in_cao_final"]) for b, p in zip(b462, pur))
+    chk("B4 on 1062", f"removes {sum(T(b['reject_B4']) for b in b462)} unconfirmed and {lost} confirmed 1062 sources")
+    r1 = [r for r in rows(o53 / "recall_1053_a5_R1.csv") if r["total_recall_c-0.9"] not in ("", "nan", "NaN")]
+    col = min(float(r["colour_recall_c-0.9"]) for r in r1)
+    tot = [float(r["total_recall_c-0.9"]) for r in r1]
+    lo, hi = min(float(r["f129_lo"]) for r in r1), max(float(r["f129_hi"]) for r in r1)
+    chk("recall", f"at least {round(col, 2)} at F129 {lo:.0f}-{hi:.1f} but {round(min(tot), 2)}-{round(max(tot), 2)} after crowding")
     cal = rows(o53 / "calib_cells.csv")
     searched = [r["cell"][:6] for r in cal if r["status"].startswith("ok")]
-    n = len(surv)
-    k = sum(r["cell"].startswith("280m12") for r in surv)
-    lam = n * searched.count("280m12") / len(searched)
-    p = 1 - sum(math.exp(-lam) * lam ** j / math.factorial(j) for j in range(k))
-    chk("280m12 clustering", f"{k} of {n} survivors in region 280m12 ({searched.count('280m12')} of {len(searched)} cells; expected {round(lam, 2)}, Poisson p = {round(p, 4)})")
-    # blue tail ratio from per-cell locus table
-    loc = rows(o53 / "locus_cells.csv")
-    vals = sorted(float(r["blue_frac_both"]) for r in loc)
-    m = len(vals)
-    med = vals[m // 2] if m % 2 else 0.5 * (vals[m // 2 - 1] + vals[m // 2])
-    bf = {r["cell"]: float(r["blue_frac_both"]) for r in loc}
-    ratios = [bf[r["cell"]] / med for r in c12]
-    chk("blue tail ratio", f"{round(min(ratios))}-{round(max(ratios))} times")
-    j = rows(o53 / "b1" / "b1_judgements.csv")
-    nrej = sum(r["b1_reject"] == "True" for r in j)
-    edge = sum(r["b1_reject"] == "True" and "edge" in r["b1_reason"] for r in j)
-    chk("B1 rejections", f"B1 rejects {nrej} ({edge} at sky-cell edges")
+    sb = rows(o53 / "stageB.csv")
+    passed = [r for r in sb if T(r["survives"])]
+    k = sum(r["cell"].startswith("280m12") for r in passed)
+    lam = len(passed) * searched.count("280m12") / len(searched)
+    p = 1 - sum(math.exp(-lam) * lam ** i / math.factorial(i) for i in range(k))
+    chk("280m12 clustering", f"{k} of the {len(passed)} sources that passed the image check were in region 280m12 ({searched.count('280m12')} of {len(searched)} cells; Poisson p = {round(p, 4)})")
     bad = 0
     for name, ok, text in checks:
         print(("PASS" if ok else "FAIL"), name, "" if ok else f"(expected text: {text!r})")

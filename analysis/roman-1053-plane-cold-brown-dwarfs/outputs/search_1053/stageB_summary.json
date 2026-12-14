@@ -28,5 +28,8 @@
   6
  ],
  "b1_only_rejections": 3,
- "gps6": "not checked (all sources)"
+ "gps6": "not checked (all sources)",
+ "rejected_B4_total": 10,
+ "rejected_B4_among_survivors": 8,
+ "survivors_final": 0
 }

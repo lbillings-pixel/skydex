@@ -137,3 +137,8 @@ injection; spectral typing beyond "T4 and later"; the 1 single-pass cell.
   positions rounded to 0.001 deg by a bug since fixed): b2b_gaia.py, a Gaia DR3 cone at full precision with proper motion to
   the Roman epoch; a Gaia source within 0.5 arcsec rejects (a T dwarf at F129 ~ 20 is far below Gaia's limit). Can only
   remove candidates; written before the full-precision result was seen.
+- A9 (2026-12-14 22:43 UTC, post hoc, after red-team round 1 reported that all 8 Stage B survivors are extended in F184). B4
+  (b4_f184_morph.py): reject a source whose F184 counterpart is is_extended in either visit, the pre-registered B1 "extended"
+  criterion applied to F184, which the image check had judged only in F129. Can only remove sources; also run on the 1062
+  control, where it must keep the known T7. If no survivor remains, the outcome is the pre-registered null result. Also
+  logged here: the claim text had already weakened "two independent passes" to "two visits taken minutes apart".
