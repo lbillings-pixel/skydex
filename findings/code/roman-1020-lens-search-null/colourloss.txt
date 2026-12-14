@@ -1,0 +1,2 @@
+936 cells; sources passing shape/mag/edge/star cuts: 25097 (before de-duplication across overlapping cells)
+with an F087 match < 3 px (kept): 23984 (95.6%); lost to the 3 px match: 1113 (4.4%); of those, within 5 px: 533; quantiles of the lost offsets (px): [3.2, 5.2, 29.4]

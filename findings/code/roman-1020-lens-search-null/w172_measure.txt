@@ -1,0 +1,161 @@
+sub-pixel centre from inner isophotes (F158, F184, F213 at 0.5 and 0.25 of peak): (+0.009, +0.017)" = (+0.16, +0.31) px from the F158 peak pixel
+pixel 0.055", 71.1 nJy per data unit if MJy/sr. Calibration check: F158 sum r<3" = 18.94 AB (given catalogue F158 18.81)
+galaxy shape, F184 moments r<0.8": q 0.91, PA 166 deg (array frame)
+pass-1 mask (scorer residual): 333 px in 3 pieces
+pass 2 mask (model residual, S/N > 10.0): 459 px in 3 pieces
+pass 3 mask (model residual, S/N > 10.0): 488 px in 3 pieces
+galaxy isophotes (F184, features masked), used for the model: semi-major a, q, PA (array frame), rays used, rms
+   level at r=0.3": a 0.33", q 0.88, PA 167 deg (58 of 60 rays, rms 0.010")
+   level at r=0.5": a 0.59", q 0.80, PA 167 deg (44 of 60 rays, rms 0.014")
+   level at r=0.7": a 0.86", q 0.75, PA 161 deg (41 of 60 rays, rms 0.025")
+   level at r=0.9": a 1.11", q 0.75, PA 164 deg (43 of 60 rays, rms 0.026")
+   level at r=1.1": a 1.28", q 0.73, PA 167 deg (47 of 60 rays, rms 0.036")
+   level at r=1.4": a 1.70", q 0.71, PA 165 deg (60 of 60 rays, rms 0.071")
+   level at r=1.8": a 2.29", q 0.68, PA 167 deg (48 of 60 rays, rms 0.067")
+   level at r=2.3": a 2.99", q 0.68, PA 170 deg (47 of 60 rays, rms 0.117")
+   F158 check, level at r=0.7": a 0.88", q 0.72, PA 160 deg (41 rays)
+   F158 check, level at r=0.9": a 1.10", q 0.73, PA 163 deg (42 rays)
+   F158 check, level at r=1.1": a 1.29", q 0.73, PA 165 deg (46 rays)
+
+features: S/N > 10 pieces of smoothed (F087+F106) model residual, 0.4-2.0", >= 15 px: 3
+galaxy model r<1" AB: f062 22.38 f087 20.78 f106 20.25 f129 19.94 f158 19.62 f184 19.39 f213 19.22
+
+f1: 234 px; radius mean 0.79" (0.42-1.08); array angle centre 21 deg, range -29..76 (105 deg); sky PA 14..119 deg (east of north, if E = +x and N = +y as in the neighbouring cell)
+  shape: length 1.07", axis ratio 1.9, angle from tangential 4 deg
+  sagitta 0.097" +- 0.020" (wraps round the galaxy); circle about the galaxy: L^2/8R 0.191", exact chord formula 0.225"; o3_vet verdict: consistent with an arc about the galaxy
+  free-centre circle through ridge: centre offset from galaxy (-0.18, -0.09)" +- (0.17, 0.07), radius 1.00 +- 0.17" (feature's mean distance from the galaxy 0.75")
+  grow 2 px (358 px, 0 rotated controls): f062 24.13 S/N 27.2  f087 23.72 S/N 13.4  f106 23.15 S/N 15.9  f129 23.07 S/N 9.0  f158 23.15 S/N 6.1  f184 23.47 S/N 5.2  f213 23.35 S/N 2.9
+     S/N from pixel noise alone: f062 48 f087 54 f106 88 f129 92 f158 79 f184 44 f213 22; galaxy model flux under the mask / feature flux: f062 1.1 f087 3.1 f106 3.0 f129 3.7 f158 5.3 f184 9.0 f213 9.5
+     fixed-shape model flux / adopted flux: f062 0.97 f087 0.93 f106 0.94 f129 0.89 f158 0.84 f184 0.81 f213 0.65
+  colours: F087-F158 0.58 +- 0.20 (galaxy r<1" 1.17);  F062-F158 0.99 +- 0.18 (galaxy 2.76)
+  mirror (far side) residual: f062 214+-30 nJy  f087 318+-88 nJy  f158 548+-330 nJy   (feature F158 2002 nJy; mirror overlaps another feature: True)
+  grow 5 px (541 px, 0 rotated controls): f062 24.11 S/N 24.1  f087 23.69 S/N 12.3  f106 23.12 S/N 17.2  f129 23.00 S/N 8.6  f158 23.10 S/N 5.3  f184 23.44 S/N 5.0  f213 23.35 S/N 2.3
+
+f2: 145 px; radius mean 1.07" (0.78-1.35); array angle centre -76 deg, range -100..-46 (54 deg); sky PA 136..190 deg (east of north, if E = +x and N = +y as in the neighbouring cell)
+  shape: length 0.86", axis ratio 1.9, angle from tangential 17 deg
+  sagitta 0.015" +- 0.004" (wraps round the galaxy); circle about the galaxy: L^2/8R 0.089", exact chord formula 0.093"; o3_vet verdict: straighter than an arc about the galaxy
+  free-centre circle through ridge: centre offset from galaxy (-1.23, +1.57)" +- (0.38, 0.65), radius 2.99 +- 0.53" (feature's mean distance from the galaxy 1.05")
+  grow 2 px (235 px, 1 rotated controls): f062 24.49 S/N 38.7  f087 24.03 S/N 42.8  f106 23.55 S/N 37.0  f129 23.57 S/N 25.5  f158 23.57 S/N 25.6  f184 23.63 S/N 19.8  f213 23.53 S/N 12.4
+     S/N from pixel noise alone: f062 43 f087 50 f106 75 f129 72 f158 66 f184 47 f213 23; galaxy model flux under the mask / feature flux: f062 0.5 f087 1.3 f106 1.3 f129 1.8 f158 2.4 f184 3.1 f213 3.4
+     fixed-shape model flux / adopted flux: f062 0.99 f087 0.99 f106 0.98 f129 0.96 f158 0.96 f184 0.95 f213 0.93
+  colours: F087-F158 0.45 +- 0.05 (galaxy r<1" 1.17);  F062-F158 0.92 +- 0.05 (galaxy 2.76)
+  mirror (far side) residual: f062 19+-15 nJy  f087 25+-21 nJy  f158 53+-53 nJy   (feature F158 1351 nJy; mirror overlaps another feature: True)
+  grow 5 px (400 px, 0 rotated controls): f062 24.43 S/N 29.8  f087 24.00 S/N 27.8  f106 23.52 S/N 31.8  f129 23.51 S/N 17.4  f158 23.52 S/N 17.4  f184 23.58 S/N 16.3  f213 23.47 S/N 7.5
+
+f3: 109 px; radius mean 0.60" (0.40-0.81); array angle centre 141 deg, range 91..188 (97 deg); sky PA 262..359 deg (east of north, if E = +x and N = +y as in the neighbouring cell)
+  shape: length 0.75", axis ratio 1.9, angle from tangential 2 deg
+  sagitta 0.084" +- 0.006" (wraps round the galaxy); circle about the galaxy: L^2/8R 0.129", exact chord formula 0.149"; o3_vet verdict: consistent with an arc about the galaxy
+  free-centre circle through ridge: centre offset from galaxy (+0.20, -0.16)" +- (0.11, 0.10), radius 0.83 +- 0.14" (feature's mean distance from the galaxy 0.55")
+  grow 2 px (191 px, 0 rotated controls): f062 24.78 S/N 16.0  f087 24.29 S/N 6.3  f106 23.77 S/N 9.7  f129 23.58 S/N 5.4  f158 23.49 S/N 3.8  f184 23.89 S/N 3.1  f213 23.79 S/N 1.6
+     S/N from pixel noise alone: f062 36 f087 44 f106 68 f129 79 f158 79 f184 41 f213 20; galaxy model flux under the mask / feature flux: f062 1.5 f087 4.0 f106 4.1 f129 4.5 f158 5.6 f184 10.4 f213 11.3
+     fixed-shape model flux / adopted flux: f062 0.94 f087 0.84 f106 0.90 f129 0.82 f158 0.74 f184 0.68 f213 0.37
+  colours: F087-F158 0.80 +- 0.33 (galaxy r<1" 1.17);  F062-F158 1.29 +- 0.29 (galaxy 2.76)
+  mirror (far side) residual: f062 97+-28 nJy  f087 167+-112 nJy  f158 521+-384 nJy   (feature F158 1458 nJy; mirror overlaps another feature: True)
+  grow 5 px (315 px, 0 rotated controls): f062 24.72 S/N 15.0  f087 24.26 S/N 6.3  f106 23.75 S/N 12.4  f129 23.52 S/N 5.5  f158 23.44 S/N 3.7  f184 24.02 S/N 3.0  f213 23.80 S/N 1.5
+
+SED, m_band - m_F158 (model residual; errors: pixel noise x2, rotated-control scatter where >= 4 controls exist, and the larger of two model-variant differences, in quadrature)
+  f1 grow 2: f062 +0.99+-0.18  f087 +0.58+-0.20  f106 +0.01+-0.19  f129 -0.07+-0.22  f184 +0.33+-0.28  f213 +0.20+-0.42
+  f1 grow 5: f062 +1.01+-0.21  f087 +0.60+-0.22  f106 +0.02+-0.22  f129 -0.10+-0.24  f184 +0.34+-0.30  f213 +0.25+-0.52
+  f2 grow 2: f062 +0.92+-0.05  f087 +0.45+-0.05  f106 -0.02+-0.05  f129 -0.01+-0.06  f184 +0.06+-0.07  f213 -0.05+-0.10
+  f2 grow 5: f062 +0.91+-0.07  f087 +0.48+-0.07  f106 -0.01+-0.07  f129 -0.02+-0.09  f184 +0.06+-0.09  f213 -0.05+-0.16
+  f3 grow 2: f062 +1.29+-0.29  f087 +0.80+-0.33  f106 +0.28+-0.31  f129 +0.09+-0.35  f184 +0.40+-0.45  f213 +0.30+-0.75
+  f3 grow 5: f062 +1.28+-0.30  f087 +0.83+-0.34  f106 +0.32+-0.31  f129 +0.09+-0.35  f184 +0.58+-0.46  f213 +0.37+-0.78
+  PSF/aperture floor (max |grow2 - grow5| colour): f1 0.05, f2 0.03, f3 0.18
+  outskirts (elliptical annulus 0.57-1.07", 134 px, features grown 4 px left out): f062 +2.68+-0.04  f087 +1.11+-0.01  f106 +0.61+-0.01  f129 +0.30+-0.01  f184 -0.25+-0.01  f213 -0.42+-0.01
+  galaxy model r<1": f062 +2.76  f087 +1.17  f106 +0.63  f129 +0.32  f184 -0.23  f213 -0.40
+  f1 minus outskirts: f062 -1.70 (-8.7sig)  f087 -0.53 (-2.6sig)  f106 -0.60 (-3.0sig)  f129 -0.38 (-1.7sig)  f184 +0.58 (+2.1sig)  f213 +0.62 (+1.5sig)
+  f1 minus galaxy: f062 -1.77 (-9.3sig)  f087 -0.59 (-2.9sig)  f106 -0.62 (-3.1sig)  f129 -0.39 (-1.8sig)  f184 +0.56 (+2.0sig)  f213 +0.60 (+1.4sig)
+  f2 minus outskirts: f062 -1.77 (-26.1sig)  f087 -0.66 (-11.5sig)  f106 -0.63 (-10.9sig)  f129 -0.31 (-4.7sig)  f184 +0.31 (+4.2sig)  f213 +0.38 (+3.7sig)
+  f2 minus galaxy: f062 -1.84 (-32.4sig)  f087 -0.71 (-12.9sig)  f106 -0.65 (-11.4sig)  f129 -0.33 (-5.0sig)  f184 +0.29 (+4.0sig)  f213 +0.36 (+3.5sig)
+  f3 minus outskirts: f062 -1.39 (-4.0sig)  f087 -0.31 (-0.8sig)  f106 -0.33 (-0.9sig)  f129 -0.22 (-0.6sig)  f184 +0.65 (+1.3sig)  f213 +0.72 (+0.9sig)
+  f3 minus galaxy: f062 -1.47 (-4.2sig)  f087 -0.37 (-1.0sig)  f106 -0.35 (-1.0sig)  f129 -0.23 (-0.6sig)  f184 +0.63 (+1.3sig)  f213 +0.70 (+0.9sig)
+  f1 minus f2: f062 +0.07 (+0.4sig)  f087 +0.13 (+0.6sig)  f106 +0.03 (+0.1sig)  f129 -0.07 (-0.3sig)  f184 +0.27 (+0.9sig)  f213 +0.25 (+0.6sig)
+  f1 minus f3: f062 -0.30 (-0.8sig)  f087 -0.22 (-0.5sig)  f106 -0.27 (-0.7sig)  f129 -0.16 (-0.4sig)  f184 -0.07 (-0.1sig)  f213 -0.10 (-0.1sig)
+  f2 minus f3: f062 -0.37 (-1.1sig)  f087 -0.34 (-0.9sig)  f106 -0.30 (-0.8sig)  f129 -0.09 (-0.2sig)  f184 -0.34 (-0.7sig)  f213 -0.35 (-0.4sig)
+
+ridge radius vs azimuth (10-deg bins, r 0.40-1.80", peak of smoothed model residual; S/N from r>4" scatter)
+  bin start | F062: r_peak r_centroid S/N | F087+F106: r_peak r_centroid S/N | F158+F184: r_peak r_centroid S/N
+   -180 | 0.50 0.52   6.9 | 0.50 0.52  15.5 | 0.60 0.58  13.8
+   -170 | 0.40 0.40   3.1 | 0.55 0.60   6.3 | 0.65 0.64   7.6
+   -160 | 0.65 0.69   2.4 | 0.50 0.50   2.8 | 1.40 1.40   0.9
+   -150 | 0.60 0.62   2.4 | 1.35 1.35   1.8 | 1.20 1.21   1.9
+   -140 | 1.30 1.29   1.0 | 1.40 1.40   0.6 | 1.65 1.67   0.5
+   -130 | 1.55 1.56   1.3 | 1.05 nan  -0.4 | 1.65 nan  -0.6
+   -120 | 0.95 0.95   1.6 | 1.10 nan  -0.0 | 0.45 0.47   6.5
+   -110 | 0.95 0.95   3.2 | 1.15 1.15   6.1 | 1.15 1.15   5.1
+   -100 | 1.05 1.06  16.2 | 1.05 1.06  36.4 | 1.05 1.06  35.2
+    -90 | 1.05 1.06  37.9 | 1.05 1.06  75.8 | 1.05 1.06  65.3
+    -80 | 1.05 1.05  41.3 | 1.05 1.05  74.0 | 1.05 1.05  60.9
+    -70 | 1.00 1.00  31.5 | 1.00 1.00  53.7 | 1.00 1.01  34.5
+    -60 | 0.95 0.96  13.6 | 0.95 0.96  26.6 | 1.05 1.04  14.3
+    -50 | 1.00 0.99   6.2 | 1.05 1.04  11.0 | 1.05 1.04   6.7
+    -40 | 0.90 0.92   5.3 | 0.50 0.52   9.0 | 0.70 0.70  11.3
+    -30 | 0.90 0.90   6.7 | 0.50 0.55  12.7 | 0.70 0.70  14.4
+    -20 | 0.90 0.89  10.2 | 0.70 0.72  16.7 | 0.70 0.71  18.1
+    -10 | 0.80 0.78  20.3 | 0.80 0.78  34.4 | 0.70 0.70  24.7
+     +0 | 0.80 0.80  29.2 | 0.80 0.79  47.2 | 0.75 0.73  34.0
+    +10 | 0.85 0.87  34.6 | 0.80 0.81  58.3 | 0.80 0.81  41.9
+    +20 | 0.80 0.80  38.3 | 0.80 0.80  65.6 | 0.80 0.80  46.9
+    +30 | 0.85 0.84  41.2 | 0.80 0.80  70.9 | 0.80 0.80  49.9
+    +40 | 0.80 0.82  34.7 | 0.80 0.81  65.5 | 0.80 0.81  46.0
+    +50 | 0.80 0.79  18.3 | 0.75 0.75  38.8 | 0.75 0.75  33.2
+    +60 | 0.80 0.80   7.1 | 0.80 0.79  18.7 | 0.80 0.79  20.3
+    +70 | 0.60 0.59   4.4 | 0.60 0.61  11.5 | 0.70 0.71  13.5
+    +80 | 0.60 0.64   4.0 | 0.60 0.65   9.6 | 0.65 0.67  11.9
+    +90 | 0.60 0.59   6.3 | 0.60 0.60  11.9 | 0.60 0.60  14.9
+   +100 | 0.55 0.57  12.5 | 0.50 0.55  23.1 | 0.50 0.55  26.4
+   +110 | 0.60 0.64  18.8 | 0.60 0.64  33.5 | 0.60 0.64  34.7
+   +120 | 0.55 0.57  25.9 | 0.55 0.56  52.1 | 0.55 0.56  51.4
+   +130 | 0.60 0.64  29.9 | 0.60 0.64  64.3 | 0.60 0.64  58.3
+   +140 | 0.60 0.63  33.7 | 0.60 0.63  70.8 | 0.60 0.64  63.2
+   +150 | 0.55 0.56  33.7 | 0.50 0.52  69.1 | 0.55 0.56  60.5
+   +160 | 0.60 0.60  26.1 | 0.60 0.60  52.5 | 0.60 0.61  46.5
+   +170 | 0.55 0.57  16.0 | 0.55 0.57  32.2 | 0.55 0.57  25.4
+  F062: 31 of 36 bins with peak S/N > 3; ridge r 0.40-1.06"
+     constant radius: mean 0.77", rms 0.181" | ellipse centred on galaxy: a 0.83", q 0.85, PA 93 deg (array), rms 0.175" | log spiral from az -105: r0 1.09", pitch -8.1 deg, rms 0.057"
+     free-centre circle through all ridge points: centre (+0.13, -0.16)", radius 0.79", rms 0.083"
+  F087+F106: 31 of 36 bins with peak S/N > 3; ridge r 0.52-1.15"
+     constant radius: mean 0.75", rms 0.188" | ellipse centred on galaxy: a 0.87", q 0.76, PA 79 deg (array), rms 0.171" | log spiral from az -105: r0 1.04", pitch -7.7 deg, rms 0.107"
+     free-centre circle through all ridge points: centre (+0.09, -0.19)", radius 0.78", rms 0.133"
+
+primary arc (radius nearest the scorer's 0.79"): f1
+test 1 ring: all-band summed residual, ridge S/N > 3 in 32 of 36 bins; bins below 3: [-160, -150, -140, -130]
+   per-bin peak S/N: 14 7 1 1 0 -0 5 7 41 81 77 50 22 9 9 14 21 35 48 59 64 69 63 41 22 15 13 17 29 39 59 71 78 74 55 30
+test 1 gap: primary azimuths -19..64, inner edge 0.56"; gap 10 px mean S/N 9.28; control 18 px 0.31 +- 5.18
+     f062: gap 2.43, control 0.37 +- 0.75
+     f087: gap 1.86, control 0.60 +- 0.93
+     f158: gap 8.03, control 0.30 +- 2.82
+     f184: gap 2.08, control 0.39 +- 8.82
+   bridges (annulus between neighbouring features, F062 and F087+F106 smoothed residual S/N per pixel):
+     f2 -> f1: azimuth -46..-29 (17 deg), 49 px: F062 mean 3.0 max 5.6; F087+F106 mean 5.4 max 9.1; F158+F184 mean 5.4 max 12.4
+     f1 -> f3: azimuth 76..91 (15 deg), 24 px: F062 mean 1.5 max 4.0; F087+F106 mean 4.1 max 9.4; F158+F184 mean 6.2 max 11.9
+     f3 -> f2: azimuth 188..260 (72 deg), 257 px: F062 mean 0.4 max 3.3; F087+F106 mean -0.1 max 6.2; F158+F184 mean -1.5 max 9.4
+
+test 2: SIS counter-image (F158 model residual, 0.25" aperture; limit = scatter of control apertures at the same radius)
+  f1: moment axis ratio 1.9; polar axis ratio (tangential / radial rms extent, not PSF-corrected) 2.4
+  [f1 PRIMARY, AR 1.9]: counter-image inside 0.1", untestable
+  [f1 PRIMARY, r 0.79", AR 2.4 (polar)] beta 0.34", theta_E 0.45", counter-image r 0.12" at array angle -159: F158 predicted 301, measured 638 +- 107 nJy (14 controls) -> predicted/limit 2.8, measured/limit 6.0; F087 pred 177 meas 298+-68; F062 pred 121 meas 75+-12; aperture overlaps a feature: False
+  [f1 PRIMARY, r 0.79", AR 4.0] beta 0.20", theta_E 0.59", counter-image r 0.40" at array angle -159: F158 predicted 1001, measured -44 +- 11 nJy (3 controls; pixel-noise limit) -> predicted/limit 93.2, measured/limit -4.1; F087 pred 588 meas 46+-9; F062 pred 403 meas 31+-7; aperture overlaps a feature: True
+  [f1 PRIMARY, r 0.79", AR 8.0] beta 0.10", theta_E 0.69", counter-image r 0.59" at array angle -159: F158 predicted 1502, measured 74 +- 11 nJy (1 controls; pixel-noise limit) -> predicted/limit 140.9, measured/limit 6.9; F087 pred 883 meas 33+-9; F062 pred 605 meas 28+-7; aperture overlaps a feature: True
+  f2: moment axis ratio 1.9; polar axis ratio (tangential / radial rms extent, not PSF-corrected) 1.8
+  [f2, AR 1.9]: counter-image inside 0.1", untestable
+  [f2, AR 1.8]: counter-image inside 0.1", untestable
+  [f2, r 1.07", AR 4.0] beta 0.27", theta_E 0.80", counter-image r 0.54" at array angle 104: F158 predicted 676, measured 337 +- 21 nJy (4 controls) -> predicted/limit 31.8, measured/limit 15.8; F087 pred 446 meas 162+-6; F062 pred 290 meas 118+-4; aperture overlaps a feature: True
+  [f2, r 1.07", AR 8.0] beta 0.13", theta_E 0.94", counter-image r 0.80" at array angle 104: F158 predicted 1013, measured 116 +- 11 nJy (3 controls; pixel-noise limit) -> predicted/limit 94.4, measured/limit 10.8; F087 pred 668 meas 48+-9; F062 pred 435 meas 48+-7; aperture overlaps a feature: True
+  f3: moment axis ratio 1.9; polar axis ratio (tangential / radial rms extent, not PSF-corrected) 2.2
+  [f3, AR 1.9]: counter-image inside 0.1", untestable
+  [f3, AR 2.2]: counter-image inside 0.1", untestable
+  [f3, r 0.60", AR 4.0] beta 0.15", theta_E 0.45", counter-image r 0.30" at array angle -39: F158 predicted 729, measured 234 +- 43 nJy (4 controls) -> predicted/limit 16.8, measured/limit 5.4; F087 pred 350 meas 147+-22; F062 pred 222 meas 33+-4; aperture overlaps a feature: True
+  [f3, r 0.60", AR 8.0] beta 0.08", theta_E 0.53", counter-image r 0.45" at array angle -39: F158 predicted 1094, measured 157 +- 33 nJy (4 controls) -> predicted/limit 32.9, measured/limit 4.7; F087 pred 526 meas 86+-4; F062 pred 333 meas 19+-4; aperture overlaps a feature: True
+
+test 3 (feature vs outskirts, sigma per colour incl. floor): f1: max |sig| 8.7; f2: max |sig| 26.1; f3: max |sig| 4.0
+
+symmetry (180-degree partner of each feature: grow-2 mask rotated by 180 deg, model residual):
+  f1: f062 partner/feature +0.26  f087 partner/feature +0.27  f106 partner/feature +0.24; partner region overlaps another feature mask: True (45 of 358 px)
+  f2: f062 partner/feature +0.03  f087 partner/feature +0.03  f106 partner/feature -0.01; partner region overlaps another feature mask: True (12 of 235 px)
+  f3: f062 partner/feature +0.22  f087 partner/feature +0.24  f106 partner/feature +0.34; partner region overlaps another feature mask: True (63 of 191 px)
+pairs read as SIS doubles (outer image + inner image):
+  f2 (r 1.07") + f1 (r 0.79"): 83 deg from opposite; theta_E 0.93", predicted inner/outer flux 0.74; measured f062 1.39+-0.06, f087 1.32+-0.10, f106 1.44+-0.10, f158 1.48+-0.25
+  f1 (r 0.79") + f3 (r 0.60"): 60 deg from opposite; theta_E 0.70", predicted inner/outer flux 0.76; measured f062 0.55+-0.04, f087 0.60+-0.10, f106 0.57+-0.07, f158 0.73+-0.23
+  f2 (r 1.07") + f3 (r 0.60"): 37 deg from opposite; theta_E 0.84", predicted inner/outer flux 0.56; measured f062 0.76+-0.05, f087 0.79+-0.13, f106 0.82+-0.09, f158 1.08+-0.29
+wrote w172_model.png w172_masks.png w172_features.csv w172_ridge.csv w172_regions.npz

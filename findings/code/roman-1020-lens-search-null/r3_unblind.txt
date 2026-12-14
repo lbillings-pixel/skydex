@@ -1,0 +1,19 @@
+grade  A  B   C    N
+kind                
+inj    8  9  10   12
+real   0  9  50  335
+eye recall (A/B) on viewed injections: 17/39 = 0.44; A only 8
+   arc mag 22-23.5: 17/31
+   arc mag 23.5-25.5: 0/8
+A grades: injections 8 | reals 0
+view_id grade         cell               k         ra        dec      m158  c087_158        arc                                                                                              note
+   w068     B 248p76x50y44   891089_270464 247.524740  75.128809 20.336246  1.347378 222.296584                                    thin tangential feature right of the galaxy at ~1.3"; straight
+   w063     B 305m31x56y62 1094799_-108020 304.110718 -30.005552 20.167965  1.286072 123.664049                               thin bright tangential feature right of the galaxy at ~1"; straight
+   w246     B 156p09x40y65    563333_35721 156.481385   9.922379 18.419537  0.974987 119.914956 elongated blue feature upper left at ~2", tangential; slightly curved; could be an edge-on galaxy
+   w123     B 142p27x66y44    506075_97216 140.576430  27.004342 18.701408  1.208214 103.662750                   tangential blue feature upper left at ~1.5"; slightly curved; blob on the right
+   w424     B 248p76x41y51   892387_269674 247.885210  74.909550 19.953287  0.756521  96.927043        elongated blue tangential feature above at ~1" with curved residual below; slightly curved
+   w355     B 239p06x37y50    863409_21095 239.835841   5.859673 19.521723  0.730623  74.071206              thin elongated tangential feature right at ~1.5"; straight; likely an edge-on galaxy
+   w325     B 248p76x53y42   887565_269812 246.545710  74.947692 19.742144  1.105234  71.685865                                         short thin blue tangential feature above at ~1"; straight
+   w213     B 156p18x57y70    558694_69793 155.192819  19.386822 19.557178  1.189531  52.941763                           thin faint curved blue feature lower right at ~1.3", tangential; curved
+   w175     B 327m50x34y73 1184396_-172495 328.998906 -47.915292 19.935205  1.031935  29.082389     curved blue arc above a compact red galaxy at ~1", tangential; curved; no clear counter-image
+real C: 50

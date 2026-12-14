@@ -1,8 +1,8 @@
 ---
 id: roman-1020-lens-search-null
-name: "Roman program 1020 strong-lens search: no credible lens (one weak candidate)"
-short_description: "No strong lens found around 13,717 galaxies in early Roman images; one weak arc candidate"
-claim: "A pixel search of 936 Roman WFI program-1020 sky cells (about 5.5 deg2 nominal) around 13,717 bright smooth galaxies found no credible galaxy-scale strong lens. In round 3, injected lenses put the search's recall at no more than 0.24 for lensed arcs brighter than F158 23.5 and near zero for fainter ones. The most lens-like feature, w175, remains a weak, unconfirmed candidate."
+name: "Roman program 1020 strong-lens search: none claimed; two later candidates missed"
+short_description: "Lens search around 13,717 galaxies in early Roman images claimed none; it missed a candidate @montnyc later published"
+claim: "A pixel search of 936 Roman WFI program-1020 sky cells (4.5 deg2) around 13,717 bright smooth galaxies claimed no galaxy-scale strong lens. It is not a clean null: one galaxy it scored highly and graded C (w172) was published independently as the strong-lens candidate Roman J162850.04+750754.6 by @montnyc, and Hendrik's candidate 1020_A lies in searched cells but outside the search's design. Injected lenses put round-3 recall at 0.24 (at most 0.31) for lensed arcs brighter than F158 23.5 and near zero for fainter ones, among scored galaxies; 15-29% of eligible galaxies in the searched cells were never scored. w175 remains a weak, unconfirmed candidate."
 claim_type: null-result
 kind: strong-lens-search-null-result
 moving: false
@@ -15,8 +15,10 @@ images:
       label: "w175 (weak candidate, not claimed) · Roman F158/F106/F087"
     - src: findings/assets/roman-1020-lens-search-null/cutout_residual.webp
       label: "w175 after subtracting a smooth elliptical galaxy model"
+    - src: findings/assets/roman-1020-lens-search-null/cutout_w172.webp
+      label: "w172 = Roman J162850.04+750754.6 (candidate published by @montnyc; graded C here) · F158/F106/F087 · 5.0\" across, detector orientation"
   fov_arcsec: 11.8
-  scale_label: '11.8" across, north up, east left; centred on the w175 host galaxy'
+  scale_label: 'w175 frames 11.8" across, north up, east left; w172 frame 5.0" across'
 coords:
   ra_deg: 328.998906
   dec_deg: -47.915292
@@ -27,25 +29,28 @@ identifiers:
   - "w175 (this search's label for the weak candidate; the designations above are its host galaxy)"
 summary_rows:
   - label: searched
-    value: "936 sky cells, ~5.5 deg2"
-    dim: "13,717 unique galaxies scored · F158 16.5-20.5"
+    value: "936 sky cells, 4.51 deg2"
+    dim: "13,717 unique galaxies scored · F158 16.5-20.5 · 15-29% of eligible galaxies never scored"
   - label: score recall
     value: "0.44 (arcs < 23.5) · 0.09 (fainter)"
     dim: "round 3, 3,966 injected SIS lenses, theta_E 0.5-2.0\""
   - label: eye recall
     value: "17/31 bright · 0/8 faint"
-    dim: "blind viewing; an upper bound (injections recognisable)"
+    dim: "95% interval 0.38-0.71 bright; optimistic (injections recognisable)"
   - label: combined recall
-    value: "<= 0.24 (arcs < 23.5)"
-    dim: "round 3; <= 0.10 over all injected arcs"
+    value: "0.24, at most 0.31 (arcs < 23.5)"
+    dim: "round 3, scored galaxies only; 0.10 over all injected arcs"
   - label: real grades
     value: "0 A · 13 B · 83 C"
-    dim: "rounds 2 + 3 (B: 12 galaxies); none vetted as a lens; w175 stays weak"
+    dim: "rounds 2 + 3 (B: 12 galaxies); no lens claimed"
+  - label: w172
+    value: "missed: graded C, re-vet B"
+    dim: "= Roman J162850.04+750754.6 (@montnyc); arc score 116.9 against a cut of 16.6"
   - label: w175
     value: "weak candidate"
-    dim: "4 pre-registered tests: 0 for, 0 against"
+    dim: "rule written before 4 tests: 0 for; 0 or 1 against by reading"
 viewer_data:
-  export_pill: "Roman 1020 lens search · no credible lens · round-3 recall <= 0.24 for arcs brighter than 23.5"
+  export_pill: "Roman 1020 lens search · none claimed, one published candidate passed over · round-3 recall 0.24 (<= 0.31) for arcs brighter than 23.5"
   plot:
     mode: scatter
     x_label: "Injected lensed-arc brightness, F158 AB (approximate calibration)"
@@ -72,14 +77,14 @@ viewer_data:
           - [24.25, 0.111, 0.014]
           - [24.75, 0.046, 0.009]
           - [25.25, 0.021, 0.006]
-      - label: "Eye recall, A/B grades in blind viewing (17/31 bright, 0/8 faint; upper bound)"
+      - label: "Eye recall, A/B grades in blind viewing (17/31 bright, 0/8 faint; optimistic)"
         color: '#7c3aed'
         style: points
         points:
           - [22.75, 0.548, 0.089]
           - [24.5, 0.000]
 reproduce:
-  command: "python -I tools/lens_entry.py <repo_root>   # run in a folder holding o3/ (outputs) and tools/ (the scripts attached here); see data_inputs"
+  command: "python verify.py   # in the attachment folder: re-checks this page against the attached outputs. The page itself: python -I tools/lens_entry.py <repo_root>, in a folder holding o3/ (outputs) and tools/ (scripts); see data_inputs"
   files:
     - path: findings/code/roman-1020-lens-search-null/o3_targets.py
       label: "Target list: bright smooth galaxies, F158 16.5-20.5, with an F087 colour"
@@ -96,7 +101,7 @@ reproduce:
     - path: findings/code/roman-1020-lens-search-null/o3_hostcheck.py
       label: "Injection recall at the cut, host-excluded"
     - path: findings/code/roman-1020-lens-search-null/o3_r3_final.py
-      label: "Round-3 totals, combined recall, expected yield"
+      label: "Round-3 totals, combined recall, expected yield (nominal area; superseded on this page)"
     - path: findings/code/roman-1020-lens-search-null/o3_vet.py
       label: "Curvature (sagitta) and colour vetting of zoomed features"
     - path: findings/code/roman-1020-lens-search-null/o3_lenscov.py
@@ -115,10 +120,20 @@ reproduce:
       label: "w175 ridge radius against azimuth (descriptive, added after the rule)"
     - path: findings/code/roman-1020-lens-search-null/w175_plaus.py
       label: "w175 SIS velocity dispersion and photo-z neighbours"
+    - path: findings/code/roman-1020-lens-search-null/o3_dedup_audit.py
+      label: "2026-12-14 audit: unique searched area and galaxies never scored"
     - path: findings/code/roman-1020-lens-search-null/lens_entry.py
       label: "Builds this page; every quoted number is parsed or computed here"
+    - path: findings/code/roman-1020-lens-search-null/verify.py
+      label: "Re-checks the page's numbers against the files attached here (standard library only)"
     - path: findings/code/roman-1020-lens-search-null/entry_recall_table.csv
       label: "Score recall by lensed-arc magnitude (plotted)"
+    - path: findings/code/roman-1020-lens-search-null/entry_numbers.txt
+      label: "Every number on this page with its source file"
+    - path: findings/code/roman-1020-lens-search-null/dedup_audit.txt
+      label: "Audit output: unique area, never-scored bounds, published positions"
+    - path: findings/code/roman-1020-lens-search-null/dedup_audit_fields.csv
+      label: "Audit output by field"
     - path: findings/code/roman-1020-lens-search-null/w175_followup_rule.md
       label: "w175 decision rule, written before tests 1-4, and its log"
     - path: findings/code/roman-1020-lens-search-null/w175_test3.txt
@@ -136,84 +151,116 @@ reproduce:
     - path: findings/code/roman-1020-lens-search-null/r3_stats.txt
       label: "Round 2/3 recall output"
     - path: findings/code/roman-1020-lens-search-null/r3_final.txt
-      label: "Round 3 totals output"
+      label: "Round 3 totals output (nominal area)"
+    - path: findings/code/roman-1020-lens-search-null/known_recheck_20261214.txt
+      label: "Prior-work re-check of 2026-12-14"
+    - path: findings/code/roman-1020-lens-search-null/r3_real_min.csv
+      label: "Round 3: arc score and veto of every target (columns of r3_real.csv)"
+    - path: findings/code/roman-1020-lens-search-null/r3_inj_min.csv
+      label: "Round 3: every injected lens and its arc score (columns of r3_inj.csv)"
+    - path: findings/code/roman-1020-lens-search-null/r3_psf_borrow.csv
+      label: "Round 3: cells that borrowed a PSF"
+    - path: findings/code/roman-1020-lens-search-null/r3view_key.csv
+      label: "Round 3: key to the blind view list"
+    - path: findings/code/roman-1020-lens-search-null/r3_grades_full.csv
+      label: "Round 3: grades and notes as given"
+    - path: findings/code/roman-1020-lens-search-null/r3_unblind.txt
+      label: "Round 3: unblinding output"
+    - path: findings/code/roman-1020-lens-search-null/r3_zoomlist.csv
+      label: "Round 3: targets zoomed after grading"
+    - path: findings/code/roman-1020-lens-search-null/r3_vet.txt
+      label: "Round-3 B vetting output"
+    - path: findings/code/roman-1020-lens-search-null/v006b_numbers.txt
+      label: "Round-2 v006 vetting output"
+    - path: findings/code/roman-1020-lens-search-null/view_key.csv
+      label: "Round 2: key to the view list"
+    - path: findings/code/roman-1020-lens-search-null/grades_clean.csv
+      label: "Round 2: grades"
+    - path: findings/code/roman-1020-lens-search-null/colourloss.txt
+      label: "Colour-match loss output"
+    - path: findings/code/roman-1020-lens-search-null/w172_verdict.txt
+      label: "w172 re-vet of 2026-12-14: summary"
+    - path: findings/code/roman-1020-lens-search-null/w172_measure.txt
+      label: "w172 re-vet: measurements"
+    - path: findings/code/roman-1020-lens-search-null/w172_features.csv
+      label: "w172 re-vet: the three features"
+    - path: findings/code/roman-1020-lens-search-null/w172_sagcheck.txt
+      label: "Sagitta estimator on synthetic concentric arcs"
+    - path: findings/code/roman-1020-lens-search-null/w172_measure.py
+      label: "w172 re-vet: measurement script"
+    - path: findings/code/roman-1020-lens-search-null/w172_sagcheck.py
+      label: "Synthetic-arc test of the sagitta estimator"
   repo: null
-  data_inputs: "Roman WFI program 1020 L3 sky-cell coadds (F087, F158; F062-F213 for w175) and L4 source catalogues from the public STScI open-data bucket (https://stpubdata.s3.amazonaws.com/roman/public/1020/), read with HTTP range requests; about 148 GB of arrays streamed and not kept. Gaia DR3 for star vetoes. VizieR (CfA mirror) for the catalogue checks."
+  data_inputs: "Roman WFI program 1020 L3 sky-cell coadds (F087, F158; F062-F213 for w175 and w172) and L4 source catalogues from the public STScI open-data bucket (https://stpubdata.s3.amazonaws.com/roman/public/1020/), read with HTTP range requests; about 148 GB of arrays streamed and not kept. Gaia DR3 for star vetoes. VizieR (CfA mirror) for the catalogue checks."
 credit:
   observed_by: "NASA Nancy Grace Roman Space Telescope, Wide Field Instrument, commissioning program 1020"
-  measured_by: "Roman Science Operations Center pipeline at STScI (L3 coadds, L4 catalogues); target selection, scoring, injections, blind grading and the w175 follow-up by Claude (Anthropic)"
-  found_by: "Claude (Anthropic), in a Claude Code session directed by @lbillings-pixel"
+  measured_by: "Roman Science Operations Center pipeline at STScI (L3 coadds, L4 catalogues); target selection, scoring, injections, blind grading and follow-up by Claude (Anthropic)"
+  found_by: "Search by Claude (Anthropic), in Claude Code sessions directed by @lbillings-pixel. Roman J162850.04+750754.6 (w172) was found and published as a lens candidate by Andrew Montague (@montnyc), and 1020_A by Hendrik (@Ginandstocks); neither is this entry's discovery"
 data:
   survey: "Roman WFI commissioning, program 1020"
   release: "Public files on the STScI/AWS open-data bucket as served on 2026-12-09 and 2026-12-10"
   usage_rules: "Public, no proprietary period. Commissioning data; STScI notes the catalogue parameters are not tuned for flight data."
 known_check:
-  date: "2026-12-10"
+  date: "2026-12-14"
   sources:
-    - "8 published lens-candidate catalogues (Diehl+2017, Jacobs+2019 x2, Huang+2020, Huang+2021, Rojas+2022, O'Donnell+2022, Zaborowski+2023), 7,360 entries, downloaded whole from VizieR and matched to every searched cell. Coverage is partial: the DES/DELVE lists reach only 5 of the 26 searched fields (228m03, 325m38, 325m42, 327m50, 329m42); 6 fields (119 cells) have no entry of any list within 6 deg; the rest are covered at most by the DECaLS/DESI lists (Huang+2020/2021). 1 entry inside a searched cell (not on a target; see Left out); none within 3\" of any of the 96 A/B/C-graded galaxies"
-    - "SIMBAD TAP (CfA mirror; the CDS host returned 404; mirror verified at M31): nothing within 30\" of w175; no lens-type object in the program-1020 footprint"
-    - "VizieR, targeted tables at w175: DES DR2 (host found, 0.16\"), Legacy Surveys DR8 south photo-z (host found), DESI DR1, Galaxy Zoo DESI and LS DR10 photo-z (no rows within 30\": not covered)"
-    - "NED TAP (the objsearch service returned 503 all day; TAP verified at M31, 168 objects): 4 objects within 30\" of w175, all WISE sources without redshift; the host is WISEA J215559.68-475454.9 (0.5\")"
-  result: "No known or candidate lens at w175; one CNN-selected candidate (Jacobs+2019 table 5) lies inside the searched area but its galaxy was not on the target list"
+    - "Skydex (macrogrants/skydex main, 2026-12-14): roman-j162850-750754 (@montnyc, PR #226) is this search's w172; roman-wfi-lens-candidates-hendrik (@Ginandstocks, PR #338) lists 1020_A inside two searched cells. No entry at w175"
+    - "VizieR (CfA mirror), 2026-12-14: 22 tables of 14 lens and lens-candidate catalogues, 10\" cones at w175 and w172: no rows"
+    - "SIMBAD TAP (CfA mirror), 2026-12-14: nothing within 30\" of w175 or w172"
+    - "2026-12-10: 8 lens-candidate catalogues (Diehl+2017, Jacobs+2019 x2, Huang+2020, Huang+2021, Rojas+2022, O'Donnell+2022, Zaborowski+2023), 7,360 entries, downloaded whole from VizieR and matched to every searched cell: 1 entry inside a searched cell (not on a target); none within 3\" of the 96 A/B/C-graded galaxies. Coverage is partial: the DES/DELVE lists reach 5 of the 26 searched fields; 6 fields (119 cells) have no entry of any list within 6 deg"
+    - "2026-12-10, at w175: DES DR2 and Legacy Surveys DR8 photo-z (host found); NED TAP, 4 objects within 30\", all WISE sources without redshift (host WISEA J215559.68-475454.9, 0.5\")"
+  result: "w172 is a published lens candidate (Roman J162850.04+750754.6, @montnyc), found independently of this search. No known or candidate lens at w175. Two other published candidates lie inside the searched area on galaxies that were not targets: 1020_A (Hendrik) and Jacobs+2019 table 5"
 reported_to: "not yet"
 ---
 
 ## Evidence
 
-**What was searched.** Two rounds of the same pixel search over Roman WFI program-1020 L3 sky cells: round 2, 259 cells chosen by a depth and linear-feature rule fixed before looking (the development round), and round 3, the remaining 677 cells passing that rule. Nominal area 1.51 + 3.95 = 5.46 deg2 at the catalogue WCS scale of 0.055"/px (cells overlap slightly). Targets are bright, smooth, round-ish galaxies: F158 16.5-20.5, half-light radius 0.25-1.5", ellipticity < 0.45, with an F087 colour; 16,124 target rows, 13,882 kept after star, spike, edge and masked-core vetoes (13,717 unique galaxies).
+**Search.** One pixel search in two rounds over Roman WFI program-1020 L3 sky cells: round 2 (259 cells picked by a depth and linear-feature rule; the development round) and round 3 (the other 677 cells passing that rule). Unique area 4.51 deg2; round 3 adds 3.07. Targets are smooth galaxies with F158 16.5-20.5, half-light radius 0.25-1.5", ellipticity < 0.45 and an F087 match: 16,124 scored, 13,717 kept after star and edge vetoes.
 
-**How.** For each target, F087 is PSF-matched to F158 and a scaled F158 is subtracted, leaving blue excess; the azimuthally symmetric part is removed and tangential arcs, rings and pairs are scored. The cut (arc score >= 16.6) was set in round 2 and frozen for round 3. Cells without enough PSF stars borrow the PSF of the nearest cell in the same field.
+**Method.** F087 is PSF-matched to F158 and a scaled F158 subtracted; blue excess at 0.45-3.0" is scored for arcs. The cut (arc score >= 16.6) was set in round 2 and frozen for round 3. Claude graded passing targets A/B/C/N on shuffled sheets that also held injected lenses; B's were zoomed and measured.
 
-**Recall, measured with injections through the whole pipeline.** Singular-isothermal-sphere lenses of an exponential source (theta_E 0.5-2.0", lensed F158 22-25.5, F087-F158 -0.3 to +0.3) were added to real targets before scoring, 3,966 in round 3. Score recall at the frozen cut, on hosts that do not pass by themselves: 0.236 overall, 0.436 for arcs brighter than 23.5, 0.091 fainter. By Einstein radius (all injections): 0.216 / 0.282 / 0.314 for theta_E 0.5-1.0 / 1.0-1.5 / 1.5-2.0". Cells with borrowed PSFs recover 0.197 against 0.295.
+**Recall** (round 3; 3,966 injected SIS lenses, theta_E 0.5-2.0", arcs F158 22-25.5; hosts that pass alone excluded). Score recall is 0.436 for arcs brighter than 23.5 and 0.091 fainter. Eye recall is 17/31 for bright arcs (95% interval 0.38-0.71) and 0/8 for faint (upper limit 0.32); every A grade went to an injection, so the viewing was not effectively blind and eye recall is optimistic. Combined recall for bright arcs: 0.24, at most 0.31; 0.10 over all injected arcs.
 
-**Blind viewing.** Every passing real target was graded A/B/C/N on shuffled contact sheets that also held injected lenses (9% of round-3 panels), before the key was read, by Claude against a rubric written beforehand. Eye recall on the injections: 17/31 for arcs brighter than 23.5 and 0/8 fainter. All A grades went to injections in both rounds, so the idealised injections are recognisable as a class: the viewing was not effectively blind and eye recall is an upper bound. Combined recall (score x eye) is at most 0.24 for arcs brighter than 23.5, 0.10 over all injected arcs, and zero for fainter arcs.
-
-**Known-candidate check over the whole area.** The 8 lens-candidate catalogues listed under known_check were downloaded whole and matched to every searched cell. Their coverage is partial: the DES and DELVE lists reach only 5 of the 26 searched fields, and 6 fields (119 of 936 cells) have no entry of any list within 6 deg. Only one entry falls inside a searched cell, and its galaxy was not a target (Left out). So recall rests on injections alone; no known lens was available to recover.
+**Never scored.** Recall covers scored galaxies only. `o3_targets.py` kept one row per galaxy over all cells before the cells were chosen, so a galaxy in a searched cell could be assigned to an overlapping cell that was never fetched. That lost 15-29% of eligible galaxies inside searched cells (2,889-6,487): at least the catalogue rows passing the cuts minus every possible repeat, at most the listed galaxies that project into a searched cell (`dedup_audit.txt`).
 
 ## Measured
 
-**Real grades.** Round 2: 0 A, 4 B, 33 C. Round 3: 0 A, 9 B, 50 C. Every B was zoomed. Round 3: edge-on galaxies were rejected on sight and the rest measured (w325 had already been measured in round 2 as v006). The 4 measured round-3 features other than w175 are 0.7-1.0 mag bluer (F087-F158) than their galaxies, but straight or bulging toward the galaxy: ridge sagittas 0.025-0.035" where an arc centred on the galaxy would bow by 0.076-0.341". They read as background galaxies seen edge-on, disks, rings or spiral structure. Round 2's four B's: v006 (sagitta 0.017" against 0.149") and v204 (0.008" against 0.271") are straight; for v112 and v395 the vetting mask merges with the galaxy's own residual, so they could not be measured (judgment: a streak in the outskirts of a bright galaxy, and the blue rim of an inclined disk). Round 2 also noted v054, a C, as weak: a knotty ring at about 0.6" centred on its galaxy, which a curvature test cannot separate from an Einstein ring (judgment: a star-forming ring).
+**Grades.** 0 A, 13 B (12 galaxies), 83 C; no B was vetted as a lens. Measured B features other than w175 are bluer than their galaxies but bow only 0.03-0.46 as much as a galaxy-centred arc would. The estimator reads low (0.29-0.97 on synthetic centred arcs modelled on w172's, `w172_sagcheck.txt`), so w123 (0.46) is not securely straight; the others (at most 0.14) are. v112 and v395 could not be measured. Only 6 of round 3's 50 C's were zoomed.
 
-**w175, the one weak candidate.** RA 328.998906, Dec -47.915292; host F158 19.94 (catalogue), DES J215559.73-475454.9 (g 22.2727, r 21.2688, i 20.7547, z 20.4378, Y 20.3881).
-- Feature: a tangential curved band north of the galaxy spanning PA ~310 deg through north to ~30 deg (80 deg of azimuth). Its ridge radius falls from 1.87" to 1.52" across it, so it does not sit at one radius about the galaxy.
-- Brightness from the seven-band residual (calibration checked against the catalogue's 0.8" apertures): F158 23.50 for the main arc and 22.62 for the hook that continues down its west side, 22.22 together (both about 0.04 mag bright from the pixel-scale convention). Arc colours m - m(F158): F062 +1.12; F087 +0.41; F106 +0.09; F129 +0.14; F184 -0.17; F213 +0.09. Galaxy (r < 1"): F062 +2.00; F087 +1.10; F106 +0.53; F129 +0.38; F184 -0.27; F213 -0.40. PSF/aperture floor 0.22 mag.
-- The arc is bluer than the galaxy by 0.88 mag in F062-F158 (3.6 sigma) and 0.69 in F087-F158 (3.0 sigma). Its largest colour step falls at F062->F087, where the galaxy's does (consistent with a similar redshift, not proof). Arc F087-F158 is +0.41, outside the injected colour range, so the measured recall does not strictly cover a feature like this.
+**w172, passed over.** The galaxy at RA 247.20847, Dec +75.13183 (F158 18.81) scored 116.9 (rank 38 of 6,488 kept round-3 targets), was graded C ("small curved residuals around the core") and so never zoomed. It is Roman J162850.04+750754.6, published independently as a strong-lens candidate by @montnyc (`roman-j162850-750754`) about six hours after this entry. A re-vet from the saved stamps on 2026-12-14 grades it B: three blue tangential features at 0.60", 0.79" and 1.07", 1.4-1.8 mag bluer than the galaxy in F062-F158. Neither an SIS lens nor a plain ring or spiral fits them; @montnyc's lens model was not tested here. Their page puts our miss down to the colour match in cell 248p76x44y49; the galaxy was scored in the overlapping cell 248p76x51y44 and lost at grading.
 
-**w175 tests, outcome rule written before running them** (2+ against and none for: probably not a lens; 2+ for and none against: candidate; otherwise weak). All four landed in neither column:
-1. Model subtraction: residual S/N in the gap between galaxy and arc 1.24 against 0.34 +- 0.48 elsewhere at the same radii; no closed ring.
-2. SIS counter-image at the measured tangential stretch: the predicted counter-image would stand 1.2 sigma (clipped mask) or 3.7 sigma (wide mask) above the noise and is not seen; "against" needed 5 sigma.
-3. SED: arc against hook at most 0.9 sigma in any colour; arc against the galaxy's outskirts at most 2.0 sigma.
-4. Catalogues: not listed anywhere; host photo-z 0.651 +- 0.166 (Legacy Surveys DR8). An SIS needs 245-299 km/s for the Einstein radii of test 2 at that redshift (z_s 2.5-1.5), a massive but possible galaxy; 8 photo-z neighbours within 30" against 4.0 expected.
-
-Outcome: weak candidate. After the rule was applied, a galaxy-model residual (second cutout frame) showed a second curved residual on the SE side at 0.83-1.33" (peak S/N 5.6), wrapping the core opposite the arc. Together they look like a two-armed spiral; this is a judgment call made after the tests and does not change the outcome.
+**w175, weak candidate** (coordinates above). A curved tangential band north of its galaxy over 80 deg, ridge radius falling from 1.87" to 1.52"; F158 22.22; 0.88 mag bluer than the galaxy in F062-F158 (3.6 sigma), outside the injected colour range. Four tests under a rule written first were logged as neither for nor against: no closed ring after model subtraction; a predicted SIS counter-image too faint to test (1.2-3.7 sigma, 5 needed); an SED within 0.9 sigma of the hook that continues the arc and 2.0 of the galaxy's outskirts; no catalogue listing. Read literally, test 3 counts against, because the arc matches the hook; a note logged before the test set that comparison aside. One against still leaves it weak (two are needed). A second curved residual on the SE side suggests a two-armed spiral (judgment).
 
 ## Inferred
 
-**Expected number.** Euclid Q1 found about 7.9 grade-A/B lenses per deg2. Over round 3's 3.95 deg2 that is about 31 before losses, and about 3 after the combined recall. This ignores lenses whose deflector is not on the target list, which is not quantified, so it is an upper figure. Finding none is therefore not evidence of a lens deficit; the result bounds what this search could see, not the sky.
+**Expected number.** Euclid Q1 found about 7.9 grade-A/B lenses per deg2: about 27 in round 3's 3.45 deg2, and about 2 after combined recall and the never-scored fraction, fewer once lens galaxies outside the target cuts are counted. Finding none is not evidence of a deficit.
 
 ## Confidence
 
-The recall numbers are computed. They hold for this injection model only: a symmetric SIS, a smooth source, the stated colour range and no added noise. Eye recall is an upper bound. The verdicts on individual features (straight, spiral, ring) are judgment calls supported by the sagitta and colour measurements. Whether w175 is a lens is open.
+Counts, areas and recall are computed; recall holds for this injection model only (symmetric SIS, smooth source, F087-F158 -0.3 to +0.3, no added noise). Verdicts on features are judgments. Whether w172 or w175 is a lens is open.
 
 ## Left out
 
-- **Galaxies not on the target list.** The F087 colour match needs a source within 3 px; it dropped 1,113 of 25,097 catalogue rows (4.4%; rows, before removing repeats in overlapping cells) that passed every other cut. The one published candidate inside the searched area, Jacobs+2019 table 5 (CNN-selected, not visually graded) at RA 329.0754583, Dec -47.9528806, is one of them (F158 17.74, F087 centroid 3.3 px away). A non-blind look at the Roman stamp shows a face-on disk with spiral or ring structure and no clear arc.
-- **Faint arcs.** The search is effectively blind to lensed arcs fainter than F158 23.5, and to lens galaxies outside the target cuts: fainter than 20.5, elongated, or within 20" of a bright star.
-- **Unsearched cells.** 1,747 of the 2,683 program-1020 sky cells with catalogues were not fetched: they fail the depth and linear-feature rule or hold no target.
-- **Round 2 recall.** Not quoted as a result: round 2's score was developed on its own cells while looking at top scorers. Round 3 used the frozen cut.
-- **An earlier catalogue-only pass** (round 1) is not part of this entry.
-- **Pixel scale.** The scripts assumed 0.056"/px; the catalogue WCS gives 0.055"/px. Areas, the w175 ridge radii and the SE-residual radii on this page use the WCS scale; other radii, sagittas and Einstein radii are as the scripts give them (about 2% large), and stamp fluxes are about 0.04 mag bright. Colours, S/N values and test outcomes are unaffected.
+- **1020_A** (Hendrik, `roman-wfi-lens-candidates-hendrik`; RA 141.13832, Dec +26.75652) lies in searched cells 142p27x40y40 and 142p27x60y40. Its galaxy was not a target (nearest target 7.9" away; the cut that removed it was not checked), and its red arc at 3.5" is outside the scorer's design (blue excess within 3.0").
+- **Colour match.** 1,113 of 25,097 catalogue rows (4.4%) passing the other cuts had no F087 source within 3 px. One is Jacobs+2019 table 5 (RA 329.0754583, Dec -47.9528806), the only entry of 8 lens catalogues inside a searched cell.
+- **Also unseen:** arcs fainter than F158 23.5; lens galaxies fainter than 20.5, elongated or within 20" of a bright star; the 1,747 of 2,683 cells not searched. Round 2's recall is not quoted (its score was developed on its own cells).
+- **Pixel scale.** Scripts assumed 0.056"/px, the WCS gives 0.055: radii other than w175's are about 2% large.
 
 ## Open questions
 
-- A spectrum of w175's arc and host (lens and source redshifts) would settle it; so would deeper or sharper imaging of the SE residual and the hook.
-- Score the galaxies lost to the colour match (1,113 rows), the Jacobs+2019 candidate among them.
-- Injections with realistic, clumpy sources and a wider colour range would make the recall less idealised.
+- Spectra of w172 and w175.
+- Score the never-scored and colour-match-lost galaxies; zoom the remaining C's.
+- Injections with clumpy sources and a wider colour range.
 
 ## Reproduce
 
-Scripts and outputs are under `findings/code/roman-1020-lens-search-null/`. Run from a working folder that holds the `o3/` outputs: `o3_cells.py` / `o3_cells2.py` (cells), `o3_targets.py` (targets), `o3_score.py` (score, injections), `o3_viewlist.py` and `o3_unblind.py` (blind viewing), `o3_vet.py` (vetting), the `w175_*.py` scripts (follow-up), `o3_knownrecov.py` (catalogue check), and `lens_entry.py` (this page). Pixel data are streamed from the public bucket with HTTP range requests; see data_inputs.
+`python verify.py` in `findings/code/roman-1020-lens-search-null/` re-checks this page against the attached outputs; `lens_entry.py` builds it.
 
 ## Corrections
 
-None yet.
+**2026-12-14**, after an audit. The page was also shortened; the first version is in the repository history.
+1. **w172.** The first version said no credible lens was found; w172, graded C and never zoomed, is @montnyc's published candidate. Title and claim changed.
+2. **Never scored** galaxies (15-29%) were not disclosed.
+3. **Area** was 5.46 deg2, counting overlapping cells more than once; it is 4.51.
+4. **Combined recall** "at most 0.24" was the point estimate; the limit is 0.31. Faint eye recall "zero" is 0/8. Expected lenses after losses: about 2, not 3.
+5. **Recall splits** by theta_E (0.216 / 0.282 / 0.314 for 0.5-1.0 / 1.0-1.5 / 1.5-2.0") and PSF (0.197 borrowed against 0.295 own) included hosts that pass alone. Host-excluded: 0.173 / 0.251 / 0.282 and 0.168 against 0.259.
+6. **w175:** "0 against" depends on the reading of test 3. **Sagitta:** the estimator's bias was unknown; w123 is no longer called straight. **1020_A** added; prior-work check re-run.

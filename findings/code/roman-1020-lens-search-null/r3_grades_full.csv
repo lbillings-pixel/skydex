@@ -1,0 +1,434 @@
+view_id,grade,note
+w000,N,
+w001,A,"thin blue curved arc upper right at ~1.5"" around a compact red galaxy, faint counterpart lower left; curved"
+w002,C,bright curved feature on the right is a spiral arm or tidal feature
+w003,N,
+w004,N,
+w005,N,
+w006,N,
+w007,N,
+w008,C,"arc-like feature above an edge-on disk at ~2.5""; could be a shell or separate galaxy"
+w009,N,
+w010,N,
+w011,N,
+w012,N,
+w013,N,
+w014,N,
+w015,N,
+w016,N,
+w017,N,
+w018,N,
+w019,N,
+w020,N,
+w021,N,
+w022,C,partial ring residual around a galaxy with arms
+w023,C,"thin curved residual left of the core at ~0.5"""
+w024,N,
+w025,N,
+w026,N,
+w027,N,
+w028,C,thin straight feature right of an elongated galaxy
+w029,C,arc hugging the lower right of the galaxy; could be a shell or arm
+w030,N,
+w031,N,
+w032,N,
+w033,N,
+w034,N,
+w035,N,
+w036,N,
+w037,N,
+w038,N,
+w039,N,
+w040,N,
+w041,N,
+w042,N,
+w043,N,
+w044,N,
+w045,N,
+w046,N,
+w047,N,
+w048,N,
+w049,N,
+w050,N,
+w051,A,"near-complete blue ring at ~1.5-2"" around a red galaxy, brighter arcs above and lower right; curved; bright neighbour lower left"
+w052,N,
+w053,N,
+w054,C,straight elongated feature lower left; likely a separate galaxy
+w055,C,elongated slightly curved feature below the galaxy; likely a separate galaxy
+w056,N,
+w057,N,
+w058,N,
+w059,N,
+w060,N,
+w061,C,residual ring; likely a ring galaxy or arms
+w062,C,straight thin feature left; separate edge-on galaxy
+w063,B,"thin bright tangential feature right of the galaxy at ~1""; straight"
+w064,N,
+w065,N,
+w066,N,
+w067,N,
+w068,B,"thin tangential feature right of the galaxy at ~1.3""; straight"
+w069,N,
+w070,N,
+w071,C,faint residual arcs above and below; shell or arms
+w072,C,arc residual lower left; spiral arms
+w073,N,
+w074,N,
+w075,N,
+w076,N,
+w077,N,
+w078,N,
+w079,N,
+w080,N,
+w081,N,
+w082,C,arc residuals; spiral arms
+w083,N,
+w084,N,
+w085,N,
+w086,N,
+w087,C,faint curved residual left of the core
+w088,N,
+w089,A,thin blue arc upper right and a feature lower left of an elongated galaxy; curved; could be arms
+w090,N,
+w091,C,residual arcs upper left; ring or arms
+w092,N,
+w093,N,
+w094,N,
+w095,N,
+w096,N,
+w097,B,"elongated blue tangential feature upper left at ~2"" with blob lower right on the far side; straight"
+w098,N,
+w099,N,
+w100,N,
+w101,N,
+w102,N,
+w103,N,
+w104,N,
+w105,N,
+w106,N,
+w107,N,
+w108,C,"curved residual lower left at ~0.6"""
+w109,C,"ring-like residual at ~0.6"""
+w110,N,
+w111,N,
+w112,N,
+w113,N,
+w114,A,"blue ring around a compact red galaxy at ~1.5"", brighter upper right and lower left; curved; could be a ring galaxy"
+w115,N,
+w116,N,
+w117,N,
+w118,N,
+w119,C,small curved residual right of the core
+w120,N,
+w121,N,
+w122,N,
+w123,B,"tangential blue feature upper left at ~1.5""; slightly curved; blob on the right"
+w124,N,
+w125,C,thin curved residual right of the core; arm
+w126,N,
+w127,N,
+w128,N,
+w129,C,blue curved feature hugging the lower left; could be tidal toward the neighbour
+w130,N,
+w131,N,
+w132,C,"ring-like residual lower left at ~0.5"""
+w133,N,
+w134,N,
+w135,N,
+w136,N,
+w137,N,
+w138,C,"faint ring-like residual at ~0.8"""
+w139,N,
+w140,C,blue ring around a compact galaxy; looks like a ringed spiral
+w141,C,arc residual below; overlapping galaxy
+w142,N,
+w143,N,
+w144,C,straight elongated blue galaxy lower left
+w145,N,
+w146,N,
+w147,N,
+w148,N,
+w149,N,
+w150,N,
+w151,N,
+w152,N,
+w153,C,thin straight streak lower right; possibly an artefact
+w154,N,
+w155,N,
+w156,N,
+w157,N,
+w158,N,
+w159,N,
+w160,N,
+w161,N,
+w162,N,
+w163,N,
+w164,N,
+w165,N,
+w166,N,
+w167,N,
+w168,N,
+w169,N,
+w170,N,
+w171,C,"ring-like residual at ~0.7"""
+w172,C,small curved residuals around the core
+w173,N,
+w174,N,
+w175,B,"curved blue arc above a compact red galaxy at ~1"", tangential; curved; no clear counter-image"
+w176,C,curved residuals; spiral arms
+w177,N,
+w178,N,
+w179,N,
+w180,N,
+w181,N,
+w182,N,
+w183,N,
+w184,C,"faint curved residual upper left at ~1.2"" and blob lower right"
+w185,N,
+w186,N,
+w187,N,
+w188,N,
+w189,C,"short thin blue tangential feature left at ~1"""
+w190,N,
+w191,N,
+w192,N,
+w193,N,
+w194,N,
+w195,N,
+w196,N,
+w197,N,
+w198,N,
+w199,N,
+w200,N,
+w201,C,ring residual; spiral arms
+w202,C,ring residual around a neighbouring galaxy
+w203,N,
+w204,N,
+w205,N,
+w206,C,large ring-like residual around a disk galaxy; ring or shell
+w207,N,
+w208,B,"blue curved feature lower left at ~2"" with residuals on the far side; curved; neighbours nearby"
+w209,A,"blue arcs above and below a compact red galaxy at ~1.5""; curved"
+w210,N,
+w211,N,
+w212,N,
+w213,B,"thin faint curved blue feature lower right at ~1.3"", tangential; curved"
+w214,N,
+w215,N,
+w216,N,
+w217,N,
+w218,N,
+w219,N,
+w220,N,
+w221,N,
+w222,B,"elongated blue tangential feature left at ~2"" with residual on the far side; straight"
+w223,N,
+w224,N,
+w225,B,"thin blue arc upper right at ~1.5"", tangential; curved"
+w226,N,
+w227,A,"blue arcs above and below a red galaxy at ~1.3"", nearly a ring; curved"
+w228,N,
+w229,N,
+w230,C,straight elongated feature lower right; separate galaxy
+w231,N,
+w232,B,"short thin blue tangential feature above at ~1""; straight"
+w233,N,
+w234,N,
+w235,N,
+w236,N,
+w237,N,
+w238,B,"thin blue arc left at ~1.5"", tangential; curved"
+w239,N,
+w240,C,faint residual arc above
+w241,N,
+w242,N,
+w243,N,
+w244,N,
+w245,N,
+w246,B,"elongated blue feature upper left at ~2"", tangential; slightly curved; could be an edge-on galaxy"
+w247,N,
+w248,N,
+w249,N,
+w250,N,
+w251,N,
+w252,N,
+w253,N,
+w254,N,
+w255,C,curved tidal arm
+w256,N,
+w257,N,
+w258,B,"blue curved feature left of a compact red galaxy at ~1.5"", spot right of the core; curved"
+w259,N,
+w260,C,curved residual lower left; arms
+w261,N,
+w262,N,
+w263,N,
+w264,N,
+w265,N,
+w266,N,
+w267,N,
+w268,N,
+w269,N,
+w270,N,
+w271,N,
+w272,N,
+w273,C,curved residuals; spiral arms
+w274,N,
+w275,N,
+w276,N,
+w277,C,"faint thin curved residual left at ~1.5"""
+w278,N,
+w279,N,
+w280,N,
+w281,N,
+w282,N,
+w283,N,
+w284,N,
+w285,N,
+w286,N,
+w287,A,"blue curved arc upper right hugging the galaxy at ~1"" with a blue spot lower left on the far side; curved"
+w288,N,
+w289,N,
+w290,N,
+w291,N,
+w292,C,"faint blue partial ring around a compact galaxy at ~1.2"""
+w293,N,
+w294,N,
+w295,N,
+w296,C,blue spot at the lower-left edge of an elongated galaxy
+w297,N,
+w298,N,
+w299,N,
+w300,N,
+w301,N,
+w302,N,
+w303,N,
+w304,C,arc residual on the right; outer spiral arm
+w305,N,
+w306,N,
+w307,N,
+w308,N,
+w309,N,
+w310,N,
+w311,N,
+w312,N,
+w313,N,
+w314,N,
+w315,N,
+w316,C,"ring-like residual at ~0.6"""
+w317,N,
+w318,C,straight elongated galaxy lower left
+w319,N,
+w320,C,curved residual arcs upper left and below; ring-like
+w321,N,
+w322,N,
+w323,N,
+w324,N,
+w325,B,"short thin blue tangential feature above at ~1""; straight"
+w326,N,
+w327,N,
+w328,N,
+w329,N,
+w330,N,
+w331,C,curved residual lower left along the disk; arm
+w332,N,
+w333,N,
+w334,N,
+w335,C,arc residual lower right
+w336,N,
+w337,N,
+w338,N,
+w339,N,
+w340,N,
+w341,N,
+w342,N,
+w343,N,
+w344,C,curved residual around the left side; arm or ring
+w345,N,
+w346,N,
+w347,N,
+w348,C,arc residuals; spiral arms
+w349,N,
+w350,C,"short blue feature upper right at ~1.5"" and residual lower left"
+w351,C,"curved residual upper left at ~0.8"""
+w352,N,
+w353,C,curved residual near the core
+w354,N,
+w355,B,"thin elongated tangential feature right at ~1.5""; straight; likely an edge-on galaxy"
+w356,N,
+w357,N,
+w358,N,
+w359,N,
+w360,N,
+w361,N,
+w362,N,
+w363,N,
+w364,C,blue blobs on opposite sides
+w365,N,
+w366,N,
+w367,N,
+w368,N,
+w369,N,
+w370,N,
+w371,N,
+w372,N,
+w373,N,
+w374,C,elongated galaxy above; separate galaxy
+w375,N,
+w376,N,
+w377,N,
+w378,N,
+w379,N,
+w380,N,
+w381,N,
+w382,N,
+w383,N,
+w384,N,
+w385,A,"complete blue ring around a compact galaxy at ~1.5""; curved; could be a ring galaxy"
+w386,C,blob residual lower left
+w387,N,
+w388,N,
+w389,N,
+w390,B,"blue feature upper right at ~1"" with a spot on the far side; slightly curved"
+w391,N,
+w392,N,
+w393,C,"blue inner ring at ~0.5""; ring galaxy"
+w394,N,
+w395,N,
+w396,N,
+w397,N,
+w398,N,
+w399,N,
+w400,N,
+w401,N,
+w402,N,
+w403,N,
+w404,N,
+w405,N,
+w406,N,
+w407,C,ring residual near the core
+w408,N,
+w409,N,
+w410,N,
+w411,N,
+w412,N,
+w413,N,
+w414,N,
+w415,N,
+w416,C,"faint ring-like residual at ~1.2"""
+w417,N,
+w418,N,
+w419,N,
+w420,N,
+w421,N,
+w422,N,
+w423,N,
+w424,B,"elongated blue tangential feature above at ~1"" with curved residual below; slightly curved"
+w425,N,
+w426,N,
+w427,B,"thin blue curved feature below at ~1.5"", tangential; curved"
+w428,N,
+w429,N,
+w430,N,
+w431,N,
+w432,C,curved residual above the core

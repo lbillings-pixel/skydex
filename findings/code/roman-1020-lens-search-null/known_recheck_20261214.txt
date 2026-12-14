@@ -1,0 +1,7 @@
+Prior-work re-check, 2026-12-14 (VizieR and SIMBAD, CfA mirrors; client name skydex-analysis)
+VizieR cone radius 10 arcsec; catalogues 14; tables checked 22; tables without positions, not checked 4
+target w175: RA 328.998906 Dec -47.915292 answered True hits 0
+target w172: RA 247.20846574 Dec 75.13183242 answered True hits 0
+SIMBAD cone 30 arcsec, control returned rows: True; lens targets with an object inside: 0
+tables checked: J/A+A/668/A73/table1, J/A+A/668/A73/table2, J/A+A/668/A73/table3, J/A+A/688/A34/table6, J/A+A/688/A34/tablea1, J/A+A/688/A34/tablec1, J/A+A/693/A291/table2, J/A+A/693/A291/table3, J/A+A/707/A345/tablea1, J/A+A/707/A345/tableb1, J/A+A/710/A180/dqso, J/A+A/710/A180/wslq, J/A+A/710/A366/cand, J/A+A/712/A207/tablee1, J/ApJ/894/78/lens, J/ApJ/909/27/cand, J/ApJ/954/68/tableb1, J/ApJS/232/15/table3, J/ApJS/243/17/table1, J/ApJS/243/17/table5, J/ApJS/259/27/table4, J/MNRAS/484/5330/table4
+not checked: J/A+A/668/A73/refs, J/A+A/668/A73/table4, J/ApJS/232/15/table2, J/ApJS/259/27/table3

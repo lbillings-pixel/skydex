@@ -1,0 +1,79 @@
+w172 (RA 247.20846574, Dec +75.13183242, cell 248p76x51y44) - independent zoom-and-vet, 2026-12-14. Pixels only; no network, no catalogue.
+Numbers are from w172_measure.txt, w172_f062shape.txt, w172_ridgefit.txt (scripts w172_views.py, w172_diag.py, w172_measure.py,
+w172_f062shape.py, w172_ridgefit.py). Angles are array-frame (atan2(dy, dx), y up); sky PA = 90 - angle, orientation BORROWED from
+the neighbouring cell 248p76x42y47 (E = +x, N = +y), not measured for this cell. Pixel 0.055". 71.1 nJy/unit (stamp F158 r<3" = 18.94 vs
+catalogue 18.81). Centre = inner-isophote centre, (+0.16, +0.31) px from the F158 peak pixel (peak-pixel centring left a dipole in red bands).
+
+Galaxy: F184 isophotes q 0.88 (a 0.33") -> 0.75 (a 1.1") -> 0.68 (a 2.3-3.0"), PA 161-170 deg throughout. Colours r<1" (m - m_F158):
+F062 +2.76, F087 +1.17, F106 +0.63, F129 +0.32, F184 -0.23, F213 -0.40.
+
+Features (masks: S/N > 10 pieces of the smoothed F087+F106 elliptical-model residual; at S/N > 3 and > 6 all three join into ONE piece
+spanning 358 deg). Fluxes on the model residual, mask grown 2 px; errors = pixel noise x2 + larger of two model-variant differences.
+  f1 right arc   r 0.79" (F062 ridge 0.83 +- 0.04, flat over 90 deg), angle -29..+76 (105 deg; PA 14..119), length 1.07", 4 deg from tangential
+                 F158 23.15 (S/N 6.1), F087-F158 0.58 +- 0.20, F062-F158 0.99 +- 0.18. S/N F062..F213: 27 13 16 9.0 6.1 5.2 2.9
+                 sagitta (o3_vet method) 0.097 +- 0.020" vs 0.191" for a circle about the galaxy ("consistent" by o3_vet's tolerance; mask touches
+                 the inner window edge); on the F062 mask (clear of edges) 0.127 +- 0.006" vs 0.209" ("straighter"). Both verdicts sit at the
+                 tolerance boundary and the estimator is biased: on synthetic arcs that ARE circles about the galaxy with this width and span
+                 it returns 0.60-0.85 of its own expectation (w172_sagcheck.txt); f1 gives 0.51-0.61. The ridge carries the conclusion:
+                 F062 ridge points (10 bins): free circle centre (+0.04 +- 0.10, -0.04 +- 0.04)", radius 0.81 +- 0.09" = a circle about the galaxy.
+  f2 lower blob  r 1.07" (ridge falls 1.10 -> 1.00"), angle -100..-46 (54 deg; PA 136..190), length 0.86", 17 deg from tangential
+                 F158 23.57 (S/N 26), F087-F158 0.45 +- 0.05, F062-F158 0.92 +- 0.05. S/N: 39 43 37 26 26 20 12
+                 sagitta 0.015 +- 0.004" vs 0.089" (F062 masks: 0.038 +- 0.011 vs 0.100; 0.002 +- 0.003 vs 0.056): ratio 0.04-0.38, below the
+                 estimator's ~0.3-0.6 for a concentric arc this short -> probably straighter than an arc about the galaxy, not secure.
+  f3 upper-left  r 0.60" (ridge 0.60 +- 0.03, flat over 80 deg), angle 91..188 (97 deg; PA 262..359), length 0.75", 2 deg from tangential
+                 F158 23.49 (S/N 3.8), F087-F158 0.80 +- 0.33, F062-F158 1.29 +- 0.29. S/N: 16 6.3 9.7 5.4 3.8 3.1 1.6
+                 sagitta 0.084 +- 0.006" vs 0.129" (ratio 0.65; synthetic concentric arcs give 0.5-0.7) -> consistent with an arc about the
+                 galaxy; mask touches the inner window edge, so not clean. Ridge free-circle radius 0.42 +- 0.05", centre 0.2" off.
+  All three are detected in all seven bands on pixel noise (S/N >= 20 each); with the galaxy-model error included, f1 and f3 are below
+  S/N 3 in F213 (the galaxy under their masks is 9-11 x their own flux there) and f3 is marginal in F158/F184. No rotated-mask controls
+  were available (0-1 clear positions), so the model-variant spread stands in for them.
+  Colours: all three agree with each other in every band (largest difference 1.1 sigma). Against the galaxy at the same radius
+  (outskirts), F062-F158 is bluer by 1.70 (8.7 sigma) f1, 1.77 (26 sigma) f2, 1.39 (4.0 sigma) f3; F087-F158 bluer by 0.53, 0.66, 0.31.
+  SED shape (f2, cleanest): flat from F106 to F213 (within 0.06), falling 0.47 per band to F087 and F062. No break redder than the galaxy's.
+
+Tests
+  Ridge radius vs azimuth, all features together (F062): S/N > 3 in 31 of 36 ten-degree bins; radius 1.06" at -95 deg, 0.90 at -30, 0.80-0.85
+     over 0..60, 0.60 over 70..170, 0.5 at 180. Fits: circle about the galaxy rms 0.181"; galaxy-centred ellipse rms 0.175" (q 0.85, PA 93,
+     i.e. NOT the galaxy's isophotes, q 0.75 PA 164); circle with free centre rms 0.083" (centre 0.21" from the galaxy, radius 0.79");
+     one-armed log spiral, pitch 8 deg, rms 0.057". The features do not follow the galaxy's isophotes.
+     Neither global curve matches the slopes inside the features (w172_ridgefit.txt, arcsec per 100 deg): f1 -0.08 +- 0.04 (spiral -0.21,
+     offset circle -0.34); f2 -0.19 +- 0.05 (spiral -0.25, offset circle +0.12); f3 -0.02 +- 0.05 (spiral -0.15, offset circle +0.04).
+     The radius steps between segments (1.02", 0.83", 0.60") rather than winding smoothly: f1 and f3 are each concentric with the galaxy.
+     The offset circle read as an SIS ring of an offset source: theta_E 0.79", beta 0.21", compact-source images expected at -51 deg (1.00")
+     and 129 deg (0.58"); f2 is at -70 deg (1.02") and f3 at 135 deg (0.60"). f1 (20 deg, 0.83") lies where a compact source gives nothing.
+  Bridges: f2 -> f1 residual mean S/N per pixel 3.0 (F062), 5.4 (F087+F106), 5.4 (F158+F184); f1 -> f3 1.5, 4.1, 6.2;
+     f3 -> f2 (the open side, 72 deg) 0.4, -0.1, -1.5. So one chain f2 - f1 - f3 covering ~290 deg, open on one side.
+  More than one arm / symmetry: no 180-degree partner. Partner-region flux / feature flux: f2 0.03; f1 0.26 and f3 0.22-0.34, but those
+     partner regions overlap the other features' masks. Not a bisymmetric two-armed pattern.
+  SIS counter-image of the primary (f1, the scorer's 0.79" arc): measured axis ratio >= 1.9 (moments) / >= 2.4 (polar; lower limits, not PSF-corrected) puts the counter-image
+     at r < 0.12", inside the core where the model residual is unusable. Untestable. For assumed AR 4 or 8 the predicted spot (r 0.40-0.59",
+     angle -159) holds -44 +- 11 / 74 +- 11 nJy against 1001 / 1502 predicted, but only 1-3 control apertures exist and AR is not measured.
+  SIS-double readings of pairs: f2+f3 are 37 deg from opposite, theta_E 0.84", predicted flux ratio 0.56, measured 0.76 +- 0.05 (F062);
+     f1 has no partner in that reading (f1+f3 60 deg from opposite, f1+f2 83 deg). A lens model with ellipticity/shear was not fitted.
+
+w175 rule applied to w172 (thresholds written in w172_measure.py before running)
+  Test 1 (model subtraction): F062 ridge S/N > 3 in 31 of 36 bins (all-band 32, but inflated by red-band model residual at 0.5-0.7"),
+          features bridged -> DOWN by the threshold written before running (>= 27 bins). The rule's own wording is "ring at the arc's radius";
+          this loop runs from 0.5" to 1.06", so on a strict reading it is NOWHERE. Both are carried below. Gap test unusable (10 px).
+  Test 2 (SIS counter-image): untestable at the measured axis ratio -> NOWHERE.
+  Test 3 (SED vs outskirts): f1 bluer than the outskirts by 1.70 mag in F062-F158 (8.7 sigma), floor 0.05 -> UP by the rule's letter.
+          (An arm or ring of young stars is also bluer than the disc under it; the rule does not separate the two, as noted for w175.)
+  Test 4 (catalogues): NOT RUN (no network).
+  OUTCOME: test 1 DOWN -> 1 DOWN, 1 UP, 1 NOWHERE -> "weak", whatever test 4 gives.
+           test 1 NOWHERE -> 0 DOWN, 1 UP -> "weak" as it stands; a test-4 UP (listed lens candidate) would then make it "candidate".
+
+Grade from the zoomed view (o3/r3_rubric.md): B. On appearance, A's wording ("two or more arcs / a near-ring around a compact (usually red)
+  galaxy") also fits: three blue tangential features round a red galaxy. B chosen because the galaxy is not compact relative to the features
+  (half-light radius 0.95", features at 0.6-1.07", inside visibly elongated outer light) and the features read as one broken ring: "a blue
+  ring that could be a ring galaxy". f1 curved, f2 straight, f3 curved.
+Original C from the contact sheet: defensible under the rubric's C wording ("blobs on both sides, partial ring ... could be a spiral arm"),
+  and the note "small curved residuals around the core" describes what is there. But the right-hand arc is a clear curved tangential blue
+  arc on the 340 px panel, which is the rubric's B; with B it would have been zoomed and vetted. C was lenient, not unreasonable.
+
+Reading: not decided by these pixels.
+  Lens reading leaves unexplained: f1 where an SIS puts no image; the empty side (-160..-120 deg); f3/f2 flux 0.76 +- 0.05 against 0.56-0.58
+     predicted; f2 probably straight and 17 deg off tangential; bridges joining the features.
+  Arm / ring reading leaves unexplained: f1 and f3 each at constant radius about the galaxy rather than winding; the loop not following the
+     galaxy's isophotes (q 0.85 at PA 93 against q 0.75 at PA 164); no second arm.
+Not determined: redshifts of the features and the galaxy; whether the galaxy's mass can give theta_E ~0.8"; sky orientation of this cell;
+  an SIE + shear lens model; red-band (F184, F213) fluxes of f1 and f3 (fall 19-63% under a fixed-shape galaxy model); anything inside 0.4".

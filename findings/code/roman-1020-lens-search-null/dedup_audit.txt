@@ -1,0 +1,20 @@
+searched cells 936 (round 2 259, round 3 677); maps fitted from >= 4 own rows: 812; linear part borrowed: 124
+fit residuals over searched cells (px): median 0.02, max 0.21; pixel scale from the fits: median 0.0550 arcsec/px
+grid test (offset predicted by the best-agreeing fitted cell within 2 index steps, minus own offset, px): fitted cells with such a neighbour on their own grid 810 of 812, largest 2.1; borrowed cells n 124, donor within 2 cells, median 0.0, max 0.3
+scored galaxies 16124; placed inside their own cell's zone by the fitted map: 16124
+(galaxy, searched zone) pairs where the galaxy is listed under another field: 561
+unscored list galaxies inside >= 1 searched target zone: 6862; with a scored galaxy within 1 arcsec (same object, two keys): 375; net never scored: 6487
+UPPER estimate (geometry): 6487 / (6487 + 16124) = 28.7% of eligible galaxies in searched cells never scored
+catalogue rows passing every cut in the searched cells (o3/colourloss.txt): 23984; rows removed by the de-duplication: 7860
+most rows that can be repeats: scored galaxies in a further searched zone 4352; never-scored galaxies in a second searched zone 232; two-key objects 387
+LOWER bound: 7860 - 4352 - 232 - 387 = 2889 galaxies never scored = 15.2%
+ceiling if every removed row were a separate galaxy: 7860 / 23984 = 32.8%
+net never scored: median F158 19.78 (scored 19.79); red 3099 of 6487 (scored 7879 of 16124); fields with any 15 of 26
+nominal area, cells x cell area at 0.0550 arcsec/px: 5.458 deg2 (round 2 1.510, round 3 3.948)
+union of all searched cells: 4.509 deg2 (sky covered from two fields, counted once: 0.085 deg2)
+union of round-2 cells 1.438 deg2; union of round-3 cells 3.454 deg2; in both 0.383 deg2; round 3 adds 3.071 deg2 to round 2
+per-field table: o3/dedup_audit_fields.csv (26 fields; never-scored galaxies are listed under the field of the searched cell that holds them); column sums: scored 16124, never scored 6487, union 4.509
+published positions (searched cells whose image holds the position; nearest list galaxy):
+  J162850+750754 (roman-j162850-750754): [('248p76x44y49', 'round 2'), ('248p76x51y44', 'round 3')]; nearest list galaxy 889950_270475 at 0.06 arcsec, assigned to 248p76x51y44 (searched), F158 18.81
+  1020_A (roman-wfi-lens-candidates-hendrik): [('142p27x40y40', 'round 2'), ('142p27x60y40', 'round 3')]; nearest list galaxy 508090_96321 at 7.88 arcsec, assigned to 142p27x60y40 (searched), F158 19.79
+  Jacobs+2019 table 5: [('327m50x34y72', 'round 2')]; nearest list galaxy 1184643_-172614 at 24.74 arcsec, assigned to 327m50x34y72 (searched), F158 20.26

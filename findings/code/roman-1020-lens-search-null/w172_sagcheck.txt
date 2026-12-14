@@ -1,0 +1,18 @@
+f1-like | real F062: 0.127 vs 0.209 (S/N>5 mask, 101 deg), 0.064 vs 0.126 (S/N>10, 73 deg)
+   azimuthal sigma 20 deg, threshold 0.12 of peak: mask spans 79 deg, length 0.95"; estimator sagitta 0.083" vs its own expectation L^2/8R 0.140" -> ratio 0.60
+   azimuthal sigma 20 deg, threshold 0.24 of peak: mask spans 65 deg, length 0.78"; estimator sagitta 0.067" vs its own expectation L^2/8R 0.093" -> ratio 0.72
+   azimuthal sigma 25 deg, threshold 0.12 of peak: mask spans 100 deg, length 1.14"; estimator sagitta 0.154" vs its own expectation L^2/8R 0.206" -> ratio 0.75
+   azimuthal sigma 25 deg, threshold 0.24 of peak: mask spans 81 deg, length 0.96"; estimator sagitta 0.108" vs its own expectation L^2/8R 0.146" -> ratio 0.74
+   azimuthal sigma 30 deg, threshold 0.12 of peak: mask spans 119 deg, length 1.30"; estimator sagitta 0.234" vs its own expectation L^2/8R 0.276" -> ratio 0.85
+   azimuthal sigma 30 deg, threshold 0.24 of peak: mask spans 99 deg, length 1.12"; estimator sagitta 0.164" vs its own expectation L^2/8R 0.200" -> ratio 0.82
+   azimuthal sigma 40 deg, threshold 0.12 of peak: mask spans 163 deg, length 1.53"; estimator sagitta 0.398" vs its own expectation L^2/8R 0.411" -> ratio 0.97
+   azimuthal sigma 40 deg, threshold 0.24 of peak: mask spans 131 deg, length 1.36"; estimator sagitta 0.295" vs its own expectation L^2/8R 0.312" -> ratio 0.94
+f3-like | real F062: 0.085 vs 0.139 (97 deg), 0.048 vs 0.083 (74 deg)
+   azimuthal sigma 20 deg, threshold 0.12 of peak: mask spans 81 deg, length 0.70"; estimator sagitta 0.030" vs its own expectation L^2/8R 0.106" -> ratio 0.29
+   azimuthal sigma 20 deg, threshold 0.24 of peak: mask spans 64 deg, length 0.57"; estimator sagitta 0.023" vs its own expectation L^2/8R 0.070" -> ratio 0.33
+   azimuthal sigma 25 deg, threshold 0.12 of peak: mask spans 99 deg, length 0.83"; estimator sagitta 0.076" vs its own expectation L^2/8R 0.152" -> ratio 0.50
+   azimuthal sigma 25 deg, threshold 0.24 of peak: mask spans 83 deg, length 0.71"; estimator sagitta 0.063" vs its own expectation L^2/8R 0.110" -> ratio 0.57
+   azimuthal sigma 30 deg, threshold 0.12 of peak: mask spans 121 deg, length 0.96"; estimator sagitta 0.142" vs its own expectation L^2/8R 0.208" -> ratio 0.69
+   azimuthal sigma 30 deg, threshold 0.24 of peak: mask spans 97 deg, length 0.81"; estimator sagitta 0.092" vs its own expectation L^2/8R 0.146" -> ratio 0.63
+   azimuthal sigma 40 deg, threshold 0.12 of peak: mask spans 162 deg, length 1.13"; estimator sagitta 0.255" vs its own expectation L^2/8R 0.314" -> ratio 0.81
+   azimuthal sigma 40 deg, threshold 0.24 of peak: mask spans 130 deg, length 1.00"; estimator sagitta 0.194" vs its own expectation L^2/8R 0.234" -> ratio 0.83
