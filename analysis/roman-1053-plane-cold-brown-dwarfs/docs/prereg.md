@@ -77,3 +77,8 @@ Same code, same RULES, on program 1062 (EDFS; F062/F129/F184 only; first two pas
 ## Left out (decided now)
 F184 dropouts (Y dwarfs fainter than F184 depth); L and early-T dwarfs (colours shared with reddened stars); image-level
 injection; spectral typing beyond "T4 and later"; the 1 single-pass cell.
+
+## Amendments
+- A1 (2026-12-14 18:40 UTC, before any results): the header time "UTC ~19:00" is wrong; the text was written 18:05-18:22 UTC
+  and committed at 18:22:25 UTC (commit 5dfd4b2d). The AB zeropoint 31.4 for nJy was confirmed afterwards from `kron_abmag`
+  vs `kron_flux` in two recon catalogues (spread 1e-6 mag); no rule changed.
