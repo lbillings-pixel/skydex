@@ -218,11 +218,14 @@ is logged in `prereg_rotation.md` §11.
 - 2026-12-14: an audit with an independent reviewer found one bad epoch (detector WFI10, exposure 50), where the
   forced position was about 37 px off the track of K0014, K0074 and K0086 and the photometry measured empty sky. A
   sweep of every epoch of all 105 objects for positions more than 3 px off found no other case (`bad_epochs.csv`). With it
-  removed, K0074 and K0086 change as shown and lose their ambiguity flags (peak-count margins
+  removed, K0074 and K0086 change as shown: both lose flag m; K0074 also loses h and one of two aliases; K0086 keeps h and a (peak-count margins
   2.3σ → {c74.peak_margin_sigma:.1f}σ and 1.5σ → {c86.peak_margin_sigma:.1f}σ); K0014 stays flat; the other 102 objects are unchanged. This is a
   change after the freeze, logged in `prereg_rotation.md` §11. Also corrected: the table now shows the flags; F146
   alone does not give the period independently; the 3σ peak-count rule dates from 2026-12-11; JPL-based sizes are
-  given. The text was shortened; the first posting is in the page history.
+  given, and the claim's size range is now 0.6-1.7 km (was 0.8-1.7) to include JPL's H. The Hugging Face
+  cross-match files use the first-posted periods: with the corrected period K0086 no longer matches (same period for
+  4 of 17, not 5; `results_rotation.md` §10). The corrected tables take the three objects' rows from the rerun and all
+  other rows from the first posting, because the period code draws every object's bootstrap from one random stream. The text was shortened; the first posting is in the page history.
 """
     (repo / "findings" / f"{ID}.md").write_text("\n".join(fm) + "\n" + body, encoding="utf-8", newline="\n")
     readme = f"""# {ID}: how to rebuild
