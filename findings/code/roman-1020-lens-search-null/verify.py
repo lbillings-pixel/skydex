@@ -148,7 +148,7 @@ ratio = {k: v[0] / v[1] for k, v in V3.items()}; ratio.update(v006=v6[0] / v6[1]
 syn = [float(v) for v in re.findall(r"-> ratio ([.\d]+)", rd("w172_sagcheck.txt"))]
 chk("bow ratios of measured B features: min, max", ent(r"bow only ([.\d]+)-([.\d]+) as much", float, 2), [min(ratio.values()), max(ratio.values())], 0.005)
 chk("estimator on synthetic centred arcs: min, max", ent(r"reads low \(([.\d]+)-([.\d]+) on synthetic", float, 2), [min(syn), max(syn)], 0.005)
-soft = sorted(k for k, v in ratio.items() if v >= min(syn)); m = re.search(r"so (w\d{3}) \(([.\d]+)\) is not securely straight; the others \(at most ([.\d]+)\) are", E)
+soft = sorted(k for k, v in ratio.items() if v >= min(syn)); m = re.search(r"so (w\d{3}) \(([.\d]+)\) is not securely straight; the others \(at most ([.\d]+)\) fall below that range", E)
 chk("features inside the estimator's range for a centred arc", [m.group(1)] if m else None, soft)
 chk("its ratio; largest ratio among the others", [float(m.group(2)), float(m.group(3))] if m else None, [ratio[soft[0]], max(v for k, v in ratio.items() if k not in soft)], 0.005)
 m = re.search(r"(v\d{3}) and (v\d{3}) could not be measured", E)
@@ -174,6 +174,7 @@ m = re.search(r"1020_A \(roman-wfi-lens-candidates-hendrik\): \[\('(\S+?)', 'rou
 chk("1020_A: searched cells holding it", [ent(r"lies in searched cells (\S+) and \S+\.", str), ent(r"lies in searched cells \S+ and (\S+)\.", str)], [m.group(1), m.group(2)])
 chk("1020_A: nearest target (arcsec)", ent(r"nearest target ([.\d]+)\" away"), float(m.group(3)), 0.05)
 skip("which cut removed 1020_A's galaxy; the other pages' own numbers (3.5\", red arc)", "stated as not checked / quoted", "no catalogue for those cells is attached")
+chk("w172's cell has east at -x (cutout north up, east left); the cell the re-vet borrowed from is mirrored", [str("all north up, east left" in E)] + [re.search(rf"orientation {c}: .*? east is ([-+]x)", DA).group(1) for c in ("248p76x51y44", "248p76x42y47")], ["True", "-x", "+x"])
 KC = rd("known_recheck_20261214.txt")
 chk("prior-work re-check: tables, catalogues", ent(r"2026-12-14: (\d+) tables of (\d+) lens and lens-candidate catalogues", int, 2), [int(v) for v in re.search(r"catalogues (\d+); tables checked (\d+)", KC).groups()][::-1], 0)
 chk("prior-work re-check: both targets answered with no rows; SIMBAD none", [str(len(re.findall(r"^target w17[25]: .* answered True hits 0$", KC, re.M))), str("lens targets with an object inside: 0" in KC)], ["2", "True"])

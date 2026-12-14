@@ -169,4 +169,8 @@ for name, ra, dec in (("J162850+750754 (roman-j162850-750754)", 247.208523, 75.1
                   and bool(inside(c, np.array([ra]), np.array([dec]))[0]))
     d = sep(U, p) * 3600; j = int(np.argmin(d)); r = T.iloc[j]
     say(f"  {name}: {hold}; nearest list galaxy {r.k} at {d[j]:.2f} arcsec, assigned to {r.cell} ({'searched' if r.cell in S else 'not searched'}), F158 {r.m158:.2f}")
+# ---- 4. handedness of w172's cell and of the cell whose orientation the w172 re-vet borrowed ----
+for c in ("248p76x51y44", "248p76x42y47"):
+    cx, cy = M[c]; say(f"orientation {c}: dx/dEast {cx[0] * 0.055:+.3f}, dx/dNorth {cx[1] * 0.055:+.3f}, dy/dEast {cy[0] * 0.055:+.3f}, dy/dNorth {cy[1] * 0.055:+.3f} "
+                       f"(px per 0.055 arcsec) -> north is +y, east is {'+x (mirrored)' if cx[0] > 0 else '-x (east left with y up)'}")
 open("o3/dedup_audit.txt", "w", encoding="utf-8", newline="\n").write("\n".join(out) + "\n")

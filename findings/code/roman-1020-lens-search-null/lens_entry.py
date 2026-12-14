@@ -161,6 +161,7 @@ note("w172 features r, F062-F158 bluer (mag, sig), F087-F158 bluer; min pixel-no
 note("sagitta estimator on synthetic concentric arcs: ratio min, max, n; vetted ratios", (min(sagr), max(sagr), len(sagr), {k: round(v, 2) for k, v in {**vr, **vr2}.items()}), "o3/audit/w172_sagcheck.txt, o3/r3_vet.txt")
 hA = re.search(r"1020_A \(roman-wfi-lens-candidates-hendrik\): \[\('(\S+?)', 'round 2'\), \('(\S+?)', 'round 3'\)\]; nearest list galaxy \S+ at ([.\d]+) arcsec", rd(DA)); assert hA
 m172 = re.search(r"J162850\+750754 \(roman-j162850-750754\): \[\('(\S+?)', 'round 2'\), \('(\S+?)', 'round 3'\)\]; nearest list galaxy (\S+) at ([.\d]+) arcsec", rd(DA)); assert m172 and m172.group(3) == x172.k and m172.group(2) == x172.cell
+o172 = dict(re.findall(r"orientation (\S+): .*? east is ([-+]x)", rd(DA))); assert o172 == {"248p76x51y44": "-x", "248p76x42y47": "+x"}, o172   # w172's cell: north up, east left with y up
 jac = re.search(r"Jacobs\+2019 table 5: \[\('(\S+?)', 'round 2'\)\]", rd(DA)); assert jac
 if len(sys.argv) > 2:   # live prior-work re-check of 2026-12-14 (kept outside o3/): write the short extract that is attached
     import json
@@ -210,7 +211,7 @@ OUTS = [("entry_recall_table.csv", "Score recall by lensed-arc magnitude (plotte
         ("r3view_key.csv", "Round 3: key to the blind view list"), ("r3_grades_full.csv", "Round 3: grades and notes as given"), ("r3_unblind.txt", "Round 3: unblinding output"),
         ("r3_zoomlist.csv", "Round 3: targets zoomed after grading"), ("r3_vet.txt", "Round-3 B vetting output"), ("v006b_numbers.txt", "Round-2 v006 vetting output"),
         ("view_key.csv", "Round 2: key to the view list"), ("grades_clean.csv", "Round 2: grades"), ("colourloss.txt", "Colour-match loss output")]
-W172 = [("w172_verdict.txt", "w172 re-vet of 2026-12-14: summary"), ("w172_measure.txt", "w172 re-vet: measurements"), ("w172_features.csv", "w172 re-vet: the three features"),
+W172 = [("w172_verdict.txt", "w172 re-vet of 2026-12-14: summary (its sky position angles are mirrored east-west; array angles stand)"), ("w172_measure.txt", "w172 re-vet: measurements (same caveat)"), ("w172_features.csv", "w172 re-vet: the three features"),
         ("w172_sagcheck.txt", "Sagitta estimator on synthetic concentric arcs"), ("w172_measure.py", "w172 re-vet: measurement script"), ("w172_sagcheck.py", "Synthetic-arc test of the sagitta estimator")]
 open("o3/entry_numbers.txt", "w", encoding="utf-8", newline="\n").write("\n".join(NUM) + "\n")
 R[["cell", "k", "arc", "veto"]].to_csv("o3/r3_real_min.csv", index=False, lineterminator="\n", float_format="%.10g")   # the full tables exceed the repository's 500 KB file limit
@@ -238,9 +239,9 @@ images:
     - src: {A}/cutout_residual.webp
       label: "w175 after subtracting a smooth elliptical galaxy model"
     - src: {A}/cutout_w172.webp
-      label: "w172 = Roman J162850.04+750754.6 (candidate published by @montnyc; graded C here) · F158/F106/F087 · {fov172:.1f}\\" across, detector orientation"
+      label: "w172 = Roman J162850.04+750754.6 (candidate published by @montnyc; graded C here) · F158/F106/F087 · {fov172:.1f}\\" across"
   fov_arcsec: {215 * scale:.1f}
-  scale_label: 'w175 frames {215 * scale:.1f}" across, north up, east left; w172 frame {fov172:.1f}" across'
+  scale_label: 'w175 frames {215 * scale:.1f}" across, w172 frame {fov172:.1f}" across; all north up, east left'
 coords:
   ra_deg: {wra}
   dec_deg: {wdec}
@@ -338,7 +339,7 @@ B = f"""
 
 ## Measured
 
-**Grades.** {g2['A'] + g3['A']} A, {len(bk)} B ({nBgal} galaxies), {g2['C'] + g3['C']} C; no B was vetted as a lens. Measured B features other than w175 are bluer than their galaxies but bow only {min(list(vr.values()) + list(vr2.values())):.2f}-{max(vr.values()):.2f} as much as a galaxy-centred arc would. The estimator reads low ({min(sagr):.2f}-{max(sagr):.2f} on synthetic centred arcs modelled on w172's, `w172_sagcheck.txt`), so {soft[0]} ({vr[soft[0]]:.2f}) is not securely straight; the others (at most {hard:.2f}) are. v112 and v395 could not be measured. Only {ncz} of round 3's {nc3} C's were zoomed.
+**Grades.** {g2['A'] + g3['A']} A, {len(bk)} B ({nBgal} galaxies), {g2['C'] + g3['C']} C; no B was vetted as a lens. Measured B features other than w175 are bluer than their galaxies but bow only {min(list(vr.values()) + list(vr2.values())):.2f}-{max(vr.values()):.2f} as much as a galaxy-centred arc would. The estimator reads low ({min(sagr):.2f}-{max(sagr):.2f} on synthetic centred arcs modelled on w172's, `w172_sagcheck.txt`), so {soft[0]} ({vr[soft[0]]:.2f}) is not securely straight; the others (at most {hard:.2f}) fall below that range, which was not tested at their radii and spans. v112 and v395 could not be measured. Only {ncz} of round 3's {nc3} C's were zoomed.
 
 **w172, passed over.** The galaxy at RA {t172.ra:.5f}, Dec +{t172.dec:.5f} (F158 {t172.m158:.2f}) scored {x172.arc:.1f} (rank {rank172} of {k3:,} kept round-3 targets), was graded C ("{x172.note}") and so never zoomed. It is Roman J162850.04+750754.6, published independently as a strong-lens candidate by @montnyc (`roman-j162850-750754`) about six hours after this entry. A re-vet from the saved stamps on 2026-12-14 grades it B: three blue tangential features at {FT.r_mean['f3']:.2f}", {FT.r_mean['f1']:.2f}" and {FT.r_mean['f2']:.2f}", {min(v[0] for v in d062.values()):.1f}-{max(v[0] for v in d062.values()):.1f} mag bluer than the galaxy in F062-F158. Neither an SIS lens nor a plain ring or spiral fits them; @montnyc's lens model was not tested here. Their page puts our miss down to the colour match in cell {m172.group(1)}; the galaxy was scored in the overlapping cell {x172.cell} and lost at grading.
 
@@ -362,7 +363,7 @@ Counts, areas and recall are computed; recall holds for this injection model onl
 ## Open questions
 
 - Spectra of w172 and w175.
-- Score the never-scored and colour-match-lost galaxies; zoom the remaining C's.
+- Score the never-scored and colour-match-lost galaxies; zoom the remaining C's; test the sagitta estimator at each vetted feature's radius and span.
 - Injections with clumpy sources and a wider colour range.
 
 ## Reproduce
@@ -377,7 +378,7 @@ Counts, areas and recall are computed; recall holds for this injection model onl
 3. **Area** was {nom:.2f} deg2, counting overlapping cells more than once; it is {ua:.2f}.
 4. **Combined recall** "at most {cb_b:.2f}" was the point estimate; the limit is {cb_hi:.2f}. Faint eye recall "zero" is {ef_k}/{ef_n}. Expected lenses after losses: about {e3lo:.0f}, not {exp_rate * a3 * cb_all:.0f}.
 5. **Recall splits** by theta_E ({te_rec[0]:.3f} / {te_rec[1]:.3f} / {te_rec[2]:.3f} for 0.5-1.0 / 1.0-1.5 / 1.5-2.0") and PSF ({bor:.3f} borrowed against {own:.3f} own) included hosts that pass alone. Host-excluded: {te_x[0]:.3f} / {te_x[1]:.3f} / {te_x[2]:.3f} and {bor_x:.3f} against {own_x:.3f}.
-6. **w175:** "0 against" depends on the reading of test 3. **Sagitta:** the estimator's bias was unknown; {soft[0]} is no longer called straight. **1020_A** added; prior-work check re-run.
+6. **w175:** "0 against" depends on the reading of test 3. **Sagitta:** the estimator's bias was unknown; "straight" is withdrawn for {soft[0]} and is less secure for the rest. **1020_A** added; prior-work check re-run.
 """
 txt = "\n".join(Y) + B
 assert "{" not in txt and "}" not in txt, "unfilled template brace"

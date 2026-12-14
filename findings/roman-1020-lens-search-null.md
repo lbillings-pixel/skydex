@@ -16,9 +16,9 @@ images:
     - src: findings/assets/roman-1020-lens-search-null/cutout_residual.webp
       label: "w175 after subtracting a smooth elliptical galaxy model"
     - src: findings/assets/roman-1020-lens-search-null/cutout_w172.webp
-      label: "w172 = Roman J162850.04+750754.6 (candidate published by @montnyc; graded C here) · F158/F106/F087 · 5.0\" across, detector orientation"
+      label: "w172 = Roman J162850.04+750754.6 (candidate published by @montnyc; graded C here) · F158/F106/F087 · 5.0\" across"
   fov_arcsec: 11.8
-  scale_label: 'w175 frames 11.8" across, north up, east left; w172 frame 5.0" across'
+  scale_label: 'w175 frames 11.8" across, w172 frame 5.0" across; all north up, east left'
 coords:
   ra_deg: 328.998906
   dec_deg: -47.915292
@@ -179,9 +179,9 @@ reproduce:
     - path: findings/code/roman-1020-lens-search-null/colourloss.txt
       label: "Colour-match loss output"
     - path: findings/code/roman-1020-lens-search-null/w172_verdict.txt
-      label: "w172 re-vet of 2026-12-14: summary"
+      label: "w172 re-vet of 2026-12-14: summary (its sky position angles are mirrored east-west; array angles stand)"
     - path: findings/code/roman-1020-lens-search-null/w172_measure.txt
-      label: "w172 re-vet: measurements"
+      label: "w172 re-vet: measurements (same caveat)"
     - path: findings/code/roman-1020-lens-search-null/w172_features.csv
       label: "w172 re-vet: the three features"
     - path: findings/code/roman-1020-lens-search-null/w172_sagcheck.txt
@@ -224,7 +224,7 @@ reported_to: "not yet"
 
 ## Measured
 
-**Grades.** 0 A, 13 B (12 galaxies), 83 C; no B was vetted as a lens. Measured B features other than w175 are bluer than their galaxies but bow only 0.03-0.46 as much as a galaxy-centred arc would. The estimator reads low (0.29-0.97 on synthetic centred arcs modelled on w172's, `w172_sagcheck.txt`), so w123 (0.46) is not securely straight; the others (at most 0.14) are. v112 and v395 could not be measured. Only 6 of round 3's 50 C's were zoomed.
+**Grades.** 0 A, 13 B (12 galaxies), 83 C; no B was vetted as a lens. Measured B features other than w175 are bluer than their galaxies but bow only 0.03-0.46 as much as a galaxy-centred arc would. The estimator reads low (0.29-0.97 on synthetic centred arcs modelled on w172's, `w172_sagcheck.txt`), so w123 (0.46) is not securely straight; the others (at most 0.14) fall below that range, which was not tested at their radii and spans. v112 and v395 could not be measured. Only 6 of round 3's 50 C's were zoomed.
 
 **w172, passed over.** The galaxy at RA 247.20847, Dec +75.13183 (F158 18.81) scored 116.9 (rank 38 of 6,488 kept round-3 targets), was graded C ("small curved residuals around the core") and so never zoomed. It is Roman J162850.04+750754.6, published independently as a strong-lens candidate by @montnyc (`roman-j162850-750754`) about six hours after this entry. A re-vet from the saved stamps on 2026-12-14 grades it B: three blue tangential features at 0.60", 0.79" and 1.07", 1.4-1.8 mag bluer than the galaxy in F062-F158. Neither an SIS lens nor a plain ring or spiral fits them; @montnyc's lens model was not tested here. Their page puts our miss down to the colour match in cell 248p76x44y49; the galaxy was scored in the overlapping cell 248p76x51y44 and lost at grading.
 
@@ -248,7 +248,7 @@ Counts, areas and recall are computed; recall holds for this injection model onl
 ## Open questions
 
 - Spectra of w172 and w175.
-- Score the never-scored and colour-match-lost galaxies; zoom the remaining C's.
+- Score the never-scored and colour-match-lost galaxies; zoom the remaining C's; test the sagitta estimator at each vetted feature's radius and span.
 - Injections with clumpy sources and a wider colour range.
 
 ## Reproduce
@@ -263,4 +263,4 @@ Counts, areas and recall are computed; recall holds for this injection model onl
 3. **Area** was 5.46 deg2, counting overlapping cells more than once; it is 4.51.
 4. **Combined recall** "at most 0.24" was the point estimate; the limit is 0.31. Faint eye recall "zero" is 0/8. Expected lenses after losses: about 2, not 3.
 5. **Recall splits** by theta_E (0.216 / 0.282 / 0.314 for 0.5-1.0 / 1.0-1.5 / 1.5-2.0") and PSF (0.197 borrowed against 0.295 own) included hosts that pass alone. Host-excluded: 0.173 / 0.251 / 0.282 and 0.168 against 0.259.
-6. **w175:** "0 against" depends on the reading of test 3. **Sagitta:** the estimator's bias was unknown; w123 is no longer called straight. **1020_A** added; prior-work check re-run.
+6. **w175:** "0 against" depends on the reading of test 3. **Sagitta:** the estimator's bias was unknown; "straight" is withdrawn for w123 and is less secure for the rest. **1020_A** added; prior-work check re-run.

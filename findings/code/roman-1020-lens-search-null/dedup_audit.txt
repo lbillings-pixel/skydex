@@ -18,3 +18,5 @@ published positions (searched cells whose image holds the position; nearest list
   J162850+750754 (roman-j162850-750754): [('248p76x44y49', 'round 2'), ('248p76x51y44', 'round 3')]; nearest list galaxy 889950_270475 at 0.06 arcsec, assigned to 248p76x51y44 (searched), F158 18.81
   1020_A (roman-wfi-lens-candidates-hendrik): [('142p27x40y40', 'round 2'), ('142p27x60y40', 'round 3')]; nearest list galaxy 508090_96321 at 7.88 arcsec, assigned to 142p27x60y40 (searched), F158 19.79
   Jacobs+2019 table 5: [('327m50x34y72', 'round 2')]; nearest list galaxy 1184643_-172614 at 24.74 arcsec, assigned to 327m50x34y72 (searched), F158 20.26
+orientation 248p76x51y44: dx/dEast -1.000, dx/dNorth +0.000, dy/dEast +0.000, dy/dNorth +1.000 (px per 0.055 arcsec) -> north is +y, east is -x (east left with y up)
+orientation 248p76x42y47: dx/dEast +1.000, dx/dNorth -0.000, dy/dEast +0.000, dy/dNorth +1.000 (px per 0.055 arcsec) -> north is +y, east is +x (mirrored)
