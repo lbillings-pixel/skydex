@@ -34,7 +34,7 @@ def main():
     s = pd.read_csv(sb)
     surv = s[s.survives]
     cell["survivors"] = cell.cell.map(surv.cell.value_counts()).fillna(0).astype(int)
-    cell.round(4).to_csv(out, index=False)
+    cell.to_csv(out, index=False)  # unrounded: verify.py recomputes the median ratio from it
     # clustering: survivors per region vs searched cells per region
     calib = pd.read_csv(sel / "calib_cells.csv")
     searched = calib[calib.status.str.startswith("ok")].cell.str[:6].value_counts()

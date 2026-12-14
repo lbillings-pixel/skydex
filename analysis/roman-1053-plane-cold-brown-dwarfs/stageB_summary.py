@@ -26,10 +26,9 @@ def main():
     for x in (b0, b0b, j, edge, b2, b3):
         t = t.merge(x, on="idx", how="left")
     t["reject_B2"] = (t.ucs_nearest_arcsec <= 30) | ~t.simbad.isin(["none"])
-    t["reject_B3"] = t.b3.str.startswith("moved")  # a moving counterpart identifies the source; not a rejection of a BD
-    t["reject_B3"] = False
+    t["reject_B3"] = False  # B3 cannot reject: a moving counterpart would identify the source, not refute a dwarf
     t["survives"] = ~(t.reject_B0 | t.reject_B0b | t.b1_reject.astype(bool) | t.reject_B2)
-    t.round(3).to_csv(out, index=False)
+    t.to_csv(out, index=False)  # unrounded (positions need full precision)
     summ = {"stageA": int(len(t)), "stageA_by_tier": t.tier.value_counts().sort_index().to_dict(),
             "rejected_B0": int(t.reject_B0.sum()), "rejected_B0b": int(t.reject_B0b.sum()),
             "rejected_B1": int(t.b1_reject.astype(bool).sum()), "rejected_B2_known": int(t.reject_B2.sum()),
