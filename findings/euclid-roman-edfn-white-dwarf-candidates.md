@@ -3,7 +3,7 @@ id: euclid-roman-edfn-white-dwarf-candidates
 name: "12 faint white-dwarf candidates from Euclid DR1 deep-field and Roman astrometry (EDF-N)"
 batch_count: 12
 short_description: "Twelve faint blue stars with measured motions near the north ecliptic pole: white-dwarf candidates ~500 pc away"
-claim: "In two Euclid Deep Field North tiles (0.31 deg2), Euclid DR1's 26 epochs plus Roman commissioning images give proper motions for 163 point sources (85 without a Gaia DR3 or DR4 proper motion); 12 blue movers at VIS 21.6-25.0 are white-dwarf candidates: no Gaia counterpart, motion confirmed for 8 of them by Legacy Surveys positions from about 2018 (6.7 years before Euclid), and a stacked parallax of +1.9 +- 0.6 mas."
+claim: "In two Euclid Deep Field North tiles (0.31 deg2), Euclid DR1's 26 epochs plus Roman commissioning images give proper motions for 163 point sources. 12 blue movers at VIS 21.6-25.0 with no Gaia counterpart are white-dwarf candidates, from catalogue data alone. For: Legacy Surveys positions from about 2018 show the motion of 7 of them at more than 5 sigma (one more is marginal at 3.2 sigma), and their stacked parallax exceeds that of unselected blue sources by +2.17 +- 0.65 mas (the raw stack is +0.48 +- 0.64 mas). Against: a published SED fit (Cosmic DAWN) classes 8 of the 12 as galaxies. There are no spectra, no white dwarf of known motion was recovered as a positive control, and no images were inspected."
 claim_type: new discovery
 kind: white-dwarf-candidates-proper-motion
 moving: false
@@ -32,11 +32,14 @@ summary_rows:
     value: "12 (VIS 21.6-25.0)"
     dim: "VIS-J < 0.5; tiers: 2 strict, 7 probable, 3 blue only"
   - label: earlier epoch
-    value: "8/12 confirmed"
-    dim: "Legacy Surveys DR9 (~2018) offset along -PM > 3 sigma; offset / predicted 0.89 (red validation 1.01)"
+    value: "7/12 above 5 sigma, 1 marginal (3.2)"
+    dim: "Legacy Surveys DR9 (~2018) offset along -PM; offset / predicted 0.89 (red validation 1.01)"
   - label: stacked parallax
-    value: "+1.88 +- 0.64 mas"
-    dim: "12 candidates; matched controls -0.21 (sd 0.40); Euclid alone +1.92"
+    value: "+2.17 +- 0.65 mas above unselected blue sources"
+    dim: "raw stack +0.48 +- 0.64; with a Gaia zero-point +1.88 +- 0.64 (matched controls on that zero-point -0.21, sd 0.40)"
+  - label: against
+    value: "8/12 are galaxies in a published SED fit"
+    dim: "Cosmic DAWN; no spectra; no white-dwarf positive control; no images inspected"
   - label: Gaia check
     value: "73/73 agree within 3 sigma (DR3)"
     dim: "DR4: 5 more agree; ours - DR3: median -0.9, +0.4 mas/yr; max |diff| 9.2"
@@ -274,7 +277,7 @@ viewer_data:
           - [0.307, 22.01, 0.26]
           - [0.025, 21.99, 0.32]
 reproduce:
-  command: "sh tools/run_pilot.sh <ecat_dir> <caldir> <ra0> <dec0>; python -I tools/eu_std2.py <caldir>; sh tools/eu_entry_outputs.sh; python -I tools/eu_entry.py <repo_root>   # from a folder holding tools/ (these scripts) and eu/ (inputs); see data_inputs"
+  command: "sh tools/run_pilot.sh <ecat_dir> <caldir> <ra0> <dec0>; python -I tools/eu_std2.py <caldir>; sh tools/eu_entry_outputs.sh; python -I tools/eu_entry.py <repo_root>; python -I tools/eu_entry_correct.py <repo_root>   # from a folder holding tools/ (these scripts) and eu/ (inputs); see data_inputs"
   files:
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/catalog.csv
       label: "All 163 selected movers: positions, proper motions (full and Euclid-only), photometry, Gaia/CatWISE matches, WD flags"
@@ -369,7 +372,15 @@ reproduce:
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/eu_entry_outputs.sh
       label: "Re-runs every quoted check"
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/eu_entry.py
-      label: "Builds this page"
+      label: "Builds the first posting of this page (superseded by eu_entry_correct.py)"
+    - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/verify.py
+      label: "Check: recomputes the numbers on the page from the attachments (standard library only)"
+    - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/gaia_ids.csv
+      label: "Gaia DR3 / DR4 rows behind the source IDs in catalog.csv, and the white dwarfs named on the page"
+    - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/eu_entry_correct.py
+      label: "Script: the correction of 2026-12-14 (exact Gaia IDs, shorter page)"
+    - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/eu_ids.py
+      label: "Script: exact Gaia source IDs"
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/area_cal.txt
       label: "Output: area_cal.txt"
     - path: findings/code/euclid-roman-edfn-white-dwarf-candidates/area_cal273.txt
@@ -455,7 +466,7 @@ data:
   release: "Euclid DR1 as served by IRSA on 2026-12-10; Roman public files as served on 2026-12-10"
   usage_rules: "Both public with no proprietary period. Roman commissioning catalogues are not tuned for flight data (STScI)."
 known_check:
-  date: "2026-12-10"
+  date: "2026-12-14"
   sources:
     - "Gaia DR3 (all sources, any astrometric solution): no source within 1\" of any of the 12 candidates; 73 of the 163 movers have Gaia proper motions and all agree with ours"
     - "Gaia DR4 (ESA archive, gaia_source, cones of 0.45 deg; our positions moved to the DR4 epoch with our proper motions): none of the 12 candidates within 1\"; 79 movers have a DR4 proper motion and 78 agree; the exception is a VIS 22.5 mover whose DR4 match is a G 19.5 neighbour 0.92\" away (flagged); 5 movers without a DR3 proper motion have their own in DR4, all agreeing (largest difference 5.3 mas/yr; DR4 marks their astrometry unreliable)"
@@ -468,91 +479,107 @@ known_check:
     - "SIMBAD (CfA mirror, TAP; checked 2026-12-10, after publication, because the CDS hosts were down): no object within 5\" of any of the 12 candidates"
     - "VizieR, all-catalogue cone of 2\" (CfA mirror): photometric catalogues (Euclid DR1 MER and EDF-N source lists, Legacy Surveys DR8, BASS DR3, SDSS, Pan-STARRS DR2) and three listings that bear on the claim (cds_check.txt, cds_tables.txt): (a) 8 of the 12 (#1, #3, #4, #5, #6, #7, #8, #10) are in the galaxy sample of the Cosmic DAWN stellar-mass-function paper (A&A 708, A104; J/A+A/708/A104), which keeps a source only if galaxy templates fit it better than its stellar templates (Pickles main-sequence stars, the four hot DA standards of Bohlin et al. 1995, brown dwarfs); the other 4 are in its table but not its sample (the table gives no reason per object); (b) 6 of the 12 have galaxy+AGN template fits in a Euclid SED table (J/A+A/712/A182; not limited to X-ray sources); (c) candidate 1 is a Legacy Surveys blue-horizontal-branch candidate in Amarante et al. 2024 (J/A+A/690/A166, 0.20\", P_BHB 0.23), which would put it at ~150 kpc, impossible with its 30 mas/yr motion. No spectral class or spectroscopic redshift for any of the 12"
     - "VizieR, targeted 5\" cones (the all-catalogue cone has missed tables before), rerun on 2026-12-11 with a positive control for each object table (the same cone at the table's own first row must return that row) and with every reply required to echo its query position (cds_targeted_v2.txt; the first run, cds_targeted.txt, had no controls and saved no raw replies): Gentile Fusillo et al. 2019 and 2021 Gaia white dwarfs, Kepler et al. 2016 SDSS white dwarfs, Kleinman et al. 2013 SDSS DR7 white dwarfs, Best et al. 2018 PS1 ultracool dwarfs, Skrzypek et al. 2016 UKIDSS brown dwarfs, Carnero Rosell et al. 2019 DES ultracool dwarfs: no row; the BHB list above returns its row. The 12 move at most 53 mas/yr (Measured), less than 1.5\" since SDSS began imaging in 1998. Kepler et al. 2021 SDSS white dwarfs: VizieR derives this table's positions from Galactic l, b rounded to 0.1 deg, so a 5\" cone cannot test it; matched whole instead (2410 rows, positions parsed from their SDSS names): no row within 24.6 deg of any candidate (kepler21_full.txt)"
+    - "Re-checked 2026-12-14 (CfA mirrors, each table with a positive control): SIMBAD, no object within 5\" of any of the 12; VizieR, no row within 5\" in 19 white-dwarf and ultracool-dwarf tables"
   result: "No catalogue identifies any of the 12 as a known star or white dwarf, and none has a spectrum. One SED-based classification pulls against the claim: the Cosmic DAWN fit prefers galaxy templates for 8 of the 12 (see Confidence). Candidate 1's BHB-candidate listing is ruled out by its proper motion"
 reported_to: "not yet"
 ---
 
 ## Evidence
 
-**Data and method.** Euclid DR1 gives 26 independent catalogue stacks of tile 102158272 and 26 of tile 102158273 (16 single-visit and 10 deep stacks each; no observation is shared between stacks), spread over 2023-09 to 2025-05. Roman program 1042 imaged the same sky in F062/F146/F184 between 2026-10-24 and 2026-12-06. Every Euclid stack and every Roman exposure x detector is re-registered onto one frame defined by compact galaxies (polynomial fits; median galaxy residual 11-12 mas per Euclid stack, 17.2-17.4 mas per Roman frame (median)), so proper motions are relative to galaxies, i.e. absolute. Each object gets a five-parameter fit (position, proper motion, parallax; the field is 2 deg from the ecliptic pole, so parallax traces a near-circle) to all Euclid epochs plus the mean Roman position, and a separate fit to Euclid alone.
-
-**Selection rule** (written before the second tile was processed; see PLAN.md): Euclid point-like (point_like_prob > 0.5), detected in VIS in >= 80% of epochs, compact in Roman, no Roman neighbour within 1"; |PM| >= 5 sigma_eff with sigma_eff = sqrt((k sigma)^2 + (3 mas/yr)^2) and k = 1.31/1.32 from Gaia stars; |PM| >= 3x the galaxy PM scatter at that magnitude; >= 2 Roman nights; the Euclid-only fit must show the motion at >= 3 sigma and agree within 3 sigma; reduced chi2 < 3.
-
-**Known-object test.** Gaia DR3 stars at G 18-21 (1377 matches over the two tiles): our proper motions agree with Gaia's to 2.0-3.1 mas/yr per axis, with median offsets of -1.4 to +0.4 mas/yr per axis and magnitude bin (on tile 102158272 the same offset appears for WISE-selected AGN, so it is a point-source systematic in our frame, not Gaia's). 73 of the 73 selected movers that have Gaia DR3 proper motions agree within 3 sigma per axis (sigma_eff and Gaia's errors; largest 2.2 sigma): median ours - Gaia -0.9, +0.4 mas/yr, scatter 2.4, 2.5, largest difference 9.2 mas/yr. Gaia DR4 adds 5 movers that had no DR3 proper motion (G ~21); all agree with ours (largest difference 5.3 mas/yr; gaia4.txt). There is no faint white dwarf with a Gaia proper motion to test on: the only Gaia white dwarf in the area (Gaia DR3 1440758225532172032, G 17.34, BP-RP -0.04) is in Euclid VIS's saturation regime (VIS 17.80); its fit is poor (reduced chi2 53; our PM 14.1 against Gaia's 10.1 mas/yr) and the rule rejects it (wdctl.txt). More generally, up to 3.9% of Gaia stars per magnitude bin at VIS 17-21 lie more than 4 sigma_eff from Gaia (brightout.txt); the next test asks whether such outliers can pass the rule.
-
-**Independent earlier epoch (Legacy Surveys DR9 north).** BASS/MzLS images give positions at a mean epoch of about 2017.9 (catalogue mjd_min-mjd_max midpoints; median span 1.0 yr), 6.7 years before our Euclid reference epoch; for these faint, non-Gaia sources they are fitted independently of Gaia. After removing the median offset of 2280 slow, non-selected, non-Gaia point sources (+11, +6 mas), their scatter per axis is 21-41 mas at VIS 21-23 and 64-66 at VIS 23-24 (ls.txt). Each mover's offset is projected onto its own motion: a real mover sits behind by |PM| x (years between the epochs). Validation on the 69 matched red movers without Gaia: 62 are displaced along -PM by more than 3 sigma, none sideways by more than 3 sigma, and the measured offset is 1.01 (robust scatter 0.16) of the predicted one, so the amplitude of our proper motions is right. The 12 candidates: 8 at more than 3 sigma (offsets 153-296 mas; 0.76-1.20 of the predicted offset), 1 more in the right direction at 2.9 sigma; 3 cannot be tested (#6: blended in LS (EXP source, r 21.60, 0.64" away); #11: not detected in LS; #12: LS match is another source 1.06" away). Over the 9 measurable candidates the measured offset is 0.89 (robust scatter 0.11) of the predicted one, about 2 sigma below the red movers' value; we do not know why (band-dependent LS epochs, or our blue-star proper motions about 10% high, which would raise M_min by about 0.2 mag). This test was added after the rule was frozen; it has no tuned parameters (1.5" match radius, compact LS types).
-
-**Stellar false-positive test.** Subtracting each Gaia star's proper motion from ours turns 1607 Gaia-matched targets (VIS 16-24, mostly 17-21) into stationary point sources carrying our real point-source errors. 25 of them exceed 5 sigma_eff on the raw residual; 0 pass the full rule (95% upper limit 0.19%; gaianull.txt). The chi2 and Euclid-only cuts remove the tail.
-
-**Close neighbours.** The rule excludes targets with a Roman neighbour within 1". Among faint targets (VIS 21-25.5), those with a brighter Roman neighbour 1.0-1.5" away are selected at 2/38 against 76/4349 without one within 2" (nbr.txt): too few to call, so the 2 selected movers with such a neighbour are flagged in catalog.csv, not removed. One of them is candidate 12 below.
-
-**Zero-motion controls through the identical rule.** Galaxies: 11 of 20641 selected (0 of 1653 at VIS < 23). WISE-colour AGN matched to point-like objects: 0 of 30 (too few for a rate). Non-selected blue point sources (mostly quasars): their PM/sigma_eff core width (MAD) is 0.32-1.22 per axis and VIS bin (wd_*.txt), so sigma_eff is conservative for faint blue sources.
-
-**Recall (injections through the whole pipeline).** Real stationary point sources were given synthetic motions and re-clustered, re-paired and re-fitted. Standard branch, tiles 102158272 / 102158273: 0.90 / 0.84 at 30-50 mas/yr, 0.93 / 0.89 at 50-80, 0.88 / 0.86 at 120-200; lower at the edges: 0.52 / 0.64 at 20-30 and 0.44 / 0.33 at 200-300 (Roman-Euclid pairing radius), 0 above 300 (the high-motion branch covers those).
-
-**Blind test.** Tile 102158272 was analysed first and its rule was tuned after inspection; the rule was then frozen with predicted counts and run once on tile 102158273 (no objects in common: 0 within 2"). Outcome: high-motion survivors 0 (predicted 0); selected 67 against ~42 predicted (PLAN.md; a miss, outside 2 sigma; the galaxy PM floor at VIS < 21 rests on fewer than 30 bright galaxies per tile, and with tile 102158272's floor the count is 48; all 33 of its selections with Gaia PMs agree with Gaia, so the excess is real movers); blue movers 5 against ~4.4; strict white-dwarf tier 0 against ~0.8; parallax excess positive, as required.
-
-**Why the 12 blue movers are white-dwarf candidates.**
-1. Colour and motion: VIS-J < 0.5 corresponds to Gaia BP-RP below about 1.1 (unsaturated Gaia stars measured in our photometry; envelope.txt). At the 3-sigma lower limit of each proper motion, a star brighter than M_VIS 8 would need more than 600 km/s across the sky for 9 of the 12 (column M_min; reduced proper motions H_VIS 19.0-22.0). Main-sequence stars and subdwarfs this blue are brighter than that (judgment: roughly M_VIS 4-7); the other 3 rest on test 2. We could not build an empirical normal-star envelope in our own photometry at these colours: 262 of the 263 blue Gaia reference stars are saturated in VIS, and their colours are unreliable.
-2. Parallax: individual parallaxes are too noisy (+-1.8 to 3.3 mas), but the stack is not. Our parallax zero-point depends on colour (Gaia stars, ours - Gaia: -1.0 to +0.5: -1.39 mas (n 235); +0.5 to +0.8: -0.94 mas (n 112); +0.8 to +1.0: +0.03 mas (n 102); +1.0 to +1.5: +1.47 mas (n 397); +1.5 to +2.0: +3.06 mas (n 177); +2.0 to +4.0: +3.63 mas (n 23)), probably a chromatic centroid shift in the broad VIS band that turns with the spacecraft roll over the year. With the zero-point from blue Gaia stars, the 12 stack to +1.88 +- 0.64 mas (+1.84 with a piecewise zero-point; +2.63 with a linear one that over-corrects the bluest controls, so not used). 20,000 random 12-object subsets of the non-selected blue point sources, matched in VIS, give -0.21 +- 0.40 and none reaches the candidates' value. Euclid alone gives +1.92 +- 0.63 for the candidates and -0.26 +- 0.12 for the controls. Per tile: +1.84 +- 0.73 (102158272, n 9) and +2.02 +- 1.33 (102158273, blind, n 3). The 8 candidates whose motion the Legacy Surveys confirm stack to +2.32 +- 0.79 mas on their own (plxsub.txt). Injected movers show no parallax gain from being selected (+0.59 +- 0.17 selected vs +0.82 +- 0.22 not selected). The parallax scale is right where it can be checked: for 54 unsaturated Gaia stars at 1.0-5.9 mas, ours (colour-corrected) = 1.15 +- 0.20 x Gaia -0.50 +- 0.49 mas (plxscale.txt); those stars are all red (VIS-J +0.8..+2.2), so the scale for blue stars is assumed, not tested.
-3. Real motion, independently: 8 of the 12 sit in the Legacy Surveys where their measured motion predicts (next paragraph); quasars and galaxies would not move.
-4. Not quasars or galaxies: all are point-like in Euclid and compact in Roman; no NED object within 3" (NED lists 11694 objects in the field); no Gaia DR3 or DR4 source.
+- **Method.** 26 Euclid DR1 catalogue epochs per tile (2023-09 to 2025-05) and Roman program 1042 (2026-10 to 12) are
+  registered on compact galaxies; each point source gets a five-parameter fit. The selection rule (`PLAN.md`) was tuned
+  on tile 102158272 and run once, frozen, on tile 102158273. The 12 candidates move at 22–50 mas/yr.
+- **Gaia check.** All 73 selected movers with a Gaia DR3 proper motion agree within 3σ. Of 1,607 Gaia stars made
+  stationary by subtracting Gaia's motion, 0 pass the rule.
+- **Earlier epoch.** Legacy Surveys DR9 positions (about 2017.9) put 8 of the 12 behind along their motion by more
+  than 3σ. 7 of those exceed 5σ. The other one, #10, is marginal at 3.2σ. #8 is at 2.9σ; #6,
+  #11 and #12 cannot be tested. This check was added after the rule was frozen.
+- **Parallax.** The raw stack of the 12 is +0.48 ± 0.64 mas, not significant on its own. The 447 blue point sources that were not selected
+  stack to -1.69 ± 0.12 mas raw, so the frame has a negative zero-point at these colours. The registered test,
+  movers minus those sources, gives **+2.17 ± 0.65 mas**. The figure first posted, +1.88 ± 0.64 mas, instead
+  adds a zero-point of +1.40 mas from 235 blue Gaia stars, so 74% of it is that correction. Both say
+  the 12 are nearer than unselected sources of the same colour: with that zero-point, 20,000 matched subsets of those give -0.21 ± 0.40 mas
+  and none reaches the candidates' +1.88. The blind tile alone (3 objects): +2.02 ± 1.33 mas, on that same zero-point.
+- **Luminosity bound.** At the 3σ lower limit of its motion, a source brighter than M_VIS 8 would need more than
+  600 km/s for 9 of the 12 (column M_min).
 
 ## Measured
 
-The 12 candidates (positions at the Euclid epoch ~2024.6; proper motions are tangent-plane components in mas/yr, close to (pmra*, pmdec) within 0.5 deg of the tile centre; sigma_eff per axis; Euclid-only = |PM| from Euclid epochs alone):
+| # | RA | Dec | tile | VIS | VIS−J | PM (mas/yr) | M_min | tier | Legacy Surveys, along −PM | DAWN SED class |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 267.799439 | +64.355347 | tuned | 21.60 | -0.56 | 30.4 ± 4.2 | 7.4 | blue | +198 mas, 7.1σ | galaxy |
+| 2 | 268.810215 | +64.678330 | blind | 21.62 | -0.23 | 50.0 ± 3.5 | 9.1 | probable | +296 mas, 10.6σ |  |
+| 3 | 269.499170 | +64.593402 | blind | 21.69 | -0.18 | 29.9 ± 4.1 | 7.4 | blue | +153 mas, 5.5σ | galaxy |
+| 4 | 267.889386 | +64.365188 | tuned | 22.10 | +0.22 | 45.1 ± 4.3 | 9.1 | probable | +294 mas, 9.1σ | galaxy |
+| 5 | 268.268292 | +64.741826 | tuned | 22.44 | +0.19 | 49.2 ± 3.5 | 9.9 | probable | +296 mas, 8.0σ | galaxy |
+| 6 | 267.550799 | +64.721939 | tuned | 22.51 | -0.32 | 22.3 ± 3.5 | 7.3 | blue | blended | galaxy |
+| 7 | 268.110524 | +64.695515 | tuned | 22.61 | +0.24 | 41.8 ± 3.5 | 9.6 | probable | +270 mas, 6.8σ | galaxy |
+| 8 | 268.494986 | +64.705865 | tuned | 22.82 | -0.27 | 25.6 ± 3.6 | 8.2 | probable | +126 mas, 2.9σ | galaxy |
+| 9 | 268.777804 | +64.652105 | blind | 22.83 | -0.60 | 42.9 ± 3.6 | 9.8 | probable | +253 mas, 5.7σ |  |
+| 10 | 267.888592 | +64.615941 | tuned | 23.44 | +0.33 | 24.0 ± 3.5 | 8.6 | probable | +193 mas, 3.2σ | galaxy |
+| 11 | 268.246416 | +64.589631 | tuned | 24.60 | +0.31 | 30.4 ± 3.7 | 10.5 | strict | not detected |  |
+| 12 | 267.751285 | +64.566390 | tuned | 24.97 | +0.03 | 25.4 ± 3.8 | 10.2 | strict | other source |  |
 
-| # | RA | Dec | tile | VIS | J_E | H_E | VIS-J | PM_x | PM_y | sigma_eff | Euclid-only | H_VIS | M_min | tier | Legacy Surveys offset along -PM | note |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 267.799439 | +64.355347 | 102158272 | 21.60 | 22.15 | 22.54 | -0.55 | -19.5 | +23.3 | 4.2 | 30.6 | 19.0 | 7.4 | blue | +198 mas (7.1 sigma), 0.97 x predicted |  |
-| 2 | 268.810215 | +64.678330 | 102158273 (blind) | 21.62 | 21.85 | 22.11 | -0.22 | +17.6 | +46.8 | 3.5 | 51.8 | 20.1 | 9.1 | probable | +296 mas (10.6 sigma), 0.88 x predicted |  |
-| 3 | 269.499170 | +64.593402 | 102158273 (blind) | 21.69 | 21.87 | 22.16 | -0.18 | -11.8 | +27.5 | 4.1 | 25.3 | 19.1 | 7.4 | blue | +153 mas (5.5 sigma), 0.76 x predicted |  |
-| 4 | 267.889386 | +64.365188 | 102158272 | 22.10 | 21.87 | 22.05 | +0.22 | -37.8 | +24.6 | 4.4 | 42.5 | 20.4 | 9.1 | probable | +294 mas (9.1 sigma), 0.97 x predicted |  |
-| 5 | 268.268292 | +64.741826 | 102158272 | 22.44 | 22.25 | 22.46 | +0.19 | -0.7 | -49.2 | 3.5 | 53.0 | 20.9 | 9.9 | probable | +296 mas (8.0 sigma), 0.89 x predicted |  |
-| 6 | 267.550799 | +64.721939 | 102158272 | 22.51 | 22.82 | 23.10 | -0.32 | +1.7 | +22.2 | 3.5 | 22.2 | 19.2 | 7.3 | blue | blended in LS (EXP source, r 21.60, 0.64" away) |  |
-| 7 | 268.110524 | +64.695515 | 102158272 | 22.61 | 22.37 | 22.58 | +0.24 | +6.9 | -41.2 | 3.5 | 44.6 | 20.7 | 9.6 | probable | +270 mas (6.8 sigma), 0.96 x predicted |  |
-| 8 | 268.494986 | +64.705865 | 102158272 | 22.82 | 23.09 | 23.39 | -0.27 | -24.0 | -9.0 | 3.6 | 27.1 | 19.9 | 8.2 | probable | +126 mas (2.9 sigma), 0.73 x predicted |  |
-| 9 | 268.777804 | +64.652105 | 102158273 (blind) | 22.83 | 23.43 | 23.80 | -0.60 | -17.6 | +39.1 | 3.6 | 43.7 | 21.0 | 9.8 | probable | +253 mas (5.7 sigma), 0.87 x predicted |  |
-| 10 | 267.888592 | +64.615941 | 102158272 | 23.44 | 23.12 | 23.43 | +0.32 | -6.6 | -23.0 | 3.5 | 24.0 | 20.3 | 8.6 | probable | +193 mas (3.2 sigma), 1.20 x predicted |  |
-| 11 | 268.246416 | +64.589631 | 102158272 | 24.60 | 24.29 | 24.62 | +0.31 | -23.8 | +18.9 | 3.7 | 23.8 | 22.0 | 10.5 | strict | not detected in LS |  |
-| 12 | 267.751285 | +64.566390 | 102158272 | 24.97 | 24.94 | 25.15 | +0.03 | -11.4 | -22.6 | 3.8 | 23.8 | 22.0 | 10.2 | strict | LS match is another source 1.06" away | brighter Roman neighbour 1.14" (0.9 mag brighter) |
-
-All 163 movers are in catalog.csv. Of the 90 without a Gaia DR3 proper motion (VIS 20.5-25.0, PM 17-93 mas/yr; 5 of them have one in DR4) 78 are redder than VIS-J 0.5 (VIS-J 0.7-2.8; colours of K and M dwarfs); the rest are the 12 candidates. The red ones are listed, not classified. 114 of the 163 reach 5 sigma on Euclid alone, so this is mainly a Euclid multi-epoch measurement, with Roman supplying the last epoch.
-
-No object moving faster than 0.2"/yr was found in the high-motion search area (0.225 deg2; velocity-space vote linking each Roman point source to Euclid detections; 0 survivors in the data, 1 in 8 chance-alignment controls with Roman positions shifted by 30"). In-area recall at >= 0.3"/yr: 0.66 (tile 102158272) and 0.39 (102158273, fewer Roman detections per object); for VIS-undetected sources, 0.65 (102158272).
+Positions are at the Euclid epoch (about 2024.6). All 163 movers are in `catalog.csv`. No object moving faster than
+0.2″/yr was found.
 
 ## Inferred
 
-At the stacked parallax (1.9 mas, i.e. about 532 pc, 397-806 pc at 1 sigma), a candidate at VIS 22.75 has M_VIS ~ 14.1 (range 13.0-16.3 over the 12): white-dwarf luminosities, far below main-sequence stars or subdwarfs of this colour. At that distance their tangential speeds would be 56-126 km/s, typical of the disk to thick disk. Assumption: one common distance; individual distances are not measured. There is no white dwarf of known distance in our own photometry to compare with: the one Gaia white dwarf in the area is saturated in VIS.
+If the 12 share one distance, the parallax excess puts them near 461 pc (355–658 pc at 1σ) with
+M_VIS 13.3–16.6, the luminosity of white dwarfs. Individual distances are not measured.
 
 ## Confidence
 
-Computed: the selection, the controls, recall, the Gaia comparison, the Legacy Surveys check and the parallax stack with its matched-subset null. Judgment: that the 12 are white dwarfs (the alternatives considered - quasars, compact galaxies, halo main-sequence stars - fail the motion, parallax or boundedness tests, but no spectrum exists). Weakest single candidate: #6 (blue tier, M_min 7.3): the Legacy Surveys see an extended source 0.9 mag brighter (r vs VIS) 0.64" away, so it may be a blend; it stays in the list because the rule is frozen. Weakest points overall: the parallax zero-point at the blue end rests on 235 Gaia stars bluer than VIS-J 0.5, only 33 of them bluer than 0, where half the candidates sit; no faint white dwarf with known motion was available as a positive control (the Legacy Surveys confirm the motions of 8 candidates, but not the two strict-tier ones, which are too faint for the Legacy Surveys); the strict tier (2 objects) comes from the post-inspection tile and the faintest magnitudes, where controls are thinnest; the blind tile alone gives the parallax at 1.5 sigma; candidate 12 (strict tier) has a brighter Roman neighbour at 1.14".
-
-**A published SED classification disagrees (added after publication).** 8 of the 12 (#1, #3, #4, #5, #6, #7, #8, #10) are in the galaxy sample of the Cosmic DAWN stellar-mass-function paper (Euclid Collaboration 2026, A&A 708, A104), which keeps a source only if its best galaxy template fits HSC + IRAC photometry better than its best stellar template. Five of those eight (#1, #3, #4, #5, #7) are displaced in the Legacy Surveys along their measured motion at 5.5-9.1 sigma, which no galaxy can be. A likely reason, not tested: that stellar set (COSMOS2020's: Pickles 1998, brown-dwarf models, and the four hot DA standards of Bohlin et al. 1995) has no cool white dwarf, and these candidates are much redder than hot DA stars (VIS-J -0.60 to +0.32); 2" IRAC photometry may also take in neighbours. For #6, #8 and #10 the motion check is blended or below 3.3 sigma, so for them the DAWN classification stands as an unresolved alternative. Fitting the DAWN photometry with cool white-dwarf models would settle it.
+- **No spectra** exist for any of the 12 (DESI DR1, SDSS DR18).
+- **A published SED fit disagrees.** The Cosmic DAWN catalogue (A&A 708, A104) keeps 8 of the 12 in its galaxy sample
+  (#1, #3, #4, #5, #6, #7, #8, #10). Five of those eight move in the Legacy Surveys at more than 5σ, which no galaxy
+  can. For #6, #8 and #10 the galaxy reading is not excluded.
+- **No positive control.** No white dwarf of known motion was recovered. The one tested, Gaia DR3 1440758225532172032, is
+  saturated in VIS and fails the rule. Three fainter Gaia white-dwarf candidates in the two tiles were not used:
+  DR3 1440735749967761280 (G 20.68, 13.5 mas/yr); DR3 1440755712975894400 (G 20.46, 10.1 mas/yr); DR3 1440769937907573376 (G 19.16, 3.4 mas/yr). They move too slowly to be selected but would test the proper motions and the parallax zero-point. A
+  fourth, DR3 1441022207106047616 (70 mas/yr), is in tile 102158584, which was not processed.
+- **No images were inspected.** Everything comes from catalogue positions and fluxes.
+- **Few faint point-source controls:** only 29 stationary point sources at VIS ≥ 21 went through the rule
+  (11 Gaia stars, 18 AGN; 0 selected), against 20,641 galaxies (11 selected).
+- **The blind count missed.** The frozen rule selected 67 movers on the blind tile against about 42 predicted, a
+  miss of about 4σ. All 33 of them with Gaia motions agree with Gaia.
+- **Blue proper motions may be about 10% high.** The Legacy Surveys offsets of the candidates are 0.89 of those
+  predicted (red movers: 1.01). If so, M_min falls by 0.3–0.5 mag, #8 drops from probable to blue and
+  #12 from strict to probable.
+- **Weakest:** #6 (blended in the Legacy Surveys) and #12 (brighter Roman neighbour at 1.14″).
 
 ## Left out
 
-- **VIS-undetected sources** (candidate cold brown dwarfs): their NIR-only positions scatter by 14-19 mas/yr per axis (PLAN.md, amendment 3), and Roman-extended sources (galaxies) "move" as often as compact ones, so no VIS dropout is listed from the standard branch. They are covered only by the high-motion search.
-- **Individual parallaxes**: not published; the colour term (5.0 mas from blue to red) is larger than the errors.
-- **Bright stars** (VIS < 18-19): saturated in Euclid VIS or flagged; Gaia covers them.
-- **Tile 102158584 and Roman program 1096** (one more night, 2026-11-28/29) also cover this field and were not used; EDF-S tiles span only 0.5 yr in DR1 and would need a different rule.
-- **Earlier versions**: the first pass kept only Roman detections with image_flags == 0, which discarded 30-60% of them for benign pixel flags; all numbers here use the corrected filter (DO_NOT_USE only).
+VIS-undetected sources, individual parallaxes, stars brighter than VIS 18–19, tile 102158584.
 
 ## Open questions
 
-- Spectra (Balmer lines or a featureless DC continuum) would confirm or refute each candidate; none exists in DESI DR1 or SDSS.
-- Euclid Q1/DR1 white-dwarf and ultracool-dwarf lists not yet in VizieR (the VizieR and SIMBAD checks are in Known check).
-- A faint white dwarf of known motion in a Euclid deep field would give the positive control this search lacks.
-- Deeper earlier imaging (e.g. HSC or the Legacy Surveys' successors) could test the motions of the faintest candidates, including both strict-tier ones.
-- Euclid DR2 epochs and later Roman visits would give individual parallaxes at the 1-mas level.
-- The same method on the remaining Euclid deep-field tiles with Roman coverage.
+- A spectrum of any candidate would settle it; #1 to #5 are the brightest.
+- A white dwarf of known motion in a Euclid deep field would give the missing positive control; the three named above
+  are the nearest thing on hand.
+- Cool white-dwarf models fitted to the DAWN photometry would test the galaxy classification.
 
 ## Reproduce
 
-Scripts are under `findings/code/euclid-roman-edfn-white-dwarf-candidates/`. From a working folder with `tools/` (these scripts) and `eu/` (inputs): `eu_tiles.py` and `eu_ecat.py` (Euclid stacks and epochs), `eu_rcat.py` (Roman columns), then `run_pilot.sh <ecat_dir> <caldir> <ra0> <dec0>` per tile (calibration, fits, Gaia test, high-motion search and controls, AGN control, area, injections), `eu_std2.py` (selection), `eu_char.py`, `eu_wd.py`, `eu_checks.py`, `eu_plxtests.py`, `eu_plxscale.py`, `eu_gaianull.py`, `eu_nbr.py`, `eu_split.py`, `eu_gaia4.py`, `eu_ls.py`, `eu_envelope.py`, `eu_plxsub.py`, `eu_spec.py`, and finally `eu_entry_outputs.sh` and `eu_entry.py` (this page). Printed outputs of every check are attached as .txt files. Known-object checks added after publication: `eu_cds.py`, `eu_cds2.py` and `eu_cds_tables.py` (usage in each), then `pf_ucd.py` and `eu_kepler21_full.py` (commands at the end of `eu_entry_outputs.sh`).
+Scripts and the printed output of every check are in the code folder; `PLAN.md` gives the order. `verify.py` recomputes
+the numbers on this page from the attachments. The per-tile tables are not attached.
 
 ## Corrections
 
-- 2026-12-10, after publication: SIMBAD and VizieR, which were unreachable when the entry was first published, were checked through the CfA mirrors (eu_cds.py, eu_cds2.py, eu_cds_tables.py; cds_check.txt, cds_targeted.txt, cds_tables.txt). No known-object identification. New: 8 of the 12 are in the Cosmic DAWN galaxy sample, an SED-based classification that pulls against the white-dwarf reading; added to Known check and Confidence. Candidate 1 is listed as a Legacy Surveys BHB candidate (P 0.23), which its proper motion rules out; the galaxy next to candidate 6 (already noted) is DESI J175012.18+644318.3 at z 0.26 in REGALADE (J/A+A/706/A284).
-- 2026-12-11: The targeted VizieR cones (eu_cds2.py, cds_targeted.txt, run at 00:37 UTC) had no positive controls and kept no raw replies, so that run cannot show that each empty reply came from a query the mirror actually ran; during a VizieR outage later that night, the CfA mirror sent empty replies to queries it never ran. Rerun with a positive control for each object table and every reply required to echo its query position (pf_ucd.py; cds_targeted_v2.txt): same result; its 134 raw replies and downloads are kept locally, not attached. Kepler et al. 2021 had been listed as checked by a 5" cone, but VizieR derives that table's positions from Galactic l, b rounded to 0.1 deg, so the cone could not test it; it is now matched whole (eu_kepler21_full.py; kepler21_full.txt): no row within 24.6 deg of any candidate. Known check updated; conclusions unchanged.
+- 2026-12-10: SIMBAD and VizieR, unreachable at publication, were checked through the CfA mirrors (`cds_check.txt`,
+  `cds_tables.txt`). No known-object identification. New: 8 of the 12 are in the Cosmic DAWN galaxy sample. #1 is a
+  Legacy Surveys BHB candidate (P 0.23), which its motion rules out.
+- 2026-12-11: the targeted VizieR cones of 12-10 had no positive controls; rerun with one per table
+  (`cds_targeted_v2.txt`), same result. Kepler et al. 2021, whose VizieR positions are too coarse for a cone, was
+  checked from the full table (`kepler21_full.txt`).
+- 2026-12-14, after an audit:
+  - The claim now states the DAWN classification and the lack of spectra, positive control and image inspection.
+  - Parallax: the raw stack (+0.48 ± 0.64 mas) and the registered movers-minus-control test
+    (+2.17 ± 0.65 mas) are now given; +1.88 ± 0.64 mas was mostly a zero-point correction.
+  - "Motion confirmed for 8" now reads 7 above 5σ and one marginal.
+  - The blind-count miss, described as "outside 2 sigma", is about 4σ.
+  - The text said blue proper motions 10% too high would raise M_min by 0.2 mag. It lowers it.
+  - "The only Gaia white dwarf in the area" was wrong: three more lie in the two tiles.
+  - `catalog.csv`: 41 of 80 Gaia DR3 IDs and 43 of 83 DR4 IDs were off by 128 (float rounding) and are now
+    exact (`gaia_ids.csv`). No other value changed.
+  - The text was shortened; the first posting is in the page history.

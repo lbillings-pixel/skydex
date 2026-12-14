@@ -52,7 +52,12 @@ out = pd.DataFrame({
     "brighter_roman_neighbour_sep_arcsec": C.nb_sep.round(2), "brighter_roman_neighbour_dmag": C.nb_dm.round(2),
     "catwise2020": C.cw_source_name.fillna(""), "blue_wd_candidate": C.blue_wd_candidate, "wd_tier": C.wd_tier})
 codedir = os.path.join(repo, "findings", "code", ID); os.makedirs(codedir, exist_ok=True)
-out.sort_values(["blue_wd_candidate", "pm_masyr"], ascending=[False, False]).to_csv(os.path.join(codedir, "catalog.csv"), index=False)
+# Correction 2026-12-14: the tile tables hold Gaia source_id as 64-bit floats, which cannot represent it; the exact IDs are
+# restored from the Gaia cone files (eu_ids.py). Not rerun since: the tile tables were deleted (see eu_entry_correct.py).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from eu_ids import exact_ids
+out, _, _ = exact_ids(out)
+out.sort_values(["blue_wd_candidate", "pm_masyr"], ascending=[False, False]).to_csv(os.path.join(codedir, "catalog.csv"), index=False, lineterminator="\n")
 
 n_tot = len(C); n_g = int(C.g_pmra.notna().sum()); n_ng = n_tot - n_g
 per_tile = {t: (int((C.tile == t).sum()), int(((C.tile == t) & C.g_pmra.notna()).sum())) for _, t, *_ in TILES}
