@@ -1,10 +1,10 @@
-list,source,objects,positions,rate_min_arcsec_h,rate_max_arcsec_h,unmatched_tracks_on_its_objects,of_which_only_here,track_extrapolated_up_to_h,nearest_only_here_track,its_object,separation_arcsec
-Pinho,Zenodo 10.5281/zenodo.25075226 (v1.0.0; Hugging Face rpinho1/roman-1083-ecl-moving-objects),176,10557,0.5787,36.11,91,0,1.2,K0065,ROMAN-1083E-147,9
-Mathur,Zenodo 10.5281/zenodo.25105944,23,92,0.6439,0.9376,0,0,1.2,K0031,R1083S-03,21.9
-Prakash,Zenodo 10.5281/zenodo.25090987,1,3,,,0,0,1.2,K0065,RKBO01,114.6
-Meneguzzo,Zenodo 10.5281/zenodo.25047554,2,2,0.82,11.18,1,0,14.4,K0157,fast find,172.4
-Geonzon (12 movers),Skydex roman-1083-12-unlisted-movers,12,238,13.19,29.75,0,0,1.2,K0137,OL-0659,31.3
-Geonzon (deep stack),Skydex roman-1083-deep-stack-tno-candidates,20,20,0.742,1.034,0,0,14.4,K0136,RD-wfi01-003,26.7
-Jimenez Alba,Skydex roman-1083-13-ultrafaint-tnos,13,66,0.6282,1.199,0,0,1.2,K0175,NMSR03,57.8
-roman-1083-tnos-mpc-2026-12-10,Skydex roman-1083-tnos-mpc-2026-12-10,4,48,,,0,0,1.2,K0088,PBR281,97.5
-Orion-Capricornus tracklets,Skydex roman-1083-orion-capricornus-tracklets (Capricornus rows),4,4,0.8165,5.981,0,0,14.4,K0001,J201408.0-194948,96.4
+list,source,objects,positions,rate_min_arcsec_h,rate_max_arcsec_h,unmatched_tracks_on_its_objects,of_which_only_here,track_extrapolated_up_to_h,nearest_only_here_track,its_object,separation_arcsec,objects_with_fitted_motion,same_motion_pairs_whole_stare,of_which_same_object,nearest_same_motion_track,its_object_2,separation_arcsec_2,extrapolated_h
+Pinho,Zenodo 10.5281/zenodo.25075226 (v1.0.0; Hugging Face rpinho1/roman-1083-ecl-moving-objects),176,10557,0.5787,36.11,91,0,1.2,K0065,ROMAN-1083E-147,9,176,180,0,K0140,ROMAN-1083E-050,81.9,10.5
+Mathur,Zenodo 10.5281/zenodo.25105944,23,92,0.6439,0.9376,0,0,1.2,K0031,R1083S-03,21.9,23,0,0,,,,
+Prakash,Zenodo 10.5281/zenodo.25090987,1,3,,,0,0,1.2,K0065,RKBO01,114.6,1,0,0,,,,
+Meneguzzo,Zenodo 10.5281/zenodo.25047554,2,2,0.82,11.18,1,0,14.4,K0157,fast find,172.4,0,0,0,,,,
+Geonzon (12 movers),Skydex roman-1083-12-unlisted-movers,12,238,13.19,29.75,0,0,1.2,K0137,OL-0659,31.3,12,3,0,K0135,OL-0537,364.3,0
+Geonzon (deep stack),Skydex roman-1083-deep-stack-tno-candidates,20,20,0.742,1.034,0,0,14.4,K0136,RD-wfi01-003,26.7,0,0,0,,,,
+Jimenez Alba,Skydex roman-1083-13-ultrafaint-tnos,13,66,0.6282,1.199,0,0,1.2,K0175,NMSR03,57.8,13,0,0,,,,
+roman-1083-tnos-mpc-2026-12-10,Skydex roman-1083-tnos-mpc-2026-12-10,4,48,,,0,0,1.2,K0088,PBR281,97.5,4,0,0,,,,
+Orion-Capricornus tracklets,Skydex roman-1083-orion-capricornus-tracklets (Capricornus rows),4,4,0.8165,5.981,0,0,14.4,K0001,J201408.0-194948,96.4,0,0,0,,,,

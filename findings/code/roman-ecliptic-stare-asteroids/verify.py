@@ -194,7 +194,6 @@ check("short_description: candidates, recoveries", r"short_description: (\d+) fa
 check("claim: count, arcs, single-block count and median arc, recoveries, known",
       rf"claim: '(\d+) candidate asteroids.*?tracked for {NUM}-{NUM} h \((\d+) of them in one filter block only, median arc {NUM} h\).*?recovers (\d+) uncatalogued.*?and (\d+) known",
       [n42, min(t["span"] for t in T42), max(t["span"] for t in T42), nb[1], q(one, .5), n91, len(KN)], text=FM)
-check("claim_type", r"claim_type: new discovery \((\d+) candidates\) and independent recovery \((\d+)\)", [n42, n91], text=FM)
 check("tracks: confirmed / linked / rejected", r"value: (\d+) moving objects confirmed in pixels\s+dim: (\d+) linked · (\d+) rejected", [len(OK), len(CAT), len(CAT) - len(OK)], text=FM)
 check("in no other list: candidates, lists", r"value: (\d+) candidates\s+dim: .*?not in (\d+) other lists", [n42, len(XL)], text=FM)
 check("recovered: count, known", r"value: (\d+) uncatalogued objects released first by rpinho1\s+dim: and (\d+) known", [n91, len(KN)], text=FM)
@@ -248,7 +247,7 @@ check("summary: recoveries", r"\*\*(\d+) of the (\d+) were released first by rpi
 check("summary: only here, blocks, median arc", rf"\*\*(\d+) are in no other public list\*\*.*?: (\d+) were seen in one filter block only \(median arc {NUM} h\), (\d+) in two and (\d+) in three",
       [n42, nb[1], q(one, .5), nb[2], nb[3]], text=BODY)
 check("non-stationary detections left", r"from the catalogues \(([\d,]+) detections left\)", [S["n_orphans"]], "(json)", text=BODY)
-g = grab(r"was run with (\d+) seeds and gives ([\d, ]+) tracks\. (\d+) of those (\d+) are real slow sources.*?The other (\d+) are chance: " + NUM + r" per run, each with (\d+)-(\d+) detections in one block\. The real data give (\d+)", BODY)
+g = grab(r"was run with (\d+) seeds and gives ([\d, ]+) tracks\. (\d+) of those (\d+) are slow objects.*?The other (\d+) are chance: " + NUM + r" per run, each with (\d+)-(\d+) detections in one block\. The real data give (\d+)", BODY)
 tr = [int(r["tracks"]) for r in SH]
 slow = sum(int(r["slow_real_sources"]) for r in SH)
 mx = [int(r["max_detections_of_chance_tracks"]) for r in SH if int(r["chance_tracks"])]
@@ -256,8 +255,11 @@ oks = g is not None and int(g[0]) == len(SH) and [int(x) for x in g[1].split(","
     and int(g[6]) == min(mx) and int(g[7]) == max(mx) and int(g[8]) == len(CAT)
 out(oks, "shuffled-time control (shuffle_runs.csv)", "/".join(g) if g else "NOT FOUND", f"{len(SH)} runs, {tr}, slow {slow}, chance {chance}, {chance / len(SH):.2f} per run")
 sj = S["control_time_shuffle_objects"]
+inl = sum(int(r["slow_sources_in_rpinho1_list"]) for r in SH)
+check("slow objects in the shuffled runs that are in rpinho1's list", r"survive the shuffle; all (\d+) are in rpinho1's list", [inl], text=BODY)
+out(inl == slow, "every slow object in the shuffled runs is in rpinho1's list (shuffle_runs.csv)", slow, inl)
 out(tr[:3] == [sj["shuf1"], sj["shuf2"], sj["shuf3"]], "first three shuffled runs = summary.json", tr[:3], [sj["shuf1"], sj["shuf2"], sj["shuf3"]], "(json)")
-check("Corrections: first three runs; per run", rf"three runs gave (\d+), (\d+), (\d+); (\d+) runs give {NUM} chance tracks per run", [sj["shuf1"], sj["shuf2"], sj["shuf3"], len(SH), chance / len(SH)], "(json)", text=BODY)
+check("Corrections: first three runs; per run", rf"three runs gave (\d+), (\d+), (\d+) tracks; (\d+) runs give {NUM} chance tracks per run", [sj["shuf1"], sj["shuf2"], sj["shuf3"], len(SH), chance / len(SH)], "(json)", text=BODY)
 pok = [float(r["pa_deg"]) for r in OK]
 check("direction control: confirmed tracks, PA range", r"All (\d+) confirmed tracks move toward position angles (\d+)°-(\d+)°", [len(OK), min(pok), max(pok)], text=BODY)
 kr = S["known_recovery"]
@@ -267,7 +269,9 @@ check("pixel rule: pass / all", r"(\d+) of (\d+) pass the rule", [len(OK), len(C
 out(all(float(r["pix_Z"]) >= 5 and int(r["pix_epochs"]) >= 2 for r in OK), "every confirmed track has pix_Z >= 5 and >= 2 epochs", ">= 5, >= 2", f"min Z {min(float(r['pix_Z']) for r in OK)}")
 bad = [r for r in CAT if r["tier"] != "pixel-confirmed"]
 out([r["oid"] for r in bad] == ["K0182"], "the one rejected track is K0182", "K0182", [r["oid"] for r in bad])
-check("K0182 detections", r"K0182 \((\d+) detections\) was rejected", [int(bad[0]["n_det"])], text=BODY)
+few = sorted(r["oid"] for r in O42 if int(r["n_det"]) <= 9)
+g = grab(r"(\d+) of the (\d+) \(((?:K\d+(?:, )?)+)\) have 9 or fewer detections", BODY)
+out(g is not None and int(g[0]) == len(few) and int(g[1]) == n42 and sorted(g[2].split(", ")) == few, "only-here tracks with 9 or fewer detections", "/".join(g) if g else "NOT FOUND", few)
 pc = S["pixel_controls"]
 check("empty-sky control tracks", r"passes for (\d+) of ([\d,]+) control tracks", [pc["control_tracks_passing"], pc["control_tracks"]], "(json)", text=BODY)
 nm = S["nonmember_test"]
@@ -279,7 +283,11 @@ check("release overlap: its objects, matched, tracks, known, unmatched", r"list 
 out(hfk == ["K0058", "K0101"] and "K0058 (2021 RB235)" in BODY and "K0101 (2021 QS12)" in BODY and "RB235" in catst["K0058"]["known_name"] and "QS12" in catst["K0101"]["known_name"],
     "known matches the release labels uncatalogued", "K0058, K0101", hfk)
 near = min(XL, key=lambda r: float(r["separation_arcsec"]))
-check("other lists: number, nearest position (arcsec)", r"No object of (\d+) lists sits on any of the (\d+); the nearest position is (\d+)″ away", [len(XL), n42, float(near["separation_arcsec"])], text=BODY)
+far = [r for r in XL if r["separation_arcsec_2"]]
+check("other lists: number, nearest position; whole-stare test: same-motion pairs, nearest (arcsec)",
+      r"No object of (\d+) lists sits on any of the (\d+); the nearest position is (\d+)″ away\. Extrapolating.*?\((\d+) pairs\) gives none closer than (\d+)″",
+      [len(XL), n42, float(near["separation_arcsec"]), sum(int(r["same_motion_pairs_whole_stare"]) for r in XL), min(float(r["separation_arcsec_2"]) for r in far)], text=BODY)
+out(all(int(r["of_which_same_object"]) == 0 for r in XL), "xlists_match.csv: whole-stare test finds no list object that is one of the only-here tracks", 0, sum(int(r["of_which_same_object"]) for r in XL))
 
 check("the 42: detections, arcs, motion, brightness", rf"\*\*The (\d+):\*\* (\d+)-(\d+) detections \(median (\d+)\), arcs {NUM}-{NUM} h \(median {NUM}\), motion {NUM}-{NUM}″/h, AB {NUM}-{NUM} \(median {NUM}\)",
       [n42, min(t["n"] for t in T42), max(t["n"] for t in T42), q([t["n"] for t in T42], .5), min(t["span"] for t in T42), max(t["span"] for t in T42), q([t["span"] for t in T42], .5),

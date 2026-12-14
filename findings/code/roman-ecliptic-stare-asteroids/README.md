@@ -114,19 +114,20 @@ python k_mpcheck3.py mpcheck_wide.html           # objects not in k/jpl_roman.cs
 
 ```
 python k_link.py k/orphans.parquet shuf/sN --shuffle N ; python k_join.py shuf/sN     # N = 1..11
-python k_shufsum.py shuf 11 shuffle_runs.csv
+python k_shufsum.py shuf 11 shuffle_runs.csv <epoch_detections.parquet of Zenodo 25075226>
 python k_xlists.py <this folder> <zenodo dir> <skydex findings/code> <out dir>            # only_here.csv, xlists_match.csv
 python verify.py <this folder> <entry .md>
 ```
 
 - `shuffle_runs.csv`: seeds 1-3 are the original control (0, 1, 1 tracks). Seeds 4-11 were run during an audit by an
   independent reviewer. Tracks slower than 1 arcsec/h with fit scatter at most 0.05 arcsec are real slow sources that
-  survive the shuffle and are counted apart.
+  survive the shuffle and are counted apart; all 14 are objects in rpinho1's list.
 - `k_xlists.py` needs the files of Zenodo records 25075226, 25105944 and 25090987 and the attachment folders of five
   other Skydex entries; they are not redistributed here. `crossmatch_hf.csv` (2026-12-12) was made from the Hugging Face
   release at revision 07a344509baf with a tool in the rotation entry's repository.
 - "In no other list" means: unmatched, pixel-confirmed, no `hf_id` in `crossmatch_hf.csv`, and no object of any list in
-  `xlists_match.csv` on the track.
+  `xlists_match.csv` on the track, either inside the track's own time span or, for list objects with the same motion,
+  with the track extrapolated over the whole stare (5 arcsec + 1 arcsec per hour of extrapolation).
 
 ## L2 images used (filter, exposure number within the visit: detectors)
 

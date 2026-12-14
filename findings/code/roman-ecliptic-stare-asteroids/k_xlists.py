@@ -11,6 +11,11 @@ Each track's detections are fitted with a straight line in RA and Dec against ti
 track's time span, padded by 1.2 h (14.4 h for lists that give one position per object), is compared with the line. Writes
   xlists_match.csv : per list, the number of objects and positions, its rate range, and the nearest track among the
                      tracks that are not in Pinho's release ("only here") with the separation in arcsec
+                     Second test, over the whole stare (a short track and a list object measured in different filter
+                     blocks never share a time window): for every list object with three or more positions, its own
+                     motion is fitted; an only-here track with the same motion (velocity difference below 1.5 arcsec/h)
+                     is extrapolated to each of the object's positions. A pair counts as the same object if the
+                     separation is below 5 arcsec + 1 arcsec per hour of extrapolation at any position.
   only_here.csv    : the tracks not in Pinho's release, with blocks, detections, arc, rate and pixel statistic
 """
 import glob
@@ -116,10 +121,38 @@ for name, g in E.groupby("list", sort=False):
                 "rate_min_arcsec_h": g.rate.min(), "rate_max_arcsec_h": g.rate.max(),
                 "unmatched_tracks_on_its_objects": len(on), "of_which_only_here": len(on & set(only.oid)),
                 "track_extrapolated_up_to_h": 14.4 if single else 1.2, "nearest_only_here_track": o, "its_object": x, "separation_arcsec": round(s, 1)})
+# second test: same motion, track extrapolated over the whole stare
+vel = {}
+for (name, obj), g in E.groupby(["list", "obj"], sort=False):
+    if len(g) >= 3 and g.mjd.max() > g.mjd.min():
+        cd = math.cos(math.radians(g.dec.mean()))
+        vel[(name, obj)] = (np.polyfit(g.mjd, g.ra, 1)[0] * cd * 150, np.polyfit(g.mjd, g.dec, 1)[0] * 150)   # arcsec/h
+tv = {o: (fits[o][1][0] * fits[o][3] * 150, fits[o][2][0] * 150) for o in only.oid}
+far = {}
+for (name, obj), (ve, vn) in vel.items():
+    g = E[(E.list == name) & (E.obj == obj)]
+    for o in only.oid:
+        if math.hypot(ve - tv[o][0], vn - tv[o][1]) >= 1.5:
+            continue
+        t0, pr, pd_, cd, a, b = fits[o]
+        sep = np.hypot((np.polyval(pr, g.mjd - t0) - g.ra) * cd * 3600, (np.polyval(pd_, g.mjd - t0) - g.dec) * 3600).to_numpy()
+        ext = np.clip(np.maximum(a - g.mjd.to_numpy(), g.mjd.to_numpy() - b), 0, None) * 24
+        k = int(np.argmin(sep - ext))
+        f = far.setdefault(name, {"same_motion_pairs": 0, "same_object_pairs": 0, "best": (np.inf, "", "", 0.0)})
+        f["same_motion_pairs"] += 1
+        f["same_object_pairs"] += int((sep < 5 + ext).any())
+        if sep[k] < f["best"][0]:
+            f["best"] = (float(sep[k]), o, obj, float(ext[k]))
+for r in out:
+    f = far.get(r["list"], {"same_motion_pairs": 0, "same_object_pairs": 0, "best": (np.nan, "", "", np.nan)})
+    r.update({"objects_with_fitted_motion": sum(1 for k in vel if k[0] == r["list"]), "same_motion_pairs_whole_stare": f["same_motion_pairs"],
+              "of_which_same_object": f["same_object_pairs"], "nearest_same_motion_track": f["best"][1], "its_object_2": f["best"][2],
+              "separation_arcsec_2": round(f["best"][0], 1), "extrapolated_h": round(f["best"][3], 1)})
 T = pd.DataFrame(out)
 T.to_csv(OUT + "/xlists_match.csv", index=False, float_format="%.4g", lineterminator="\n")
 pd.set_option("display.width", 250)
 print(T.drop(columns="source").to_string(index=False))
+print("same-motion test: pairs", int(T.same_motion_pairs_whole_stare.sum()), "same object", int(T.of_which_same_object.sum()))
 print("only here:", len(only), "blocks", only.n_blocks.value_counts().to_dict(), "median arc h %.2f" % only.arc_h.median(),
       "single-block median arc %.2f" % only[only.n_blocks == 1].arc_h.median(), "weakest", only.sort_values("pix_Z").iloc[0][["oid", "pix_Z", "pix_epochs", "n_det"]].to_dict())
 print("slowest unmatched track %.2f arcsec/h" % un.rate_arcsec_h.min())

@@ -84,7 +84,10 @@ assert N42 + N91 == N and len(inhf) == 141
 XL = pd.read_csv("k/xl/xlists_match.csv")
 OH = pd.read_csv("k/xl/only_here.csv")
 SH = pd.read_csv("k/xl/shuffle_runs.csv")
-assert set(OH.oid) == set(only.oid) and int(XL.of_which_only_here.sum()) == 0
+assert set(OH.oid) == set(only.oid) and int(XL.of_which_only_here.sum()) == 0 and int(XL.of_which_same_object.sum()) == 0
+assert int(SH.slow_sources_in_rpinho1_list.sum()) == int(SH.slow_real_sources.sum())
+xfar = XL.sort_values("separation_arcsec_2").iloc[0]
+few = only[only.n <= 9]
 assert int(XL.set_index("list").unmatched_tracks_on_its_objects["Pinho"]) == N91
 nb = only.nblocks.value_counts()
 one = only[only.nblocks == 1]
@@ -112,7 +115,7 @@ meta = {
               f"each tracked for {only.span.min():.1f}-{only.span.max():.1f} h ({int(nb[1])} of them in one filter block only, median arc {one.span.median():.1f} h) and seen as a moving source in difference images, "
               f"in the Roman WFI ecliptic stare of 2026-09-30 (program 1083). The same search independently recovers {N91} uncatalogued objects first released by rpinho1 on 2026-12-09, and {NK} known asteroids. "
               "Single-night arcs: no orbits, no designations, and most are too faint to follow up."),
-    "claim_type": f"new discovery ({N42} candidates) and independent recovery ({N91})",
+    "claim_type": "new discovery",
     "status": "candidate",
     "kind": "asteroid-candidates",
     "moving": True,
@@ -202,13 +205,13 @@ All are single-night arcs with no orbits and no designations.
 ## Evidence
 
 - **Search.** Stationary sources were removed from the catalogues ({S['n_orphans']:,} detections left). The rest were linked into tracklets inside each filter block, then joined across blocks. Acceptance rule, set from the first shuffled-time runs before any candidate was viewed: fit scatter at most 0.20″ and at least 8 detections filling half the arc (10 and 70% below 3″/h).
-- **Control: shuffled time.** The same search with exposure times shuffled inside each block was run with {len(SH)} seeds and gives {', '.join(str(x) for x in SH.tracks)} tracks. {int(SH.slow_real_sources.sum())} of those {int(SH.tracks.sum())} are real slow sources (about 0.8″/h) that survive the shuffle. The other {int(SH.chance_tracks.sum())} are chance: {SH.chance_tracks.sum() / len(SH):.1f} per run, each with {int(SH.max_detections_of_chance_tracks[SH.chance_tracks > 0].min())}-{int(SH.max_detections_of_chance_tracks.max())} detections in one block. The real data give {len(C)}.
+- **Control: shuffled time.** The same search with exposure times shuffled inside each block was run with {len(SH)} seeds and gives {', '.join(str(x) for x in SH.tracks)} tracks. {int(SH.slow_real_sources.sum())} of those {int(SH.tracks.sum())} are slow objects (about 0.8″/h) that survive the shuffle; all {int(SH.slow_sources_in_rpinho1_list.sum())} are in rpinho1's list. The other {int(SH.chance_tracks.sum())} are chance: {SH.chance_tracks.sum() / len(SH):.1f} per run, each with {int(SH.max_detections_of_chance_tracks[SH.chance_tracks > 0].min())}-{int(SH.max_detections_of_chance_tracks.max())} detections in one block. The real data give {len(C)}.
 - **Control: direction.** All {len(ok)} confirmed tracks move toward position angles {pa_ok[0]:.0f}°-{pa_ok[1]:.0f}°. None moves west, though the search had no preferred direction.
 - **Known asteroids recovered blind.** Of {rec['slow_predicted']} known asteroids predicted on a detector and moving slower than 30″/h, {rec['slow_found']} were found, down to V = {rec['slow_found_faintest_V']:.1f} (median offset {S['known_sep']['0.5']:.2f}″).
 - **Pixels.** Each track was measured on difference images at the predicted position. {len(ok)} of {len(C)} pass the rule (stacked signal at least 5σ, at least two epochs above 2σ). The one failure, K0182, is a diffraction spike. The same measurement on empty sky passes for {pc['control_tracks_passing']} of {pc['control_tracks']:,} control tracks.
 - **Prediction test.** In exposures where the catalogue did not detect the object, the track alone says where to look. All {nm['unmatched']['Z_ge3']} unmatched objects with two or more such exposures show flux there above 3σ, including {n_test42} of the {N42}.
 - **Independent release.** rpinho1's list of {int(XL.set_index('list').objects['Pinho'])} objects, made from the same catalogues, matches 141 of the {len(ok)} tracks: 50 known and {N91} unmatched (`crossmatch_hf.csv`). It labels two of our known matches, K0058 (2021 RB235) and K0101 (2021 QS12), as uncatalogued.
-- **Other lists.** K0006, one of the {N91}, is also the "fast find" of Meneguzzo (Zenodo 10.5281/zenodo.25047554), who reports sending positions to the Minor Planet Center on 2026-12-09. No object of {len(XL)} lists sits on any of the {N42}; the nearest position is {xmin.separation_arcsec:.0f}″ away (`xlists_match.csv`).
+- **Other lists.** K0006, one of the {N91}, is also the "fast find" of Meneguzzo (Zenodo 10.5281/zenodo.25047554), who reports sending positions to the Minor Planet Center on 2026-12-09. No object of {len(XL)} lists sits on any of the {N42}; the nearest position is {xmin.separation_arcsec:.0f}″ away. Extrapolating each track over the whole stare to list objects with the same motion ({int(XL.same_motion_pairs_whole_stare.sum())} pairs) gives none closer than {xfar.separation_arcsec_2:.0f}″ (`xlists_match.csv`).
 
 ## Measured
 
@@ -225,7 +228,7 @@ All are single-night arcs with no orbits and no designations.
 
 ## Confidence
 
-- **That the tracks are real movers:** high for tracks with many detections. The shuffled runs predict about one chance track of 8-9 detections among the {len(C)}; K0182 ({int(C[C.oid == "K0182"].n.iloc[0])} detections) was rejected in the pixels. {len(short)} unmatched tracks have 13 or fewer detections in a single block, and all are among the {N42}.
+- **That the tracks are real movers:** high for tracks with many detections. The shuffled runs predict about one chance track of 8-9 detections among the {len(C)}. {len(few)} of the {N42} ({", ".join(few.oid)}) have 9 or fewer detections and rest on the pixel check. {len(short)} unmatched tracks have 13 or fewer detections in a single block, and all are among the {N42}.
 - **Weakest track:** {weak.oid} ({int(weak.n)} detections over {weak.span:.2f} h, pixel signal {weak.Z:.1f}σ in {int(weak.n_epochs)} epochs).
 - **"In no other list" is not "new".** Lost objects with arcs of a few days cannot be excluded by position; two (2018 BM128, 2014 HM323) could be on the field.
 
@@ -244,7 +247,7 @@ All are single-night arcs with no orbits and no designations.
 
 - 2026-12-10 (twice): added the MPC Isolated Tracklet File and MPChecker checks and K0087's Pan-STARRS detection; fixed a placeholder and two statements.
 - 2026-12-12: acknowledged rpinho1's earlier release and added a pixel check of its two fast movers.
-- 2026-12-14: after an audit with an independent reviewer, the headline, claim and count now say {N42} candidates in no other list plus {N91} independent recoveries, in place of "{N} candidates". Also corrected: the shuffled-time control was too optimistic (three runs gave {ctl['shuf1']}, {ctl['shuf2']}, {ctl['shuf3']}; {len(SH)} runs give {SH.chance_tracks.sum() / len(SH):.1f} chance tracks per run); the fit scatter is for curved fits; solar elongation is 113°, not 114°; the direction range no longer includes the rejected K0182. Added: the comparison with {len(XL)} other lists, Meneguzzo's earlier report of K0006, K0049's stray detection, the weakest track and `verify.py`. Text shortened.
+- 2026-12-14: after an audit with an independent reviewer, the headline, claim and count now say {N42} candidates in no other list plus {N91} independent recoveries, in place of "{N} candidates". Also corrected: the shuffled-time control was too optimistic (three runs gave {ctl['shuf1']}, {ctl['shuf2']}, {ctl['shuf3']} tracks; {len(SH)} runs give {SH.chance_tracks.sum() / len(SH):.1f} chance tracks per run); the fit scatter is for curved fits; solar elongation is 113°, not 114°; the direction range no longer includes the rejected K0182. Added: the comparison with {len(XL)} other lists, Meneguzzo's earlier report of K0006, K0049's stray detection, the weakest track and `verify.py`. Text shortened.
 """
 os.makedirs(os.path.join(root, code), exist_ok=True)
 os.makedirs(os.path.join(root, assets), exist_ok=True)
