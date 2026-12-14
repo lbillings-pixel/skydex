@@ -143,8 +143,16 @@ check("count trail: five-band sources, catalogue cuts, forced photometry, final 
       [fl(re.search(r"deduplicated\s+(\d+)", sel).group(1)), fl(re.search(r"C4 F087-F129\s+(\d+)", sel).group(1)), n_auto, len(C)],
       grab(r"([\d,]+) five-band sources, (\d+) pass the catalogue cuts, (\d+) pass forced photometry, (\d+) remain after two vetoes"))
 check("stage2.csv rows = stage-1 passes", len(S2), fl(re.search(r"C4 F087-F129\s+(\d+)", sel).group(1)))
-check("constancy cut: pass rate of point sources brighter than F158 = 24, per cent (select.txt)",
-      round(100 * fl(re.search(r"point-source locus \(r50 0\.10-0\.15, F158 < 24\): n=\d+, Q5 pass ([\d.]+)", sel).group(1))), grab(r"passes only (\d+)% of point sources brighter than F158 = 24"))
+qc = rd("q5_compact.txt"); qb = {m.group(1): fl(m.group(2)) for m in re.finditer(r"^compact F158 (\d+)-\d+: n=\d+, removed by Q5 ([\d.]+)", qc, re.M)}
+check("constancy cut: per cent of point-like sources removed at F158 23-24, 22-23, 21-22 (q5_compact.txt)", [round(100 * qb["23"]), round(100 * qb["22"]), round(100 * qb["21"])],
+      grab(r"(\d+)% of point-like sources \(half-light radius 0\.10-0\.15.\) at F158 23-24, (\d+)% at 22-23 and (\d+)% at 21-22"))
+check("q5_compact.txt reproduces the two pass rates printed by the pipeline in select.txt (all sources; point sources brighter than 24)",
+      [fl(re.search(r"all Q2\+Q3 sources: n=\d+, Q5 pass ([\d.]+)", qc).group(1)), fl(re.search(r"compact F158 < 24: n=\d+, Q5 pass ([\d.]+)", qc).group(1))],
+      [fl(re.search(r"all Q2\+Q3: n=\d+, Q4 pass [\d.]+, Q5 pass ([\d.]+)", sel).group(1)), fl(re.search(r"point-source locus \(r50 0\.10-0\.15, F158 < 24\): n=\d+, Q5 pass ([\d.]+)", sel).group(1))])
+inj = [rows(f) for f in ("spec311_inject_summary.csv", "spec_s10_515_inject_summary.csv", "spec_s10_764_inject_summary.csv", "spec_s11_845_inject_summary.csv")]
+check("injection controls of the four unblindings: T5 returned T (of 6 each); other kinds returned T",
+      [sum(1 for I in inj for r in I if r["kind"] == "T5" and r["decision"] == "T"), sum(1 for I in inj for r in I if r["kind"] == "T5"), sum(1 for I in inj for r in I if r["kind"] != "T5" and r["decision"] == "T")],
+      [24, 24, 0] if "6 of 6 injected T5 spectra returned T; no injected M5, L5, flat or empty spectrum did" in BODY else None)
 LO = rows("left_out.csv")
 q5 = [r for r in LO if "Q5" in r["reason"]]
 c229 = [r for r in q5 if r["name"].endswith("40y64_229")]

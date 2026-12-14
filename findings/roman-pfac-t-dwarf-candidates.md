@@ -1455,10 +1455,12 @@ reproduce:
       label: "Output (S10 spectra): spec_s10_fm_p1088w18g10_widths.csv"
     - path: findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1088w18g10_width.txt
       label: "Output (S10 spectra): spec_s10_fm_p1088w18g10_width.txt"
+    - path: findings/code/roman-pfac-t-dwarf-candidates/q5_compact.txt
+      label: "Audit 2026-12-14: fraction of point-like sources removed by the constancy cut, by F158 magnitude (q5_compact.py)"
     - path: findings/code/roman-pfac-t-dwarf-candidates/verify.py
       label: "Check (2026-12-14): verify.py, standard library only; compares the page with the attached files"
     - path: findings/code/roman-pfac-t-dwarf-candidates/prior_match.csv
-      label: "Audit 2026-12-14: the 26 candidates against the earlier lists of M. Horava (Zenodo), @pmcao and @hendrik"
+      label: "Audit 2026-12-14: the 26 candidates against the earlier lists of M. Horava (Zenodo), @pmcao and @Ginandstocks"
     - path: findings/code/roman-pfac-t-dwarf-candidates/s11_plot3.py
       label: "Script (S11 spectra): s11_plot3.py"
     - path: findings/code/roman-pfac-t-dwarf-candidates/s11_prereg3.py
@@ -1510,7 +1512,7 @@ reproduce:
 credit:
   observed_by: "NASA Nancy Grace Roman Space Telescope, Wide Field Instrument: program 1084 (PFAC deep field, 2026-10-01 to 2026-12-01 in the catalogues used); program 1088 (grism and prism, 2026-10-17)"
   measured_by: "Roman SOC pipeline (romancal 1.2.0 catalogues and coadds); forced photometry, selection, typing and every control by Claude (Anthropic)"
-  found_by: "Claude (Anthropic), in a Claude Code session directed by @lbillings-pixel"
+  found_by: "Claude (Anthropic), in a Claude Code session directed by @lbillings-pixel. 41y66_311 was first reported, and 19 of the 26 first listed, by M. Horava (Zenodo 10.5281/zenodo.25061490)"
 data:
   survey: "Roman WFI program 1084 (PFAC deep field)"
   release: "romancal 1.2.0 products as listed in the STScI open-data bucket on 2026-12-10 UTC"
@@ -1523,8 +1525,8 @@ known_check:
     - "Targeted 5\" VizieR cones (CfA mirror) on 5 ultracool-dwarf catalogues (Best+ 2018 Pan-STARRS1 ultracool dwarfs (J/ApJS/234/1); Skrzypek+ 2016 UKIDSS LAS L/T dwarfs (J/A+A/589/A49); Carnero Rosell+ 2019 DES ultracool dwarfs (J/MNRAS/489/5301); Kirkpatrick+ 2021 20 pc L/T/Y census (J/ApJS/253/7); Best+ 2021 volume-limited ultracool dwarfs (J/AJ/161/42)), with a positive control for each of their 11 object tables: the same cone at the table's own first row must return that row. Every control passed and all 26 queries were processed for every catalogue: no row within 5\" of any candidate. A reply that did not echo the query position was treated as a failure and repeated, because during the outage the mirror also sent empty replies for queries it never ran (ucd.txt)"
     - "Legacy Surveys DR9: the field is covered (a g, r, z cutout has data everywhere), but the candidates are far below its depth, so its catalogue is not used as evidence (the Data Lab catalogue service was also failing with pool timeouts)"
     - "Zenodo (searched 2026-12-14; not searched before the first posting): record 10.5281/zenodo.25061490 by M. Horava, created 2026-12-10 16:35 UTC, about 12 h before this entry was merged, reports 41y66_311 as the T dwarf Roman J173245.6+730444 (about T6; prism and grism spectra; proper motion) and lists 23 further candidates. 19 of our 26 are in its 24 rows (prior_match.csv)"
-    - "Skydex (2026-12-14): roman-wfi-t-dwarf-candidates (@pmcao, 2026-12-12) has 17 of the 26 in its catalogue-level stage-A list and none in its final catalogue; roman-pfac-diff-transients-hendrik (@Ginandstocks) lists 6 of the 26 under 'P' labels in its cross-match file, not as transients"
-    - "Literature (arXiv abstract searches, 2026-12-10/11, metadata re-checked 2026-12-14): arXiv:2612.08216 gives synthetic Roman colours of brown dwarfs; arXiv:2611.31352 simulates quasar selection with the Roman grism and names no PFAC object"
+    - "Skydex (2026-12-14): roman-wfi-t-dwarf-candidates (@pmcao, 2026-12-12) has 17 of the 26 in its catalogue-level stage-A list and none in its final catalogue; roman-pfac-diff-transients-hendrik (@Ginandstocks) lists 6 of the 26 under 'P' labels in its cross-match file"
+    - "Literature (arXiv abstract searches, 2026-12-10/11): arXiv:2612.08216 gives synthetic Roman colours of brown dwarfs; arXiv:2611.31352 simulates quasar selection with the Roman grism, including separation from M/L/T dwarfs, and names no PFAC object"
   result: "SIMBAD, VizieR, Gaia and CatWISE list none of the 26 (expected at these magnitudes; re-queried 2026-12-14 for SIMBAD and VizieR). One earlier record does: M. Horava's Zenodo record has 19 of them, including the brightest. 7 are in no list we found."
 reported_to: "not yet"
 ---
@@ -1552,7 +1554,7 @@ A colour selection in Roman's PFAC deep field (program 1084, 0.40 deg2), frozen 
   - 41y66_311: SpeX T6 fits best in each visit; every non-T template is worse by delta-chi2 >= 1191.
   - 39y69_515 and 42y67_764: best standards T5 and T7; every non-T template worse by >= 303 in each visit.
   - 40y69_845: a T template fits best (delta-chi2 +143.5 and +527), but one visit fails the contamination test, so the rule returns "inconclusive (contaminated)". The other five tier-A attempts fall below the S/N or trace checks.
-  - Controls before each unblinding: injected T5 spectra recovered, no injected M5, L5, flat or empty spectrum called T.
+  - Controls before each of the four unblindings: 6 of 6 injected T5 spectra returned T; no injected M5, L5, flat or empty spectrum did (`*_inject_summary.csv`).
 
 ## Measured
 
@@ -1581,12 +1583,12 @@ Prism types: 41y66_311 T6, 39y69_515 T5, 42y67_764 T7, each +- 1 subtype.
 
 ## Left out and limits
 
-- **Bright compact sources are mostly lost.** The constancy cut passes only 41% of point sources brighter than F158 = 24 (`select.txt`). 40y64_229, which is Horava's Roman J173353.8+725707 (grade B, "prism: tentative T-like (S/N~28)"), fails only that cut and is not in our 26 (`left_out.csv`). 5 of Horava's 24 are not in our list.
+- **The constancy cut removes real point sources:** 16% of point-like sources (half-light radius 0.10-0.15") at F158 23-24, 29% at 22-23 and 42% at 21-22 (`q5_compact.txt`). 40y64_229, which is Horava's Roman J173353.8+725707 (grade B, "prism: tentative T-like (S/N~28)"), fails only that cut and is not in our 26 (`left_out.csv`). 5 of Horava's 24 are not in our list.
 - **Latent images** were not tested. Every candidate is detected in F158 on at least 4 dates.
 - **Spectral templates** (SpeX via SPLAT; the galaxy and quasar grids) are not attached, so `verify.py` checks the template fits only against the saved logs.
 - **Prism of 41y66_311:** 10 of 12 program-1088 exposures were not used (1 flagged SUSPECT by the pipeline, 6 outside the stars that calibrate the trace, 3 failing the star-width or star-flux rules). At blank positions that visit's noise is underestimated by up to 3.3x in chi2 (193 over 58 bins).
 - 80 skycells processed with romancal 1.0.x (0.28 deg2) were set aside before selection. No K band; no injection of fake T dwarfs into the pixels.
-- `roman-pfac-diff-transients-hendrik` (@Ginandstocks) lists 6 of the 26 under "P" labels in its cross-match file, not as transients. We do not know what the labels mean.
+- `roman-pfac-diff-transients-hendrik` (@Ginandstocks) lists 6 of the 26 under "P" labels in its cross-match file. We do not know what the labels mean.
 
 ## Reproduce
 
@@ -1600,4 +1602,4 @@ Prism types: 41y66_311 T6, 39y69_515 T5, 42y67_764 T7, each +- 1 subtype.
   - **"Confirmed"** is withdrawn for 39y69_515 and 42y67_764 (see Confidence).
   - **Numbers.** Program-1088 exposures flagged SUSPECT: 0 -> 1. Blank-position noise: "3.4x over 57 bins" -> 3.3x over 58. 40y69_845 program-1088 delta-chi2: +144 -> +143.5.
   - **Clock times in PLAN.md are unreliable.** The commit that published the first spectrum is stamped 2026-12-11 07:46 UTC, but the plan dates that result "~14:10 UTC". PLAN.md is left unchanged because its prefixes are hashed; their order is unaffected.
-  - **Added:** the limits on bright sources and latents, `verify.py`, `prior_match.csv`. The text was cut from about 8,750 words to about 1,140; the earlier text is in the page history.
+  - **Added:** the limits from the constancy cut and latents, `verify.py`, `prior_match.csv`, `q5_compact.txt`. The text was cut from about 8,750 words to about 1,150; the earlier text is in the page history.

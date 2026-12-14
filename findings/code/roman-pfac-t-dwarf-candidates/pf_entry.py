@@ -1073,6 +1073,13 @@ hv229 = HV[HV.name == "Roman J173353.8+725707"].iloc[0]
 assert "40y64_229" in q5c_txt, q5c_txt
 min_dates = int(PM.f158_dates.min()); assert min_dates >= 3
 q5pt = grab(r"point-source locus \(r50 0\.10-0\.15, F158 < 24\): n=(\d+), Q5 pass ([\d.]+)", txt("select.txt"), str, 0)
+q5c = open(f"{AUD}/q5_compact.txt", encoding="utf-8").read()                       # written by pf/audit12/q5_compact.py
+q5b = {int(a_): float(b_) for a_, b_ in re.findall(r"^compact F158 (\d+)-\d+: n=\d+, removed by Q5 ([\d.]+)", q5c, re.M)}
+assert re.search(r"compact F158 < 24: n=%s, Q5 pass %s" % (q5pt.group(1), q5pt.group(2)), q5c), "q5_compact.py does not reproduce select.txt"
+_s229 = pd.read_parquet("pf/sources.parquet", columns=["cell", "sid", "ra", "dec"]); _s229 = _s229[(_s229.cell == "261p72x40y64") & (_s229.sid == 229)].iloc[0]
+assert _sep(_s229.ra, _s229.dec, hv229.ra, hv229.dec) < 0.5, "40y64_229 is not Horava's J173353.8+725707"
+_inj = [IJ] + [pd.read_csv(os.path.join(codedir, f_)) for f_ in ("spec_s10_515_inject_summary.csv", "spec_s10_764_inject_summary.csv", "spec_s11_845_inject_summary.csv")]
+assert all((x_[x_.kind == "T5"].decision == "T").all() and len(x_[x_.kind == "T5"]) == 6 and not (x_[x_.kind != "T5"].decision == "T").any() for x_ in _inj)
 blank88 = max((int(v.split("/")[0]) / int(v.split("/")[1]), int(v.split("/")[0]), int(v.split("/")[1]))
               for x in IJ[IJ.kind == "blank"].chi2_zero for k, v in (y.split(":") for y in x.split(";")) if k == "1088")
 assert blank88[1] == sp_blank["1088"][1]
@@ -1108,10 +1115,12 @@ hsub(r"^(  - label: spectra\n    value: .*\n    dim: ).*$",
      f"    dim: \"Zenodo 10.5281/zenodo.25061490; {n_pa} of 26 in @pmcao's stage-A list (2026-12-12), none in its final catalogue; {len(ours_only)} in no earlier list\"")
 hsub(r"^  export_pill: .*$", f"  export_pill: \"Roman PFAC deep field · 26 T-dwarf candidates · {n_hv} also in an earlier list · prism types {sp_T}, {a5['T']}, {a7['T']}\"")
 hsub(r"^  date: \"2026-12-11\"$", '  date: "2026-12-14"')
+hsub(r"^(  found_by: \"Claude \(Anthropic\), in a Claude Code session directed by @lbillings-pixel)\"$",
+     f"  found_by: \"Claude (Anthropic), in a Claude Code session directed by @lbillings-pixel. {short(lead['name'])} was first reported, and {n_hv} of the 26 first listed, by M. Horava (Zenodo 10.5281/zenodo.25061490)\"")
 hsub(r"^    - \"Literature and Skydex \(arXiv abstract searches.*$",
      f"    - \"Zenodo (searched 2026-12-14; not searched before the first posting): record 10.5281/zenodo.25061490 by M. Horava, created 2026-12-10 16:35 UTC, about 12 h before this entry was merged, reports {short(lead['name'])} as the T dwarf Roman J173245.6+730444 (about T6; prism and grism spectra; proper motion) and lists 23 further candidates. {n_hv} of our 26 are in its 24 rows (prior_match.csv)\"\n"
-     f"    - \"Skydex (2026-12-14): roman-wfi-t-dwarf-candidates (@pmcao, 2026-12-12) has {n_pa} of the 26 in its catalogue-level stage-A list and none in its final catalogue; roman-pfac-diff-transients-hendrik (@Ginandstocks) lists {n_hen} of the 26 under 'P' labels in its cross-match file, not as transients\"\n"
-     f"    - \"Literature (arXiv abstract searches, 2026-12-10/11, metadata re-checked 2026-12-14): arXiv:2612.08216 gives synthetic Roman colours of brown dwarfs; arXiv:2611.31352 simulates quasar selection with the Roman grism and names no PFAC object\"")
+     f"    - \"Skydex (2026-12-14): roman-wfi-t-dwarf-candidates (@pmcao, 2026-12-12) has {n_pa} of the 26 in its catalogue-level stage-A list and none in its final catalogue; roman-pfac-diff-transients-hendrik (@Ginandstocks) lists {n_hen} of the 26 under 'P' labels in its cross-match file\"\n"
+     f"    - \"Literature (arXiv abstract searches, 2026-12-10/11): arXiv:2612.08216 gives synthetic Roman colours of brown dwarfs; arXiv:2611.31352 simulates quasar selection with the Roman grism, including separation from M/L/T dwarfs, and names no PFAC object\"")
 hsub(r"^  result: \"No catalogue checked lists any of the 26\..*$",
      f"  result: \"SIMBAD, VizieR, Gaia and CatWISE list none of the 26 (expected at these magnitudes; re-queried 2026-12-14 for SIMBAD and VizieR). One earlier record does: M. Horava's Zenodo record has {n_hv} of them, including the brightest. {len(ours_only)} are in no list we found.{pend_result}\"")
 assert "confirmed" not in sdesc12 + head.split("summary_rows:")[1].split("viewer_data:")[0], "front matter still says confirmed"
@@ -1143,7 +1152,7 @@ A colour selection in Roman's PFAC deep field (program 1084, {area:.2f} deg2), f
   - {short(lead['name'])}: SpeX {sp_T} fits best in each visit; every non-T template is worse by delta-chi2 >= {fl(sp_min_roll):.0f}.
   - {a5['sh']} and {a7['sh']}: best standards {a5['T']} and {a7['T']}; every non-T template worse by >= {fl(s10_min):.0f} in each visit.
   - {st3['845']['sh']}: a T template fits best (delta-chi2 +{d845:.1f} and +{sc8['1084']['dchi']:.0f}), but one visit fails the contamination test, so the rule returns "{s11_final}". The other five tier-A attempts fall below the S/N or trace checks.
-  - Controls before each unblinding: injected T5 spectra recovered, no injected M5, L5, flat or empty spectrum called T.
+  - Controls before each of the four unblindings: 6 of 6 injected T5 spectra returned T; no injected M5, L5, flat or empty spectrum did (`*_inject_summary.csv`).
 
 ## Measured
 
@@ -1164,12 +1173,12 @@ Prism types: {short(lead['name'])} {sp_T}, {a5['sh']} {a5['T']}, {a7['sh']} {a7[
 
 ## Left out and limits
 
-- **Bright compact sources are mostly lost.** The constancy cut passes only {float(q5pt.group(2)):.0%} of point sources brighter than F158 = 24 (`select.txt`). 40y64_229, which is Horava's Roman J173353.8+725707 (grade B, "{hv229.spectrum}"), fails only that cut and is not in our 26 (`left_out.csv`). {hv_only} of Horava's 24 are not in our list.
+- **The constancy cut removes real point sources:** {q5b[23]:.0%} of point-like sources (half-light radius 0.10-0.15") at F158 23-24, {q5b[22]:.0%} at 22-23 and {q5b[21]:.0%} at 21-22 (`q5_compact.txt`). 40y64_229, which is Horava's Roman J173353.8+725707 (grade B, "{hv229.spectrum}"), fails only that cut and is not in our 26 (`left_out.csv`). {hv_only} of Horava's 24 are not in our list.
 - **Latent images** were not tested. Every candidate is detected in F158 on at least {min_dates} dates.
 - **Spectral templates** (SpeX via SPLAT; the galaxy and quasar grids) are not attached, so `verify.py` checks the template fits only against the saved logs.
 - **Prism of {short(lead['name'])}:** {sum(sp_drop)} of {sp_prog['1088'][0]} program-1088 exposures were not used ({sp_drop[0]} flagged SUSPECT by the pipeline, {sp_drop[1]} outside the stars that calibrate the trace, {sp_drop[2]} failing the star-width or star-flux rules). At blank positions that visit's noise is underestimated by up to {blank88[0]:.1f}x in chi2 ({blank88[1]} over {blank88[2]} bins).
 - 80 skycells processed with romancal 1.0.x ({area10:.2f} deg2) were set aside before selection. No K band; no injection of fake T dwarfs into the pixels.
-- `roman-pfac-diff-transients-hendrik` (@Ginandstocks) lists {n_hen} of the 26 under "P" labels in its cross-match file, not as transients. We do not know what the labels mean.
+- `roman-pfac-diff-transients-hendrik` (@Ginandstocks) lists {n_hen} of the 26 under "P" labels in its cross-match file. We do not know what the labels mean.
 
 ## Reproduce
 
@@ -1183,7 +1192,7 @@ Prism types: {short(lead['name'])} {sp_T}, {a5['sh']} {a5['T']}, {a7['sh']} {a7[
   - **"Confirmed"** is withdrawn for {a5['sh']} and {a7['sh']} (see Confidence).
   - **Numbers.** Program-1088 exposures flagged SUSPECT: 0 -> {sp_drop[0]}. Blank-position noise: "3.4x over 57 bins" -> {blank88[0]:.1f}x over {blank88[2]}. {st3['845']['sh']} program-1088 delta-chi2: +144 -> +{d845:.1f}.
   - **Clock times in PLAN.md are unreliable.** The commit that published the first spectrum is stamped 2026-12-11 07:46 UTC, but the plan dates that result "~14:10 UTC". PLAN.md is left unchanged because its prefixes are hashed; their order is unaffected.
-  - **Added:** the limits on bright sources and latents, `verify.py`, `prior_match.csv`. The text was cut from about 8,750 words to about {{WORDS}}; the earlier text is in the page history.
+  - **Added:** the limits from the constancy cut and latents, `verify.py`, `prior_match.csv`, `q5_compact.txt`. The text was cut from about 8,750 words to about {{WORDS}}; the earlier text is in the page history.
 """
 n_words = len(body12.split())
 body12 = body12.replace("{WORDS}", f"{round(n_words, -1):,}")
@@ -1307,8 +1316,12 @@ if S11:
     shutil.copy(f"{AUD}/pf_entry_s12.py", os.path.join(codedir, "pf_entry.py"))  # the builder of this version of the page
     b = open(f"{AUD}/verify.py", encoding="utf-8").read(); assert not LEAK.search(b) and not PATHY.search(b)
     shutil.copy(f"{AUD}/verify.py", os.path.join(codedir, "verify.py"))
+    for f_ in ("q5_compact.py", "q5_compact.txt"):
+        b = open(f"{AUD}/{f_}", encoding="utf-8").read(); assert not LEAK.search(b) and not PATHY.search(b)
+        open(os.path.join(codedir, f_), "w", encoding="utf-8", newline="\n").write(b)
+    files += f"    - path: findings/code/{ID}/q5_compact.txt\n      label: \"Audit 2026-12-14: fraction of point-like sources removed by the constancy cut, by F158 magnitude (q5_compact.py)\"\n"
     files += f"    - path: findings/code/{ID}/verify.py\n      label: \"Check (2026-12-14): verify.py, standard library only; compares the page with the attached files\"\n"
-    files += f"    - path: findings/code/{ID}/prior_match.csv\n      label: \"Audit 2026-12-14: the 26 candidates against the earlier lists of M. Horava (Zenodo), @pmcao and @hendrik\"\n"
+    files += f"    - path: findings/code/{ID}/prior_match.csv\n      label: \"Audit 2026-12-14: the 26 candidates against the earlier lists of M. Horava (Zenodo), @pmcao and @Ginandstocks\"\n"
     def bundle(out, paths):  # concatenation, each file's bytes unchanged under a '### <path>' header
         with open(out, "wb") as fh:
             for f in paths:
