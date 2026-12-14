@@ -3,7 +3,7 @@ id: roman-ecliptic-stare-rotation
 name: 805180 (2016 CY371)
 batch_count: 18
 short_description: "Candidate super-fast-spinning asteroid (1.81 h) and 17 more spin periods from one Roman stare"
-claim: "Candidate super-fast rotator: main-belt asteroid 805180 (2016 CY371), about 0.8-1.7 km across, rotates in 1.813 ± 0.001 h with a 0.26 mag double-peaked light curve, below the ~2.2 h spin barrier; measured in all three filters of the 13.8 h Roman WFI ecliptic stare (program 1083), with 17 further rotation periods (0.6-4.0 h) for known and uncatalogued asteroids. Not independently confirmed."
+claim: "Candidate super-fast rotator: main-belt asteroid 805180 (2016 CY371), about 0.6-1.7 km across, rotates in 1.813 ± 0.001 h with a 0.26 mag double-peaked light curve, below the ~2.2 h spin barrier; significant in each of the three filter segments of the 13.8 h Roman WFI ecliptic stare (program 1083) and found independently in two of them, with 17 further rotation periods (0.6-4.0 h) for known and uncatalogued asteroids. Not independently confirmed."
 claim_type: new measurement (rotation periods; no prior period in JPL SBDB for any of the 15 known objects)
 status: candidate
 kind: asteroid-rotation
@@ -21,12 +21,12 @@ identifiers:
 summary_rows:
 - label: "lead object"
   value: "805180 (2016 CY371): P = 1.813 ± 0.001 h"
-  dim: "0.26 mag · U = 3 · significant in all 3 filters (7.6 rotations)"
+  dim: "0.26 mag · U = 3 · significant in all 3 filter segments (7.6 rotations)"
 - label: "size"
   value: "0.81 km (albedo 0.25) to 1.65 km (0.06)"
-  dim: "H = 17.58 from this photometry (JPL: 18.09)"
+  dim: "H = 17.58 from this photometry; JPL H = 18.09 gives 0.64 to 1.31 km"
 - label: "weakest link"
-  value: "peak count: 3.5σ margin (3σ rule)"
+  value: "peak count: 3.5σ margin (3σ rule of 2026-12-11)"
   dim: "four peaks per turn would mean a normal 3.63 h rotator; four-peak test p = 0.35"
 - label: "periods"
   value: "18 at U ≥ 2 (3 at U = 3)"
@@ -57,6 +57,10 @@ reproduce:
     label: "Light-curve tests on the independent Hugging Face photometry"
   - path: findings/code/roman-ecliptic-stare-rotation/crossmatch_report.txt
     label: "Cross-match with the Hugging Face release and other Skydex 1083 entries"
+  - path: findings/code/roman-ecliptic-stare-rotation/bad_epochs.csv
+    label: "Correction 2026-12-14: epochs with a displaced forced position (sweep of all 105 objects)"
+  - path: findings/code/roman-ecliptic-stare-rotation/verify.py
+    label: "Check: recomputes the 805180 numbers and the table from the attached files (standard library only)"
   - path: findings/code/roman-ecliptic-stare-rotation/abstract.md
     label: "Abstract"
   - path: findings/code/roman-ecliptic-stare-rotation/prereg_rotation.md
@@ -87,7 +91,9 @@ reproduce:
     label: "Pipeline: rot_crossmatch.py"
   - path: findings/code/roman-ecliptic-stare-rotation/rot_k0123_export.py
     label: "Pipeline: rot_k0123_export.py"
-  repo: https://github.com/lbillings-pixel/skydex/tree/3f6e27cf974fea1ed6b26fe5fe5235fec72fbeca/analyses/ecliptic-movers
+  - path: findings/code/roman-ecliptic-stare-rotation/rot_badepoch.py
+    label: "Pipeline: rot_badepoch.py"
+  repo: https://github.com/lbillings-pixel/skydex/tree/8c8709757dc8aaa36240b03444c8b59057346986/analyses/ecliptic-movers
   data_inputs: "Public Roman L2 *_cal.asdf images and L4 *_cat.parquet catalogues of program 1083 at s3://stpubdata/roman/public/1083/ (anonymous; 463 GB of _cal files streamed and deleted); track list from findings/code/roman-ecliptic-stare-asteroids/; JPL Horizons (observer 500@-211) and JPL SBDB; Hugging Face dataset rpinho1/roman-1083-ecl-moving-objects (revision 07a344509baf) for the cross-check."
 credit:
   observed_by: "NASA Nancy Grace Roman Space Telescope, WFI, program 1083 (STScI commissioning Dataset K); public data from MAST"
@@ -98,7 +104,7 @@ data:
   release: "Program 1083 L2/L4 products, public on MAST / s3://stpubdata (visits r0108301001-003)"
   usage_rules: "Public, non-proprietary archive data"
 known_check:
-  date: '2026-12-12'
+  date: '2026-12-14'
   sources:
   - "JPL SBDB API, phys-par (rotation period field, from the Asteroid Lightcurve Database): no period for any of the 15 known objects; positive control 1566 Icarus returns 2.2726 h"
   - "ALCDEF database search (alcdef.org, updated 2026-12-12): no matches for 805180 or 2016 CY371; positive control 1566 Icarus returns 52 lightcurve blocks"
@@ -106,6 +112,8 @@ known_check:
   - "Identity of the known objects: JPL SB Identification and Horizons, as in roman-ecliptic-stare-asteroids"
   - "Hugging Face release rpinho1/roman-1083-ecl-moving-objects (2026-12-09): same images, independent photometry, no periods published"
   - "Other Skydex entries on program 1083 (@Paulhb7, @Alhwyn, @Belzedar94, @twobitapps, @hparadiz, @Paureel): no overlap with the 187 tracks"
+  - "Re-checked 2026-12-14: JPL SBDB still has no period for any of the 15 (control 1566 Icarus 2.2726 h); Zenodo search finds no record on the rotation of 805180"
+  - "Skydex entry roman-commissioning-mover-rotation-limits (@pmcao, 2026-12-12): 11 distant movers in programs 1020 and 1049, none of these objects"
   - "Note: the automatic SkyBoT check is geocentric; from Roman (near L2) 805180 can be shifted by up to about 18 arcmin of parallax (0.01 au baseline at 1.87 au), so it need not be in that cone"
   result: "No published rotation period found: for 805180 in JPL SBDB, ALCDEF or arXiv; for the other 14 known objects in JPL SBDB (3 objects are uncatalogued)."
 reported_to: "not yet (ALCDEF light-curve file prepared, not submitted)"
@@ -113,108 +121,96 @@ reported_to: "not yet (ALCDEF light-curve file prepared, not submitted)"
 
 ## Summary
 
-**805180 (2016 CY371) is a candidate super-fast rotator.** In the 13.8-hour Roman Space Telescope stare at the ecliptic
-of 2026-09-30/10-01, this ~1 km main-belt asteroid brightens and fades twice every 1.813 ± 0.001 h, by 0.26 mag.
-Rubble-pile asteroids larger than about 0.3 km rarely spin faster than ~2.2 h, because faster spin would throw them apart;
-the few that do are thought to need internal strength. The period is found separately in each of the three filters
-(F146, F106, F158), with no aliases. It is a *candidate* because the double-peaked reading (two maxima per rotation)
-passes the pre-registered 3σ rule by only 3.5σ: if the light curve had four maxima per rotation, it would be an ordinary
-3.63 h rotator.
+**805180 (2016 CY371) is a candidate super-fast rotator.** In the 13.8-hour Roman stare at the ecliptic of
+2026-09-30/10-01, this roughly 1 km main-belt asteroid brightens and fades twice every 1.813 ± 0.001 h, by 0.26 mag.
+Rubble piles larger than about 0.3 km rarely spin faster than about 2.2 h. It is a *candidate* because two maxima per
+rotation are preferred over four by only 3.5σ; with four it would be an ordinary 3.63 h rotator.
 
-The same analysis gives 17 more rotation periods (0.6–4.0 h) for asteroids in the stare. It was pre-registered, and
-every departure from the plan is logged (`prereg_rotation.md`, §11).
+The same analysis gives 17 more periods (0.6–4.0 h). The plan was registered before the full run, and every departure
+is logged in `prereg_rotation.md` §11.
 
-## Evidence
+## Evidence for 805180
 
-- **Signal:** a two-harmonic fit at 1.8131 h, significant in each filter segment on its own (Δχ² 560–680 each).
-  The empirical false-alarm probability is at the floor of its calibration (3.4e-4, from 2,923 injected constant
-  trails). It passes all six registered vetoes against instrumental periods: second aperture, pixel phase, null trails at
-  the same frequency, pointing jitter and background, robust (Huber) refit, and leave-one-epoch-out.
-- **Double-peaked, not single-peaked:** the single-peaked reading at half the period is worse by Δχ² = 832.
-- **Two, not four, peaks:** harmonic 2 (0.073) exceeds harmonic 1 (0.063) by 3.5σ. A fit with harmonics 1–4 at twice the
-  period does not improve on the double-peaked fit (p = 0.35 on our photometry, 0.37 on the independent Hugging Face
-  photometry). Nothing favours the 3.63 h reading, but this cannot rule it out.
-- **What injections say:** of 374 slow variable trails injected and passed through the whole pipeline, 2 were labelled
-  fast, both with shapes that break the double-peaked convention; 0 with double-peaked shapes. About 0.4 such leaks are
-  expected among the 79 slow objects of its size bin.
-- **Null trails beside it:** 3 of 30 reach a raw FAP ≤ 1e-2, and 1 of 30 peaks at its frequency (the veto needs 5).
-- **Independent photometry:** the Hugging Face release of the same images (rpinho1) has about 3× our per-epoch scatter.
-  It neither confirms nor contradicts the period (p = 0.19 for our period in its data, about what that noise predicts).
+- **Period:** 1.8131 h from all 81 epochs. F106 alone gives 1.815 ± 0.010 h and F158 alone 1.810 ± 0.010 h. F146 alone
+  covers one rotation and gives 1.93 ± 0.06 h. Each filter segment is significant at the joint period (Δχ² 560–680).
+- **Not instrumental:** it passes the six registered vetoes (second aperture, pixel phase, null trails at the same
+  frequency, jitter and background, robust refit, leave-one-epoch-out). An independent re-fit from the attached light
+  curve gives 1.8131 h and 0.264 mag (`verify.py`).
+- **Two peaks, not one:** the single-peaked reading at half the period is worse by Δχ² = 832.
+- **Two peaks, not four:** harmonic 2 exceeds harmonic 1 by 3.5σ, against a 3σ rule set on 2026-12-11, before the full
+  run. A four-peak fit at 3.63 h does not improve on it (p = 0.35). This does not rule 3.63 h out.
+- **Injections:** of 374 slow variable trails put through the pipeline, 2 were labelled fast, neither double-peaked.
+- **Independent photometry** (rpinho1, same images, 3× our scatter) neither confirms nor contradicts the period.
 
 ## Measured
 
-| object | name | U | P_rot (h) | amplitude (mag) | D (km), albedo 0.25–0.06 |
-|---|---|---|---|---|---|
-| K0181 |  | 2 | 0.595 ± 0.002 | 0.41 | 0.28–0.57 |
-| K0087 |  | 2 | 1.540 ± 0.026 | 0.05 | 0.53–1.09 |
-| K0123 | 805180 (2016 CY371) | 3 | 1.813 ± 0.001 | 0.26 | 0.81–1.65 |
-| K0044 | (2020 BS153) | 2 | 2.423 ± 0.056 | 0.12 | 0.50–1.02 |
-| K0039 | (2004 DN69) | 2 | 2.724 ± 0.009 | 0.16 | 0.44–0.89 |
-| K0073 | 125356 (2001 VW62) | 3 | 2.820 ± 0.005 | 0.17 | 1.51–3.08 |
-| K0118 | 58170 (1990 SB5) | 3 | 2.846 ± 0.004 | 0.28 | 1.75–3.57 |
-| K0119 |  | 2 | 3.046 ± 0.013 | 0.16 | 0.38–0.78 |
-| K0163 | 311089 (2004 FJ13) | 2 | 3.066 ± 0.412 | 0.18 | 1.48–3.01 |
-| K0111 | (2022 UQ134) | 2 | 3.089 ± 0.013 | 0.11 | 0.61–1.25 |
-| K0109 | 305365 (2008 BA47) | 2 | 3.141 ± 0.018 | 0.14 | 1.28–2.62 |
-| K0058 | (2021 RB235) | 2 | 3.341 ± 0.013 | 0.11 | 0.58–1.19 |
-| K0074 | 649299 (2011 CW40) | 2 | 3.470 ± 0.247 | 0.15 | 0.69–1.41 |
-| K0068 | 398855 (2013 CL50) | 2 | 3.513 ± 0.010 | 0.11 | 0.97–1.98 |
-| K0081 | 273081 (2006 EP14) | 2 | 3.589 ± 0.020 | 0.10 | 1.01–2.06 |
-| K0101 | 2021 QS12 | 2 | 3.590 ± 0.018 | 0.10 | 0.53–1.08 |
-| K0086 | 615549 (2003 TK48) | 2 | 3.767 ± 0.346 | 0.19 | 1.06–2.16 |
-| K0126 | 796440 (2009 UT192) | 2 | 3.992 ± 0.004 | 0.44 | 0.59–1.20 |
+| object | name | U | P_rot (h) | amp. (mag) | D (km) | flags |
+|---|---|---|---|---|---|---|
+| K0181 |  | 2 | 0.595 ± 0.002 | 0.41 | 0.28–0.57 | h |
+| K0087 |  | 2 | 1.540 ± 0.026 | 0.05 | 0.53–1.09 | h, a |
+| K0123 | 805180 (2016 CY371) | 3 | 1.813 ± 0.001 | 0.26 | 0.81–1.65 |  |
+| K0044 | (2020 BS153) | 2 | 2.423 ± 0.056 | 0.12 | 0.50–1.02 | h |
+| K0039 | (2004 DN69) | 2 | 2.724 ± 0.009 | 0.16 | 0.44–0.89 | h, a |
+| K0073 | 125356 (2001 VW62) | 3 | 2.820 ± 0.005 | 0.17 | 1.51–3.08 |  |
+| K0118 | 58170 (1990 SB5) | 3 | 2.846 ± 0.004 | 0.28 | 1.75–3.57 |  |
+| K0119 |  | 2 | 3.046 ± 0.013 | 0.16 | 0.38–0.78 | h, m |
+| K0163 | 311089 (2004 FJ13) | 2 | 3.066 ± 0.412 | 0.18 | 1.48–3.01 | a |
+| K0111 | (2022 UQ134) | 2 | 3.089 ± 0.013 | 0.11 | 0.61–1.25 | h, a |
+| K0109 | 305365 (2008 BA47) | 2 | 3.141 ± 0.018 | 0.14 | 1.28–2.62 | m |
+| K0058 | (2021 RB235) | 2 | 3.341 ± 0.013 | 0.11 | 0.58–1.19 | h, a |
+| K0074 | 649299 (2011 CW40) | 2 | 3.478 ± 0.010 | 0.13 | 0.69–1.41 | a |
+| K0068 | 398855 (2013 CL50) | 2 | 3.513 ± 0.010 | 0.11 | 0.97–1.98 | h, a |
+| K0081 | 273081 (2006 EP14) | 2 | 3.589 ± 0.020 | 0.10 | 1.01–2.06 | h |
+| K0101 | 2021 QS12 | 2 | 3.590 ± 0.018 | 0.10 | 0.53–1.08 | h |
+| K0086 | 615549 (2003 TK48) | 2 | 3.750 ± 0.023 | 0.10 | 1.06–2.16 | h, a |
+| K0126 | 796440 (2009 UT192) | 2 | 3.992 ± 0.004 | 0.44 | 0.59–1.20 | h |
 
-- P_rot follows the double-peaked convention. Flags ("P or P/2", "peaks ambiguous", aliases), colours and H are in
-  `catalog.csv`. 105 of the 187 tracks pass the photometric cut; the other labels are 25 U = 1, 21 lower limits and 41 flat.
-- **K0181** (uncatalogued, 0.595 h, 0.41 mag, one segment) is *not* a candidate: its size, 0.23–0.32 km (albedo 0.25),
-  straddles the registered 0.3 km cut, and 4 of its 20 control trails peak at the same frequency.
-- Magnitudes: forced trailed-PSF photometry on difference images; flux scale within 0.01 mag of the survey catalogue.
-- **Reliability from 1,050 injections:**
-  - A wrong period occurs in 11/261 at U = 3, and in 0/249 for double-peaked shapes.
-  - At U = 2 it occurs in 41/197, and in 8/162 for double-peaked shapes, all of which are flagged "peaks ambiguous".
+- Flags: **h** = the period may be half this value; **m** = one peak or two per rotation is undecided (margin below
+  3σ), so the period may be off by a factor of two; **a** = alias peaks present. Every U = 2 row carries at least one.
+  D is for albedo 0.25–0.06.
+- **K0074 and K0086 are corrected** (see Corrections). As first posted: K0074 3.470 ± 0.247 h, 0.15 mag; K0086
+  3.767 ± 0.346 h, 0.19 mag.
+- Period errors come from a bootstrap whose result depends on run order. In one repeat run some U = 1 errors changed
+  by up to 2.5×; the U ≥ 2 errors above changed by at most 15%.
+- 105 of 187 tracks pass the photometric cut. The other labels: 25 U = 1, 21 lower limits, 41 flat.
+- **K0181** (0.595 h) is *not* a candidate: its size straddles the 0.3 km cut and 4 of its 20 control trails peak at
+  the same frequency.
+- **Reliability from 1,050 injections:** a wrong period in 11/261 at U = 3 (0/249 for double-peaked shapes) and in
+  41/197 at U = 2.
 
 ## Inferred
 
-- **Sizes** use H–G with G = 0.15, and geometry from JPL Horizons as seen from Roman (known objects) or from a
-  circular-orbit rate relation (uncatalogued objects; against Horizons it gives sizes within 0.82–1.14× for 68% of
-  45 known objects). They are given for albedo 0.25 and 0.06. For
-  805180: H = 17.58, so D = 0.81 km to 1.65 km. JPL's H of 18.09 would make it smaller, still
-  above 0.3 km.
-- **Fast-rotator fraction** (P < 2.2 h, amplitude ≥ 0.1 mag, completeness-corrected): 0.015 at D ≥ 0.3 km (1 of 80)
-  and 0.030 over all sizes (N = 102). This is consistent with Pan-STARRS1 (Chang et al. 2019), but each bin rests on
-  one object.
+- **Size of 805180:** 0.81–1.65 km from our H = 17.58 (albedo 0.25–0.06). JPL's H = 18.09 gives
+  0.64–1.31 km. Both are above 0.3 km.
+- **Fast-rotator fraction** (P < 2.2 h, amplitude ≥ 0.1 mag, completeness-corrected): 0.015 at D ≥ 0.3 km (1 of 80).
+  It rests on one object.
 
 ## Confidence
 
-- **805180 as a super-fast rotator:** a judgement call; *candidate*. The period is secure. The doubling (whether the
-  rotation is 1.81 h or 3.63 h) rests on a 3.5σ peak-count margin, and only an independent light curve, preferably at
-  another viewing geometry, can settle it.
-- **The other 17 periods:** U = 3 periods are reliable by injection; U = 2 periods, especially those flagged "P or P/2"
-  or "peaks ambiguous", may be half or twice the true value.
-- **Departures from the plan:** the registered false-alarm calibration failed its own check (50 of 2,923 null trails at
-  FAP ≤ 1e-3). The headline uses an empirical recalibration chosen after that failure. With each host left out, it
-  runs about 2.5× optimistic for the brightest third of objects. The results as frozen, and under a second remedy, give
+- **805180:** the period is secure. Whether the rotation is 1.81 h or 3.63 h rests on the 3.5σ margin; only an
+  independent light curve can settle it.
+- **The other 17:** U = 3 periods are reliable by injection. U = 2 periods may be half or twice the true value where
+  flagged.
+- **False-alarm calibration:** the registered calibration failed its own check, and the headline uses an empirical
+  recalibration chosen after that. It runs about 2.5× optimistic for the brightest third. The results as frozen give
   the same fast rotators (`results_rotation.md` §2, §6).
 
 ## Left out
 
-- 82 of 187 tracks fail the photometric cut (fewer than 20 usable epochs over 1.7 h at S/N ≥ 10 in one segment).
-- Periods longer than about 4 h cannot be measured: a full rotation must fit in one 4.6 h filter segment.
-- One object (K0182) was excluded before photometry. The R3 difference-image cutouts were deleted after R5 (re-creatable
-  from the public images).
-
-## Open questions
-
-- **805180's period:** does an independent light curve confirm 1.81 h, or show 3.63 h with four maxima? At V ≈ 22
-  it needs a 4-m-class telescope or another space observation.
-- **K0181:** is its 0.6 h signal from the asteroid, given its control trails? A repeat observation would settle it.
+- 82 tracks fail the photometric cut. Periods longer than about 4 h cannot be measured.
 
 ## Reproduce
 
-`README.md` in the code folder lists the pipeline in order: sample, cutouts, photometry, selection, period search,
-injections, completeness, sizes, results, cross-match. The code was frozen before the full run; the commits are logged
-in `prereg_rotation.md` §11.
+`README.md` in the code folder lists the pipeline in order. `verify.py` checks the page against the attached files.
 
 ## Corrections
 
 - 2026-12-12: first posting.
+- 2026-12-14: an audit with an independent reviewer found one bad epoch (detector WFI10, exposure 50), where the
+  forced position was about 37 px off the track of K0014, K0074 and K0086 and the photometry measured empty sky. A
+  sweep of every epoch of all 105 objects for positions more than 3 px off found no other case (`bad_epochs.csv`). With it
+  removed, K0074 and K0086 change as shown and lose their ambiguity flags (peak-count margins
+  2.3σ → 5.2σ and 1.5σ → 8.2σ); K0014 stays flat; the other 102 objects are unchanged. This is a
+  change after the freeze, logged in `prereg_rotation.md` §11. Also corrected: the table now shows the flags; F146
+  alone does not give the period independently; the 3σ peak-count rule dates from 2026-12-11; JPL-based sizes are
+  given. The text was shortened; the first posting is in the page history.

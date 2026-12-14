@@ -196,3 +196,14 @@ positions are in `docs/01_relation_to_prior_work.md`.
 - 2026-12-12, user go-ahead given: tell rpinho1 about the two split objects (K0053 = ROMAN-1083E-076 + -095; K0116 =
   -094 + -071, whose first point is 6.8″ off the track), and list HF's two fast movers (-097, -098) in the live entry
   after a pixel check (`tools/hf_fast_pixcheck.py`).
+
+## 10. Correction of 2026-12-14: one bad epoch (K0014, K0074, K0086)
+
+At detector 10, exposure index 50, the forced position of these three objects is about 37 px off their own tracks, so that epoch measured empty sky (`outputs/rotation_results/bad_epochs.csv`; prereg §11, 2026-12-14). With it removed:
+
+| Object | U | P_rot (h), was | P_rot (h), now | Amplitude (mag) | Flags now |
+|---|---|---|---|---|---|
+| K0074 | 2 | 3.470 ± 0.247 | 3.478 ± 0.010 | 0.15 → 0.13 | 1 alias |
+| K0086 | 2 | 3.767 ± 0.346 | 3.750 ± 0.023 | 0.19 → 0.10 | P or P/2, 1 alias |
+
+K0014 stays flat. The K0074 and K0086 rows in §3 are superseded by these. No other object's period, amplitude, label or U changes, and the fast-rotator fractions in §6 are unchanged.
