@@ -1,0 +1,19 @@
+{
+ "match_f184_arcsec": 0.15,
+ "snr_f129_min": 10.0,
+ "snr_f184_min": 5.0,
+ "f129_point_source": true,
+ "blend_radius_arcsec": 0.5,
+ "k1_c_max": -0.40,
+ "k2_c_plus_2sig_max": -0.10,
+ "v1_f062_radius_arcsec": 0.30,
+ "v1_f062_minus_f129_min": 4.0,
+ "pass_match_arcsec": 0.15,
+ "merge_arcsec": 0.3,
+ "ab_zeropoint_njy": 31.4,
+ "b1_max_candidates": 40,
+ "b1_bright_f129": 22.0,
+ "b1_seed": 1053,
+ "b3_motion_f129_max": 20.5,
+ "recall_true_c": [-0.56, -0.9, -1.5]
+}

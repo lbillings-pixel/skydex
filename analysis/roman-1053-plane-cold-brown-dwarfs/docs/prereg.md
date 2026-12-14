@@ -1,0 +1,79 @@
+# Pre-registration: methane T dwarfs in the Roman 1053 Galactic-plane fields
+
+Written 2026-12-14 (UTC ~19:00), before any colour was formed from 1053 catalogues. Run picked by the operator in period SUP-001.
+Machine-readable thresholds: `RULES.json` (same commit). Amendments go at the bottom with time, reason, and whether they came
+after seeing results.
+
+## What had been looked at when this was written
+- The bucket listing of 1053 L4 (file names, sizes): 8 projection regions, 1,192 sky cells, each with F062, F129 and F184 in two
+  passes (1 cell has one pass; 8 cells have four), Galactic l = 20-57 deg, |b| < ~3 deg.
+- Six mosaic catalogues of one cell (280m03x45y37, both passes) and one exposure catalogue: column list, row counts, metadata,
+  and flux at S/N 5 and 10 for aperture fluxes. No colour was formed; no source was looked at individually.
+  The two passes of that cell are 7 minutes apart (66 s per filter), so Roman gives no motion here.
+- Sanghi et al. 2024 synthetic Roman photometry (Zenodo 10.5281/zenodo.11199779, CC-BY-4.0): median F129-F184 (AB) by type.
+  M6-L9 medians +0.02..+0.73 (minimum single value -0.10); T0-T3 +0.40..-0.23; T4 -0.56; T5-T9 -0.89..-1.71 (`synth_colours.py`).
+- The Cao et al. Skydex entry roman-wfi-t-dwarf-candidates (rules, file list): its F062-F087 > 4 for every T/Y ATMO model; its
+  use of program 1062 and the known T7 WISEA J035231.80-491059.4 as a blind control. Its candidates' Roman photometry has not
+  been read.
+- UltracoolSheet v2.1.0 (Zenodo 15802304): 4 known UCDs within 3.5 deg of a region centre; one T (WISE J192841.35+235604.9, T6),
+  probably outside the footprint (to be checked against cell footprints, as a blind control if inside).
+
+## Question
+Are there point sources in the 1053 fields whose Roman colours, measured independently in both passes, match methane-bearing
+T dwarfs (about T4 and later), and are any of them already known?
+
+## Data
+Roman WFI program 1053 L4 mosaic catalogues (`*_cat.parquet`) in F062, F129, F184, all cells; read whole through fetch.py from
+the public AWS bucket, reduced to the needed columns, originals deleted. Fluxes are PSF fluxes in nJy, AB = 31.4 - 2.5 log10(f).
+
+## Pass construction
+In each cell, the F129 catalogues are ordered by `coadd_info.time_mean`; each F129 visit is paired with the F184 and the F062
+visit nearest in time (same cell). The first two pairs are passes A and B. Cells with one pass are not searched (listed).
+
+## Stage A: catalogue selection (`select.py`; refuses to run if RULES.json's sha256 differs from the value in this commit)
+Per pass, a source is the F129 row; F184 and F062 rows are matched to it by nearest neighbour.
+- D1 an F184 row within 0.15 arcsec.
+- D2 F129 PSF S/N >= 10 and F184 PSF S/N >= 5; both fluxes > 0.
+- Q1 F129 `is_extended` false.
+- Q2 no other F129 or F184 row within 0.5 arcsec of the source (blend guard).
+- K1 c = F129 - F184 < -0.40 AB.
+- K2 c + 2 sigma_c < -0.10 (bluer than every M/L template at 2 sigma).
+- V1 reject if an F062 row lies within 0.30 arcsec with F062 - F129 < 4.0.
+A candidate passes D1-V1 in **both** passes, with the pass-B position within 0.15 arcsec of pass A. Candidates in overlapping
+cells are merged within 0.3 arcsec. No cut on pipeline flag bits (recorded, reported).
+
+## Positive control (`control_1062.py`, run and reported before the 1053 selection is run)
+Same code, same RULES, on program 1062 (EDFS; F062/F129/F184 only; first two passes by time).
+- PC1 (pass/fail): the known T7 WISEA J035231.80-491059.4 is selected. If it fails for a reason other than its S/N, stop and fix
+  before the search; any fix is an amendment.
+- PC2 (reported): recall of the Cao et al. T4+ candidates in 1062 with F129 S/N >= 10 in both passes here. Not pass/fail
+  (their selection is six-band), but if under 50 %, the reason is found before the search.
+
+## Recall and chance controls (1053; computed from the data, before candidates are viewed individually)
+- R1 noise-resampling recall: for isolated point sources in F129 magnitude bins, take each source's two-pass deviations from its
+  mean F129 and F184 as the noise; recall = fraction of resamples of a source with true c = -0.56 (T4), -0.9 (T6), -1.5 (T8)
+  passing K1, K2 in both passes. Also the fraction of sources lost to Q1/Q2 (crowding). No image-level injection (left out).
+- R2 chance two-pass passes: per F129 bin, single-pass pass rates p_A, p_B among all sources; expected chance two-pass count =
+  sum over sources of p_A p_B (assumes independent passes; reported with that caveat).
+
+## Stage B: kill tests (per Stage A candidate)
+- B1 image check (L3 images of both passes, F062/F129/F184, cutouts 6 arcsec): reject if on a diffraction spike, ghost or
+  persistence pattern of a brighter star, at a detector or mosaic edge (< 10 pixels), extended, or not visible in F129 of
+  both passes. If more than 40 candidates, B1 runs on all candidates with F129 < 22 and a random 40 of the rest (seed 1053).
+- B2 known objects: UltracoolSheet; SIMBAD (CfA mirror) cone 5 arcsec; VizieR CatWISE2020 (II/365) and UKIDSS GPS (II/316)
+  cones 15 arcsec, each table with a positive control at a stored row position.
+- B3 motion (only F129 < 20.5 AB, where UKIDSS GPS J is deep enough): a GPS or CatWISE counterpart within 15 arcsec with a
+  consistent magnitude gives an offset and a motion over the epoch difference; absence of a GPS J source at the Roman position
+  for a candidate brighter than GPS's limit is reported as "moved or variable". Fainter candidates get no motion test.
+
+## Claim wording, fixed now
+- Survivors >= 1, none known: "N point sources in the Roman 1053 Galactic-plane fields (l = 20-57 deg, |b| < 3 deg) have the
+  F129-F184 colours of methane T dwarfs in two independent passes and are in no catalogue searched. They are photometric
+  candidates: no spectra; motion tested only for those brighter than F129 = 20.5." claim_type: candidate detection.
+- Survivors that are all known: independent recovery. Zero survivors: null result with R1 recall and the area searched.
+- Words not to be used unless earned: "confirmed", "discovered T dwarf", "Y dwarf" (Y dwarfs are only included if detected in
+  F184; F184 dropouts are not searched).
+
+## Left out (decided now)
+F184 dropouts (Y dwarfs fainter than F184 depth); L and early-T dwarfs (colours shared with reddened stars); image-level
+injection; spectral typing beyond "T4 and later"; the 1 single-pass cell.
