@@ -473,7 +473,7 @@ if g:
     mean = sum(float(r["flux_comov_uJy"]) / float(r["sigma_uJy"]) ** 2 for r in rest) / wsum
     check("V01 stray-light epoch (irac_V01_epochs.csv)", g[0], float(hot["epoch"]), tol=0.006)
     check("V01 flux at that epoch (uJy)", g[1], float(hot["flux_comov_uJy"]), tol=0.51)
-    check("V01 flux without that epoch (uJy, inverse-variance mean)", num(g[2]), mean, tol=0.06)
+    check("V01 flux without that epoch (uJy, inverse-variance mean)", g[2], mean, tol=0.06)
 
 # ---------------------------------------------------------------- 11. numbers the attachments cannot give
 m = re.search(r"brighter than F146 = (\d+) \(more than about (\d+) M_Jup", TXT)
