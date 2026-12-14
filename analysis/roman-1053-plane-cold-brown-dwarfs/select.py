@@ -35,6 +35,8 @@ def build_passes(index):
     """Per cell: F129 visits ordered by time_mean; each paired with the nearest-in-time F184 and F062 visit."""
     by = defaultdict(lambda: defaultdict(list))
     for r in index:
+        if r.get("rows", 0) == 0:  # amendment A2: empty catalogues (no rows, no PSF columns) are not visits
+            continue
         t = pd.Timestamp(r["coadd_info.time_mean"]) if r["coadd_info.time_mean"] else None
         by[r["cell"]][r["filter"]].append((t, r["visit"]))
     passes, skipped = [], {}
@@ -56,6 +58,8 @@ def read(cdir, cell, visit, filt):
     if visit is None:
         return None
     t = pq.read_table(cdir / cell / f"{visit}_{filt}.parquet").to_pandas()
+    if not len(t) or "ra_psf" not in t:
+        return None
     t["ra_u"] = t.ra_psf.where(np.isfinite(t.ra_psf), t.ra)
     t["dec_u"] = t.dec_psf.where(np.isfinite(t.dec_psf), t.dec)
     return t[np.isfinite(t.ra_u) & np.isfinite(t.dec_u)].reset_index(drop=True)

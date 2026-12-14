@@ -79,6 +79,18 @@ F184 dropouts (Y dwarfs fainter than F184 depth); L and early-T dwarfs (colours 
 injection; spectral typing beyond "T4 and later"; the 1 single-pass cell.
 
 ## Amendments
-- A1 (2026-12-14 18:40 UTC, before any results): the header time "UTC ~19:00" is wrong; the text was written 18:05-18:22 UTC
+- A1 (written 2026-12-14 18:24 UTC, committed in d06151f5 at 18:25:47 UTC, before any results): the header time "UTC ~19:00" is wrong;
+  the text was written between the pick (18:13:45 UTC) and the commit
   and committed at 18:22:25 UTC (commit 5dfd4b2d). The AB zeropoint 31.4 for nJy was confirmed afterwards from `kron_abmag`
   vs `kron_flux` in two recon catalogues (spread 1e-6 mag); no rule changed.
+- A2 (2026-12-14 18:52 UTC, found while running the 1062 control; before any 1053 selection): 23 of 4,185 1062 catalogues
+  are empty (0 rows, no PSF columns). Visits whose catalogue has 0 rows are left out of pass construction; an empty F062
+  catalogue counts as no F062 data (V1 then cannot reject). Rules unchanged.
+- A3 (2026-12-14 18:54 UTC, after the 1062 control, BEFORE any 1053 selection was run): control results (control_1062.py, purity_1062.py):
+  PC1 passed (known T7 selected, c = -1.34/-1.33); PC2 recall 11/19 = 0.58 (misses: 5 D1, 5 K1/K2, 1 D2). Of the 24 1062
+  Stage A sources, 12 are in Cao et al.'s final list. By c_max = max(c_A, c_B): <= -0.90: 6 of 6 in Cao's list;
+  -0.90..-0.55: 6 of 9; > -0.55: 0 of 8 (faint, near the cut; 7 of 8 fail Cao's six-band stage A). Selection rules are
+  unchanged. Added before the search: every 1053 Stage A source gets a purity tier from c_max: tier 1 <= -0.90, tier 2
+  -0.90 < c_max <= -0.55, tier 3 > -0.55. Tier 3 is listed but not claimed as candidates; the claim counts tiers 1 and 2
+  separately and quotes the 1062 purity per tier (with its small numbers, and that Cao's list is itself candidates).
+  Contaminants at high latitude (compact galaxies) differ from those in the plane; this is a caveat, not a correction.

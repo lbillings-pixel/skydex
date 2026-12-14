@@ -1,0 +1,40 @@
+{
+ "cells_searched": 334,
+ "cells_skipped": {
+  "057m50x35y61": "1 F129 visit(s) with times; 1 F184",
+  "057m50x36y46": "1 F129 visit(s) with times; 1 F184",
+  "057m50x41y58": "1 F129 visit(s) with times; 1 F184",
+  "057m50x42y49": "1 F129 visit(s) with times; 1 F184",
+  "057m50x43y57": "1 F129 visit(s) with times; 1 F184",
+  "057m50x46y64": "1 F129 visit(s) with times; 1 F184",
+  "057m50x49y58": "1 F129 visit(s) with times; 1 F184",
+  "057m50x57y57": "1 F129 visit(s) with times; 1 F184",
+  "057m50x61y65": "1 F129 visit(s) with times; 1 F184",
+  "061m50x51y36": "1 F129 visit(s) with times; 1 F184",
+  "061m50x54y34": "1 F129 visit(s) with times; 1 F184",
+  "061m50x59y32": "1 F129 visit(s) with times; 1 F184",
+  "061m50x64y51": "1 F129 visit(s) with times; 1 F184",
+  "061m50x66y54": "1 F129 visit(s) with times; 1 F184",
+  "061m50x68y57": "1 F129 visit(s) with times; 1 F184",
+  "061m50x68y59": "1 F129 visit(s) with times; 1 F184"
+ },
+ "f129_rows": 1338677,
+ "sn_ok_pairs": 233425,
+ "sequential": {
+  "A_D1": 472092,
+  "A_D1D2": 348252,
+  "A_D1D2Q1": 86892,
+  "A_D1D2Q1Q2": 85749,
+  "A_+K1": 2271,
+  "A_+K2": 2091,
+  "A_+V1": 119,
+  "B_D1": 425405,
+  "B_D1D2": 315269,
+  "B_D1D2Q1": 64467,
+  "B_D1D2Q1Q2": 63749,
+  "B_+K1": 1667,
+  "B_+K2": 1544,
+  "B_+V1": 83
+ },
+ "stageA_merged": 24
+}
