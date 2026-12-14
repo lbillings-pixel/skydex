@@ -129,3 +129,7 @@ injection; spectral typing beyond "T4 and later"; the 1 single-pass cell.
   so B0b is weak in the passing direction. The pre-registered B1-B3 still run on all 19 Stage A sources, so their results
   do not depend on B0/B0b. Seen and to be reported, not acted on: 9 of 19 sources fall in region 280m12 (166 of 1041
   searched cells), and the F184 - H offset grows for H < 12.5 (F184 non-linear or saturating for bright stars).
+- A7 (2026-12-14 22:06 UTC). B2/B3 data sources: the CfA VizieR mirror returned replies cut short after the column list (II/365) or 504
+  (II/316), and CDS VizieR returned 404, so CatWISE2020 is queried from IRSA TAP (catwise_2020, same table) with the same
+  positive control; UKIDSS GPS is "not checked" for every source. B3 therefore rests on CatWISE only (6 arcsec resolution,
+  confused in the plane). B1 edge rule read as 10 detector pixels = 20 coadd pixels (0.055 arcsec); both are reported.

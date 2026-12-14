@@ -1,0 +1,109 @@
+{
+ "cells": 1041,
+ "survivor_cells": [
+  {
+   "cell": "277m09x31y65",
+   "n": 955,
+   "med_cA": 1.5610675811767578,
+   "blue_frac_both": 0.013612565445026177,
+   "rank_medcA_pct": 0.957,
+   "rank_blue_both_pct": 0.894
+  },
+  {
+   "cell": "277m09x35y69",
+   "n": 869,
+   "med_cA": 0.7781963348388672,
+   "blue_frac_both": 0.0667433831990794,
+   "rank_medcA_pct": 0.584,
+   "rank_blue_both_pct": 1.0
+  },
+  {
+   "cell": "280m09x31y29",
+   "n": 5743,
+   "med_cA": 1.2017898559570312,
+   "blue_frac_both": 0.010099251262406407,
+   "rank_medcA_pct": 0.821,
+   "rank_blue_both_pct": 0.817
+  },
+  {
+   "cell": "280m12x63y33",
+   "n": 5882,
+   "med_cA": 0.6499500274658203,
+   "blue_frac_both": 0.005780346820809248,
+   "rank_medcA_pct": 0.424,
+   "rank_blue_both_pct": 0.706
+  },
+  {
+   "cell": "280m12x67y29",
+   "n": 5929,
+   "med_cA": 0.9359359741210938,
+   "blue_frac_both": 0.0062405127340192275,
+   "rank_medcA_pct": 0.706,
+   "rank_blue_both_pct": 0.719
+  },
+  {
+   "cell": "280m12x67y31",
+   "n": 6974,
+   "med_cA": 0.7093324661254883,
+   "blue_frac_both": 0.012618296529968454,
+   "rank_medcA_pct": 0.49,
+   "rank_blue_both_pct": 0.88
+  },
+  {
+   "cell": "280m12x67y33",
+   "n": 6536,
+   "med_cA": 0.6470775604248047,
+   "blue_frac_both": 0.008873929008567932,
+   "rank_medcA_pct": 0.421,
+   "rank_blue_both_pct": 0.793
+  },
+  {
+   "cell": "280m12x67y36",
+   "n": 6516,
+   "med_cA": 0.5122861862182617,
+   "blue_frac_both": 0.00798035604665439,
+   "rank_medcA_pct": 0.234,
+   "rank_blue_both_pct": 0.761
+  }
+ ],
+ "all_cells_median_blue_frac_both": 0.0001238390092879257,
+ "clustering_by_region": {
+  "280m12": {
+   "survivors": 5,
+   "cells_searched": 166,
+   "expected": 1.28,
+   "poisson_p_ge": 0.0099
+  },
+  "277m09": {
+   "survivors": 2,
+   "cells_searched": 103,
+   "expected": 0.79,
+   "poisson_p_ge": 0.1882
+  },
+  "280m09": {
+   "survivors": 1,
+   "cells_searched": 185,
+   "expected": 1.42,
+   "poisson_p_ge": 0.7587
+  }
+ },
+ "veto_leak": {
+  "cells": [
+   "277m09x31y65",
+   "277m09x35y69",
+   "280m09x31y29",
+   "280m12x63y33",
+   "280m12x67y29",
+   "280m12x67y31",
+   "280m12x67y33",
+   "280m12x67y36"
+  ],
+  "blue_both_F129_19_21": 4,
+  "blue_vetoed_by_V1": 1,
+  "blue_not_vetoed": 3,
+  "normal_F129_19_21": 13397,
+  "f_normal_not_vetoable": 0.7267,
+  "expected_leak": 2.66,
+  "survivors_in_cells": 8
+ }
+}
