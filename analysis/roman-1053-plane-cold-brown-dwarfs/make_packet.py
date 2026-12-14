@@ -250,7 +250,7 @@ image-level injection; F184 dropouts (Y dwarfs); L and early-T dwarfs; the {cut[
 A first run without recalibration was invalid (large visit-to-visit zero-point offsets) and is not used.
 
 ## Pre-registration and amendments
-Pre-registered before any 1053 colour was formed; amendments A1-A9 are dated in attachments/code/docs/prereg.md: A4-A5
+Pre-registered in commit 5dfd4b2d859b (Code and history link below) before any 1053 colour was formed; amendments A1-A9 are dated in attachments/code/docs/prereg.md: A4-A5
 (recalibration) after the first Stage A counts, A6 and A9 (2MASS, aperture and F184-flag tests) after the Stage A table, A7-A8
 (data sources, Gaia) after Stage B. The outcome label moved from "candidate detection" to the pre-registered null result.
 
