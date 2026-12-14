@@ -68,7 +68,7 @@ for (i, ra, de, mode, vis, vj, pm, se, mm, tier, ls, dawn), r in zip(tab, B):
     if not ok: print("   mismatch in row", i)
 out(bad == 0, "csv", "table rows that differ from catalog.csv", bad, 0)
 dawn_rows = sorted(int(t[0]) for t in tab if t[11].strip())
-m = re.search(r"\d+ \(([#\d, ]+)\) have its flag `tot`", BODY)
+m = re.search(r"\d+ \(([#\d, ]+)\) have its flag\s+`tot`", BODY)
 out(m is not None and dawn_rows == sorted(int(x) for x in re.findall(r"#(\d+)", m.group(1))), "page", "DAWN column matches the list in Confidence", dawn_rows, m.group(1) if m else "NOT FOUND")
 num("page", "DAWN galaxies: count in the claim", len(dawn_rows), r"has (\d+) of the 12 in its galaxy sample")
 num("page", "DAWN galaxies: summary row", len(dawn_rows), r'value: "(\d+)/12 in a published galaxy sample')
@@ -78,12 +78,13 @@ dawn_out = sorted(int(x) for x in re.findall(r"#(\d+)", m2.group(2)))
 out(dawn_out == dawn_rows and int(m2.group(1)) == len(dawn_rows), "out", "DAWN galaxy-sample members (cds_tables.txt) match the table", dawn_out, dawn_rows)
 dw = rd("dawn_totsamp.txt")
 out('"selection of reliable objects"' in BODY and "#Title: selection of reliable objects in the DAWN PL Catalogue" in dw and "selection of reliable objects in the DAWN PL Catalogue" in rd("cds_check.txt"), "out", "VizieR's title of the DAWN table (dawn_totsamp.txt, cds_check.txt)", "found", "quoted")
-out('`tot` ("total\n  sample")' in BODY and "#Column\ttot\t(A5)\tCategory boolean for the total sample" in dw, "out", "VizieR's description of column tot (dawn_totsamp.txt)", "found", "quoted")
+NB = " ".join(BODY.split())
+out('"Category boolean for the total sample"' in NB and "#Column\ttot\t(A5)\tCategory boolean for the total sample" in dw, "out", "VizieR's description of column tot (dawn_totsamp.txt)", "found", "quoted")
 out(rd("cds_check.txt").count("J/A+A/708/A104/totsamp") == 12 and "All 12 are in table `totsamp`" in BODY, "out", "all 12 candidates have a row in the table (cds_check.txt)", rd("cds_check.txt").count("J/A+A/708/A104/totsamp"), "All 12")
 drow = {int(x[0]): (x[1], x[2], x[3:]) for x in re.findall(r"^\s*(\d+)\s+[\d.]+\s+\d+\s+([\d.]+)\s+([+-][\d.]+)\s+edfn\s+(True|False)\s+(True|False)\s+(True|False)$", dw, re.M)}
 out(len(drow) == 12 and sorted(i for i, v in drow.items() if v[2][0] == "True") == dawn_rows, "out", "rows with tot True (dawn_totsamp.txt) match the table", sorted(i for i, v in drow.items() if v[2][0] == "True"), dawn_rows)
 out(len(drow) == 12 and all(3600 * math.hypot((float(drow[i + 1][0]) - f(r, "ra_deg")) * math.cos(math.radians(f(r, "dec_deg"))), float(drow[i + 1][1]) - f(r, "dec_deg")) < 0.5 for i, r in enumerate(B)), "csv", "each DAWN row is within 0.5 arcsec of its candidate", "12 of 12" if len(drow) == 12 else len(drow), 12)
-out(all(v[2] == ("True", "True", "True") for i, v in drow.items() if i in dawn_rows) and "star-forming and quiescent flags\n  are both set for all eight" in BODY, "out", "sf and q both True for the eight", "8 of 8", "both set for all eight")
+out(all(v[2] == ("True", "True", "True") for i, v in drow.items() if i in dawn_rows) and "star-forming and quiescent flags are both set for all eight" in " ".join(BODY.split()), "out", "sf and q both True for the eight", "8 of 8", "both set for all eight")
 
 # ---------------- Legacy Surveys ----------------
 sig = [f(r, "ls_dr9_sig_along") for r in B]
@@ -98,6 +99,13 @@ num("csv", "the marginal one: number", marg[0][0], r"The other one, #(\d+), is m
 num("csv", "the marginal one: sigma", marg[0][1], r"is marginal at ([\d.]+)σ", 1e-9)
 num("csv", "#8 sigma", sig[7], r"#8 is at ([\d.]+)σ", 1e-9)
 out([i + 1 for i, s in enumerate(sig) if s != s] == [6, 11, 12], "csv", "untestable in LS", [i + 1 for i, s in enumerate(sig) if s != s], "#6, #11 and #12")
+# DAWN wording after reading the paper (arXiv:2504.17867v1, Sect. 3.1): no unsourced template list, flags hedged
+out("Pickles" not in TXT and "Bohlin" not in TXT, "page", "the unsourced list of DAWN stellar templates is gone", "absent", "absent")
+out("arXiv:2504.17867" in FM and "arXiv:2504.17867" in BODY, "page", "DAWN paper cited by arXiv number in known check and Confidence", "found", "found")
+out("stellar templates of COSMOS2020 (Weaver et al. 2022), which the paper does not list" in NB and "templates of COSMOS2020 (Weaver et al. 2022), which the paper does not list" in FM, "page", "templates described as the paper describes them", "found", "found")
+m4 = re.search(r"The (\d+) without `tot` are not thereby classed as stars", NB)
+out(m4 is not None and int(m4.group(1)) == sum(1 for v in drow.values() if v[2][0] == "False") == 12 - len(dawn_rows), "out", "rows with tot False (dawn_totsamp.txt), said not to be classed as stars", sum(1 for v in drow.values() if v[2][0] == "False"), m4.group(1) if m4 else "NOT FOUND")
+out("Reading that as membership of the paper's galaxy sample is ours" in NB and "by our reading of its flag tot" in FM, "page", "reading of tot labelled as ours", "found", "found")
 # the split of the DAWN eight: motion measured twice (ours and Legacy Surveys > 5 sigma) or once
 dg = [i for i in dawn_rows if sig[i - 1] > 5]; d3 = sorted(set(dawn_rows) - set(dg))
 ids = lambda pat: [int(x) for x in re.findall(r"#(\d+)", re.search(pat, TXT, re.S).group(1))] if re.search(pat, TXT, re.S) else None

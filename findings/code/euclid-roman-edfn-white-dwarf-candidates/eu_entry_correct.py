@@ -193,9 +193,13 @@ parallax; the parallax scale for blue sources is untested. Individual distances 
 
 - **No spectra** exist for any of the 12 (DESI DR1, SDSS DR18).
 - **A published classification disagrees for eight.** All 12 are in table `totsamp` of the Cosmic DAWN catalogue
-  (A&A 708, A104; VizieR: "selection of reliable objects"). {len(DAWN)} ({dawn_txt}) have its flag `tot` ("total
-  sample") set, which we read as that paper's galaxy sample (`dawn_totsamp.txt`). Its star-forming and quiescent flags
-  are both set for all eight, which we cannot explain.
+  (A&A 708, A104; arXiv:2504.17867; VizieR: "selection of reliable objects"). {len(DAWN)} ({dawn_txt}) have its flag
+  `tot` ("Category boolean for the total sample") set (`dawn_totsamp.txt`). Reading that as membership of the paper's
+  galaxy sample is ours. That sample keeps a source only if a galaxy template fits it better than the stellar
+  templates of COSMOS2020 (Weaver et al. 2022), which the paper does not list; we did not establish whether they
+  include white dwarfs. The star-forming and quiescent flags are both set for all eight, though the paper puts a
+  galaxy in one or the other: unexplained, and a reason for caution about the flags. The {12 - len(DAWN)} without `tot` are not
+  thereby classed as stars: the sample has other cuts (e.g. S/N ≥ 3 in IRAC) that faint blue sources can fail.
   - *Five are stars* ({num5}). Their motion is measured twice independently: here at {min(o5):.1f}–{max(o5):.1f}σ, and in
     the Legacy Surveys at {min(s5):.1f}–{max(s5):.1f}σ, in the same direction (at most {max(p5):.0f} mas across it)
     and at {min(r5):.2f}–{max(r5):.2f} of the predicted size. A galaxy does not move.
@@ -228,10 +232,10 @@ VIS-undetected sources, individual parallaxes, stars brighter than VIS 18–19, 
 
 ## Reproduce
 
-Scripts and the printed output of every check are in the code folder; `PLAN.md` gives the order. The per-tile tables
-were deleted after publication. The 2026-12-14 correction was not a rebuild: `eu_entry_correct.py` rewrote the
-published page and `catalog.csv` from the attachments; the edited `eu_entry.py` has not been rerun. `verify.py` checks
-the numbers on this page against `catalog.csv` and the printed outputs.
+Scripts and printed outputs are in the code folder; `PLAN.md` gives the order. The per-tile tables were deleted after
+publication, so the 2026-12-14 correction was not a rebuild: `eu_entry_correct.py` rewrote the published page and
+`catalog.csv` from the attachments, and the edited `eu_entry.py` has not been rerun. `verify.py` checks this page
+against `catalog.csv` and the printed outputs.
 
 ## Corrections
 
@@ -244,7 +248,8 @@ the numbers on this page against `catalog.csv` and the printed outputs.
   - The claim now states the DAWN listing and the lack of spectra, positive control and image inspection. The claim
     type is "new discovery (candidates)"; the short description no longer says stars at about 500 pc.
   - DAWN: of the eight, five have motion measured twice (stars) and three once (possible galaxies); the table's
-    rows and VizieR's description are attached (`dawn_totsamp.txt`).
+    rows and VizieR's description are attached (`dawn_totsamp.txt`). The known check's list of DAWN's stellar
+    templates had no source and is withdrawn; the paper cites those of COSMOS2020 without listing them.
   - Parallax: the raw stack ({raw:+.2f} ± {eraw:.2f} mas) and the pooled movers-minus-control difference
     ({reg:+.2f} ± {ereg:.2f} mas) are now given; {head:+.2f} ± {ehead:.2f} mas was mostly a zero-point correction.
   - Inferred: {old_d[0]:.0f} pc ({old_d[1]:.0f}–{old_d[2]:.0f}), M_VIS {min(Mv_old):.1f}–{max(Mv_old):.1f} became {dmid:.0f} pc ({dlo:.0f}–{dhi:.0f}),
@@ -286,6 +291,8 @@ rep('  - label: Gaia check', f'  - label: against\n    value: "{len(DAWN)}/12 in
 rep('known_check:\n  date: "2026-12-10"', 'known_check:\n  date: "2026-12-14"')
 rep('  result: "No catalogue identifies',
     f'    - "Re-checked 2026-12-14 (CfA mirrors, positive controls; recheck_2026-12-14.txt): SIMBAD, no object within 5\\" of any of the 12; VizieR, no row within 5\\" in {nrt} tables of {nrc} catalogues"\n  result: "No catalogue identifies')
+rep('(A&A 708, A104; J/A+A/708/A104), which keeps a source only if galaxy templates fit it better than its stellar templates (Pickles main-sequence stars, the four hot DA standards of Bohlin et al. 1995, brown dwarfs); the other 4 are in its table but not its sample (the table gives no reason per object)',
+    '(A&A 708, A104; arXiv:2504.17867; J/A+A/708/A104), by our reading of its flag tot; that sample keeps a source only if a galaxy template fits it better than the stellar templates of COSMOS2020 (Weaver et al. 2022), which the paper does not list (whether they include white dwarfs was not established); the other 4 are in its table without the flag, which does not class them as stars (the sample has other cuts, e.g. S/N >= 3 in IRAC)')
 rep('the Cosmic DAWN fit prefers galaxy templates for 8 of the 12 (see Confidence).', f'the Cosmic DAWN catalogue has 8 of the 12 in its galaxy sample; 5 of those move in two independent measurements, the other 3 ({num3}) may be galaxies (see Confidence).')
 att = [("verify.py", "Check: the numbers on the page against catalog.csv and the printed outputs (standard library only)"),
        ("recheck_2026-12-14.txt", "SIMBAD and VizieR re-check of 2026-12-14, with positive controls"),

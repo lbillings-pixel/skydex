@@ -484,7 +484,7 @@ known_check:
     - "Legacy Surveys DR9 north (NOIRLab Data Lab TAP): used as an independent earlier epoch (Evidence), not as a list of known objects"
     - "Literature (web search, 2026-12-10; ADS not queried): no paper found on proper motions or parallaxes from Euclid deep-field multi-epoch catalogues or from Euclid + Roman. Nearest: Euclid Q1 ultracool dwarfs in the deep fields (Euclid + AllWISE proper motions; arXiv:2503.22559), the Euclid DR1 search for companions to Gaia-selected white dwarfs (arXiv:2611.36036), a proposal for a second Euclid epoch (arXiv:2510.23694)"
     - "SIMBAD (CfA mirror, TAP; checked 2026-12-10, after publication, because the CDS hosts were down): no object within 5\" of any of the 12 candidates"
-    - "VizieR, all-catalogue cone of 2\" (CfA mirror): photometric catalogues (Euclid DR1 MER and EDF-N source lists, Legacy Surveys DR8, BASS DR3, SDSS, Pan-STARRS DR2) and three listings that bear on the claim (cds_check.txt, cds_tables.txt): (a) 8 of the 12 (#1, #3, #4, #5, #6, #7, #8, #10) are in the galaxy sample of the Cosmic DAWN stellar-mass-function paper (A&A 708, A104; J/A+A/708/A104), which keeps a source only if galaxy templates fit it better than its stellar templates (Pickles main-sequence stars, the four hot DA standards of Bohlin et al. 1995, brown dwarfs); the other 4 are in its table but not its sample (the table gives no reason per object); (b) 6 of the 12 have galaxy+AGN template fits in a Euclid SED table (J/A+A/712/A182; not limited to X-ray sources); (c) candidate 1 is a Legacy Surveys blue-horizontal-branch candidate in Amarante et al. 2024 (J/A+A/690/A166, 0.20\", P_BHB 0.23), which would put it at ~150 kpc, impossible with its 30 mas/yr motion. No spectral class or spectroscopic redshift for any of the 12"
+    - "VizieR, all-catalogue cone of 2\" (CfA mirror): photometric catalogues (Euclid DR1 MER and EDF-N source lists, Legacy Surveys DR8, BASS DR3, SDSS, Pan-STARRS DR2) and three listings that bear on the claim (cds_check.txt, cds_tables.txt): (a) 8 of the 12 (#1, #3, #4, #5, #6, #7, #8, #10) are in the galaxy sample of the Cosmic DAWN stellar-mass-function paper (A&A 708, A104; arXiv:2504.17867; J/A+A/708/A104), by our reading of its flag tot; that sample keeps a source only if a galaxy template fits it better than the stellar templates of COSMOS2020 (Weaver et al. 2022), which the paper does not list (whether they include white dwarfs was not established); the other 4 are in its table without the flag, which does not class them as stars (the sample has other cuts, e.g. S/N >= 3 in IRAC); (b) 6 of the 12 have galaxy+AGN template fits in a Euclid SED table (J/A+A/712/A182; not limited to X-ray sources); (c) candidate 1 is a Legacy Surveys blue-horizontal-branch candidate in Amarante et al. 2024 (J/A+A/690/A166, 0.20\", P_BHB 0.23), which would put it at ~150 kpc, impossible with its 30 mas/yr motion. No spectral class or spectroscopic redshift for any of the 12"
     - "VizieR, targeted 5\" cones (the all-catalogue cone has missed tables before), rerun on 2026-12-11 with a positive control for each object table (the same cone at the table's own first row must return that row) and with every reply required to echo its query position (cds_targeted_v2.txt; the first run, cds_targeted.txt, had no controls and saved no raw replies): Gentile Fusillo et al. 2019 and 2021 Gaia white dwarfs, Kepler et al. 2016 SDSS white dwarfs, Kleinman et al. 2013 SDSS DR7 white dwarfs, Best et al. 2018 PS1 ultracool dwarfs, Skrzypek et al. 2016 UKIDSS brown dwarfs, Carnero Rosell et al. 2019 DES ultracool dwarfs: no row; the BHB list above returns its row. The 12 move at most 50 mas/yr (Measured), less than 1.5\" since SDSS began imaging in 1998. Kepler et al. 2021 SDSS white dwarfs: VizieR derives this table's positions from Galactic l, b rounded to 0.1 deg, so a 5\" cone cannot test it; matched whole instead (2410 rows, positions parsed from their SDSS names): no row within 24.6 deg of any candidate (kepler21_full.txt)"
     - "Re-checked 2026-12-14 (CfA mirrors, positive controls; recheck_2026-12-14.txt): SIMBAD, no object within 5\" of any of the 12; VizieR, no row within 5\" in 19 tables of 9 catalogues"
   result: "No catalogue identifies any of the 12 as a known star or white dwarf, and none has a spectrum. One SED-based classification pulls against the claim: the Cosmic DAWN catalogue has 8 of the 12 in its galaxy sample; 5 of those move in two independent measurements, the other 3 (#6, #8, #10) may be galaxies (see Confidence). Candidate 1's BHB-candidate listing is ruled out by its proper motion"
@@ -541,9 +541,13 @@ parallax; the parallax scale for blue sources is untested. Individual distances 
 
 - **No spectra** exist for any of the 12 (DESI DR1, SDSS DR18).
 - **A published classification disagrees for eight.** All 12 are in table `totsamp` of the Cosmic DAWN catalogue
-  (A&A 708, A104; VizieR: "selection of reliable objects"). 8 (#1, #3, #4, #5, #6, #7, #8, #10) have its flag `tot` ("total
-  sample") set, which we read as that paper's galaxy sample (`dawn_totsamp.txt`). Its star-forming and quiescent flags
-  are both set for all eight, which we cannot explain.
+  (A&A 708, A104; arXiv:2504.17867; VizieR: "selection of reliable objects"). 8 (#1, #3, #4, #5, #6, #7, #8, #10) have its flag
+  `tot` ("Category boolean for the total sample") set (`dawn_totsamp.txt`). Reading that as membership of the paper's
+  galaxy sample is ours. That sample keeps a source only if a galaxy template fits it better than the stellar
+  templates of COSMOS2020 (Weaver et al. 2022), which the paper does not list; we did not establish whether they
+  include white dwarfs. The star-forming and quiescent flags are both set for all eight, though the paper puts a
+  galaxy in one or the other: unexplained, and a reason for caution about the flags. The 4 without `tot` are not
+  thereby classed as stars: the sample has other cuts (e.g. S/N ≥ 3 in IRAC) that faint blue sources can fail.
   - *Five are stars* (#1, #3, #4, #5, #7). Their motion is measured twice independently: here at 7.3–14.1σ, and in
     the Legacy Surveys at 5.5–9.1σ, in the same direction (at most 22 mas across it)
     and at 0.76–0.97 of the predicted size. A galaxy does not move.
@@ -576,10 +580,10 @@ VIS-undetected sources, individual parallaxes, stars brighter than VIS 18–19, 
 
 ## Reproduce
 
-Scripts and the printed output of every check are in the code folder; `PLAN.md` gives the order. The per-tile tables
-were deleted after publication. The 2026-12-14 correction was not a rebuild: `eu_entry_correct.py` rewrote the
-published page and `catalog.csv` from the attachments; the edited `eu_entry.py` has not been rerun. `verify.py` checks
-the numbers on this page against `catalog.csv` and the printed outputs.
+Scripts and printed outputs are in the code folder; `PLAN.md` gives the order. The per-tile tables were deleted after
+publication, so the 2026-12-14 correction was not a rebuild: `eu_entry_correct.py` rewrote the published page and
+`catalog.csv` from the attachments, and the edited `eu_entry.py` has not been rerun. `verify.py` checks this page
+against `catalog.csv` and the printed outputs.
 
 ## Corrections
 
@@ -592,7 +596,8 @@ the numbers on this page against `catalog.csv` and the printed outputs.
   - The claim now states the DAWN listing and the lack of spectra, positive control and image inspection. The claim
     type is "new discovery (candidates)"; the short description no longer says stars at about 500 pc.
   - DAWN: of the eight, five have motion measured twice (stars) and three once (possible galaxies); the table's
-    rows and VizieR's description are attached (`dawn_totsamp.txt`).
+    rows and VizieR's description are attached (`dawn_totsamp.txt`). The known check's list of DAWN's stellar
+    templates had no source and is withdrawn; the paper cites those of COSMOS2020 without listing them.
   - Parallax: the raw stack (+0.48 ± 0.64 mas) and the pooled movers-minus-control difference
     (+2.17 ± 0.65 mas) are now given; +1.88 ± 0.64 mas was mostly a zero-point correction.
   - Inferred: 532 pc (397–806), M_VIS 13.0–16.3 became 461 pc (355–658),
