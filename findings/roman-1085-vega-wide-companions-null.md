@@ -149,7 +149,7 @@ reported_to: "not yet"
 - V02 (5.0′, F146 23.14): forced F087 − F146 = 1.04 ± 0.09, bluer than any model (≥ 1.75) → probably background, but unconfirmed under the frozen rules.
 - **V03 (7.6′, F146 23.19): unconfirmed.** Forced F087 − F146 = 1.90 ± 0.12 and no F062 detection, consistent with a cold object. No IRAC coverage. A second Roman epoch (Vega moves 0.35″/yr) or JWST would settle it.
 
-**Limits** (Sonora Bobcat, d = 7.68 pc). Completeness is for the searched area. Masses are for F146 − J = 1.77 (the T8-T9 median, assumed for Y dwarfs) and for the models' own colour.
+**Limits** (Sonora Bobcat, d = 7.68 pc). Completeness is for the searched area. Masses are for F146 − J = 1.77 (the T8-T9 median, assumed for Y dwarfs) and for the models' own colour. Bobcat gives the largest mass of the four model families tried; the three ATMO 2020 variants give 4.5-4.9 M_Jup at F146 22.0 and 0.45 Gyr (`masslim.csv`).
 
 | F146 | completeness | 0.45 Gyr | 0.70 Gyr | status |
 |---|---|---|---|---|
