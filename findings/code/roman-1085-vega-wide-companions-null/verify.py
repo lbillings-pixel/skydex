@@ -476,7 +476,7 @@ if g:
     check("V01 flux without that epoch (uJy, inverse-variance mean)", g[2], mean, tol=0.06)
 
 # ---------------------------------------------------------------- 11. numbers the attachments cannot give
-m = re.search(r"brighter than F146 = (\d+) \(more than about (\d+) M_Jup", TXT)
+m = re.search(r"brighter than F146 = (\d+) \(more than about (\d+) M_Jup at 0\.45 Gyr, about (\d+) at 0\.70 Gyr\)", TXT)
 out("SKIP", "bright bound of the search in mass", f"entry {' / '.join(m.groups()) if m else '(not found)'}; needs the model tables, which are no longer on disk")
 
 print(f"\n{RES['PASS']} PASS, {RES['FAIL']} FAIL, {RES['SKIP']} SKIP (not recomputable from the attachments)")

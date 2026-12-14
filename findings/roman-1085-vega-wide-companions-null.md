@@ -2,7 +2,7 @@
 id: roman-1085-vega-wide-companions-null
 name: "No wide cold companion to Vega at 3-10 arcmin in Roman program 1085"
 short_description: "No planetary-mass companion found 1,400-4,600 au from Vega in Roman commissioning images; one faint object unconfirmed"
-claim: "A pre-registered colour search of Roman WFI program 1085 (F062, F087, F146) found no cold companion to Vega between 3 and 10 arcmin (about 1,400-4,600 au). No candidate with F146 between about 16 and 22.0 survives in the searched 89% of the zone. There, a companion of about 5.0-5.4 M_Jup at 0.45 Gyr (6.4-6.9 M_Jup at 0.70 Gyr; Sonora Bobcat, two colour assumptions) would have been recovered with probability 0.84, or 0.59 if faint point sources fail the shape test as often as galaxies; objects brighter than F146 = 16 (more than about 25 M_Jup) are not covered. Of six fainter colour candidates (F146 22.0-23.3), two were excluded by unWISE W2 and two by archival Spitzer IRAC 4.5 µm images; V02 is probably background on a forced F087 colour measured after the freeze, and V03 stays unconfirmed. Their number does not exceed the contaminants expected from a 10-15 arcmin control annulus."
+claim: "A pre-registered colour search of Roman WFI program 1085 (F062, F087, F146) found no cold companion to Vega between 3 and 10 arcmin (about 1,400-4,600 au). No candidate with F146 between about 16 and 22.0 survives in the searched 89% of the zone. There, a companion of about 5.0-5.4 M_Jup at 0.45 Gyr (6.4-6.9 M_Jup at 0.70 Gyr; Sonora Bobcat, two colour assumptions) would have been recovered with probability 0.84, or 0.59 if faint point sources fail the shape test as often as galaxies; objects brighter than F146 = 16 (more than about 20 M_Jup at 0.45 Gyr, about 25 at 0.70 Gyr) are not covered. Of six fainter colour candidates (F146 22.0-23.3), two were excluded by unWISE W2 and two by archival Spitzer IRAC 4.5 µm images; V02 is probably background on a forced F087 colour measured after the freeze, and V03 stays unconfirmed. Their number does not exceed the contaminants expected from a 10-15 arcmin control annulus."
 claim_type: null-result
 kind: wide-companion-search-null-result
 moving: false
@@ -118,7 +118,7 @@ known_check:
   date: "2026-12-14"
   sources:
     - "Janson et al. 2015 (A&A 574, A120): Spitzer 4.5 µm imaging of Vega analysed to 45″ only"
-    - "Beichman et al. 2024 (arXiv:2410.16551): JWST NIRCam coronagraphy of Vega, 1-10″ only"
+    - "Beichman et al. 2024 (arXiv:2410.16551): JWST NIRCam coronagraphy of Vega; mass limits at 1-10″, sources examined to 60″"
     - "Ouedraogo, Artigau et al. 2026 (arXiv:2607.20673): CatWISE2020 common-proper-motion search around 20-pc stars; Vega is probably in the sample but is not named, no companion is reported, and CatWISE is blind inside Vega's glare"
     - "CatWISE2020: 9 rows within 10′ of Vega (7 at 3-10′), all W2 6.9-9.6 with artefact flags (glare)"
     - "SIMBAD (CfA mirror; Vega found as positive control): nothing within 3″ of any vetted object"
@@ -158,13 +158,13 @@ reported_to: "not yet"
 | 23.3 | 0.82 (0.39 pessimistic) | 4.1-4.3 M_Jup | 5.3-5.5 M_Jup | except possibly V02, V03 |
 
 **Limitations.**
-- Brighter than F146 ≈ 16 (more than about 25 M_Jup) is not covered: saturated sources fail the shape test.
+- Brighter than F146 ≈ 16 (more than about 20 M_Jup at 0.45 Gyr, about 25 at 0.70 Gyr) is not covered: saturated sources fail the shape test.
 - Not searched: inside 3′, and 11% of the zone (29% of 3-5′, 7% of 5-10′; masks remove 3-4%, the rest has too few exposures). Over the whole annulus the completeness at F146 22.0 is 0.74 (0.53 pessimistic).
 - Completeness fainter than F146 21 rests on 2 shape-test failures among 16 Gaia stars; the pessimistic value uses all sources.
-- The model grids are no longer on disk. `verify.py` re-derives the 0.45 Gyr masses from the printed track and reads the 0.70 Gyr masses from saved tables. The 6.9 M_Jup value and the bright bound are in no attached file; they were computed from the grids on 2026-12-12 and are carried from the analysis notes.
+- The model grids are no longer on disk. `verify.py` re-derives the 0.45 Gyr masses from the printed track and reads the 0.70 Gyr masses from saved tables. The 6.9 M_Jup value is in no attached file, and the bright bound appears only as an earlier rough figure in `prereg.md` (amendment 3: > 25 M_Jup at 0.45 Gyr). Both are carried from the analysis notes of 2026-12-12, which were computed from the grids.
 - Single epoch, so no motion test. The vetting was only partly blind.
 
 ## Corrections
 
 - 2026-12-12: first posting.
-- 2026-12-14: audit with an independent reviewer; the null result is unchanged. The claim now carries completeness, coverage and the bright bound, and masses for both colour assumptions (before: the lower only). Also corrected: CatWISE is not empty inside 10′; 36 pointings, not 35; V02's colour error (0.09, was 0.08) and status; completeness at F146 22.0 is 0.84 / 0.59 for the searched area (was 0.83 / 0.59-0.60, for 5-10′ only) and 0.92 at F146 20.9 (was 0.90); "after masks" was mostly coverage; a line on injected IRAC sources was removed; the timing of amendments 4 and 5 is stated; two papers were added to the prior-work check. Removed for length: why V02 passed the colour cut (a failed F087 PSF fit), that V04 also looks extended, and that the candidates are too faint for UHS, PS1 or 2MASS.
+- 2026-12-14: audit with an independent reviewer; the null result is unchanged. The claim now carries completeness, coverage and the bright bound, and masses for both colour assumptions (before: the lower only). Also corrected: CatWISE is not empty inside 10′; 36 pointings, not 35; V02's colour error (0.09, was 0.08) and status; completeness at F146 22.0 is 0.84 / 0.59 for the searched area (was 0.83 / 0.59-0.60, for 5-10′ only) and 0.92 at F146 20.9 (was 0.90); "after masks" was mostly coverage; a line on injected IRAC sources was removed; the timing of amendments 4 and 5 is stated; two papers were added to the prior-work check. The bright bound now reads about 20 M_Jup at 0.45 Gyr and about 25 at 0.70 Gyr (was 21-25). Removed for length: why V02 passed the colour cut (a failed F087 PSF fit), that V04 also looks extended, and that the candidates are too faint for UHS, PS1 or 2MASS.
