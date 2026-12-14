@@ -1,0 +1,4 @@
+oid,det,block,iexp,offset_px,usable_as_published,flux_over_segment_median
+K0014,10,1,50,37.2,True,0.076
+K0074,10,1,50,37.9,True,-0.01
+K0086,10,1,50,36.6,True,-0.001
