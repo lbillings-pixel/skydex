@@ -1,9 +1,9 @@
 # Abstract: asteroid rotation in the Roman ecliptic stare (Dataset K, program 1083)
 
-**A 0.8–1.7 km main-belt asteroid, 805180 (2016 CY371), is a candidate super-fast rotator: it turns once every
+**A 0.6–1.7 km main-belt asteroid, 805180 (2016 CY371), is a candidate super-fast rotator: it turns once every
 1.813 ± 0.001 h, below the ~2.2 h limit at which a strengthless rubble pile would fly apart.** It is the clearest rotation
 signal in 13.8 hours of public Nancy Grace Roman Space Telescope imaging of the ecliptic (2026-09-30/10-01). The period
-is seen independently in all three filters (F146, F106, F158; 7.6 rotations), with a 0.26 mag double-peaked light curve.
+is significant in each of the three filter segments (F146, F106, F158; 7.6 rotations) and found independently in two (F106, F158), with a 0.26 mag double-peaked light curve.
 It remains a *candidate*: the "two peaks per rotation" reading rests on a 3.5σ margin (3σ is the registered threshold),
 and with four peaks per rotation it would be an ordinary 3.63 h rotator. A test for four peaks finds no support for that
 (p = 0.35), but cannot rule it out, and no independent light curve confirms it yet; the noisier photometry of an
