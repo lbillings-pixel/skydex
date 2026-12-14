@@ -45,18 +45,23 @@ def main():
     b4 = rows(o53 / "b4_f184_morph_1053.csv")
     rej4 = {int(r["idx"]) for r in b4 if T(r["reject_B4"])}
     rej1 = {int(r["idx"]) for r in j if T(r["b1_reject"])}
-    chk("B4 rejections", f"F184 breadth rejects the other {len(rej4 - rej1)}")
+    chk("B4 rejections", f"the F184 extended flag rejects the other {len(rej4 - rej1)}")
     survivors = len(sa) - len(rej1 | rej4)
     checks.append(("no survivors (B1 or B4 rejects every Stage A source)", survivors == 0, "survivors == 0"))
     chk("survivor count in entry", f"survivors {survivors}")
-    fw = [float(r[k]) for r in b4 if T(r["reject_B4"]) for k in ("fwhm184_ratio_A", "fwhm184_ratio_B")]
-    chk("F184 FWHM ratio range", f"{min(fw):.1f}-{max(fw):.1f} times broader than field stars")
+    b0 = {int(r["idx"]) for r in rows(o53 / "b0_tmass_colour.csv") if T(r["reject_B0"])}
+    fw = [float(r[k]) for r in b4 if T(r["reject_B4"]) and int(r["idx"]) not in b0 for k in ("fwhm184_ratio_A", "fwhm184_ratio_B")]
+    fws = [float(r[k]) for r in b4 if T(r["reject_B4"]) and int(r["idx"]) in b0 for k in ("fwhm184_ratio_A", "fwhm184_ratio_B")]
+    both = all(T(r["ext184_A"]) and T(r["ext184_B"]) for r in b4 if T(r["reject_B4"]))
+    chk("F184 flag and FWHM ranges", f"flagged extended in the F184 catalogue in {'both visits' if both else 'at least one visit'} "
+        f"(catalogue FWHM {min(fw):.1f}-{max(fw):.1f} times field stars, {min(fws):.1f}-{max(fws):.1f} for the {len(b0)} bright stars rejected by the 2MASS test)")
     c62 = json.loads((o62 / "control_1062_a5.json").read_text())
     t7 = c62["PC1_known_T7"][0]
     b462 = rows(o62 / "b4_f184_morph_1062.csv")
     t7row = [r for r in b462 if abs(float(r["c_A"]) - t7["c_A"]) < 0.006 and abs(float(r["c_B"]) - t7["c_B"]) < 0.006]
     checks.append(("PC1 T7 selected and kept by B4", bool(c62["PC1_pass"]) and len(t7row) == 1 and not T(t7row[0]["reject_B4"]), "T7 kept"))
     chk("PC1 colours", f"c = {round(t7['c_A'], 2)} / {round(t7['c_B'], 2)}")
+    chk("T7 F184 ratio", f"is not flagged ({float(t7row[0]['fwhm184_ratio_A']):.1f}x)")
     chk("PC2", f"{c62['PC2_selected']} of {c62['PC2_with_both_pass_SN10_pair']} recoverable")
     pur = rows(o62 / "purity_1062_a5.csv")
     pt = {}
@@ -65,12 +70,15 @@ def main():
         pt[t] = (sum(T(r["in_cao_final"]) for r in sel), len(sel))
     chk("1062 tier purity", f"tier 1 {pt[1][0]}/{pt[1][1]}, tier 2 {pt[2][0]}/{pt[2][1]}, tier 3 {pt[3][0]}/{pt[3][1]}")
     lost = sum(T(b["reject_B4"]) and T(p["in_cao_final"]) for b, p in zip(b462, pur))
-    chk("B4 on 1062", f"removes {sum(T(b['reject_B4']) for b in b462)} unconfirmed and {lost} confirmed 1062 sources")
+    chk("B4 on 1062", f"removes {sum(T(b['reject_B4']) for b in b462)} sources not in, and {lost} in, the final candidate list of Cao et al.")
     r1 = [r for r in rows(o53 / "recall_1053_a5_R1.csv") if r["total_recall_c-0.9"] not in ("", "nan", "NaN")]
     col = min(float(r["colour_recall_c-0.9"]) for r in r1)
     tot = [float(r["total_recall_c-0.9"]) for r in r1]
     lo, hi = min(float(r["f129_lo"]) for r in r1), max(float(r["f129_hi"]) for r in r1)
     chk("recall", f"at least {round(col, 2)} at F129 {lo:.0f}-{hi:.1f} but {round(min(tot), 2)}-{round(max(tot), 2)} after crowding")
+    r4 = [r for r in rows(o53 / "recall_1053_a5_R1.csv") if r["total_recall_c-0.56"] not in ("", "nan", "NaN")]
+    c4 = [float(r["colour_recall_c-0.56"]) for r in r4]; t4 = [float(r["total_recall_c-0.56"]) for r in r4]
+    chk("T4 recall", f"colour recall is only {min(c4):.2f}-{max(c4):.2f} ({min(t4):.2f}-{max(t4):.2f} with crowding)")
     cal = rows(o53 / "calib_cells.csv")
     searched = [r["cell"][:6] for r in cal if r["status"].startswith("ok")]
     sb = rows(o53 / "stageB.csv")
@@ -78,7 +86,7 @@ def main():
     k = sum(r["cell"].startswith("280m12") for r in passed)
     lam = len(passed) * searched.count("280m12") / len(searched)
     p = 1 - sum(math.exp(-lam) * lam ** i / math.factorial(i) for i in range(k))
-    chk("280m12 clustering", f"{k} of the {len(passed)} sources that passed the image check were in region 280m12 ({searched.count('280m12')} of {len(searched)} cells; Poisson p = {round(p, 4)})")
+    chk("280m12 clustering", f"{k} of the {len(passed)} sources that passed the image and 2MASS checks were in region 280m12 ({searched.count('280m12')} of {len(searched)} cells; Poisson p = {round(p, 4)})")
     bad = 0
     for name, ok, text in checks:
         print(("PASS" if ok else "FAIL"), name, "" if ok else f"(expected text: {text!r})")
