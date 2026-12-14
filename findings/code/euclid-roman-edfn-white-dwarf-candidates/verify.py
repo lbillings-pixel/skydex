@@ -114,7 +114,7 @@ out([int(t[0]) for t in tab if t[11].strip() == "possible galaxy"] == d3, "csv",
 out(ids(r"\*Five are stars\* \(([#\d, ]+)\)") == dg and len(dg) == 5, "csv", "Confidence: the five", dg, ids(r"\*Five are stars\* \(([#\d, ]+)\)"))
 out(ids(r"\*Three may be galaxies\* \(([#\d, ]+)\)") == d3 and len(d3) == 3, "csv", "Confidence: the three", d3, ids(r"\*Three may be galaxies\* \(([#\d, ]+)\)"))
 out(ids(r"the other \d+ \(([#\d, ]+)\) rest on one measurement") == d3, "csv", "claim: the three", d3, ids(r"the other \d+ \(([#\d, ]+)\) rest on one measurement"))
-out(ids(r'dim: "Cosmic DAWN; ([#\d, ]+) may be galaxies') == d3, "csv", "summary row: the three", d3, ids(r'dim: "Cosmic DAWN; ([#\d, ]+) may be galaxies'))
+out(ids(r'dim: "Cosmic DAWN, by our reading of its flag tot; ([#\d, ]+) may be galaxies') == d3, "csv", "summary row: the three", d3, ids(r'dim: "Cosmic DAWN, by our reading of its flag tot; ([#\d, ]+) may be galaxies'))
 num("csv", "claim: measured twice", len(dg), r"(\d+) of those \d+ have their motion measured twice")
 num("csv", "summary row: move twice", len(dg), r"galaxy sample; (\d+) of them move twice")
 own = [f(r, "pm_masyr") / f(r, "sigma_eff_masyr") for r in B]

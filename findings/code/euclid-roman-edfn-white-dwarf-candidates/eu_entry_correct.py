@@ -149,7 +149,7 @@ trow = "\n".join(
 claim = (f"In two Euclid Deep Field North tiles (0.31 deg2), Euclid DR1's 26 epochs plus Roman commissioning images give proper motions for 163 point sources. "
          f"12 blue movers at VIS 21.6-25.0 with no Gaia counterpart are white-dwarf candidates, from catalogue data alone. For: Legacy Surveys positions from about 2018 "
          f"show the motion of {n5s} of them at more than 5 sigma (one more is marginal at {marg[0][1]:.1f} sigma), and their stacked parallax exceeds that of unselected blue sources by "
-         f"{reg:+.2f} +- {ereg:.2f} mas (the raw stack is {raw:+.2f} +- {eraw:.2f} mas). Against: a published catalogue (Cosmic DAWN) has {len(DAWN)} of the 12 in its galaxy sample. "
+         f"{reg:+.2f} +- {ereg:.2f} mas (the raw stack is {raw:+.2f} +- {eraw:.2f} mas). Against: a published catalogue (Cosmic DAWN) has {len(DAWN)} of the 12 in its galaxy sample, by our reading of its flag tot. "
          f"{len(dawn5)} of those {len(DAWN)} have their motion measured twice independently and are stars; the other {len(dawn_rest)} ({num3}) rest on one measurement and may be galaxies. "
          f"There are no spectra, no white dwarf of known motion was recovered as a positive control, and no images were inspected.")
 
@@ -196,7 +196,7 @@ parallax; the parallax scale for blue sources is untested. Individual distances 
   (A&A 708, A104; arXiv:2504.17867; VizieR: "selection of reliable objects"). {len(DAWN)} ({dawn_txt}) have its flag
   `tot` ("Category boolean for the total sample") set (`dawn_totsamp.txt`). Reading that as membership of the paper's
   galaxy sample is ours. That sample keeps a source only if a galaxy template fits it better than the stellar
-  templates of COSMOS2020 (Weaver et al. 2022), which the paper does not list; we did not establish whether they
+  templates of COSMOS2020 (Weaver et al. 2022), which the paper does not list (arXiv v1, read through Sect. 6.2; not attached); we did not establish whether they
   include white dwarfs. The star-forming and quiescent flags are both set for all eight, though the paper puts a
   galaxy in one or the other: unexplained, and a reason for caution about the flags. The {12 - len(DAWN)} without `tot` are not
   thereby classed as stars: the sample has other cuts (e.g. S/N ≥ 3 in IRAC) that faint blue sources can fail.
@@ -287,13 +287,13 @@ rep('    value: "8/12 confirmed"\n    dim: "Legacy Surveys DR9 (~2018) offset al
     f'    value: "{n5s}/12 above 5 sigma, 1 marginal ({marg[0][1]:.1f})"\n    dim: "Legacy Surveys DR9 (~2018) offset along -PM; offset / predicted 0.89 (red validation 1.01)"')
 rep('    value: "+1.88 +- 0.64 mas"\n    dim: "12 candidates; matched controls -0.21 (sd 0.40); Euclid alone +1.92"',
     f'    value: "{reg:+.2f} +- {ereg:.2f} mas above unselected blue sources"\n    dim: "raw stack {raw:+.2f} +- {eraw:.2f}; with a Gaia zero-point {head:+.2f} +- {ehead:.2f} (matched controls on that zero-point {nullm:+.2f}, sd {nulls:.2f})"')
-rep('  - label: Gaia check', f'  - label: against\n    value: "{len(DAWN)}/12 in a published galaxy sample; {len(dawn5)} of them move twice"\n    dim: "Cosmic DAWN; {num3} may be galaxies; no spectra; no white-dwarf positive control; no images inspected"\n  - label: Gaia check')
+rep('  - label: Gaia check', f'  - label: against\n    value: "{len(DAWN)}/12 in a published galaxy sample; {len(dawn5)} of them move twice"\n    dim: "Cosmic DAWN, by our reading of its flag tot; {num3} may be galaxies; no spectra; no white-dwarf positive control; no images inspected"\n  - label: Gaia check')
 rep('known_check:\n  date: "2026-12-10"', 'known_check:\n  date: "2026-12-14"')
 rep('  result: "No catalogue identifies',
     f'    - "Re-checked 2026-12-14 (CfA mirrors, positive controls; recheck_2026-12-14.txt): SIMBAD, no object within 5\\" of any of the 12; VizieR, no row within 5\\" in {nrt} tables of {nrc} catalogues"\n  result: "No catalogue identifies')
 rep('(A&A 708, A104; J/A+A/708/A104), which keeps a source only if galaxy templates fit it better than its stellar templates (Pickles main-sequence stars, the four hot DA standards of Bohlin et al. 1995, brown dwarfs); the other 4 are in its table but not its sample (the table gives no reason per object)',
     '(A&A 708, A104; arXiv:2504.17867; J/A+A/708/A104), by our reading of its flag tot; that sample keeps a source only if a galaxy template fits it better than the stellar templates of COSMOS2020 (Weaver et al. 2022), which the paper does not list (whether they include white dwarfs was not established); the other 4 are in its table without the flag, which does not class them as stars (the sample has other cuts, e.g. S/N >= 3 in IRAC)')
-rep('the Cosmic DAWN fit prefers galaxy templates for 8 of the 12 (see Confidence).', f'the Cosmic DAWN catalogue has 8 of the 12 in its galaxy sample; 5 of those move in two independent measurements, the other 3 ({num3}) may be galaxies (see Confidence).')
+rep('the Cosmic DAWN fit prefers galaxy templates for 8 of the 12 (see Confidence).', f'the Cosmic DAWN catalogue has 8 of the 12 in its galaxy sample, by our reading of its flag tot; 5 of those move in two independent measurements, the other 3 ({num3}) may be galaxies (see Confidence).')
 att = [("verify.py", "Check: the numbers on the page against catalog.csv and the printed outputs (standard library only)"),
        ("recheck_2026-12-14.txt", "SIMBAD and VizieR re-check of 2026-12-14, with positive controls"),
        ("dawn_totsamp.txt", "Cosmic DAWN table totsamp: VizieR's description and the rows of the 12 candidates"),
