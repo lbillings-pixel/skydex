@@ -26,8 +26,11 @@ CELL_DEG2 = (5000 * 0.055 / 3600) ** 2
 
 
 def desig(ra, dec):
-    h = ra / 15; hh = int(h); mm = int((h - hh) * 60); ss = ((h - hh) * 60 - mm) * 60
-    s = "-" if dec < 0 else "+"; d = abs(dec); dd = int(d); dm = int((d - dd) * 60); ds = ((d - dd) * 60 - dm) * 60
+    # IAU style: truncate, not round
+    t = int(ra / 15 * 3600 * 100)  # hundredths of a second of time
+    hh, mm, ss = t // 360000, (t // 6000) % 60, (t % 6000) / 100
+    s = "-" if dec < 0 else "+"; u = int(abs(dec) * 3600 * 10)  # tenths of an arcsec
+    dd, dm, ds = u // 36000, (u // 600) % 60, (u % 600) / 10
     return f"R1053 J{hh:02d}{mm:02d}{ss:05.2f}{s}{dd:02d}{dm:02d}{ds:04.1f}"
 
 
@@ -45,11 +48,16 @@ def main():
     for f in CODE:
         shutil.copy2(a / f, att / "code" / f)
     import hashlib  # noqa: E402
+    import os  # noqa: E402
     import re  # noqa: E402
+    names = [x for x in os.environ.get("SKYDEX_REDACT_NAMES", "").split(",") if x.strip()]
+    if not names:
+        sys.exit("set SKYDEX_REDACT_NAMES (comma-separated personal names to redact from the published prereg copy)")
     pre = (a / "docs" / "prereg.md").read_bytes().replace(b"\r\n", b"\n")
-    red, n = re.subn(r"\bLee\b", "the operator", pre.decode("utf-8"))
-    note = (f"<!-- Published copy: the operator's first name replaced by 'the operator' ({n} places), otherwise byte-identical "
-            f"to the run-branch file with sha256 {hashlib.sha256(pre).hexdigest()}. -->\n")
+    red, n = re.subn(r"\b(" + "|".join(re.escape(x.strip()) for x in names) + r")\b", "the operator", pre.decode("utf-8"))
+    note = (f"<!-- Published copy: a personal name replaced by 'the operator' ({n} places), otherwise byte-identical to the "
+            f"run-branch file with sha256 {hashlib.sha256(pre).hexdigest()}. The header time '~19:00' is wrong; amendment A1 "
+            f"gives the real times (commit 18:22 UTC). SUP-001 is an internal period label. -->\n")
     (att / "code" / "docs" / "prereg.md").write_text(note + red, encoding="utf-8", newline="\n")
     for sub, files in (("search_1053", OUT53), ("control_1062_a5", OUT62)):
         (att / "outputs" / sub).mkdir(parents=True, exist_ok=True)

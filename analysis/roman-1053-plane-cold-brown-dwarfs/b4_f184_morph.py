@@ -1,5 +1,5 @@
 """B4 (amendment A9, post hoc, after red-team round 1): F184 morphology. For each Stage A source and each visit, the F184
-row matched within 0.15 arcsec (as in Stage A) gives is_extended and fwhm; the F184 fwhm is compared with the median of
+row nearest to the source (its separation is reported; Stage A matched within 0.15 arcsec) gives is_extended and fwhm; the F184 fwhm is compared with the median of
 point-like F184 sources within 0.5 mag in the same cell and visit. Reject if F184 is_extended in either visit (B1 rejects
 "extended" sources; the image check judged F129 only). Run on 1062 too: the rule must keep the known T7 dwarf.
 
