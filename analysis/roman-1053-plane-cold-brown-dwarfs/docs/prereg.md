@@ -133,3 +133,7 @@ injection; spectral typing beyond "T4 and later"; the 1 single-pass cell.
   (II/316), and CDS VizieR returned 404, so CatWISE2020 is queried from IRSA TAP (catwise_2020, same table) with the same
   positive control; UKIDSS GPS is "not checked" for every source. B3 therefore rests on CatWISE only (6 arcsec resolution,
   confused in the plane). B1 edge rule read as 10 detector pixels = 20 coadd pixels (0.055 arcsec); both are reported.
+- A8 (2026-12-14 22:32 UTC). Added after the full prior-claim check reported Gaia DR3 sources about 1.9 arcsec from two survivors (at
+  positions rounded to 0.001 deg by a bug since fixed): b2b_gaia.py, a Gaia DR3 cone at full precision with proper motion to
+  the Roman epoch; a Gaia source within 0.5 arcsec rejects (a T dwarf at F129 ~ 20 is far below Gaia's limit). Can only
+  remove candidates; written before the full-precision result was seen.

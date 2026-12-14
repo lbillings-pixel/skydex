@@ -16,10 +16,10 @@ from PIL import Image
 SLUG = "roman-1053-plane-cold-brown-dwarfs"
 CODE = ["select.py", "select_a4.py", "fetch_cats.py", "recon_schema.py", "synth_colours.py", "synth_colours.csv", "control_1062.py",
         "purity_1062.py", "recall.py", "calib_check_2mass.py", "tmass_tiles.py", "b0_tmass_colour.py", "b0b_aper_colour.py",
-        "b1_cutouts.py", "b2_known.py", "b3_motion.py", "stageB_summary.py", "locus_check.py", "make_packet.py", "RULES.json",
+        "b1_cutouts.py", "b2_known.py", "b2b_gaia.py", "b3_motion.py", "stageB_summary.py", "locus_check.py", "make_packet.py", "RULES.json",
         "CALIB.json"]
 OUT53 = ["cutflow.json", "passes.csv", "calib_cells.csv", "stageA.csv", "recall_1053_a5_R1.csv", "recall_1053_a5_R2.json",
-         "b0_tmass_colour.csv", "b0b_aper_colour.csv", "b2_known.csv", "b3_motion.csv", "stageB.csv", "stageB_summary.json",
+         "b0_tmass_colour.csv", "b0b_aper_colour.csv", "b2_known.csv", "b2b_gaia.csv", "prior_claim_query_log.jsonl", "b3_motion.csv", "stageB.csv", "stageB_summary.json",
          "locus_check.json", "locus_cells.csv"]
 OUT62 = ["cutflow.json", "stageA.csv", "control_1062_a5.json", "control_1062_a5.csv", "purity_1062_a5.csv"]
 CELL_DEG2 = (5000 * 0.055 / 3600) ** 2
