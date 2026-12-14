@@ -274,7 +274,7 @@ if g and t22:
     ok = tuple(g[:4]) == (t22[0][3], t22[0][4], t22[0][5], t22[0][6])
     out("PASS" if ok else "FAIL", "summary-row masses equal the F146 22.0 row of the limits table", f"summary {g[:4]}")
     check("summary: Teff at F146 22.0 (masslim.csv, Bobcat 0.45 Gyr)", g[4], f(ML[("Bobcat", "0.45", "22.0")]["teff"]))
-g = grab(r"F146 . J = ([\d.]+) \(known Y dwarfs\)", "F146 - J colour")
+g = grab(r"F146 . J = ([\d.]+) \(the T8-T9 median, assumed for Y dwarfs\)", "F146 - J colour")
 if g:
     check("F146 - J used (header of masslim.txt)", g[0], float(re.search(r"F146 - J = ([\d.]+)", mt).group(1)))
 # plotted series
@@ -463,8 +463,20 @@ if g:
         check("PS1 row, nearer (arcsec)", g[0], ps[0], tol=0.006)
         check("PS1 row, farther (arcsec)", g[1], ps[1], tol=0.006)
 
+# V01's stray-light epoch: the single-epoch flux, and the inverse-variance mean of the other epochs
+g = grab(r"One V01 epoch \(([\d.]+)\) sits on a stray-light streak from Vega and alone reads (\d+) .Jy; without it the flux is (.[\d.]+) .Jy", "V01 stray-light sentence")
+if g:
+    v1 = [r for r in csv.DictReader(open(os.path.join(A, "irac_V01_epochs.csv"), encoding="utf-8-sig"))]
+    hot = max(v1, key=lambda r: float(r["flux_comov_uJy"]))
+    rest = [r for r in v1 if r is not hot]
+    wsum = sum(1 / float(r["sigma_uJy"]) ** 2 for r in rest)
+    mean = sum(float(r["flux_comov_uJy"]) / float(r["sigma_uJy"]) ** 2 for r in rest) / wsum
+    check("V01 stray-light epoch (irac_V01_epochs.csv)", g[0], float(hot["epoch"]), tol=0.006)
+    check("V01 flux at that epoch (uJy)", g[1], float(hot["flux_comov_uJy"]), tol=0.51)
+    check("V01 flux without that epoch (uJy, inverse-variance mean)", num(g[2]), mean, tol=0.06)
+
 # ---------------------------------------------------------------- 11. numbers the attachments cannot give
-m = re.search(r"brighter than F146 = (\d+) \(roughly ([\d-]+) M_Jup", TXT)
+m = re.search(r"brighter than F146 = (\d+) \(more than about (\d+) M_Jup", TXT)
 out("SKIP", "bright bound of the search in mass", f"entry {' / '.join(m.groups()) if m else '(not found)'}; needs the model tables, which are no longer on disk")
 
 print(f"\n{RES['PASS']} PASS, {RES['FAIL']} FAIL, {RES['SKIP']} SKIP (not recomputable from the attachments)")
