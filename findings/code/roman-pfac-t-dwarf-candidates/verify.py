@@ -165,7 +165,7 @@ check("expected number of T4-T9 at stage 1 on the AB scale (recall_folded_ab.txt
       grab(r"\*\*Expected number:\*\* ([\d.]+) T4-T9 dwarfs at stage 1 \(range ([\d.]+)-([\d.]+); `recall_folded_ab.txt`\)\. (\d+) sources pass stage 1, above that range"), 0.0501)
 check("summary row: found at stage 1, expected, range", [len(S2)] + exn, grab(r'value: "(\d+) at stage 1 vs ([\d.]+) expected"\s+dim: "T4-T9, range ([\d.]+)-([\d.]+):'), 0.0501)
 check("Corrections: expected number, old (recall_folded.txt) -> new", exo + exn, grab(r"Expected T4-T9 at stage 1: ([\d.]+) \(([\d.]+)-([\d.]+)\) -> ([\d.]+) \(([\d.]+)-([\d.]+)\)"), 0.0501)
-check("the stage-1 count is above the new range and the 26 kept are inside it (1 = yes each)", [int(len(S2) > exn[2]), int(exn[1] < len(C) < exn[2])], [1, 1])
+check("the stage-1 count is above the new range (1 = yes)", int(len(S2) > exn[2]), 1)
 
 # ---------------------------------------------------------------- distances on the AB system
 TPL = {r["spt"]: r for r in rows("templates_ab.csv")}
@@ -199,8 +199,8 @@ check("recomputed from horava_candidates.csv (0.5 arcsec): his rows, of our 26 i
       [(grab(r"Its list of (\d+) holds") or [None])[0], len(inH), (grab(r"(\d+) candidates not in his list \(") or [None])[0], (grab(r"(\d+) of Horava's 24 are not in our list") or [None])[0]])
 check("prior_match.csv agrees with the recomputed match (rows that differ)", sum(1 for r in C if PM[r["name"]]["horava_name"] != hm.get(r["name"], "")), 0)
 h311 = [h for h in HVT if h["name"] == hm[b311["name"]]][0]
-check("Horava's row for 41y66_311: proper motion (mas/yr), sigma as measured, sigma after parallax", [round(fl(h311["app_pm"])), fl(h311["app_sigma"]), fl(h311["pm_plx_sigma"])],
-      grab(r"a proper motion \((\d+) mas/yr, ([\d.]+) sigma as measured, ([\d.]+) sigma after his parallax correction\)"), 1e-6)
+check("Horava's row for 41y66_311: proper motion (mas/yr) and sigma, as measured and after his parallax correction", [round(fl(h311["app_pm"])), fl(h311["app_sigma"]), round(fl(h311["pm_plx_T6"])), fl(h311["pm_plx_sigma"])],
+      grab(r"a proper motion \((\d+) mas/yr at ([\d.]+) sigma as measured; (\d+) mas/yr at ([\d.]+) sigma after his parallax correction\)"), 1e-6)
 qh = grab(r"41y66_311: (\d+) pc \(range (\d+)-(\d+)\); Horava gives (\d+) \(([\d-]+)\)")
 check("Measured: 41y66_311 distance and range; Horava's distance and range for the same object", [fl(b311["d_pc_best"]), fl(b311["d_pc_lo"]), fl(b311["d_pc_hi"]), fl(h311["d_pc_T6"]), h311["d_pc_T5_T7"]], qh)
 check("our distance for 41y66_311 is within 5% of Horava's (1 = yes)", int(abs(fl(b311["d_pc_best"]) / fl(h311["d_pc_T6"]) - 1) < 0.05), 1)

@@ -1082,7 +1082,7 @@ assert len(_outB) == 3 and _outB.min() > 0 and _outB.max() < 4, _outB
 # distances: old (Vega zero point) and corrected (AB)
 old311 = C_OLD[C_OLD.name == lead["name"]].iloc[0]
 ex_old = [float(x) for x in grab(r"T4-T9: expected passing stage 1 = ([0-9.]+) \(H 119-324 pc, thick 0-12%: ([0-9.]+) - ([0-9.]+); with the flux scale \+-0.25 mag \(A9\): ([0-9.]+) - ([0-9.]+)\)", rf_old, n=0).groups()]
-assert ex[0] < ex_old[0] and n_s1 > ex[4] and ex[3] < len(C) < ex[4], (ex, ex_old)
+assert ex[0] < ex_old[0] and n_s1 > ex[4], (ex, ex_old)
 open(os.path.join(codedir, "ab_fix.txt"), "w", encoding="utf-8", newline="\n").write(open(f"{AUD}/ab_fix.txt", encoding="utf-8").read().replace("\r\n", "\n"))
 assert abs(KD - grab(r"distance factor = ([\d.]+)", open(f"{AUD}/ab_fix.txt", encoding="utf-8").read())) < 1e-4
 # our own proper motions (pf_pm.py, pf_pm_parallax.py)
@@ -1165,7 +1165,7 @@ hsub(r"^(  - label: spectra\n    value: .*\n    dim: ).*$",
      f"    dim: \"Zenodo 10.5281/zenodo.25061490, earlier than this entry; {n_pa} of 26 in @pmcao's later stage-A list (2026-12-12), none in its final catalogue; {len(ours_only)} not in Horava's list ({n_none} in no list)\"")
 hsub(r"^  - label: expected count\n    value: .*\n    dim: .*$",
      f"  - label: expected count\n    value: \"{n_s1} at stage 1 vs {ex[0]:.1f} expected\"\n"
-     f"    dim: \"T4-T9, range {ex[3]:.1f}-{ex[4]:.1f}: more pass stage 1 than the range allows; the 26 kept are inside it\"")
+     f"    dim: \"T4-T9, range {ex[3]:.1f}-{ex[4]:.1f}: more pass stage 1 than the range allows; the expectation stops at stage 1\"")
 hsub(r"^  export_pill: .*$", f"  export_pill: \"Roman PFAC deep field · 26 T-dwarf candidates · {n_hv} also in an earlier list · prism types {sp_T}, {a5['T']}, {a7['T']}\"")
 hsub(r"^  date: \"2026-12-11\"$", '  date: "2026-12-14"')
 hsub(r"^(  found_by: \"Claude \(Anthropic\), in a Claude Code session directed by @lbillings-pixel)\"$",
@@ -1198,7 +1198,7 @@ A colour selection in Roman's PFAC deep field (program 1084, {area:.2f} deg2), f
 ## Evidence
 
 - **Selection** (PLAN.md): methane colours and a red optical slope. {n_src:,} five-band sources, {n_s1} pass the catalogue cuts, {n_auto} pass forced photometry, 26 remain after two vetoes.
-- **Expected number:** {ex[0]:.1f} T4-T9 dwarfs at stage 1 (range {ex[3]:.1f}-{ex[4]:.1f}; `recall_folded_ab.txt`). {n_s1} sources pass stage 1, above that range; the 26 kept are inside it.
+- **Expected number:** {ex[0]:.1f} T4-T9 dwarfs at stage 1 (range {ex[3]:.1f}-{ex[4]:.1f}; `recall_folded_ab.txt`). {n_s1} sources pass stage 1, above that range. The expectation stops at stage 1 and does not cover the 26 kept.
 - **Galaxies and quasars:** against {n_phys:,} plausible galaxy and {n_qso:,} quasar models, every tier-A candidate fits a T template better, by chi2 >= {fl(dgA_pl.min()):.0f} and >= {fl(dqA.min()):.0f}. "Plausible" is a judgment. {len(amb_neg)} of tier B fit some galaxy model at least as well, and tier C (no F087 data) cannot be separated from emission-line galaxies.
 - **Size:** {szc_all[0]} of 26 have a half-light radius in the stellar window (0.115-0.135"), against {szc_all[2]} expected for compact sources of the same brightness (P {fp(ex_c[0])}). The window was chosen after inspection.
 - **Prism spectra** (rules and code hashed before each spectrum was seen; two visits each):
@@ -1219,7 +1219,7 @@ Prism types: {short(lead['name'])} {sp_T}, {a5['sh']} {a5['T']}, {a7['sh']} {a7[
 
 ## Confidence
 
-- **{short(lead['name'])} is a T dwarf:** two independent reductions agree, and Horava adds a grism spectrum and a proper motion ({float(hv311.app_pm):.0f} mas/yr, {float(hv311.app_sigma):.1f} sigma as measured, {float(hv311.pm_plx_sigma):.1f} sigma after his parallax correction).
+- **{short(lead['name'])} is a T dwarf:** two independent reductions agree, and Horava adds a grism spectrum and a proper motion ({float(hv311.app_pm):.0f} mas/yr at {float(hv311.app_sigma):.1f} sigma as measured; {float(hv311.pm_plx_T6):.0f} mas/yr at {float(hv311.pm_plx_sigma):.1f} sigma after his parallax correction).
 - **{a5['sh']} and {a7['sh']}:** each rests on our one reduction of one dataset. Earlier versions of this page called all three "spectroscopically confirmed". Our note on the first result said the object "remains a CANDIDATE until a spectrum with independent data (or proper motion) confirms it"; a later note withdrew that sentence. Both were written after the spectrum was seen (PLAN.md). We now use "confirmed" only for {short(lead['name'])}, because of the independent record.
 - **The other {nA - 3} of tier A** rest on photometry and size; **tier B** on colours only; **tier C** is weak.
 - **Our own proper-motion attempt was unusable.** Over {pm_days:.0f} days {short(lead['name'])} moves {pm311:.0f} mas/yr in our frames, but {pm311_null:.0%} of null draws move more, and resolved galaxies drift {gal_snr:.0f}-{gal_all:.0f} mas/yr (`pm.txt`, `pm_parallax.txt`). We measured no parallax.

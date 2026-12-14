@@ -47,7 +47,7 @@ summary_rows:
     dim: "7.6 expected for compact sources of the same F158 (exact P 2.0e-9); window chosen after inspection"
   - label: expected count
     value: "43 at stage 1 vs 16.7 expected"
-    dim: "T4-T9, range 5.0-37.2: more pass stage 1 than the range allows; the 26 kept are inside it"
+    dim: "T4-T9, range 5.0-37.2: more pass stage 1 than the range allows; the expectation stops at stage 1"
   - label: known objects
     value: "none listed"
     dim: "SIMBAD, Gaia DR3, CatWISE2020, 5 ultracool-dwarf catalogues (positive controls pass); VizieR all-catalogue 26/26 answered"
@@ -1563,7 +1563,7 @@ A colour selection in Roman's PFAC deep field (program 1084, 0.40 deg2), frozen 
 ## Evidence
 
 - **Selection** (PLAN.md): methane colours and a red optical slope. 1,605,560 five-band sources, 43 pass the catalogue cuts, 28 pass forced photometry, 26 remain after two vetoes.
-- **Expected number:** 16.7 T4-T9 dwarfs at stage 1 (range 5.0-37.2; `recall_folded_ab.txt`). 43 sources pass stage 1, above that range; the 26 kept are inside it.
+- **Expected number:** 16.7 T4-T9 dwarfs at stage 1 (range 5.0-37.2; `recall_folded_ab.txt`). 43 sources pass stage 1, above that range. The expectation stops at stage 1 and does not cover the 26 kept.
 - **Galaxies and quasars:** against 1,040,400 plausible galaxy and 9,000 quasar models, every tier-A candidate fits a T template better, by chi2 >= 18 and >= 109. "Plausible" is a judgment. 2 of tier B fit some galaxy model at least as well, and tier C (no F087 data) cannot be separated from emission-line galaxies.
 - **Size:** 21 of 26 have a half-light radius in the stellar window (0.115-0.135"), against 7.6 expected for compact sources of the same brightness (P 2.0e-9). The window was chosen after inspection.
 - **Prism spectra** (rules and code hashed before each spectrum was seen; two visits each):
@@ -1592,7 +1592,7 @@ Prism types: 41y66_311 T6, 39y69_515 T5, 42y67_764 T7, each +- 1 subtype.
 
 ## Confidence
 
-- **41y66_311 is a T dwarf:** two independent reductions agree, and Horava adds a grism spectrum and a proper motion (125 mas/yr, 13.2 sigma as measured, 9.1 sigma after his parallax correction).
+- **41y66_311 is a T dwarf:** two independent reductions agree, and Horava adds a grism spectrum and a proper motion (125 mas/yr at 13.2 sigma as measured; 87 mas/yr at 9.1 sigma after his parallax correction).
 - **39y69_515 and 42y67_764:** each rests on our one reduction of one dataset. Earlier versions of this page called all three "spectroscopically confirmed". Our note on the first result said the object "remains a CANDIDATE until a spectrum with independent data (or proper motion) confirms it"; a later note withdrew that sentence. Both were written after the spectrum was seen (PLAN.md). We now use "confirmed" only for 41y66_311, because of the independent record.
 - **The other 6 of tier A** rest on photometry and size; **tier B** on colours only; **tier C** is weak.
 - **Our own proper-motion attempt was unusable.** Over 61 days 41y66_311 moves 58 mas/yr in our frames, but 21% of null draws move more, and resolved galaxies drift 33-42 mas/yr (`pm.txt`, `pm_parallax.txt`). We measured no parallax.
@@ -1621,4 +1621,4 @@ Prism types: 41y66_311 T6, 39y69_515 T5, 42y67_764 T7, each +- 1 subtype.
   - **Numbers.** Program-1088 exposures flagged SUSPECT: 0 -> 1. Blank-position noise: "3.4x over 57 bins" -> 3.3x over 58. 40y69_845 program-1088 delta-chi2: +144 -> +143.5.
   - **Clock times in PLAN.md are unreliable.** The commit that published the first spectrum is stamped 2026-12-11 07:46 UTC, but the plan dates that result "~14:10 UTC". PLAN.md is left unchanged because its prefixes are hashed; their order is unaffected.
   - **Distances were too large by a factor 1.54.** The absolute magnitudes were on the Vega zero point of MKO J, the photometry is AB, and the 0.938 mag between them (Hewett et al. 2006) was missing. 41y66_311: 213 -> 139 pc (range 126-344 -> 82-223). Expected T4-T9 at stage 1: 34.7 (7.5-81.8) -> 16.7 (5.0-37.2), so the 43 found are now above the range. Selection and types use colours only and are unchanged. PLAN.md, STEELMAN.md, `pf_templates.py` and `recall_folded.txt` keep the old values.
-  - **Added:** the limits above, `verify.py`, the audit files, and Horava's table (`horava_candidates.csv`: his work, see `horava_ATTRIBUTION.txt`). The text was cut from about 8,750 words to about 1,410; the earlier text is in the page history.
+  - **Added:** the limits above, `verify.py`, the audit files, and Horava's table (`horava_candidates.csv`: his work, see `horava_ATTRIBUTION.txt`). The text was cut from about 8,750 words to about 1,420; the earlier text is in the page history.
