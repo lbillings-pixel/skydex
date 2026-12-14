@@ -202,7 +202,7 @@ chk("fields: with none never scored, total, with more never scored than scored",
 G3F = {r["view_id"]: r for r in tab("r3_grades_full.csv")}; K3R = {r["view_id"]: r for r in tab("r3view_key.csv")}; ZID = {r["view_id"] for r in Z}; VT3 = rd("r3_vet.txt")
 b3 = sorted(k for k, r in G3F.items() if r["grade"] == "B" and K3R[k]["kind"] == "real")
 unm = sorted(k for k in b3 if k + ":" not in VT3 and k != "w325")
-m = re.search(r"; (w\d{3}), (w\d{3}) and (w\d{3}) were set aside by eye as edge-on galaxies", E)
+m = re.search(r"; (w\d{3}), (w\d{3}) and (w\d{3}) were zoomed and set aside by eye as edge-on galaxies", E)
 chk("round-3 real B's with no measurement in r3_vet.txt (w325 was measured as v006)", sorted(m.groups()) if m else None, unm)
 chk("those three were zoomed; their grade notes say straight", "True", str(all(k in ZID and "straight" in G3F[k]["note"] for k in unm)))
 chk("round-3 real B's", float(len(b3)), float(g3["B"]), 0)
