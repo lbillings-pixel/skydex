@@ -26,5 +26,13 @@ https://github.com/lbillings-pixel/skydex at commit 3f6e27c.
 6. **Limits.** `completeness.py` → `completeness.csv`; `gaia_completeness.py` → `gaia_completeness_total.csv`.
    `relist_1085.txt` is the re-listing of the program on 2026-12-12.
 
+7. **Check (added 2026-12-14).** `python -I -X utf8 verify.py <this folder> <entry .md>` uses the standard library only.
+   It recomputes the page's numbers from the files here and exits non-zero on any mismatch. Its inputs added with
+   it: `areas.csv`, `s2_fail.csv`, `limits.csv`, `masslim.csv`, `masslim.txt`, `model_colours.csv`, `reach.csv`
+   (outputs of `areas.py`, `completeness.py`, `masslim.py`, `model_colours.py`, `reach.py`), `footprints.csv`
+   (`footprints.py`) and `catwise_within_10arcmin.csv` (the CatWISE2020 rows within 10′ of Vega). The model grids
+   themselves are no longer kept, so the 0.70 Gyr model-colour mass at F146 22.0 and the bright bound in mass are
+   not recomputed.
+
 `prereg.md` gives the rules, each amendment, and when it was written relative to the data it touches. Bulky inputs were
 deleted after use; all are public.
