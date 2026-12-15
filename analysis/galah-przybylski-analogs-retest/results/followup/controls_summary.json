@@ -1,0 +1,6710 @@
+{
+"frame_check": {
+"halpha_min_A": 6562.890000000172,
+"pass": true
+},
+"pcs": [
+{
+"name": "Renson 10910 (F1 Sr Cr Eu)",
+"sobject_id": 161212002601107,
+"reproduced": false,
+"n_ree_holds": 0
+},
+{
+"name": "Renson 35860 (A0 Sr Eu Cr)",
+"sobject_id": 180604001701061,
+"reproduced": false,
+"n_ree_holds": 0
+},
+{
+"name": "Renson 46800 (A8-F7 Sr)",
+"sobject_id": 210915001601201,
+"reproduced": false,
+"n_ree_holds": 0
+},
+{
+"name": "Renson 18970 (B9 Eu Sr Si)",
+"sobject_id": 171207004001244,
+"reproduced": false,
+"n_ree_holds": 3
+},
+{
+"name": "Renson 21530 (A3 Sr)",
+"sobject_id": 180101004301096,
+"reproduced": false,
+"n_ree_holds": 0
+},
+{
+"name": "Renson 50050 (A0 Sr Cr Eu)",
+"sobject_id": 170604006601121,
+"reproduced": false,
+"n_ree_holds": 0
+},
+{
+"name": "Renson 38620 (A2 Cr Eu Sr)",
+"sobject_id": 210721001101262,
+"reproduced": false,
+"n_ree_holds": 0
+},
+{
+"name": "Renson 30770 (A0 Eu Cr)",
+"sobject_id": 160125004501220,
+"reproduced": false,
+"n_ree_holds": 0
+},
+{
+"name": "Renson 43610 (A0 Sr Cr Eu)",
+"sobject_id": 210730001601053,
+"reproduced": false,
+"n_ree_holds": 0
+},
+{
+"name": "Renson 42890 (A0 Si Cr)",
+"sobject_id": 170806002101335,
+"reproduced": false,
+"n_ree_holds": 0
+},
+{
+"name": "Renson 19140 (A2 Sr Eu)",
+"sobject_id": 171207004601331,
+"reproduced": true,
+"n_ree_holds": 8
+},
+{
+"name": "Renson 36290 (A0 Eu Sr Cr)",
+"sobject_id": 200709001101270,
+"reproduced": false,
+"n_ree_holds": 0
+},
+{
+"name": "Renson 28270 (F5 Sr Eu)",
+"sobject_id": 180102005101096,
+"reproduced": true,
+"n_ree_holds": 8
+},
+{
+"name": "Renson 37750 (A5 Sr)",
+"sobject_id": 210126002701381,
+"reproduced": false,
+"n_ree_holds": 0
+},
+{
+"name": "Renson 40010 (A2 Eu Cr)",
+"sobject_id": 170806001601260,
+"reproduced": false,
+"n_ree_holds": 1
+},
+{
+"name": "Renson 19080 (A0 Eu Cr Sr)",
+"sobject_id": 221225003201119,
+"reproduced": false,
+"n_ree_holds": 0
+},
+{
+"name": "Renson 43340 (A2 Eu Cr)",
+"sobject_id": 170510003801318,
+"reproduced": false,
+"n_ree_holds": 1
+},
+{
+"name": "Renson 21353 (F0 Sr)",
+"sobject_id": 151231004901109,
+"reproduced": false,
+"n_ree_holds": 0
+},
+{
+"name": "Renson 39190 (A2 Cr Sr Eu)",
+"sobject_id": 160611003101151,
+"reproduced": false,
+"n_ree_holds": 0
+},
+{
+"name": "Renson 14110 (A2 Sr Eu Cr)",
+"sobject_id": 160813005101303,
+"reproduced": true,
+"n_ree_holds": 7
+},
+{
+"name": "Renson 48620 (A0 Sr Eu Cr)",
+"sobject_id": 170416005801364,
+"reproduced": false,
+"n_ree_holds": 0
+},
+{
+"name": "Renson 59570 (A2 Sr Si)",
+"sobject_id": 151110001601204,
+"reproduced": false,
+"n_ree_holds": 0
+},
+{
+"name": "Renson 47180 (A0 Si Eu Cr)",
+"sobject_id": 200926001601298,
+"reproduced": false,
+"n_ree_holds": 0
+},
+{
+"name": "Renson 39310 (A0 Eu Cr)",
+"sobject_id": 200804001601387,
+"reproduced": false,
+"n_ree_holds": 0
+},
+{
+"name": "Renson 45500 (A2 Eu Sr Cr)",
+"sobject_id": 230804001601292,
+"reproduced": true,
+"n_ree_holds": 6
+}
+],
+"ams": [
+{
+"name": "Renson 22860 (A3-A9)",
+"sobject_id": 160422002001354,
+"reproduced": false
+},
+{
+"name": "Renson 6050 (A4-F2)",
+"sobject_id": 160106001601371,
+"reproduced": false
+},
+{
+"name": "Renson 11790 (A3-F0)",
+"sobject_id": 170202000701202,
+"reproduced": false
+},
+{
+"name": "Renson 25540 (A2-A9)",
+"sobject_id": 160530001601072,
+"reproduced": false
+},
+{
+"name": "Renson 44940 (A3-A7)",
+"sobject_id": 160327006601332,
+"reproduced": false
+},
+{
+"name": "Renson 26270 (A1-A9)",
+"sobject_id": 170510001801049,
+"reproduced": false
+},
+{
+"name": "Renson 50254 (A1-A9)",
+"sobject_id": 210919001601060,
+"reproduced": false
+},
+{
+"name": "Renson 34350 (A1-F1)",
+"sobject_id": 170517002301284,
+"reproduced": false
+},
+{
+"name": "Renson 19483 (A2-F2)",
+"sobject_id": 170511000101064,
+"reproduced": false
+},
+{
+"name": "Renson 38500 (A2-A9)",
+"sobject_id": 210721001101141,
+"reproduced": false
+},
+{
+"name": "Renson 47150 (A1-A7)",
+"sobject_id": 210915001601009,
+"reproduced": false
+},
+{
+"name": "Renson 42330 (A2-A7)",
+"sobject_id": 170314002201376,
+"reproduced": false
+},
+{
+"name": "Renson 46340 (A2-A9)",
+"sobject_id": 200903001601371,
+"reproduced": false
+},
+{
+"name": "Renson 49854 (A2-F1)",
+"sobject_id": 171106001901239,
+"reproduced": false
+},
+{
+"name": "Renson 42020 (A5-F0)",
+"sobject_id": 160813001601297,
+"reproduced": false
+},
+{
+"name": "Renson 44760 (A3-A8)",
+"sobject_id": 210327004601384,
+"reproduced": false
+},
+{
+"name": "Renson 9040 (A3-F1)",
+"sobject_id": 171230003101211,
+"reproduced": false
+},
+{
+"name": "Renson 21170 (A2-A7)",
+"sobject_id": 131217004401069,
+"reproduced": false
+},
+{
+"name": "Renson 36930 (A1-A6)",
+"sobject_id": 170723001601241,
+"reproduced": false
+},
+{
+"name": "Renson 47350 (A1-A9)",
+"sobject_id": 170908001601074,
+"reproduced": false
+},
+{
+"name": "Renson 50504 (A1-F0)",
+"sobject_id": 171003001601332,
+"reproduced": false
+},
+{
+"name": "Renson 36340 (A2-A7)",
+"sobject_id": 200213002501278,
+"reproduced": false
+},
+{
+"name": "Renson 30910 (A1-F3)",
+"sobject_id": 170601001601346,
+"reproduced": false
+},
+{
+"name": "Renson 41880 (A2-A7)",
+"sobject_id": 170805002101065,
+"reproduced": false
+},
+{
+"name": "Renson 39950 (A2-F2)",
+"sobject_id": 160811001601191,
+"reproduced": false
+}
+],
+"null": [
+{
+"sobject_id": 160519006501122,
+"pc": "Renson 10910 (F1 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 220421004801192,
+"pc": "Renson 10910 (F1 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 220122001601084,
+"pc": "Renson 10910 (F1 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 190211003801060,
+"pc": "Renson 10910 (F1 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 210523003101224,
+"pc": "Renson 10910 (F1 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 160418005601283,
+"pc": "Renson 10910 (F1 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 140414005101052,
+"pc": "Renson 10910 (F1 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 200906002101329,
+"pc": "Renson 10910 (F1 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170517002301371,
+"pc": "Renson 10910 (F1 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 230401007901063,
+"pc": "Renson 10910 (F1 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 230331002601033,
+"pc": "Renson 10910 (F1 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 160327005601091,
+"pc": "Renson 10910 (F1 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 150204003701096,
+"pc": "Renson 10910 (F1 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 210518003601002,
+"pc": "Renson 10910 (F1 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 230212001601096,
+"pc": "Renson 10910 (F1 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 151008001601229,
+"pc": "Renson 10910 (F1 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 150504002401210,
+"pc": "Renson 10910 (F1 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 140809001601002,
+"pc": "Renson 10910 (F1 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 210327002101069,
+"pc": "Renson 10910 (F1 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 150411005101180,
+"pc": "Renson 10910 (F1 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170508005301205,
+"pc": "Renson 35860 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 220420002601272,
+"pc": "Renson 35860 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230202002101078,
+"pc": "Renson 35860 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170112002601084,
+"pc": "Renson 35860 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 200513004601004,
+"pc": "Renson 35860 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230402003601335,
+"pc": "Renson 35860 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 200513005601277,
+"pc": "Renson 35860 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160520004201362,
+"pc": "Renson 35860 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 161011004001268,
+"pc": "Renson 35860 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170109002101155,
+"pc": "Renson 35860 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 221225003601385,
+"pc": "Renson 35860 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160816001701056,
+"pc": "Renson 35860 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170413002101011,
+"pc": "Renson 35860 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 140611001601074,
+"pc": "Renson 35860 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 190614004101319,
+"pc": "Renson 35860 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170911004201310,
+"pc": "Renson 35860 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170806001601244,
+"pc": "Renson 35860 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170906001601068,
+"pc": "Renson 35860 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170906002601361,
+"pc": "Renson 35860 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 210422000601077,
+"pc": "Renson 35860 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 190223001701035,
+"pc": "Renson 46800 (A8-F7 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 200511004101301,
+"pc": "Renson 46800 (A8-F7 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 210523002101093,
+"pc": "Renson 46800 (A8-F7 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 230505006901122,
+"pc": "Renson 46800 (A8-F7 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 210523003101371,
+"pc": "Renson 46800 (A8-F7 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170805003101213,
+"pc": "Renson 46800 (A8-F7 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 171104003301309,
+"pc": "Renson 46800 (A8-F7 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 150707002001296,
+"pc": "Renson 46800 (A8-F7 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 230806002101217,
+"pc": "Renson 46800 (A8-F7 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 200805003801264,
+"pc": "Renson 46800 (A8-F7 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 230314002801119,
+"pc": "Renson 46800 (A8-F7 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 210521002601283,
+"pc": "Renson 46800 (A8-F7 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 210731002401183,
+"pc": "Renson 46800 (A8-F7 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170218002401115,
+"pc": "Renson 46800 (A8-F7 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 220216003601181,
+"pc": "Renson 46800 (A8-F7 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170121002801366,
+"pc": "Renson 46800 (A8-F7 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 151230003301216,
+"pc": "Renson 46800 (A8-F7 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170416005301167,
+"pc": "Renson 46800 (A8-F7 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 230803002101228,
+"pc": "Renson 46800 (A8-F7 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 220418003201023,
+"pc": "Renson 46800 (A8-F7 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 210202001601164,
+"pc": "Renson 18970 (B9 Eu Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 210124001601235,
+"pc": "Renson 18970 (B9 Eu Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 170418001601081,
+"pc": "Renson 18970 (B9 Eu Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 200804001601026,
+"pc": "Renson 18970 (B9 Eu Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 170107004801252,
+"pc": "Renson 18970 (B9 Eu Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 160523003501312,
+"pc": "Renson 18970 (B9 Eu Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 190206005601187,
+"pc": "Renson 18970 (B9 Eu Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 230206002101080,
+"pc": "Renson 18970 (B9 Eu Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 190209001901035,
+"pc": "Renson 18970 (B9 Eu Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 170413006101273,
+"pc": "Renson 18970 (B9 Eu Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 160403002501292,
+"pc": "Renson 18970 (B9 Eu Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 230504002901379,
+"pc": "Renson 18970 (B9 Eu Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 230403003601095,
+"pc": "Renson 18970 (B9 Eu Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 210721001901377,
+"pc": "Renson 18970 (B9 Eu Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 230113002701377,
+"pc": "Renson 18970 (B9 Eu Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 170131001801163,
+"pc": "Renson 18970 (B9 Eu Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 170604004601388,
+"pc": "Renson 18970 (B9 Eu Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 170416003801014,
+"pc": "Renson 18970 (B9 Eu Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 230504003401021,
+"pc": "Renson 18970 (B9 Eu Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 220215001601286,
+"pc": "Renson 18970 (B9 Eu Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 230204003201078,
+"pc": "Renson 21530 (A3 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 151009002101075,
+"pc": "Renson 21530 (A3 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 150210003701377,
+"pc": "Renson 21530 (A3 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 150405002001177,
+"pc": "Renson 21530 (A3 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 180102004601136,
+"pc": "Renson 21530 (A3 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 160415002601253,
+"pc": "Renson 21530 (A3 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 161106005101272,
+"pc": "Renson 21530 (A3 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 160814001201179,
+"pc": "Renson 21530 (A3 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 150831002501073,
+"pc": "Renson 21530 (A3 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 150208004701322,
+"pc": "Renson 21530 (A3 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170602002201028,
+"pc": "Renson 21530 (A3 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170114003101158,
+"pc": "Renson 21530 (A3 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 150105002801256,
+"pc": "Renson 21530 (A3 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 200714000101255,
+"pc": "Renson 21530 (A3 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 160328001101181,
+"pc": "Renson 21530 (A3 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 230210003201019,
+"pc": "Renson 21530 (A3 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 160514002301357,
+"pc": "Renson 21530 (A3 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 150207002101329,
+"pc": "Renson 21530 (A3 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 160402007701331,
+"pc": "Renson 21530 (A3 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 160402006601290,
+"pc": "Renson 21530 (A3 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170109003301259,
+"pc": "Renson 50050 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 190225004801106,
+"pc": "Renson 50050 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 210727003901388,
+"pc": "Renson 50050 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 200906002101303,
+"pc": "Renson 50050 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 230402003101072,
+"pc": "Renson 50050 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 200512002101348,
+"pc": "Renson 50050 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 220416002201329,
+"pc": "Renson 50050 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 140810005901355,
+"pc": "Renson 50050 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 230205002101344,
+"pc": "Renson 50050 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170515002101002,
+"pc": "Renson 50050 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170109002801017,
+"pc": "Renson 50050 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 160530001601182,
+"pc": "Renson 50050 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 230202003701225,
+"pc": "Renson 50050 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 171104003301383,
+"pc": "Renson 50050 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170910004101397,
+"pc": "Renson 50050 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 210202001601164,
+"pc": "Renson 50050 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 210402003301303,
+"pc": "Renson 50050 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170602002201181,
+"pc": "Renson 50050 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 220415002701013,
+"pc": "Renson 50050 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 171230005101065,
+"pc": "Renson 50050 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170112002101125,
+"pc": "Renson 38620 (A2 Cr Eu Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 200516002101145,
+"pc": "Renson 38620 (A2 Cr Eu Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 160813001601126,
+"pc": "Renson 38620 (A2 Cr Eu Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 160426004501129,
+"pc": "Renson 38620 (A2 Cr Eu Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 180129002601367,
+"pc": "Renson 38620 (A2 Cr Eu Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 151225002101147,
+"pc": "Renson 38620 (A2 Cr Eu Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 190211004301173,
+"pc": "Renson 38620 (A2 Cr Eu Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170806001601118,
+"pc": "Renson 38620 (A2 Cr Eu Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 210401003001049,
+"pc": "Renson 38620 (A2 Cr Eu Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170109004801377,
+"pc": "Renson 38620 (A2 Cr Eu Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 160328001101307,
+"pc": "Renson 38620 (A2 Cr Eu Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 180125002501120,
+"pc": "Renson 38620 (A2 Cr Eu Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 160815003101162,
+"pc": "Renson 38620 (A2 Cr Eu Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 190206005601152,
+"pc": "Renson 38620 (A2 Cr Eu Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 150824002101272,
+"pc": "Renson 38620 (A2 Cr Eu Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170711001501133,
+"pc": "Renson 38620 (A2 Cr Eu Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 151110004201391,
+"pc": "Renson 38620 (A2 Cr Eu Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170507009501076,
+"pc": "Renson 38620 (A2 Cr Eu Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 210122003601031,
+"pc": "Renson 38620 (A2 Cr Eu Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 150208004701322,
+"pc": "Renson 38620 (A2 Cr Eu Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170215004101191,
+"pc": "Renson 30770 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 140116004301195,
+"pc": "Renson 30770 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170515006101108,
+"pc": "Renson 30770 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230207002801082,
+"pc": "Renson 30770 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160327002601210,
+"pc": "Renson 30770 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170109003301333,
+"pc": "Renson 30770 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 200901002601175,
+"pc": "Renson 30770 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 161213005601242,
+"pc": "Renson 30770 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170910002101141,
+"pc": "Renson 30770 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 210422002101153,
+"pc": "Renson 30770 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160418002101044,
+"pc": "Renson 30770 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 200801002601242,
+"pc": "Renson 30770 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170206003201390,
+"pc": "Renson 30770 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 200824000801044,
+"pc": "Renson 30770 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 171104003301383,
+"pc": "Renson 30770 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170514002401246,
+"pc": "Renson 30770 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 201204003101093,
+"pc": "Renson 30770 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 200512002101131,
+"pc": "Renson 30770 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 151230003301209,
+"pc": "Renson 30770 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 220420002101274,
+"pc": "Renson 30770 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 190206005601152,
+"pc": "Renson 43610 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 210122003601031,
+"pc": "Renson 43610 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 160402007701087,
+"pc": "Renson 43610 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170724001601129,
+"pc": "Renson 43610 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 141104002301185,
+"pc": "Renson 43610 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170507009501076,
+"pc": "Renson 43610 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 160813001601004,
+"pc": "Renson 43610 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 161013002601012,
+"pc": "Renson 43610 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170411002601181,
+"pc": "Renson 43610 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 210202001601149,
+"pc": "Renson 43610 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 160126003201336,
+"pc": "Renson 43610 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 160815003101162,
+"pc": "Renson 43610 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 160401005401383,
+"pc": "Renson 43610 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 190211004301173,
+"pc": "Renson 43610 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 150205004201091,
+"pc": "Renson 43610 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 160426004501129,
+"pc": "Renson 43610 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 210113002601108,
+"pc": "Renson 43610 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170604006601096,
+"pc": "Renson 43610 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 140409003601302,
+"pc": "Renson 43610 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 180129002601367,
+"pc": "Renson 43610 (A0 Sr Cr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 230209001901370,
+"pc": "Renson 42890 (A0 Si Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230401005801014,
+"pc": "Renson 42890 (A0 Si Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160423002201070,
+"pc": "Renson 42890 (A0 Si Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230209002401299,
+"pc": "Renson 42890 (A0 Si Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160106003601146,
+"pc": "Renson 42890 (A0 Si Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 210203002801257,
+"pc": "Renson 42890 (A0 Si Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230204002701172,
+"pc": "Renson 42890 (A0 Si Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 210331002601385,
+"pc": "Renson 42890 (A0 Si Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 180129004101174,
+"pc": "Renson 42890 (A0 Si Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 190212003501210,
+"pc": "Renson 42890 (A0 Si Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 220416003201361,
+"pc": "Renson 42890 (A0 Si Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 150703001601208,
+"pc": "Renson 42890 (A0 Si Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 171230005801193,
+"pc": "Renson 42890 (A0 Si Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 211213002401165,
+"pc": "Renson 42890 (A0 Si Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230606002201089,
+"pc": "Renson 42890 (A0 Si Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160106004101098,
+"pc": "Renson 42890 (A0 Si Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 190204003401076,
+"pc": "Renson 42890 (A0 Si Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230404002601258,
+"pc": "Renson 42890 (A0 Si Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160415001601325,
+"pc": "Renson 42890 (A0 Si Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 210605002501179,
+"pc": "Renson 42890 (A0 Si Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170220002101109,
+"pc": "Renson 19140 (A2 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170118001701008,
+"pc": "Renson 19140 (A2 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170130003101378,
+"pc": "Renson 19140 (A2 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 150106002201161,
+"pc": "Renson 19140 (A2 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 180102004101032,
+"pc": "Renson 19140 (A2 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170514003801135,
+"pc": "Renson 19140 (A2 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 161213004101232,
+"pc": "Renson 19140 (A2 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 220218001601383,
+"pc": "Renson 19140 (A2 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 150205004201313,
+"pc": "Renson 19140 (A2 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170414003101368,
+"pc": "Renson 19140 (A2 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 151225003301001,
+"pc": "Renson 19140 (A2 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 150706005901011,
+"pc": "Renson 19140 (A2 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 210515001601273,
+"pc": "Renson 19140 (A2 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 230106001601187,
+"pc": "Renson 19140 (A2 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 200801002101351,
+"pc": "Renson 19140 (A2 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 210116002101157,
+"pc": "Renson 19140 (A2 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170910001601127,
+"pc": "Renson 19140 (A2 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170509004701247,
+"pc": "Renson 19140 (A2 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 210721002901225,
+"pc": "Renson 19140 (A2 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 200512003601167,
+"pc": "Renson 19140 (A2 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 190212003501210,
+"pc": "Renson 36290 (A0 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160106004101098,
+"pc": "Renson 36290 (A0 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170615003401054,
+"pc": "Renson 36290 (A0 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170830001801279,
+"pc": "Renson 36290 (A0 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230404002601258,
+"pc": "Renson 36290 (A0 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160529005901134,
+"pc": "Renson 36290 (A0 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230209002401299,
+"pc": "Renson 36290 (A0 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 151231003701119,
+"pc": "Renson 36290 (A0 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230110005101225,
+"pc": "Renson 36290 (A0 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 210331002601385,
+"pc": "Renson 36290 (A0 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 150703001601208,
+"pc": "Renson 36290 (A0 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230606002201089,
+"pc": "Renson 36290 (A0 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160415001601325,
+"pc": "Renson 36290 (A0 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160423002201070,
+"pc": "Renson 36290 (A0 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 210401004001241,
+"pc": "Renson 36290 (A0 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170516000601384,
+"pc": "Renson 36290 (A0 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 210522003101190,
+"pc": "Renson 36290 (A0 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 220416003201361,
+"pc": "Renson 36290 (A0 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230204002701172,
+"pc": "Renson 36290 (A0 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 200512002101171,
+"pc": "Renson 36290 (A0 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 190225003201295,
+"pc": "Renson 28270 (F5 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170615003401334,
+"pc": "Renson 28270 (F5 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170414002601069,
+"pc": "Renson 28270 (F5 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170114002601178,
+"pc": "Renson 28270 (F5 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 150706005401084,
+"pc": "Renson 28270 (F5 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 150207004101099,
+"pc": "Renson 28270 (F5 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 220218002101202,
+"pc": "Renson 28270 (F5 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 210325002301204,
+"pc": "Renson 28270 (F5 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 151231003201020,
+"pc": "Renson 28270 (F5 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170603002101030,
+"pc": "Renson 28270 (F5 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 150706001601023,
+"pc": "Renson 28270 (F5 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 230203002601187,
+"pc": "Renson 28270 (F5 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 230205001601131,
+"pc": "Renson 28270 (F5 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 140806002301391,
+"pc": "Renson 28270 (F5 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 200512002101224,
+"pc": "Renson 28270 (F5 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 200803003201203,
+"pc": "Renson 28270 (F5 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 200512003601198,
+"pc": "Renson 28270 (F5 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 150604001901016,
+"pc": "Renson 28270 (F5 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 150413005101277,
+"pc": "Renson 28270 (F5 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 160420005801142,
+"pc": "Renson 28270 (F5 Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 210328002601002,
+"pc": "Renson 37750 (A5 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170530001601226,
+"pc": "Renson 37750 (A5 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 151008001601109,
+"pc": "Renson 37750 (A5 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170509007701266,
+"pc": "Renson 37750 (A5 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 150106004101334,
+"pc": "Renson 37750 (A5 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170216002301228,
+"pc": "Renson 37750 (A5 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 150411005101117,
+"pc": "Renson 37750 (A5 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 230312002601152,
+"pc": "Renson 37750 (A5 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170109002101155,
+"pc": "Renson 37750 (A5 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 160813005101278,
+"pc": "Renson 37750 (A5 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170615004401057,
+"pc": "Renson 37750 (A5 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170412003401109,
+"pc": "Renson 37750 (A5 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 151229004501225,
+"pc": "Renson 37750 (A5 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170510004301109,
+"pc": "Renson 37750 (A5 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 200902002201344,
+"pc": "Renson 37750 (A5 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 230113003701025,
+"pc": "Renson 37750 (A5 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170603005601367,
+"pc": "Renson 37750 (A5 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 190210004501368,
+"pc": "Renson 37750 (A5 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 220417003801195,
+"pc": "Renson 37750 (A5 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 220516002901306,
+"pc": "Renson 37750 (A5 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 150208004701322,
+"pc": "Renson 40010 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 190211004301061,
+"pc": "Renson 40010 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 140608004301019,
+"pc": "Renson 40010 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 151009002101075,
+"pc": "Renson 40010 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170116001601368,
+"pc": "Renson 40010 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 151008004001167,
+"pc": "Renson 40010 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 210401003001049,
+"pc": "Renson 40010 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160326001601073,
+"pc": "Renson 40010 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 200215002101317,
+"pc": "Renson 40010 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170905001601093,
+"pc": "Renson 40010 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 150412005101096,
+"pc": "Renson 40010 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 150210004701063,
+"pc": "Renson 40010 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 151229005501034,
+"pc": "Renson 40010 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 180628003801344,
+"pc": "Renson 40010 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160519006001173,
+"pc": "Renson 40010 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 151225002101147,
+"pc": "Renson 40010 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 150105002801037,
+"pc": "Renson 40010 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 180623002501380,
+"pc": "Renson 40010 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170220002101303,
+"pc": "Renson 40010 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 151220003401068,
+"pc": "Renson 40010 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170516001601333,
+"pc": "Renson 19080 (A0 Eu Cr Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 210522002101215,
+"pc": "Renson 19080 (A0 Eu Cr Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 150602002701158,
+"pc": "Renson 19080 (A0 Eu Cr Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 190223002301331,
+"pc": "Renson 19080 (A0 Eu Cr Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 180625001601288,
+"pc": "Renson 19080 (A0 Eu Cr Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 160106001601129,
+"pc": "Renson 19080 (A0 Eu Cr Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 150411006601032,
+"pc": "Renson 19080 (A0 Eu Cr Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 160327006101309,
+"pc": "Renson 19080 (A0 Eu Cr Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 151008002101208,
+"pc": "Renson 19080 (A0 Eu Cr Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 140707002101330,
+"pc": "Renson 19080 (A0 Eu Cr Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 230305002101142,
+"pc": "Renson 19080 (A0 Eu Cr Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 160129004701187,
+"pc": "Renson 19080 (A0 Eu Cr Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170112003601208,
+"pc": "Renson 19080 (A0 Eu Cr Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 160525002201241,
+"pc": "Renson 19080 (A0 Eu Cr Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 171207004601037,
+"pc": "Renson 19080 (A0 Eu Cr Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170509001701297,
+"pc": "Renson 19080 (A0 Eu Cr Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170118003801026,
+"pc": "Renson 19080 (A0 Eu Cr Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170206005201365,
+"pc": "Renson 19080 (A0 Eu Cr Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 150705003901087,
+"pc": "Renson 19080 (A0 Eu Cr Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 160529005901399,
+"pc": "Renson 19080 (A0 Eu Cr Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 230103002101011,
+"pc": "Renson 43340 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170509001701104,
+"pc": "Renson 43340 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170507011101121,
+"pc": "Renson 43340 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 171230002101376,
+"pc": "Renson 43340 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170109002801017,
+"pc": "Renson 43340 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 200521001801041,
+"pc": "Renson 43340 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230505007901227,
+"pc": "Renson 43340 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170910004101397,
+"pc": "Renson 43340 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 200512003601311,
+"pc": "Renson 43340 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 140116004301195,
+"pc": "Renson 43340 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 200712001801039,
+"pc": "Renson 43340 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 210325002801191,
+"pc": "Renson 43340 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170602002201181,
+"pc": "Renson 43340 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160327002601210,
+"pc": "Renson 43340 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170215004101191,
+"pc": "Renson 43340 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 210125001601179,
+"pc": "Renson 43340 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 200801002601242,
+"pc": "Renson 43340 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 150827005201048,
+"pc": "Renson 43340 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170418003201346,
+"pc": "Renson 43340 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 140611001601352,
+"pc": "Renson 43340 (A2 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 150411006601397,
+"pc": "Renson 21353 (F0 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 210516002101046,
+"pc": "Renson 21353 (F0 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 160523003501316,
+"pc": "Renson 21353 (F0 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 140707000601242,
+"pc": "Renson 21353 (F0 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 210402002801211,
+"pc": "Renson 21353 (F0 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 171230006301227,
+"pc": "Renson 21353 (F0 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 211214001201162,
+"pc": "Renson 21353 (F0 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 150824003601030,
+"pc": "Renson 21353 (F0 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 200214002501059,
+"pc": "Renson 21353 (F0 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170513005401262,
+"pc": "Renson 21353 (F0 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 230804002101254,
+"pc": "Renson 21353 (F0 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 230210002701318,
+"pc": "Renson 21353 (F0 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 180103004701117,
+"pc": "Renson 21353 (F0 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170417005501021,
+"pc": "Renson 21353 (F0 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 220217002801106,
+"pc": "Renson 21353 (F0 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 170828001101256,
+"pc": "Renson 21353 (F0 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 200512003101284,
+"pc": "Renson 21353 (F0 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 230204001601291,
+"pc": "Renson 21353 (F0 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 221224002101278,
+"pc": "Renson 21353 (F0 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 230210002201252,
+"pc": "Renson 21353 (F0 Sr)",
+"reproduced": false
+},
+{
+"sobject_id": 230214001601259,
+"pc": "Renson 39190 (A2 Cr Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 210422001601123,
+"pc": "Renson 39190 (A2 Cr Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 160331002701099,
+"pc": "Renson 39190 (A2 Cr Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 161106005101218,
+"pc": "Renson 39190 (A2 Cr Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 160130004601325,
+"pc": "Renson 39190 (A2 Cr Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 210401003001241,
+"pc": "Renson 39190 (A2 Cr Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 161012002601331,
+"pc": "Renson 39190 (A2 Cr Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 180129004101174,
+"pc": "Renson 39190 (A2 Cr Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 230312002601173,
+"pc": "Renson 39190 (A2 Cr Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 230209001901370,
+"pc": "Renson 39190 (A2 Cr Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 151225002101016,
+"pc": "Renson 39190 (A2 Cr Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170604006601096,
+"pc": "Renson 39190 (A2 Cr Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 160126003201336,
+"pc": "Renson 39190 (A2 Cr Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 140409003601302,
+"pc": "Renson 39190 (A2 Cr Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170413005101335,
+"pc": "Renson 39190 (A2 Cr Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 150108002801283,
+"pc": "Renson 39190 (A2 Cr Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170806001601118,
+"pc": "Renson 39190 (A2 Cr Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 200511003601071,
+"pc": "Renson 39190 (A2 Cr Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 170411002601181,
+"pc": "Renson 39190 (A2 Cr Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 230304002601003,
+"pc": "Renson 39190 (A2 Cr Sr Eu)",
+"reproduced": false
+},
+{
+"sobject_id": 160813001601126,
+"pc": "Renson 14110 (A2 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170507011101288,
+"pc": "Renson 14110 (A2 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 161008002001349,
+"pc": "Renson 14110 (A2 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 150606001901206,
+"pc": "Renson 14110 (A2 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 151009002101075,
+"pc": "Renson 14110 (A2 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 161228002501140,
+"pc": "Renson 14110 (A2 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170802002601198,
+"pc": "Renson 14110 (A2 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 150208004701094,
+"pc": "Renson 14110 (A2 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160816004701271,
+"pc": "Renson 14110 (A2 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170711002001374,
+"pc": "Renson 14110 (A2 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160401005401383,
+"pc": "Renson 14110 (A2 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 171001001601065,
+"pc": "Renson 14110 (A2 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 151225002101147,
+"pc": "Renson 14110 (A2 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 140409003601032,
+"pc": "Renson 14110 (A2 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 150901000601073,
+"pc": "Renson 14110 (A2 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160123001601043,
+"pc": "Renson 48620 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230403003601326,
+"pc": "Renson 48620 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170507011101288,
+"pc": "Renson 48620 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 151225002101147,
+"pc": "Renson 48620 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160813001601004,
+"pc": "Renson 48620 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170112002101125,
+"pc": "Renson 48620 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170711002001374,
+"pc": "Renson 48620 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 151225004301026,
+"pc": "Renson 48620 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170907001601104,
+"pc": "Renson 48620 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 200215002101317,
+"pc": "Renson 48620 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 190211004301061,
+"pc": "Renson 48620 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170712005301287,
+"pc": "Renson 48620 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170417004001376,
+"pc": "Renson 48620 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160401005401383,
+"pc": "Renson 48620 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160519006001173,
+"pc": "Renson 48620 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170905001601093,
+"pc": "Renson 48620 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 210401003001049,
+"pc": "Renson 48620 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 150210004701063,
+"pc": "Renson 48620 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 151229005501034,
+"pc": "Renson 48620 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 150208004701322,
+"pc": "Renson 48620 (A0 Sr Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 150106004101334,
+"pc": "Renson 59570 (A2 Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 151009002101157,
+"pc": "Renson 59570 (A2 Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 160415002101101,
+"pc": "Renson 59570 (A2 Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 210522003101302,
+"pc": "Renson 59570 (A2 Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 170604002101153,
+"pc": "Renson 59570 (A2 Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 210123003701237,
+"pc": "Renson 59570 (A2 Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 170830001801187,
+"pc": "Renson 59570 (A2 Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 220714001801124,
+"pc": "Renson 59570 (A2 Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 150531000101159,
+"pc": "Renson 59570 (A2 Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 210605002501001,
+"pc": "Renson 59570 (A2 Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 230304003101372,
+"pc": "Renson 59570 (A2 Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 210329002601305,
+"pc": "Renson 59570 (A2 Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 210405004701052,
+"pc": "Renson 59570 (A2 Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 210522003601295,
+"pc": "Renson 59570 (A2 Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 170108002701207,
+"pc": "Renson 59570 (A2 Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 210328003101036,
+"pc": "Renson 59570 (A2 Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 230314003301015,
+"pc": "Renson 59570 (A2 Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 150105002801347,
+"pc": "Renson 59570 (A2 Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 230404004101368,
+"pc": "Renson 59570 (A2 Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 170115005801173,
+"pc": "Renson 59570 (A2 Sr Si)",
+"reproduced": false
+},
+{
+"sobject_id": 220709001601197,
+"pc": "Renson 47180 (A0 Si Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 150830006101297,
+"pc": "Renson 47180 (A0 Si Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230206002101087,
+"pc": "Renson 47180 (A0 Si Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230214001601259,
+"pc": "Renson 47180 (A0 Si Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 190204003401076,
+"pc": "Renson 47180 (A0 Si Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230504002901379,
+"pc": "Renson 47180 (A0 Si Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 210401003001241,
+"pc": "Renson 47180 (A0 Si Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 161012002601331,
+"pc": "Renson 47180 (A0 Si Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 150706001601288,
+"pc": "Renson 47180 (A0 Si Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230402003101072,
+"pc": "Renson 47180 (A0 Si Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230312002601173,
+"pc": "Renson 47180 (A0 Si Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230404001601031,
+"pc": "Renson 47180 (A0 Si Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230205002101344,
+"pc": "Renson 47180 (A0 Si Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170515002101002,
+"pc": "Renson 47180 (A0 Si Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230209001901370,
+"pc": "Renson 47180 (A0 Si Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170506005401018,
+"pc": "Renson 47180 (A0 Si Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170109002801356,
+"pc": "Renson 47180 (A0 Si Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 200724001601039,
+"pc": "Renson 47180 (A0 Si Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170512002401064,
+"pc": "Renson 47180 (A0 Si Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 200511003601071,
+"pc": "Renson 47180 (A0 Si Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 210113002101383,
+"pc": "Renson 39310 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170723001601262,
+"pc": "Renson 39310 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 141104005301278,
+"pc": "Renson 39310 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 210706002401064,
+"pc": "Renson 39310 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 161104004801165,
+"pc": "Renson 39310 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160919005701066,
+"pc": "Renson 39310 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 190206006701376,
+"pc": "Renson 39310 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 200805003801246,
+"pc": "Renson 39310 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 140611001601226,
+"pc": "Renson 39310 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160529001801346,
+"pc": "Renson 39310 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 210524002201065,
+"pc": "Renson 39310 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170604002101311,
+"pc": "Renson 39310 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 211213002401018,
+"pc": "Renson 39310 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 200826002201133,
+"pc": "Renson 39310 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 210327002601128,
+"pc": "Renson 39310 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230204002701274,
+"pc": "Renson 39310 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 230201001101216,
+"pc": "Renson 39310 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 171104003301004,
+"pc": "Renson 39310 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 210402003301273,
+"pc": "Renson 39310 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 210124001601057,
+"pc": "Renson 39310 (A0 Eu Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 161105004601006,
+"pc": "Renson 45500 (A2 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170614003601167,
+"pc": "Renson 45500 (A2 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 150602003301287,
+"pc": "Renson 45500 (A2 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 140310002101064,
+"pc": "Renson 45500 (A2 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 140810002701332,
+"pc": "Renson 45500 (A2 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 150901000601073,
+"pc": "Renson 45500 (A2 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160816004701271,
+"pc": "Renson 45500 (A2 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 140814003301352,
+"pc": "Renson 45500 (A2 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 161228002501140,
+"pc": "Renson 45500 (A2 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170220004601242,
+"pc": "Renson 45500 (A2 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 180126003201179,
+"pc": "Renson 45500 (A2 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 140610005701320,
+"pc": "Renson 45500 (A2 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 161008002001349,
+"pc": "Renson 45500 (A2 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 180129002601367,
+"pc": "Renson 45500 (A2 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170907004601079,
+"pc": "Renson 45500 (A2 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 151009002101380,
+"pc": "Renson 45500 (A2 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 151009002101075,
+"pc": "Renson 45500 (A2 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 140806001701105,
+"pc": "Renson 45500 (A2 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 160815004801090,
+"pc": "Renson 45500 (A2 Eu Sr Cr)",
+"reproduced": false
+},
+{
+"sobject_id": 170603006601122,
+"pc": "Renson 45500 (A2 Eu Sr Cr)",
+"reproduced": false
+}
+],
+"injection": [
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 18.931187410703956,
+"z": 2.13016208239633,
+"z_broad": 2.0764419400324305
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 37.862374821408,
+"z": 3.29701522602508,
+"z_broad": 3.2571477628867056
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 56.456542758669414,
+"z": 4.442960966006949,
+"z_broad": 4.4166971702987246
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 75.3631231601652,
+"z": 5.608247027577442,
+"z_broad": 5.595816306495693
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 94.29956625131865,
+"z": 6.775385596923854,
+"z_broad": 6.776810012771745
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 113.23600934247204,
+"z": 7.942524166270263,
+"z_broad": 7.957803719047792
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 151.10889552477894,
+"z": 10.276801304963087,
+"z_broad": 10.319791131599894
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.865892410698336,
+"z": 0.9378957812584656,
+"z_broad": 0.5882050844222413
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 36.841182766629,
+"z": 1.9612968125008237,
+"z_broad": 1.7077426887750375
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 56.109061775906675,
+"z": 3.0583406581579937,
+"z_broad": 2.907823518802201
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 75.37694078518479,
+"z": 4.155384503815185,
+"z_broad": 4.107904348829389
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 94.26142157813442,
+"z": 5.230516515015132,
+"z_broad": 5.284005844720183
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 113.24513226561882,
+"z": 6.311287752058929,
+"z_broad": 6.466271989885983
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 151.79799730692164,
+"z": 8.506288383464037,
+"z_broad": 8.867419197247749
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 15.437196969130909,
+"z": 1.6265887922768347,
+"z_broad": 1.4400794693633752
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 33.21332023983952,
+"z": 2.7404544567598874,
+"z_broad": 2.520014388116759
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 52.162701994970675,
+"z": 3.9282760256911433,
+"z_broad": 3.6715920842371323
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 71.11208375010182,
+"z": 5.116097594622398,
+"z_broad": 4.823169780357505
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 90.06146550523297,
+"z": 6.303919163553655,
+"z_broad": 5.974747476477878
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 109.01084726036412,
+"z": 7.49174073248491,
+"z_broad": 7.126325172598251
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 146.90961077062644,
+"z": 9.867383870347423,
+"z_broad": 9.429480564838999
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.89559874172128,
+"z": 3.0718084631425757,
+"z_broad": 2.8147991819451224
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.792189850502275,
+"z": 4.31770426212309,
+"z_broad": 4.134368097876918
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 56.5277548186128,
+"z": 5.552889094945172,
+"z_broad": 5.442588118650299
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 75.137138165284,
+"z": 6.779622298080402,
+"z_broad": 6.741845936982292
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 93.75532293716935,
+"z": 8.00685823374747,
+"z_broad": 8.04162622596708
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 112.38231537977953,
+"z": 9.234597187234868,
+"z_broad": 9.34192927305686
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 149.66274828877994,
+"z": 11.691585289799264,
+"z_broad": 11.944104792293498
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 19.259264136570174,
+"z": 1.7518381897271045,
+"z_broad": 1.8264869161154687
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 38.42666035382495,
+"z": 3.6134580649022423,
+"z_broad": 3.7683640193052543
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 57.68795422443075,
+"z": 5.484234097568637,
+"z_broad": 5.7197953417331115
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 76.94924809503652,
+"z": 7.355010130235028,
+"z_broad": 7.671226664160965
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 96.2105419656423,
+"z": 9.225786162901422,
+"z_broad": 9.622657986588823
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 115.47183583624809,
+"z": 11.096562195567813,
+"z_broad": 11.574089309016676
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 153.99442357745963,
+"z": 14.838114260900598,
+"z_broad": 15.476951953872385
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.841676921283614,
+"z": 2.6329846729322797,
+"z_broad": 2.8475934865677224
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.68335384256754,
+"z": 4.182441281068949,
+"z_broad": 4.512019826237671
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 56.52503076385162,
+"z": 5.731897889205629,
+"z_broad": 6.176446165907632
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 75.3667076851356,
+"z": 7.2813544973423,
+"z_broad": 7.840872505577583
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 94.2083846064197,
+"z": 8.83081110547898,
+"z_broad": 9.505298845247545
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 113.05006152770413,
+"z": 10.380267713615687,
+"z_broad": 11.169725184917533
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 150.73341537027312,
+"z": 13.479180929889107,
+"z_broad": 14.498577864257522
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 15.556910206501097,
+"z": 0.4291520648469511,
+"z_broad": 0.7409121021033261
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 34.86578803336707,
+"z": 1.5697331121321016,
+"z_broad": 2.1008522493351456
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 54.17466586023299,
+"z": 2.710314159417249,
+"z_broad": 3.460792396566961
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 73.48354368709902,
+"z": 3.8508952067024027,
+"z_broad": 4.820732543798783
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 92.79242151396497,
+"z": 4.991476253987552,
+"z_broad": 6.180672691030601
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 112.10129934083098,
+"z": 6.132057301272704,
+"z_broad": 7.540612838262423
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 150.7190549945629,
+"z": 8.413219395843003,
+"z_broad": 10.26049313272606
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.973373113248293,
+"z": 1.9131345948360317,
+"z_broad": 1.7846518325506109
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.946837876686764,
+"z": 3.6194270602650813,
+"z_broad": 3.5403240883125005
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 56.71115739412259,
+"z": 5.306787927377633,
+"z_broad": 5.276513903132498
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 74.86612333972312,
+"z": 6.9387979081527975,
+"z_broad": 6.955731012104516
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 93.77059464486692,
+"z": 8.63860584188576,
+"z_broad": 8.704716009892502
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 112.40023407030827,
+"z": 10.313340161555793,
+"z_broad": 10.42788634371149
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 150.39626225322914,
+"z": 13.72977283590485,
+"z_broad": 13.943155520662314
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 18.86707175913294,
+"z": 2.8506916571390195,
+"z_broad": 2.476090795543091
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 37.82377664883945,
+"z": 4.464434898536285,
+"z_broad": 3.96417763722593
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 56.78048153854596,
+"z": 6.078178139933551,
+"z_broad": 5.452264478908769
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 75.73718642825253,
+"z": 7.691921381330823,
+"z_broad": 6.9403513205916125
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 94.69389131795901,
+"z": 9.305664622728088,
+"z_broad": 8.42843816227445
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 113.6505962076655,
+"z": 10.919407864125352,
+"z_broad": 9.916525003957288
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 151.56400598707856,
+"z": 14.146894346919888,
+"z_broad": 12.892698687322968
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 17.39751090667979,
+"z": 3.0226281773515016,
+"z_broad": 1.7008688314324254
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 35.45096324333569,
+"z": 5.365539174029815,
+"z_broad": 3.115736953684041
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 54.11386567238158,
+"z": 7.788507522772615,
+"z_broad": 4.57856620273801
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 72.77681999888466,
+"z": 10.211478694301148,
+"z_broad": 6.041398658082285
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 91.43982622306143,
+"z": 12.634452688616937,
+"z_broad": 7.504234319725993
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 110.1028843451285,
+"z": 15.057429505721506,
+"z_broad": 8.967073187678272
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 147.42915628379845,
+"z": 19.903391608302897,
+"z_broad": 11.892760542544961
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 18.393482868277978,
+"z": 1.2815111097595404,
+"z_broad": 0.9026957559328456
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 37.88521208860135,
+"z": 3.7398543065156518,
+"z_broad": 2.955468649094907
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 57.376959805267525,
+"z": 6.198199125880732,
+"z_broad": 5.008243076704007
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 76.77439571905688,
+"z": 8.64441384428466,
+"z_broad": 7.050951232547749
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 96.26841064951216,
+"z": 11.102978082372863,
+"z_broad": 9.103925680140442
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 115.76242557996737,
+"z": 13.561542320461056,
+"z_broad": 11.15690012773313
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 154.75045544087786,
+"z": 18.478670796637456,
+"z_broad": 15.26284902291851
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 17.656787345552395,
+"z": 0.6342192235819719,
+"z_broad": 0.5614135676331056
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 36.297824958249365,
+"z": 2.178390888311602,
+"z_broad": 2.0635523277598296
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 55.56582979059862,
+"z": 3.7745240116364056,
+"z_broad": 3.61623472678039
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 74.83383462294788,
+"z": 5.37065713496121,
+"z_broad": 5.168917125800951
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 94.1018394552971,
+"z": 6.966790258286011,
+"z_broad": 6.721599524821508
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 113.36984428764632,
+"z": 8.56292338161081,
+"z_broad": 8.274281923842064
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 151.90585395234478,
+"z": 11.755189628260414,
+"z_broad": 11.379646721883184
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 17.306764950259826,
+"z": 2.3577811315531574,
+"z_broad": 2.1357258467083398
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 36.30913857779639,
+"z": 3.88495646485618,
+"z_broad": 3.4405562916816046
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 54.551080421111905,
+"z": 5.34964786020233,
+"z_broad": 4.692293227854214
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 73.56716402576647,
+"z": 6.877533794590138,
+"z_broad": 5.997821040887858
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 92.58324763042104,
+"z": 8.405419728977947,
+"z_broad": 7.303348853921502
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 111.59933123507558,
+"z": 9.933305663365752,
+"z_broad": 8.608876666955144
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 149.6314984443847,
+"z": 12.989077532141367,
+"z_broad": 11.219932293022433
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 15.20091214478515,
+"z": 13.62101024434121,
+"z_broad": 13.971651532749691
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 30.40188600044354,
+"z": 14.463631582045666,
+"z_broad": 14.833443793005209
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 45.60292156735113,
+"z": 15.306255048728472,
+"z_broad": 15.695238169873079
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 60.80401884588355,
+"z": 16.148880644395245,
+"z_broad": 16.557034663358547
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 76.00517783641669,
+"z": 16.991508369051612,
+"z_broad": 17.418833273466863
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 91.20639853932624,
+"z": 17.834138222703178,
+"z_broad": 18.280634000203282
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 121.60902508377819,
+"z": 19.51940431701443,
+"z_broad": 20.004241803581444
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 17.26580431086371,
+"z": 2.020310739731697,
+"z_broad": 2.1937602098665656
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 34.21231690044944,
+"z": 3.566474310053695,
+"z_broad": 3.756674600109443
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 53.40337322457013,
+"z": 5.320395188964583,
+"z_broad": 5.529891296875275
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 72.18321713687574,
+"z": 7.034936334620596,
+"z_broad": 7.263215397246698
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 91.38438500695334,
+"z": 8.789332954135002,
+"z_broad": 9.036903043280345
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 110.58555287703741,
+"z": 10.543729573649715,
+"z_broad": 10.810590689314294
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 148.98788861722497,
+"z": 14.052522812680053,
+"z_broad": 14.357965981383096
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.598927636012803,
+"z": 3.3545165482304458,
+"z_broad": 2.669560945751259
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.19785527203034,
+"z": 5.005832369195316,
+"z_broad": 4.124010733170157
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 55.79678290805272,
+"z": 6.657148190160523,
+"z_broad": 5.5784605205893705
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 74.39571054407995,
+"z": 8.30846401112607,
+"z_broad": 7.0329103080088995
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 92.99463818011196,
+"z": 9.959779832091947,
+"z_broad": 8.487360095428741
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 111.5935658161487,
+"z": 11.611095653058152,
+"z_broad": 9.941809882848888
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 148.7914210882368,
+"z": 14.913727294991585,
+"z_broad": 12.850709457690138
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 18.948181273829316,
+"z": 3.271471021677163,
+"z_broad": 3.14692435954241
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 38.19023814090394,
+"z": 5.739838168187792,
+"z_broad": 5.397112703100731
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 57.43229500797851,
+"z": 8.208205314698414,
+"z_broad": 7.647301046659044
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 76.67435187505313,
+"z": 10.676572461209043,
+"z_broad": 9.897489390217366
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 95.91640874212773,
+"z": 13.144939607719667,
+"z_broad": 12.147677733775684
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 115.1584656092023,
+"z": 15.613306754230289,
+"z_broad": 14.397866077333997
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 153.64257934335149,
+"z": 20.550041047251536,
+"z_broad": 18.898242764450636
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 16.752845115227945,
+"z": 1.921158944117454,
+"z_broad": 1.6173609231563015
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 35.824521777978376,
+"z": 3.7696886796979756,
+"z_broad": 3.3249267285678785
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 54.896198440728796,
+"z": 5.6182184152784975,
+"z_broad": 5.032492533979455
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 73.88343148429419,
+"z": 7.4584394741382285,
+"z_broad": 6.732402286451752
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 92.57282694123376,
+"z": 9.26916576076322,
+"z_broad": 8.405159580795154
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 111.65714718833235,
+"z": 11.118746454157908,
+"z_broad": 10.113719848474666
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 149.82578768252958,
+"z": 14.817907840947292,
+"z_broad": 13.530840383833693
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 19.318532929207056,
+"z": 2.0055046593961974,
+"z_broad": 1.9461829931927237
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 38.72017134772565,
+"z": 4.640739389412728,
+"z_broad": 4.497718720376814
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 58.12180976624421,
+"z": 7.275974119429252,
+"z_broad": 7.049254447560899
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 77.52344818476296,
+"z": 9.911208849445801,
+"z_broad": 9.60079017474501
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 96.92508660328163,
+"z": 12.546443579462338,
+"z_broad": 12.152325901929105
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 116.18991659552597,
+"z": 15.162663285784102,
+"z_broad": 14.685476639860212
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 154.9917327840024,
+"z": 20.43273931930796,
+"z_broad": 19.788178959108805
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.76408595600862,
+"z": 1.7687637435595651,
+"z_broad": 1.415903399827802
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.590387537859925,
+"z": 3.685623526467866,
+"z_broad": 3.264250352348133
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 56.41668911971123,
+"z": 5.602483309376166,
+"z_broad": 5.112597304868465
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 75.24299070156255,
+"z": 7.519343092284467,
+"z_broad": 6.960944257388797
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 94.06929228341383,
+"z": 9.436202875192766,
+"z_broad": 8.809291209909127
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 112.89559386526511,
+"z": 11.353062658101065,
+"z_broad": 10.657638162429455
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 150.54819702896773,
+"z": 15.186782223917668,
+"z_broad": 14.35433206747012
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 18.451744538732044,
+"z": 3.2928601006416427,
+"z_broad": 2.2132187153263807
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 36.04069885560651,
+"z": 4.705461420045521,
+"z_broad": 3.3196807048454007
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 55.0226994723034,
+"z": 6.231269262765652,
+"z_broad": 4.514321848899402
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 74.0047036628906,
+"z": 7.7570772879736705,
+"z_broad": 5.708963167582952
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 92.98671142736913,
+"z": 9.282885495669598,
+"z_broad": 6.90360466089608
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 111.96872276573993,
+"z": 10.808693885853454,
+"z_broad": 8.098246328838817
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 149.5296424897668,
+"z": 13.826249634603354,
+"z_broad": 10.461390726642417
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.629499891360474,
+"z": 0.760335462416712,
+"z_broad": 0.6218352811891225
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.69492019689153,
+"z": 1.7906621591093304,
+"z_broad": 1.6810824266969022
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 56.76034050242248,
+"z": 2.820988855801943,
+"z_broad": 2.740329572204676
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 75.82576080795353,
+"z": 3.851315552494561,
+"z_broad": 3.7995767177124558
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 94.87768732437192,
+"z": 4.880910236068972,
+"z_broad": 4.858071236447236
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 113.55386186965208,
+"z": 5.890102519840851,
+"z_broad": 5.8955877741997424
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 151.4184507468338,
+"z": 7.936235018400781,
+"z_broad": 7.999147905444458
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 18.508297096235047,
+"z": 2.9984298355438836,
+"z_broad": 2.1702425234213445
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 36.69494308539108,
+"z": 4.261498496329992,
+"z_broad": 3.1994897184998203
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 55.54300309004879,
+"z": 5.571112875853695,
+"z_broad": 4.266458762219414
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 74.4522448981547,
+"z": 6.885063684839391,
+"z_broad": 5.336933776878416
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 93.36148670626048,
+"z": 8.19901449382508,
+"z_broad": 6.407408791537411
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 112.27072851436631,
+"z": 9.512965302810773,
+"z_broad": 7.4778838061964095
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 150.0892121305779,
+"z": 12.14086692078215,
+"z_broad": 9.618833835514401
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.333705259371733,
+"z": 1.0452507064999543,
+"z_broad": 0.9250819326383352
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.440844293448585,
+"z": 2.4244497993774625,
+"z_broad": 2.132123085075766
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 55.62007926370028,
+"z": 3.7361023867055216,
+"z_broad": 3.2801643788628967
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 74.7558766546102,
+"z": 5.1171618597023425,
+"z_broad": 4.488876363396279
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 93.89167404552012,
+"z": 6.498221332699161,
+"z_broad": 5.697588347929659
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 113.02747143643003,
+"z": 7.87928080569598,
+"z_broad": 6.906300332463041
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 151.29906621824986,
+"z": 10.641399751689619,
+"z_broad": 9.323724301529802
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 18.397995098349966,
+"z": 4.671196486583243,
+"z_broad": 4.276738687129348
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 36.37206439820589,
+"z": 6.31448343447145,
+"z_broad": 5.825890911518947
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 55.013496501742225,
+"z": 8.020260739385126,
+"z_broad": 7.433762931124593
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 73.65492860527854,
+"z": 9.7260380442988,
+"z_broad": 9.04163495073024
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 92.29636070881483,
+"z": 11.43181534921247,
+"z_broad": 10.649506970335882
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 110.93779281235115,
+"z": 13.137592654126143,
+"z_broad": 12.257378989941527
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 148.22065701942387,
+"z": 16.549147263953497,
+"z_broad": 15.473123029152827
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.5384438200006,
+"z": 2.717149634804493,
+"z_broad": 2.943243697062771
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.07688764000124,
+"z": 4.1308324854910925,
+"z_broad": 4.47455911916261
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 55.61533146000183,
+"z": 5.54451533617769,
+"z_broad": 6.005874541262445
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 74.15377528000246,
+"z": 6.958198186864288,
+"z_broad": 7.537189963362283
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 92.69221910000306,
+"z": 8.371881037550885,
+"z_broad": 9.06850538546212
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 111.23066292000368,
+"z": 9.785563888237485,
+"z_broad": 10.599820807561958
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 148.3075505600049,
+"z": 12.612929589610678,
+"z_broad": 13.662451651761629
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 14.400897040724672,
+"z": 3.279814307672968,
+"z_broad": 2.7767181631143876
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 33.20220252316008,
+"z": 4.845175809080609,
+"z_broad": 4.22588555440666
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 52.003512264800136,
+"z": 6.410537467215345,
+"z_broad": 5.675053116979944
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 70.80482626564611,
+"z": 7.975899282077174,
+"z_broad": 7.124220850834242
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 89.60614452569999,
+"z": 9.541261253666146,
+"z_broad": 8.573388755969612
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 108.40746704496289,
+"z": 11.10662338198225,
+"z_broad": 10.022556832386046
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 146.01012486112174,
+"z": 14.237348108795876,
+"z_broad": 12.920893499062188
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.540752668101675,
+"z": 3.2263207464766577,
+"z_broad": 2.047935290737872
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.08150533620494,
+"z": 4.800685927617242,
+"z_broad": 3.1396306343834937
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 55.6222580043099,
+"z": 6.375051108757924,
+"z_broad": 4.2313259780292
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 74.16301067241712,
+"z": 7.949416289898753,
+"z_broad": 5.323021321675024
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 92.70376334052658,
+"z": 9.523781471039726,
+"z_broad": 6.414716665320965
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 111.2445160086376,
+"z": 11.098146652180787,
+"z_broad": 7.506412008966984
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 148.32602134486564,
+"z": 14.246877014463287,
+"z_broad": 9.689802696259326
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 18.715056682137728,
+"z": 0.8504341287913052,
+"z_broad": 0.965027485401247
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 37.22657477211457,
+"z": 2.490882719429482,
+"z_broad": 2.23771466163634
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 56.40945354866141,
+"z": 4.1908666985175875,
+"z_broad": 3.556591598283111
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 75.4411577565071,
+"z": 5.8773273662993075,
+"z_broad": 4.86501269142916
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 94.20200973734808,
+"z": 7.539460967254769,
+"z_broad": 6.154654606988881
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 113.3461169237479,
+"z": 9.235765109382898,
+"z_broad": 7.470750799982971
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 151.86567075469154,
+"z": 12.649074998528114,
+"z_broad": 10.118946921941342
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.93617463762432,
+"z": 0.5598100279347008,
+"z_broad": 0.6394857200541971
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 38.225354339764465,
+"z": 1.8528381511957088,
+"z_broad": 1.8674165996098386
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 57.51453404285495,
+"z": 3.1458662745164636,
+"z_broad": 3.0953474792225877
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 76.80371374689622,
+"z": 4.438894397896996,
+"z_broad": 4.323278358892473
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 96.09289345188806,
+"z": 5.731922521337291,
+"z_broad": 5.551209238619482
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 115.38207315783052,
+"z": 7.024950644837351,
+"z_broad": 6.779140118403617
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 153.96043257256702,
+"z": 9.61100689201675,
+"z_broad": 9.235001878143246
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 18.896480915795657,
+"z": 5.021071247895129,
+"z_broad": 4.911247694098438
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 37.67912459793298,
+"z": 7.537506994691359,
+"z_broad": 7.288486970195741
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 56.151448321716046,
+"z": 10.009251944744705,
+"z_broad": 9.623784106834592
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 75.06594417176171,
+"z": 12.542913512903596,
+"z_broad": 12.017354821267094
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 93.98044002180735,
+"z": 15.076575081062483,
+"z_broad": 14.410925535699588
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 112.89493587185301,
+"z": 17.610236649221374,
+"z_broad": 16.804496250132086
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 150.7239275719444,
+"z": 22.67755978553916,
+"z_broad": 21.59163767899709
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.117430579636242,
+"z": 3.1639722498336984,
+"z_broad": 3.1834598480224794
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 36.234861159272484,
+"z": 5.225472535757688,
+"z_broad": 4.978692396799691
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 54.352291738908704,
+"z": 7.286972821681675,
+"z_broad": 6.773924945576901
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 72.46972231854497,
+"z": 9.348473107605667,
+"z_broad": 8.569157494354116
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 90.58715289818116,
+"z": 11.409973393529652,
+"z_broad": 10.364390043131323
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 108.70458347781741,
+"z": 13.471473679453641,
+"z_broad": 12.159622591908535
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 144.93944463708982,
+"z": 17.594474251301612,
+"z_broad": 15.750087689462953
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 19.137876168444908,
+"z": 1.386528259321639,
+"z_broad": 0.7855270253652546
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 38.339236514339106,
+"z": 3.044883830159715,
+"z_broad": 2.15258312159594
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 57.54059686278144,
+"z": 4.703239401205732,
+"z_broad": 3.5196392180012452
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 76.35948786514102,
+"z": 6.328457107427347,
+"z_broad": 4.859410159799328
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 95.56664085835544,
+"z": 7.9872853677385685,
+"z_broad": 6.226863206228379
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 114.77379385156988,
+"z": 9.646113628049791,
+"z_broad": 7.594316252657432
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 153.18809983799875,
+"z": 12.963770148672237,
+"z_broad": 10.329222345515538
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.892036135274125,
+"z": 0.6506489642546167,
+"z_broad": 0.5385734084033201
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.7840722705483,
+"z": 1.5581878585086362,
+"z_broad": 1.5896582043968952
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 56.676108405822454,
+"z": 2.4657267527626545,
+"z_broad": 2.640743000390469
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 75.56814454109656,
+"z": 3.37326564701667,
+"z_broad": 3.6918277963840396
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 94.46018067637078,
+"z": 4.280804541270692,
+"z_broad": 4.742912592377618
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 113.35221681164487,
+"z": 5.188343435524707,
+"z_broad": 5.793997388371187
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 151.13628908219323,
+"z": 7.0034212240327465,
+"z_broad": 7.896166980358338
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 19.22192559659739,
+"z": 2.8768967182123295,
+"z_broad": 3.6305472082035743
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 38.44385119319479,
+"z": 5.1143739803592565,
+"z_broad": 6.37648160948399
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 57.66577678979222,
+"z": 7.351851242506187,
+"z_broad": 9.122416010764407
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 76.88770238638965,
+"z": 9.589328504653118,
+"z_broad": 11.868350412044828
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 96.109627982987,
+"z": 11.826805766800039,
+"z_broad": 14.614284813325236
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 115.33155357958444,
+"z": 14.064283028946969,
+"z_broad": 17.360219214605657
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 153.77540477277924,
+"z": 18.539237553240824,
+"z_broad": 22.852088017166484
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.847178818356028,
+"z": 1.6414336909095193,
+"z_broad": 1.51206996212376
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.69435763671211,
+"z": 3.696872951009393,
+"z_broad": 3.371558279147122
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 56.36712043755277,
+"z": 5.733173870390083,
+"z_broad": 5.213751509566285
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 75.11377300782861,
+"z": 7.777508923658955,
+"z_broad": 7.0632170920618425
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 93.96970113915707,
+"z": 9.833834196464256,
+"z_broad": 8.923518153536453
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 112.8256292704855,
+"z": 11.890159469269557,
+"z_broad": 10.783819215011063
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 150.53748553314244,
+"z": 16.002810014880165,
+"z_broad": 14.504421337960286
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 19.221425128681425,
+"z": 1.4510164966465857,
+"z_broad": 2.3055937673858358
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 38.442850257362835,
+"z": 3.560222562891107,
+"z_broad": 5.080612462252427
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 57.66427538604428,
+"z": 5.6694286291356315,
+"z_broad": 7.855631157119023
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 76.88570051472571,
+"z": 7.7786346953801555,
+"z_broad": 10.630649851985618
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 96.1071256434071,
+"z": 9.887840761624673,
+"z_broad": 13.405668546852207
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 115.3149418153646,
+"z": 11.995527533916205,
+"z_broad": 16.17866190517826
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 153.64367526414634,
+"z": 16.201091018708894,
+"z_broad": 21.711467404577608
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.726316088756107,
+"z": 1.3094485818456156,
+"z_broad": 1.7880057333625312
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.45263217751226,
+"z": 3.1362091446691327,
+"z_broad": 3.5445015315226414
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 56.178948266268364,
+"z": 4.962969707492646,
+"z_broad": 5.3009973296827475
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 74.90526435502453,
+"z": 6.789730270316165,
+"z_broad": 7.057493127842859
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 93.63158044378063,
+"z": 8.616490833139677,
+"z_broad": 8.813988926002965
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 112.35789653253674,
+"z": 10.443251395963191,
+"z_broad": 10.570484724163071
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 149.81052871004908,
+"z": 14.096772521610227,
+"z_broad": 14.083476320483292
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 19.156483481903276,
+"z": 1.7775246484584482,
+"z_broad": 2.3147284149323
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 38.49708255417093,
+"z": 3.7306194680957847,
+"z_broad": 4.64672293392017
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 57.837681626438595,
+"z": 5.683714287733121,
+"z_broad": 6.97871745290804
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 77.17828069870623,
+"z": 7.636809107370454,
+"z_broad": 9.310711971895907
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 96.5188797709739,
+"z": 9.589903927007791,
+"z_broad": 11.642706490883777
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 115.85947884324153,
+"z": 11.542998746645125,
+"z_broad": 13.974701009871644
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 154.54067698777678,
+"z": 15.449188385919793,
+"z_broad": 18.638690047847373
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.641700876240424,
+"z": 1.2224962757426039,
+"z_broad": 1.0825778596923024
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 38.02656731009219,
+"z": 3.231054586954883,
+"z_broad": 2.8612505646856365
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 57.41143374394392,
+"z": 5.239612898167158,
+"z_broad": 4.639923269678967
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 76.79630017779566,
+"z": 7.248171209379434,
+"z_broad": 6.418595974672299
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 96.18116661164737,
+"z": 9.256729520591707,
+"z_broad": 8.197268679665628
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 115.56603304549908,
+"z": 11.265287831803981,
+"z_broad": 9.975941384658956
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 154.33576591320258,
+"z": 15.282404454228532,
+"z_broad": 13.533286794645619
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 17.02761950359164,
+"z": 0.6539069558904428,
+"z_broad": 0.6693427975039231
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 36.42564418014115,
+"z": 1.779782055378714,
+"z_broad": 1.8823196806679556
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 55.8236688566907,
+"z": 2.9056571548669874,
+"z_broad": 3.0952965638319903
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 75.2216935332402,
+"z": 4.031532254355258,
+"z_broad": 4.308273446996022
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 94.6197182097898,
+"z": 5.157407353843534,
+"z_broad": 5.52125033016006
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 114.01774288633932,
+"z": 6.283282453331807,
+"z_broad": 6.734227213324093
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 152.81379223943833,
+"z": 8.535032652308347,
+"z_broad": 9.160180979652159
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 15.295752567390203,
+"z": 0.7061540085376292,
+"z_broad": 0.3647224137342008
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 34.4792041692127,
+"z": 1.902170415349581,
+"z_broad": 1.6994916818521812
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 53.662655771035176,
+"z": 3.0981868221615314,
+"z_broad": 3.03426094997016
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 72.84610737285773,
+"z": 4.294203228973487,
+"z_broad": 4.369030218088144
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 92.02955897468027,
+"z": 5.490219635785441,
+"z_broad": 5.703799486206128
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 111.21301057650274,
+"z": 6.6862360425973915,
+"z_broad": 7.038568754324107
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 149.57991378014782,
+"z": 9.0782688562213,
+"z_broad": 9.708107290560074
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 19.156316686338574,
+"z": 2.864194298025215,
+"z_broad": 2.802875596590847
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 37.249952415235214,
+"z": 4.928514757604917,
+"z_broad": 4.672692453318964
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 56.42848210864108,
+"z": 7.117856695272937,
+"z_broad": 6.655622788924359
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 75.60701180204693,
+"z": 9.307198632940954,
+"z_broad": 8.638553124529754
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 94.78554149545279,
+"z": 11.496540570608973,
+"z_broad": 10.621483460135149
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 113.96407118885865,
+"z": 13.685882508276993,
+"z_broad": 12.604413795740545
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 152.3211305756703,
+"z": 18.064566383613027,
+"z_broad": 16.57027446695133
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.73011013645573,
+"z": 3.5775088302457307,
+"z_broad": 3.1879386721554783
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.47046627428717,
+"z": 5.606053044448695,
+"z_broad": 4.963386568624995
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 56.21816838245365,
+"z": 7.635386221486688,
+"z_broad": 6.739526335480276
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 74.86097428646985,
+"z": 9.653085484006413,
+"z_broad": 8.505539741583224
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 93.55445177265184,
+"z": 11.676290205250432,
+"z_broad": 10.276368038182255
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 112.29157679854148,
+"z": 13.704298648483883,
+"z_broad": 12.051384997807416
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 149.76883677792338,
+"z": 17.760554760439547,
+"z_broad": 15.60164602195142
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 18.52119600291684,
+"z": 0.906877513623228,
+"z_broad": 0.35580804211534756
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 37.691857749826184,
+"z": 3.498556149627894,
+"z_broad": 2.211687203944103
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 56.607211072104704,
+"z": 6.055572096044146,
+"z_broad": 4.042798610202888
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 75.95129338024553,
+"z": 8.670636952144132,
+"z_broad": 5.9154433376920235
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 95.29537571477744,
+"z": 11.285701811518063,
+"z_broad": 7.788088067628126
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 114.63945807570069,
+"z": 13.900766674165983,
+"z_broad": 9.660732800011218
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 153.3276228767198,
+"z": 19.13089640928358,
+"z_broad": 13.406022272118237
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.789931112172567,
+"z": 1.1813047826445706,
+"z_broad": 0.6061016220767215
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.579862224345135,
+"z": 2.762281833708259,
+"z_broad": 1.7686398426657415
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 56.17191635065474,
+"z": 4.326596891969584,
+"z_broad": 2.918930724976816
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 74.85250093856185,
+"z": 5.898359036781565,
+"z_broad": 4.074698105638544
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 93.64639903651886,
+"z": 7.479662565651168,
+"z_broad": 5.237478861162134
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 112.4402971344758,
+"z": 9.060966094520765,
+"z_broad": 6.4002596166857195
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 150.02809333039025,
+"z": 12.223573152260004,
+"z_broad": 8.725821127732925
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 19.320286639297702,
+"z": 1.6163901535347678,
+"z_broad": 1.8721673588182504
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 38.595178945067346,
+"z": 4.716807933897936,
+"z_broad": 4.725393772407425
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 57.82787882606072,
+"z": 7.809819358014801,
+"z_broad": 7.57188550536853
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 77.18486128304002,
+"z": 10.922642499602565,
+"z_broad": 10.436647116125947
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 96.57491573098301,
+"z": 14.040545434752728,
+"z_broad": 13.306120086031006
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 115.9468086821143,
+"z": 17.155055789742637,
+"z_broad": 16.172534122570045
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 154.85051689490368,
+"z": 23.40989863784567,
+"z_broad": 21.929128666668106
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.96873568242449,
+"z": 1.6090318510777029,
+"z_broad": 1.7777869665196095
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.93747136484899,
+"z": 3.875888212928829,
+"z_broad": 3.877893804663722
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 56.9062070472735,
+"z": 6.1427445747799565,
+"z_broad": 5.978000642807835
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 75.87494272969796,
+"z": 8.409600936631078,
+"z_broad": 8.078107480951944
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 94.8436784121225,
+"z": 10.676457298482209,
+"z_broad": 10.178214319096062
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 113.81241409454698,
+"z": 12.943313660333333,
+"z_broad": 12.27832115724017
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 151.74988545939598,
+"z": 17.477026384035586,
+"z_broad": 16.478534833528393
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 18.67713293045741,
+"z": 3.3863247376254564,
+"z_broad": 2.5711561681078665
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 37.535779723036605,
+"z": 5.42245870352673,
+"z_broad": 4.227134954529371
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 56.49951442588824,
+"z": 7.469638399879196,
+"z_broad": 5.892175769258783
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 75.74992750920231,
+"z": 9.5483270021126,
+"z_broad": 7.5826767169825695
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 95.00034059251644,
+"z": 11.627015604346008,
+"z_broad": 9.27317766470636
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 114.25075367583057,
+"z": 13.70570420657942,
+"z_broad": 10.963678612430153
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 152.75157984245877,
+"z": 17.863081411046235,
+"z_broad": 14.344680507877731
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.643135562066817,
+"z": 2.9438795145352525,
+"z_broad": 3.0379812467350433
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.286401015830464,
+"z": 4.242806668418587,
+"z_broad": 4.370123299498636
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 55.92979636264894,
+"z": 5.541741456606483,
+"z_broad": 5.702273106581154
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 74.53689463396734,
+"z": 6.838114894504018,
+"z_broad": 7.031794254295034
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 91.86166812491103,
+"z": 8.043827302283793,
+"z_broad": 8.268262871685774
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 110.23900854611617,
+"z": 9.323658190609754,
+"z_broad": 9.580789431367155
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 147.48936038632615,
+"z": 11.918298248307226,
+"z_broad": 12.24174003931526
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 15.879389145236136,
+"z": 1.5354241881265958,
+"z_broad": 1.457470752121164
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 35.19662507785857,
+"z": 3.141221317252164,
+"z_broad": 3.072411647503918
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 54.51386101048098,
+"z": 4.747018446377729,
+"z_broad": 4.687352542886669
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 73.83109694310343,
+"z": 6.352815575503299,
+"z_broad": 6.302293438269423
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 93.1483328757258,
+"z": 7.9586127046288615,
+"z_broad": 7.91723433365217
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 112.46556880834822,
+"z": 9.564409833754429,
+"z_broad": 9.532175229034923
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 151.10004067359313,
+"z": 12.776004092005566,
+"z_broad": 12.762057019800432
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.766483107151274,
+"z": 2.729897635458036,
+"z_broad": 2.931892450240086
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.53296621430286,
+"z": 3.9585469666950863,
+"z_broad": 4.251453906119375
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 56.29944932145466,
+"z": 5.187196297932149,
+"z_broad": 5.571015361998679
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 75.06593242860679,
+"z": 6.41584562916923,
+"z_broad": 6.890576817878
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 93.83241553575913,
+"z": 7.644494960406323,
+"z_broad": 8.210138273757336
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 112.5988986429115,
+"z": 8.873144291643417,
+"z_broad": 9.52969972963667
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 150.1318648572178,
+"z": 11.330442954117704,
+"z_broad": 12.168822641395446
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 19.268013924480492,
+"z": 1.3426555263734763,
+"z_broad": 1.4776634039640286
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 38.53602784896093,
+"z": 2.907577296088521,
+"z_broad": 2.822055183241746
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 57.80404177344141,
+"z": 4.472499065803571,
+"z_broad": 4.166446962519467
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 77.07205569792184,
+"z": 6.037420835518615,
+"z_broad": 5.510838741797184
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 96.34006962240235,
+"z": 7.602342605233666,
+"z_broad": 6.855230521074907
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 115.60808354688288,
+"z": 9.167264374948719,
+"z_broad": 8.199622300352631
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 154.14411139584374,
+"z": 12.297107914378806,
+"z_broad": 10.888405858908067
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 17.934154680372252,
+"z": 0.8824369761637464,
+"z_broad": 1.1903710061042196
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 36.863044111496016,
+"z": 2.036507998708429,
+"z_broad": 2.5223137289191353
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 55.83687806876059,
+"z": 3.1933213905670144,
+"z_broad": 3.857422876241175
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 74.81071202602513,
+"z": 4.350134782425596,
+"z_broad": 5.192532023563211
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 93.78454598328966,
+"z": 5.506948174284179,
+"z_broad": 6.527641170885247
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 112.75837994055411,
+"z": 6.663761566142758,
+"z_broad": 7.86275031820728
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 150.63393389069677,
+"z": 8.972952467959411,
+"z_broad": 10.527833032939066
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 19.032095508716903,
+"z": 4.254480082915967,
+"z_broad": 3.928426198195554
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 38.19779208241222,
+"z": 7.8328790637097025,
+"z_broad": 7.176424434866735
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 57.36348865610765,
+"z": 11.411278044503458,
+"z_broad": 10.424422671537934
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 76.52918522980299,
+"z": 14.989677025297198,
+"z_broad": 13.67242090820912
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 95.69488180349833,
+"z": 18.568076006090937,
+"z_broad": 16.920419144880302
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 114.86057837719369,
+"z": 22.14647498688468,
+"z_broad": 20.16841738155149
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 153.19197152458443,
+"z": 29.30327294847217,
+"z_broad": 26.66441385489387
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.66928438352566,
+"z": 3.1381694113918654,
+"z_broad": 2.3825336905993413
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.33856876705134,
+"z": 5.808039546110936,
+"z_broad": 4.557527852152488
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 56.007853150577034,
+"z": 8.47790968083001,
+"z_broad": 6.732522013705636
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 74.67713753410268,
+"z": 11.147779815549077,
+"z_broad": 8.907516175258777
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 93.34642191762838,
+"z": 13.817649950268148,
+"z_broad": 11.082510336811927
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 112.01570630115401,
+"z": 16.487520084987214,
+"z_broad": 13.257504498365067
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 149.3542750682054,
+"z": 21.82726035442536,
+"z_broad": 17.607492821471364
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 18.62644428940225,
+"z": 1.3427755397655532,
+"z_broad": 1.9485279549447552
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 37.87697317630938,
+"z": 3.228107889506259,
+"z_broad": 4.275200759908628
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 57.12750206321653,
+"z": 5.113440239246969,
+"z_broad": 6.601873564872504
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 76.37803095012369,
+"z": 6.998772588987679,
+"z_broad": 8.928546369836381
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 95.62855983703089,
+"z": 8.884104938728393,
+"z_broad": 11.255219174800263
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 114.87908872393805,
+"z": 10.769437288469103,
+"z_broad": 13.58189197976414
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 153.38014649775238,
+"z": 14.540101987950521,
+"z_broad": 18.235237589691895
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.144693463971294,
+"z": 2.464779203050371,
+"z_broad": 2.841990202691978
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 36.2893869279426,
+"z": 4.296139051663911,
+"z_broad": 4.578246351575198
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 54.43408039191387,
+"z": 6.1274989002774465,
+"z_broad": 6.314502500458414
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 72.5787738558852,
+"z": 7.9588587488909885,
+"z_broad": 8.050758649341638
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 90.72346731985654,
+"z": 9.790218597504532,
+"z_broad": 9.787014798224861
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 108.86816078382778,
+"z": 11.621578446118066,
+"z_broad": 11.523270947108074
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 145.15754771177035,
+"z": 15.284298143345143,
+"z_broad": 14.995783244874513
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 18.633357629126976,
+"z": 3.4232289751929796,
+"z_broad": 2.778481841542736
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 37.393075957709726,
+"z": 4.901599644505734,
+"z_broad": 4.027350471446553
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 56.152794286292476,
+"z": 6.379970313818489,
+"z_broad": 5.27621910135037
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 74.91251261487528,
+"z": 7.8583409831312485,
+"z_broad": 6.5250877312541915
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 93.67223094345803,
+"z": 9.336711652444004,
+"z_broad": 7.7739563611580085
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 112.43194927204081,
+"z": 10.81508232175676,
+"z_broad": 9.022824991061828
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 149.95138592920634,
+"z": 13.771823660382273,
+"z_broad": 11.520562250869464
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.5295766573807,
+"z": 3.7969477734937795,
+"z_broad": 2.6197091791475993
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.059153314761275,
+"z": 5.679672017627828,
+"z_broad": 3.958304240474437
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 55.588729972142005,
+"z": 7.562396261761893,
+"z_broad": 5.296899301801285
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 74.1183066295226,
+"z": 9.445120505895943,
+"z_broad": 6.6354943631281245
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 92.64788328690327,
+"z": 11.327844750030001,
+"z_broad": 7.974089424454967
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 111.17745994428395,
+"z": 13.21056899416406,
+"z_broad": 9.312684485781814
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 148.2366132590453,
+"z": 16.97601748243218,
+"z_broad": 11.989874608435501
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 17.117665298256902,
+"z": 1.7692226532257354,
+"z_broad": 1.585548023668681
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 36.18530687559394,
+"z": 3.704750461501181,
+"z_broad": 3.6332853049459244
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 55.26283415302474,
+"z": 5.641144282751307,
+"z_broad": 5.681921457377762
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 74.34417445159613,
+"z": 7.577781478246709,
+"z_broad": 7.730797221886621
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 93.71008076272327,
+"z": 9.543508263246636,
+"z_broad": 9.81046290832432
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 113.07598707385036,
+"z": 11.509235048246557,
+"z_broad": 11.890128594762013
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 151.80779969610467,
+"z": 15.440688618246414,
+"z_broad": 16.049459967637414
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 19.15320143848695,
+"z": 1.1224225283412128,
+"z_broad": 1.2259974481835114
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 38.306402876973934,
+"z": 2.577223551410768,
+"z_broad": 2.8204903276877897
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 57.45960431546085,
+"z": 4.032024574480318,
+"z_broad": 4.414983207192062
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 76.61280575394787,
+"z": 5.486825597549876,
+"z_broad": 6.009476086696343
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 95.76600719243481,
+"z": 6.941626620619428,
+"z_broad": 7.603968966200617
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 114.42504338294793,
+"z": 8.358727416164784,
+"z_broad": 9.157105209918415
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 152.7483248246939,
+"z": 11.269553888010845,
+"z_broad": 12.347420259482744
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 18.24190493111864,
+"z": 2.1806176535607866,
+"z_broad": 2.128159255811607
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 37.147751837381264,
+"z": 3.520366149002219,
+"z_broad": 3.419313193298918
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 56.053599062815636,
+"z": 4.86011466131011,
+"z_broad": 4.710467147435716
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 74.95944660742192,
+"z": 6.1998631904844705,
+"z_broad": 6.00162111822201
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 93.8652944712004,
+"z": 7.5396117365253215,
+"z_broad": 7.292775105657822
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 112.7711426541506,
+"z": 8.879360299432628,
+"z_broad": 8.583929109743115
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 150.582839977567,
+"z": 11.55885747584667,
+"z_broad": 11.166237167862212
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 17.8335532706584,
+"z": 2.629802592193338,
+"z_broad": 2.205115459432296
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 35.57432302036055,
+"z": 4.358174793522552,
+"z_broad": 3.8460580806518347
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 54.48414401952844,
+"z": 6.2010982837061235,
+"z_broad": 5.595629971754808
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 73.34366968495961,
+"z": 8.039035055635491,
+"z_broad": 7.340478487353592
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 92.09627669451204,
+"z": 9.866284450040158,
+"z_broad": 9.075212117466403
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 110.94720592718856,
+"z": 11.703229104290996,
+"z_broad": 10.819134000150983
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 148.77542185200474,
+"z": 15.389698557822905,
+"z_broad": 14.318888701217364
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 19.02985241183686,
+"z": 3.1050797045210214,
+"z_broad": 2.5898595229868264
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 38.05970490631452,
+"z": 5.222436897238996,
+"z_broad": 4.369699370308051
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 57.08955748343335,
+"z": 7.3397940967224935,
+"z_broad": 6.149539223915541
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 76.11941014319318,
+"z": 9.45715130297149,
+"z_broad": 7.929379083809279
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 94.88513923251809,
+"z": 11.544050565478635,
+"z_broad": 9.683881400046754
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 113.30028530865654,
+"z": 13.589780544998943,
+"z_broad": 11.404311725216235
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 151.38056791817803,
+"z": 17.8252742494749,
+"z_broad": 14.965018982178622
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 19.127722088758418,
+"z": 2.6264895187636688,
+"z_broad": 2.388172108101184
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 38.25544417751684,
+"z": 4.771110847881814,
+"z_broad": 4.42754384364647
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 57.38316626627527,
+"z": 6.91573217699996,
+"z_broad": 6.466915579191754
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 76.5108883550337,
+"z": 9.060353506118107,
+"z_broad": 8.50628731473704
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 95.17747398028264,
+"z": 11.151959397746015,
+"z_broad": 10.495376504235118
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 114.00991083641516,
+"z": 13.262164344857913,
+"z_broad": 12.502147890829772
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 152.30118527508273,
+"z": 17.55457602810892,
+"z_broad": 16.583982076686986
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 18.155452156322156,
+"z": 2.9858842841640634,
+"z_broad": 3.1290268179815666
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 37.55526065857284,
+"z": 5.329113283354874,
+"z_broad": 5.522062474498237
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 56.9550691608235,
+"z": 7.6723422825456815,
+"z_broad": 7.915098131014905
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 76.35487766307419,
+"z": 10.015571281736493,
+"z_broad": 10.308133787531577
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 95.75468616532483,
+"z": 12.358800280927298,
+"z_broad": 12.701169444048242
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 115.15449466757552,
+"z": 14.70202928011811,
+"z_broad": 15.094205100564913
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 153.95411167207686,
+"z": 19.388487278499728,
+"z_broad": 19.880276413598253
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.63864649842742,
+"z": 2.9803355685914514,
+"z_broad": 2.761326974433717
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.2772929968548,
+"z": 5.088101742442476,
+"z_broad": 4.827055621770707
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 55.91593949528219,
+"z": 7.195867916293502,
+"z_broad": 6.892784269107698
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 74.55458599370961,
+"z": 9.303634090144532,
+"z_broad": 8.958512916444691
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 93.193232492137,
+"z": 11.411400263995558,
+"z_broad": 11.024241563781683
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 111.83187899056443,
+"z": 13.51916643784659,
+"z_broad": 13.089970211118677
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 149.10917198741916,
+"z": 17.734698785548638,
+"z_broad": 17.22142750579265
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 15.48288621591179,
+"z": -0.49400656398786424,
+"z_broad": -0.1936590451313967
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 34.218206239337434,
+"z": 0.6259878038572467,
+"z_broad": 1.0744768197632515
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 53.72194695885272,
+"z": 1.7919074326055342,
+"z_broad": 2.3946188966891304
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 73.22588070183411,
+"z": 2.9578381928608537,
+"z_broad": 3.7147734474731804
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 92.73000747114696,
+"z": 4.123780084779698,
+"z_broad": 5.0349404722880005
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 112.23432726965686,
+"z": 5.289733108518574,
+"z_broad": 6.3551199713062045
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 151.24417264002,
+"z": 7.621710154229526,
+"z_broad": 8.995559021956813
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.846794439220602,
+"z": 0.46773955775953496,
+"z_broad": 0.40659347657422357
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.56375387622549,
+"z": 2.4784934172562885,
+"z_broad": 2.2097646785681024
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 56.83897570764811,
+"z": 4.549233281404004,
+"z_broad": 4.0667267543977585
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 76.11419753907066,
+"z": 6.619973145551713,
+"z_broad": 5.923688830227409
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 95.38941937049324,
+"z": 8.690713009699422,
+"z_broad": 7.78065090605706
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 114.66464120191586,
+"z": 10.761452873847139,
+"z_broad": 9.637612981886717
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 153.21508486476102,
+"z": 14.902932602142561,
+"z_broad": 13.351537133546021
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 19.246850771322244,
+"z": 1.1861456837297735,
+"z_broad": 1.4107484612705374
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 38.49370154264449,
+"z": 2.654704651080219,
+"z_broad": 2.859039014445806
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 57.74055231396672,
+"z": 4.123263618430664,
+"z_broad": 4.307329567621073
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 76.98740308528899,
+"z": 5.591822585781111,
+"z_broad": 5.755620120796344
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 96.2342538566112,
+"z": 7.060381553131554,
+"z_broad": 7.203910673971611
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 115.48110462793343,
+"z": 8.528940520482,
+"z_broad": 8.652201227146877
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 153.97480617057798,
+"z": 11.466058455182893,
+"z_broad": 11.548782333497417
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.73365839392099,
+"z": 2.0867585061687968,
+"z_broad": 2.4114861555765215
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.46732580667049,
+"z": 3.605764248515349,
+"z_broad": 3.962143589930694
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 56.201002238255654,
+"z": 5.124770676839526,
+"z_broad": 5.512801722608677
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 74.93468768868271,
+"z": 6.643777791141752,
+"z_broad": 7.063460553610901
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 93.66838215795784,
+"z": 8.16278559142245,
+"z_broad": 8.614120082937793
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 112.40208564608815,
+"z": 9.681794077682119,
+"z_broad": 10.164780310589862
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 149.86951967893893,
+"z": 12.719813108140047,
+"z_broad": 13.26610286087122
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 16.990572153870325,
+"z": 2.386983792907779,
+"z_broad": 2.6838856646023617
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 35.797750534457485,
+"z": 3.6920850015033353,
+"z_broad": 3.9198669234240646
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 54.604928915678705,
+"z": 4.997186210127022,
+"z_broad": 5.155848182273959
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 73.41210729753448,
+"z": 6.302287418778874,
+"z_broad": 6.391829441152077
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 92.2192856800246,
+"z": 7.607388627458879,
+"z_broad": 7.627810700058405
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 111.02646406314875,
+"z": 8.912489836167012,
+"z_broad": 8.863791958992921
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 147.48406616829124,
+"z": 11.43790398325531,
+"z_broad": 11.255747683674228
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.75185834131335,
+"z": 3.0807187326519596,
+"z_broad": 2.388164961209532
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.503716808429715,
+"z": 4.614635328261897,
+"z_broad": 3.6422848804226673
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 54.515599055386105,
+"z": 6.003624215636793,
+"z_broad": 4.77865408945521
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 73.1098469200709,
+"z": 7.523643289644517,
+"z_broad": 6.021687736767712
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 91.88984285348882,
+"z": 9.059126602723081,
+"z_broad": 7.277287717631874
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 110.66983878690668,
+"z": 10.594609915801641,
+"z_broad": 8.532887698496031
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 148.22983065374245,
+"z": 13.665576541958762,
+"z_broad": 11.044087660224351
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 18.62577510878843,
+"z": 1.6556163008443538,
+"z_broad": 0.7504189709030432
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 37.98080985629972,
+"z": 4.528861890027613,
+"z_broad": 2.7667679167793606
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 57.335844604104885,
+"z": 7.402107479243613,
+"z_broad": 4.7831168626825304
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 76.53443968803668,
+"z": 10.251785241659755,
+"z_broad": 6.783056164584883
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 95.81018000616055,
+"z": 13.112928926396195,
+"z_broad": 8.791033789097918
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 115.16920329524834,
+"z": 15.986618660855214,
+"z_broad": 10.807747114418115
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 153.88724987342408,
+"z": 21.73399812977327,
+"z_broad": 14.841173765058528
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.660260841741568,
+"z": 1.5889247748330149,
+"z_broad": 1.1236011421130054
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.32052168348314,
+"z": 3.042375921384231,
+"z_broad": 2.438553391910379
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 55.98078252522476,
+"z": 4.49582706793545,
+"z_broad": 3.7535056417077555
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 74.6410433669663,
+"z": 5.949278214486664,
+"z_broad": 5.068457891505126
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 93.3013042087079,
+"z": 7.402729361037881,
+"z_broad": 6.383410141302503
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 111.96156505044942,
+"z": 8.856180507589093,
+"z_broad": 7.698362391099872
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 149.2820867339327,
+"z": 11.763082800691533,
+"z_broad": 10.328266890694628
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 19.28654993519764,
+"z": 2.185501986861591,
+"z_broad": 1.5423026237666548
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 38.57309987041656,
+"z": 4.300434610372627,
+"z_broad": 3.327066044609599
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 57.859649805657064,
+"z": 6.415367233885669,
+"z_broad": 5.111829465454325
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 77.14619974091858,
+"z": 8.530299857400657,
+"z_broad": 6.896592886300779
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 96.43274967620144,
+"z": 10.645232480917624,
+"z_broad": 8.681356307148992
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 115.71929961150548,
+"z": 12.760165104436556,
+"z_broad": 10.466119727998947
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 154.2923994821778,
+"z": 16.990030351480385,
+"z_broad": 14.035646569704157
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 18.781801826723587,
+"z": 1.006556900193957,
+"z_broad": 1.2062022106548012
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 37.56360365344718,
+"z": 2.312777490459773,
+"z_broad": 2.7715048411149823
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 56.345405480170804,
+"z": 3.6189980807255906,
+"z_broad": 4.336807471575166
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 75.1272073068944,
+"z": 4.925218670991407,
+"z_broad": 5.902110102035348
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 93.90900913361804,
+"z": 6.2314392612572265,
+"z_broad": 7.467412732495532
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 112.6908109603416,
+"z": 7.537659851523039,
+"z_broad": 9.03271536295571
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 150.2544146137888,
+"z": 10.150101032054673,
+"z_broad": 12.163320623876075
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 20,
+"ew_rec": 18.966341712287267,
+"z": 2.528675526703414,
+"z_broad": 1.8619743558639954
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 40,
+"ew_rec": 38.009354208362,
+"z": 4.300661876581388,
+"z_broad": 3.415728364451061
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 60,
+"ew_rec": 57.05497806875793,
+"z": 6.072841934622288,
+"z_broad": 4.969662213974354
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 80,
+"ew_rec": 76.10321383065504,
+"z": 7.845215728549865,
+"z_broad": 6.5237759327747185
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 100,
+"ew_rec": 95.14488369259199,
+"z": 9.616911785815304,
+"z_broad": 8.077309412356382
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 120,
+"ew_rec": 114.10646123654314,
+"z": 11.380909144380583,
+"z_broad": 9.624146776847832
+},
+{
+"feature": "NdIII_5852",
+"ew_in": 160,
+"ew_rec": 152.27772344387046,
+"z": 14.932362965389048,
+"z_broad": 12.738302809324923
+},
+{
+"feature": "EuII_6645",
+"ew_in": 20,
+"ew_rec": 19.131780926355344,
+"z": 1.6009977078314432,
+"z_broad": 1.3696180782482346
+},
+{
+"feature": "EuII_6645",
+"ew_in": 40,
+"ew_rec": 38.263561852710666,
+"z": 3.522975885069065,
+"z_broad": 3.0346092710922488
+},
+{
+"feature": "EuII_6645",
+"ew_in": 60,
+"ew_rec": 56.91571110613168,
+"z": 5.396457650555165,
+"z_broad": 4.657656819645455
+},
+{
+"feature": "EuII_6645",
+"ew_in": 80,
+"ew_rec": 76.05524958967351,
+"z": 7.319103769140448,
+"z_broad": 6.323250720214125
+},
+{
+"feature": "EuII_6645",
+"ew_in": 100,
+"ew_rec": 95.1947880732153,
+"z": 9.241749887725728,
+"z_broad": 7.988844620782791
+},
+{
+"feature": "EuII_6645",
+"ew_in": 120,
+"ew_rec": 114.33432655675718,
+"z": 11.164396006311016,
+"z_broad": 9.654438521351462
+},
+{
+"feature": "EuII_6645",
+"ew_in": 160,
+"ew_rec": 152.61340352384084,
+"z": 15.009688243481582,
+"z_broad": 12.9856263224888
+}
+],
+"stage1_v1_failed": {
+"pc_euII_holds": 4,
+"pc_any_reeIII_holds": 6,
+"n_pcs": 25,
+"injection": {
+"20": {
+"n": 80,
+"median_ratio": 0.9336604328495768,
+"frac_z_ge5": 0.025
+},
+"40": {
+"n": 80,
+"median_ratio": 0.9379585377841573,
+"frac_z_ge5": 0.2
+},
+"80": {
+"n": 80,
+"median_ratio": 0.9386232323724395,
+"frac_z_ge5": 0.875
+}
+}
+},
+"verdict_A2": {
+"pc_HD69013_reproduced": true,
+"stage1_pass": true
+}
+}
