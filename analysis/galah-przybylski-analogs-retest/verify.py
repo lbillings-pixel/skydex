@@ -101,42 +101,94 @@ v1 = c["stage1_v1_failed"]
 print(f"\nFirst (v1) control rule, failed as pre-registered: Eu II held in {v1['pc_euII_holds']} of {v1['n_pcs']} "
       f"catalogued Ap stars, any REE III in {v1['pc_any_reeIII_holds']} of {v1['n_pcs']}")
 print(f"Am stars reproduced: {sum(1 for a in c['ams'] if a['reproduced'])} of {len(c['ams'])}")
+
+
+def rng(vals, f="{:.0f}"):
+    a, b = f.format(min(vals)), f.format(max(vals))
+    return f"{a} to {b}" if min(vals) < 0 else f"{a}-{b}"
+
+
+# v1 (pre-registered, raw-EW) classification, recomputed from the Ap-star EWs in controls_summary.json
+print("\nOriginal (v1) raw-EW classification vs all measured Ap stars within 700 K:")
+v1cls = {}
+for tg in t["targets"]:
+    pcs = [p for p in c["pcs"] if abs(p["teff"] - tg["teff_galah"]) <= 700]
+    o = {}
+    for k in ("NdIII_5852", "PrNdIII_5844", "PrIII_6707"):
+        o[k] = (tg["features"][k]["ew"], max(p["ew_v1class"][k] for p in pcs if k in p["ew_v1class"]))
+    x = {k: o[k][0] > o[k][1] for k in o}
+    strongest = max(("PrNdIII_5844", "PrIII_6707"), key=lambda k: o[k][0])
+    lab_either = "analog_extreme" if x["NdIII_5852"] and (x["PrNdIII_5844"] or x["PrIII_6707"]) else "not_extreme"
+    lab_strong = "analog_extreme" if x["NdIII_5852"] and x[strongest] else "not_extreme"
+    v1cls[tg["name"]] = o
+    assert lab_either == tg["class_v1"]["label_N4_either"] and lab_strong == tg["class_v1"]["label_RULES_strongest"]
+    print(f"  {tg['name']:18s} either-Pr reading: {lab_either}; strongest-Pr reading: {lab_strong}; "
+          + ", ".join(f"{k} {o[k][0]:.0f} vs max {o[k][1]:.0f}" for k in o))
+
 if ENTRY is not None:
     print("\nChecks against the page:")
     tgs = [(tg, score(tg["features"])) for tg in t["targets"]]
-
-    def rng(vals, f="{:.0f}"):
-        a, b = f.format(min(vals)), f.format(max(vals))
-        return f"{a} to {b}" if min(vals) < 0 else f"{a}-{b}"
+    by = {tg["name"]: (tg, s) for tg, s in tgs}
     zs = lambda k: [s[k]["z"] for _, s in tgs]  # noqa: E731
+    exc = lambda k: [s[k]["excess"] for _, s in tgs]  # noqa: E731
+    check("targets reproduced", f"{n_rep} of 4 stars" if n_rep == 4 else "MISMATCH")
     check("Eu II z range", f"Eu II 6645 z = {rng(zs('EuII_6645'), '{:.1f}')}")
     check("Nd III 5852 z range", f"Nd III 5852 z = {rng(zs('NdIII_5852'), '{:.1f}')}")
     check("Pr III 7782 z range", f"Pr III 7782 z = {rng(zs('PrIII_7782'), '{:.1f}')}")
-    check("target Nd III excess range", f"Nd III 5852 excess {rng([s['NdIII_5852']['excess'] for _, s in tgs])} mA")
-    check("reference Nd III excess range", f"vs {rng([s['NdIII_5852']['excess'] for s in ref.values()])} mA")
-    check("O I z range", f"O I 7772-7775 depletion z = {rng(zs('OI_7774'), '{:.1f}')}")
-    s5417 = next(s for tg, s in tgs if tg["name"] == "TYC 5417-664-1")
-    check("TYC 5417 Ba II z", f"Ba II z = {s5417['BaII_5854']['z']:.1f}")
-    check("null count", f"0 of {len(nul)} null stars pass")
-    check("targets reproduced", "4 of 4 stars")
+    cen = max(abs(tg["features"][k]["centroid"] - LINES[k][0]) for tg, s in tgs for k in LINES if s[k]["holds"] and len(LINES[k]) == 1)
+    check("max centroid offset", f"centred within {cen:.2f} A of each single line")
+    t8, s8 = by["TYC 8894-243-1"]
+    check("weakest Eu II", f"Weakest: TYC 8894-243-1 Eu II (z = {s8['EuII_6645']['z']:.1f}, excess {s8['EuII_6645']['excess']:.0f} mA, below EW90)")
+    check("target Nd III excess range", f"Nd III 5852 excess {rng(exc('NdIII_5852'))} mA vs {rng([s['NdIII_5852']['excess'] for s in ref.values()])} mA")
+    check("REE-strong Ap count", f"in the {sum(ref_ok.values())} of {len(c['pcs'])} measured catalogued Ap stars")
+    nx = sum(s["NdIII_5852"]["excess"] > refmax["NdIII_5852"] and any(s[k]["excess"] > refmax[k] for k in PR) for _, s in tgs)
+    check("none exceeds the strongest", "none of the four exceeds the strongest" if nx == 0 else "MISMATCH")
+    o = v1cls["TYC 5417-664-1"]
+    check("v1 classification numbers", f"Nd III 5852 EW ({o['NdIII_5852'][0]:.0f} mA) and Pr III 6707 EW ({o['PrIII_6707'][0]:.0f} mA) "
+          f"exceed every catalogued Ap star within 700 K ({o['NdIII_5852'][1]:.0f} and {o['PrIII_6707'][1]:.0f} mA)")
+    check("v1 classification 5844", f"({o['PrNdIII_5844'][0]:.0f} vs {o['PrNdIII_5844'][1]:.0f} mA)")
+    oi = zs("OI_7774")
+    poi = [tg["parent_claims"]["median_oi_snr"] for tg, _ in tgs]
+    check("O I z range vs entry", f"O I 7772-7775 depletion z = {rng(oi, '{:.1f}')} (entry: {rng(poi, '{:.1f}')} sigma)")
+    t5, s5 = by["TYC 5417-664-1"]
+    check("TYC 5417 Ba II", f"Ba II z = {s5['BaII_5854']['z']:.1f} (entry {t5['parent_claims']['median_ba_snr']:.1f} sigma)")
+    n67 = sum(s["PrIII_6707"]["holds"] for _, s in tgs)
+    check("Pr III 6707 count", f"Pr III 6707 holds in {n67} of 4")
     for tg, s in tgs:
-        cells = (f"| {tg['name']} | {s['EuII_6645']['z']:.1f} | {s['NdIII_5852']['z']:.1f} | {s['PrIII_7782']['z']:.1f} | "
-                 f"{s['PrNdIII_5844']['z']:.1f} | {s['NdIII_5852']['excess']:.0f} | {s['PrIII_7782']['excess']:.0f} | "
-                 f"{tg['claimed_twin']['eu6645_target_minus_twin_mA']:.0f} (")
-        check(f"table row {tg['name']}", cells)
-    for r in t["reference"]:
-        s = ref[r["name"]]
-        check(f"table row {r['name']}", f"| {s['EuII_6645']['z']:.1f} | {s['NdIII_5852']['z']:.1f} | {s['PrIII_7782']['z']:.1f} | "
-                                       f"{s['PrNdIII_5844']['z']:.1f} | {s['NdIII_5852']['excess']:.0f} | {s['PrIII_7782']['excess']:.0f} | - | - |")
+        if not s["PrIII_6707"]["holds"]:
+            check(f"Pr III 6707 {tg['name']}", f"{tg['name']} z = {s['PrIII_6707']['z']:.1f} vs entry {tg['parent_claims']['pr3_6706_snr']:.1f} sigma")
+    check("null and Am", f"0 of {len(nul)} null stars and 0 of {len(c['ams'])} Am stars pass"
+          if sum(x["reproduced"] for x in nul) == 0 and not any(a["reproduced"] for a in c["ams"]) else "MISMATCH")
+    ratios, e90 = [], {}
     for feat in ("EuII_6645", "NdIII_5852"):
         rows = [r for r in c["injection"] if r["feature"] == feat]
         ews = sorted({r["ew_in"] for r in rows})
         fr = {e: sum(r["z"] >= 5 and r["z_broad"] >= 5 for r in rows if r["ew_in"] == e) / sum(r["ew_in"] == e for r in rows) for e in ews}
-        e90 = min(e for e in ews if fr[e] >= 0.9)
-        nm = "Eu II 6645" if feat == "EuII_6645" else "Nd III 5852"
-        check(f"EW90 {feat}", f"{e90} mA ({nm})")
-    check("v1 failure count", f"it held in {v1['pc_euII_holds']} of {v1['n_pcs']}")
+        e90[feat] = min(e for e in ews if fr[e] >= 0.9)
+        ratios += [st.median([r["ew_rec"] / e for r in rows if r["ew_in"] == e]) for e in ews]
+    check("EW90 both lines", f"90% of spectra at {e90['EuII_6645']} mA (Eu II 6645) and {e90['NdIII_5852']} mA (Nd III 5852)")
+    check("recovery ratio", f"recovered at {min(ratios) * 100:.0f}-{max(ratios) * 100:.0f}% of their strength")
+    check("twin differences", "differs from the entry's by " + ", ".join(
+        f"{int(round(tg['claimed_twin']['eu6645_target_minus_twin_mA'] - tg['parent_claims']['eu_6645_dew_ma'])):+d}" for tg, _ in tgs) + " mA")
+    for tg, s in tgs:
+        p = tg["parent_claims"]
+        check(f"table row {tg['name']}", f"| {tg['name']} | {s['EuII_6645']['z']:.1f} | {s['NdIII_5852']['z']:.1f} | {s['PrIII_7782']['z']:.1f} | "
+              f"{s['PrNdIII_5844']['z']:.1f} | {s['PrIII_6707']['z']:.1f} ({p['pr3_6706_snr']:.1f}) | {s['NdIII_5852']['excess']:.0f} | "
+              f"{s['PrIII_7782']['excess']:.0f} | {tg['claimed_twin']['eu6645_target_minus_twin_mA']:.0f} ({p['eu_6645_dew_ma']:.0f}) | "
+              f"{s['OI_7774']['z']:.1f} ({p['median_oi_snr']:.1f}) |")
+    for n, s in ref.items():
+        check(f"table row {n}", f"| {s['EuII_6645']['z']:.1f} | {s['NdIII_5852']['z']:.1f} | {s['PrIII_7782']['z']:.1f} | "
+              f"{s['PrNdIII_5844']['z']:.1f} | {s['PrIII_6707']['z']:.1f} | {s['NdIII_5852']['excess']:.0f} | {s['PrIII_7782']['excess']:.0f} | - | - |")
+    ru = [tg["gaia_dr3_ruwe"] for tg, _ in tgs]
+    check("RUWE range", f"RUWE {min(ru):.2f}-{max(ru):.2f}")
+    rv = min(((tg["gaia_dr3_rv_chisq_pvalue"], tg["name"]) for tg, _ in tgs if tg["gaia_dr3_rv_chisq_pvalue"] is not None))
+    check("lowest Gaia RV p", f"p = {rv[0]:.4f},\n  {rv[1]})")
+    check("v1 failure counts", f"Eu II held in {v1['pc_euII_holds']} of\n{v1['n_pcs']} catalogued Ap stars")
+    check("v1 injection failure", f"z >= 5 in {v1['injection']['80']['frac_z_ge5'] * 100:.1f}% of spectra")
+    u = c["unmeasurable_ap"]
+    cap = max(x[1] for x in u)
     check("measurable Ap count", f"Only {c['ap_measurable']} of {c['ap_in_galah_6000_9000K']} catalogued Ap stars")
+    check("unmeasurable reasons", f"{sum(x[1] == cap for x in u)} sit at GALAH's {cap:,} K Teff cap and {sum(x[2] > 30 for x in u)} have v sin i above 30 km/s")
     nf = RESULTS.count(False)
     print(f"\nverify.py: {RESULTS.count(True)} PASS, {nf} FAIL")
     sys.exit(1 if nf else 0)

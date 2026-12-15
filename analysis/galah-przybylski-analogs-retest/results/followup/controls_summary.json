@@ -8,150 +8,300 @@
 "name": "Renson 10910 (F1 Sr Cr Eu)",
 "sobject_id": 161212002601107,
 "reproduced": false,
+"teff": 6669.0,
+"ew_v1class": {
+"NdIII_5852": 9.3,
+"PrNdIII_5844": 19.05,
+"PrIII_6707": 4.66
+},
 "n_ree_holds": 0
 },
 {
 "name": "Renson 35860 (A0 Sr Eu Cr)",
 "sobject_id": 180604001701061,
 "reproduced": false,
+"teff": 7286.6,
+"ew_v1class": {
+"NdIII_5852": 11.99,
+"PrNdIII_5844": 16.08,
+"PrIII_6707": 29.35
+},
 "n_ree_holds": 0
 },
 {
 "name": "Renson 46800 (A8-F7 Sr)",
 "sobject_id": 210915001601201,
 "reproduced": false,
+"teff": 6383.0,
+"ew_v1class": {
+"NdIII_5852": 13.87,
+"PrNdIII_5844": 18.27,
+"PrIII_6707": 13.31
+},
 "n_ree_holds": 0
 },
 {
 "name": "Renson 18970 (B9 Eu Sr Si)",
 "sobject_id": 171207004001244,
 "reproduced": false,
+"teff": 7920.2,
+"ew_v1class": {
+"NdIII_5852": 111.59,
+"PrNdIII_5844": 153.44,
+"PrIII_6707": 39.14
+},
 "n_ree_holds": 3
 },
 {
 "name": "Renson 21530 (A3 Sr)",
 "sobject_id": 180101004301096,
 "reproduced": false,
+"teff": 7543.0,
+"ew_v1class": {
+"NdIII_5852": 23.12,
+"PrNdIII_5844": 49.1,
+"PrIII_6707": 6.62
+},
 "n_ree_holds": 0
 },
 {
 "name": "Renson 50050 (A0 Sr Cr Eu)",
 "sobject_id": 170604006601121,
 "reproduced": false,
+"teff": 8001.4,
+"ew_v1class": {
+"NdIII_5852": 21.2,
+"PrNdIII_5844": 74.02,
+"PrIII_6707": 26.11
+},
 "n_ree_holds": 0
 },
 {
 "name": "Renson 38620 (A2 Cr Eu Sr)",
 "sobject_id": 210721001101262,
 "reproduced": false,
+"teff": 8001.4,
+"ew_v1class": {
+"NdIII_5852": 7.54,
+"PrNdIII_5844": 37.06,
+"PrIII_6707": 9.02
+},
 "n_ree_holds": 0
 },
 {
 "name": "Renson 30770 (A0 Eu Cr)",
 "sobject_id": 160125004501220,
 "reproduced": false,
+"teff": 8001.4,
+"ew_v1class": {
+"NdIII_5852": 12.23,
+"PrNdIII_5844": 15.06,
+"PrIII_6707": 7.7
+},
 "n_ree_holds": 0
 },
 {
 "name": "Renson 43610 (A0 Sr Cr Eu)",
 "sobject_id": 210730001601053,
 "reproduced": false,
+"teff": 7993.8,
+"ew_v1class": {
+"NdIII_5852": 69.12,
+"PrNdIII_5844": 73.09,
+"PrIII_6707": 23.05
+},
 "n_ree_holds": 0
 },
 {
 "name": "Renson 42890 (A0 Si Cr)",
 "sobject_id": 170806002101335,
 "reproduced": false,
+"teff": 8001.4,
+"ew_v1class": {
+"NdIII_5852": 33.73,
+"PrNdIII_5844": 122.49,
+"PrIII_6707": 38.83
+},
 "n_ree_holds": 0
 },
 {
 "name": "Renson 19140 (A2 Sr Eu)",
 "sobject_id": 171207004601331,
 "reproduced": true,
+"teff": 7290.9,
+"ew_v1class": {
+"NdIII_5852": 123.27,
+"PrNdIII_5844": 207.38,
+"PrIII_6707": 56.99
+},
 "n_ree_holds": 8
 },
 {
 "name": "Renson 36290 (A0 Eu Sr Cr)",
 "sobject_id": 200709001101270,
 "reproduced": false,
+"teff": 8001.4,
+"ew_v1class": {
+"NdIII_5852": 24.94,
+"PrNdIII_5844": 102.57,
+"PrIII_6707": 22.74
+},
 "n_ree_holds": 0
 },
 {
 "name": "Renson 28270 (F5 Sr Eu)",
 "sobject_id": 180102005101096,
 "reproduced": true,
+"teff": 7068.0,
+"ew_v1class": {
+"NdIII_5852": 186.32,
+"PrNdIII_5844": 306.58,
+"PrIII_6707": 90.12
+},
 "n_ree_holds": 8
 },
 {
 "name": "Renson 37750 (A5 Sr)",
 "sobject_id": 210126002701381,
 "reproduced": false,
+"teff": 7305.3,
+"ew_v1class": {
+"NdIII_5852": 3.81,
+"PrNdIII_5844": 40.15,
+"PrIII_6707": 20.4
+},
 "n_ree_holds": 0
 },
 {
 "name": "Renson 40010 (A2 Eu Cr)",
 "sobject_id": 170806001601260,
 "reproduced": false,
+"teff": 7897.6,
+"ew_v1class": {
+"NdIII_5852": 33.97,
+"PrNdIII_5844": 84.61,
+"PrIII_6707": 18.32
+},
 "n_ree_holds": 1
 },
 {
 "name": "Renson 19080 (A0 Eu Cr Sr)",
 "sobject_id": 221225003201119,
 "reproduced": false,
+"teff": 6695.0,
+"ew_v1class": {
+"NdIII_5852": 29.15,
+"PrNdIII_5844": 46.68,
+"PrIII_6707": 56.62
+},
 "n_ree_holds": 0
 },
 {
 "name": "Renson 43340 (A2 Eu Cr)",
 "sobject_id": 170510003801318,
 "reproduced": false,
+"teff": 8001.4,
+"ew_v1class": {
+"NdIII_5852": 110.25,
+"PrNdIII_5844": 163.17,
+"PrIII_6707": 58.75
+},
 "n_ree_holds": 1
 },
 {
 "name": "Renson 21353 (F0 Sr)",
 "sobject_id": 151231004901109,
 "reproduced": false,
+"teff": 6725.5,
+"ew_v1class": {
+"NdIII_5852": 19.46,
+"PrNdIII_5844": 20.08,
+"PrIII_6707": 12.65
+},
 "n_ree_holds": 0
 },
 {
 "name": "Renson 39190 (A2 Cr Sr Eu)",
 "sobject_id": 160611003101151,
 "reproduced": false,
+"teff": 8001.4,
+"ew_v1class": {
+"NdIII_5852": 16.22,
+"PrNdIII_5844": 48.59,
+"PrIII_6707": 17.5
+},
 "n_ree_holds": 0
 },
 {
 "name": "Renson 14110 (A2 Sr Eu Cr)",
 "sobject_id": 160813005101303,
 "reproduced": true,
+"teff": 7765.1,
+"ew_v1class": {
+"NdIII_5852": 131.29,
+"PrNdIII_5844": 229.9,
+"PrIII_6707": 75.02
+},
 "n_ree_holds": 7
 },
 {
 "name": "Renson 48620 (A0 Sr Eu Cr)",
 "sobject_id": 170416005801364,
 "reproduced": false,
+"teff": 8001.4,
+"ew_v1class": {
+"NdIII_5852": 24.88,
+"PrNdIII_5844": 48.85,
+"PrIII_6707": 14.71
+},
 "n_ree_holds": 0
 },
 {
 "name": "Renson 59570 (A2 Sr Si)",
 "sobject_id": 151110001601204,
 "reproduced": false,
+"teff": 7092.8,
+"ew_v1class": {
+"NdIII_5852": 32.18,
+"PrNdIII_5844": 35.49,
+"PrIII_6707": 32.5
+},
 "n_ree_holds": 0
 },
 {
 "name": "Renson 47180 (A0 Si Eu Cr)",
 "sobject_id": 200926001601298,
 "reproduced": false,
+"teff": 8001.4,
+"ew_v1class": {
+"NdIII_5852": 23.89,
+"PrNdIII_5844": 88.6,
+"PrIII_6707": 39.43
+},
 "n_ree_holds": 0
 },
 {
 "name": "Renson 39310 (A0 Eu Cr)",
 "sobject_id": 200804001601387,
 "reproduced": false,
+"teff": 7491.2,
+"ew_v1class": {
+"NdIII_5852": 18.67,
+"PrNdIII_5844": 24.22,
+"PrIII_6707": 15.38
+},
 "n_ree_holds": 0
 },
 {
 "name": "Renson 45500 (A2 Eu Sr Cr)",
 "sobject_id": 230804001601292,
 "reproduced": true,
+"teff": 7566.5,
+"ew_v1class": {
+"NdIII_5852": 140.88,
+"PrNdIII_5844": 204.99,
+"PrIII_6707": 62.47
+},
 "n_ree_holds": 6
 }
 ],
@@ -6704,6 +6854,163 @@
 }
 },
 "ap_in_galah_6000_9000K": 65,
+"unmeasurable_ap": [
+[
+"Renson 45300 (A0 Si Cr)",
+8001,
+38.4
+],
+[
+"Renson 61780 (A1 Si Sr)",
+8001,
+36.2
+],
+[
+"Renson 12100 (A0 Cr Eu Sr)",
+8001,
+31.6
+],
+[
+"Renson 18140 (A0 Si Cr Eu)",
+7446,
+22.1
+],
+[
+"Renson 22590 (A2 Sr Eu Cr)",
+8001,
+6.3
+],
+[
+"Renson 46420 (A1 Eu Cr Sr)",
+7686,
+39.5
+],
+[
+"Renson 10330 (A0 Sr)",
+8001,
+37.3
+],
+[
+"Renson 42430 (B9 Cr Eu)",
+7960,
+38.4
+],
+[
+"Renson 26500 (A5 Sr Cr Eu)",
+8001,
+7.3
+],
+[
+"Renson 7830 (A0 Sr Eu Cr)",
+7890,
+36.4
+],
+[
+"Renson 50000 (A3 Sr)",
+7850,
+33.6
+],
+[
+"Renson 16460 (A2 Sr Eu)",
+8001,
+36.2
+],
+[
+"Renson 48360 (A2 Sr Cr Eu)",
+7909,
+10.0
+],
+[
+"Renson 51060 (A0 Sr Cr Eu)",
+8001,
+39.4
+],
+[
+"Renson 14920 (A2 Sr Cr Eu)",
+7899,
+34.9
+],
+[
+"Renson 31300 (A1 Cr)",
+7738,
+38.7
+],
+[
+"Renson 13990 (A3 Sr Eu)",
+7941,
+40.4
+],
+[
+"Renson 33840 (A3 Eu Cr Sr)",
+7967,
+15.3
+],
+[
+"Renson 21040 (A4 Eu Si)",
+8001,
+40.3
+],
+[
+"Renson 39110 (B8 Si Cr)",
+8001,
+42.6
+],
+[
+"Renson 32160 (A8 Sr)",
+7069,
+40.0
+],
+[
+"Renson 9050 (A2 Cr Eu)",
+7856,
+34.3
+],
+[
+"Renson 44540 (A0 Cr Eu Sr)",
+8001,
+13.7
+],
+[
+"Renson 14350 (A0 Sr Cr Eu)",
+8001,
+40.1
+],
+[
+"Renson 37990 (F2 Sr)",
+6473,
+35.9
+],
+[
+"Renson 7060 (F0 Eu Cr Sr)",
+7361,
+37.1
+],
+[
+"Renson 46180 (F0 Sr)",
+6990,
+40.0
+],
+[
+"Renson 36590 (A0 Cr Si Eu)",
+8001,
+33.8
+],
+[
+"Renson 42230 (A0 Eu Cr)",
+7744,
+36.8
+],
+[
+"Renson 50322 (A0 Eu Cr Sr)",
+8001,
+12.2
+],
+[
+"Renson 35900 (A0 Eu Sr Cr)",
+8001,
+34.0
+]
+],
 "ap_measurable": 34,
 "verdict_A2": {
 "pc_HD69013_reproduced": true,
