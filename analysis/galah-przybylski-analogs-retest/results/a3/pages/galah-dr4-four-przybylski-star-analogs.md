@@ -76,7 +76,7 @@ under three continuum definitions fixed before measurement; "robust" means repro
 - **The rare-earth excess is real** in most of these stars: robust in 3 of 4, TYC 8894-243-1 partial (2 of 3). 0 of 4 claimed twins show any REE line under any continuum.
 - **It is not unusual for an Ap star in GALAH.** The comparison set is the 4 of 25 measured catalogued Ap stars (Sr/Cr/Eu types) that pass the same rule:
 HD 69013 (Renson 19140; the only star of the Ghazaryan et al. 2019 roAp list in GALAH), Renson 28270, Renson 14110 and
-HD 161459 (Renson 45500, V834 Ara, for which a Skydex entry reports a roAp frequency). HD 101065 is not in GALAH. Their Nd III 5852 excess is 108-171 mA; these stars have
+HD 161459 (Renson 45500, V834 Ara; roAp, Martinez, Kurtz & Kauffmann 1991). HD 101065 is not in GALAH. Their Nd III 5852 excess is 108-171 mA; these stars have
   92-120 mA, and none exceeds every reference star in Nd III 5852 and a Pr feature under any continuum.
 - **Weakest case.** TYC 8894-243-1 Eu II 6645 z = 5.2, 5.5 and 4.2 under the three continua: it passes under two.
 - **Weaker than the entry says.** Against ensembles of normal stars (star-to-star scatter included, not only pixel
@@ -104,14 +104,14 @@ of them out as a Przybylski's Star analog. Whether any is extreme needs abundanc
 The same analysis covers the stars of `galah-dr4-seven-przybylski-star-analogs` (companion follow-up).
 
 ## Prior work
-GALAH DR3 (Buder et al. 2021) already lists strongly enhanced La and Eu or Nd abundances for the four stars of
-`galah-dr4-four-przybylski-star-analogs`. @WoshuaJolk's audits of two other claimed analogs (TYC 9263-765-1, UCAC4 300-080651) reached a similar
+GALAH DR3 (Buder et al. 2021) already lists strongly enhanced La and Eu, Nd or Sm abundances for all eleven stars
+of `galah-dr4-four-przybylski-star-analogs` and `galah-dr4-seven-przybylski-star-analogs`, with no chemically-peculiar classification; none is in an Ap, CP or roAp catalogue we
+checked. We found no earlier re-test of either entry. @WoshuaJolk's audits of two other claimed analogs (TYC 9263-765-1, UCAC4 300-080651) reached a similar
 conclusion for those stars ("ordinary cool roAp" and "ordinary Ap (CrEu)", not Przybylski analogs);
 `bps-cs-22959-0126-and-ree-ap-r2-survey` ranked GALAH DR4 REE line strength against HD 69013 and V834 Ara.
 
 ## Left out and not checked
-Abundances, magnetic fields, TESS photometry, BPS CS 22959-0126, tellurics near Pr III 7782, the literature roAp status
-of HD 161459 and TIC 167695608. One GALAH visit per star, so no second-epoch test. Gaia DR3 RUWE 0.91-1.23; no Gaia DR3 RV chi-square p < 0.01.
+Abundances, magnetic fields, TESS photometry, BPS CS 22959-0126, tellurics near Pr III 7782. One GALAH visit per star, so no second-epoch test. Gaia DR3 RUWE 0.91-1.23; no Gaia DR3 RV chi-square p < 0.01.
 Only 34 of 65 catalogued Ap stars in GALAH at 6,000-9,000 K have enough matched normal stars to be measured; we used the 25 with the highest S/N.
 
 ## Method notes and deviations
@@ -120,7 +120,7 @@ ae8d1b2b) changed the line rule, the positive control and the classification aft
 (commit 1012ec73) added the seven stars of `galah-dr4-seven-przybylski-star-analogs` and the three-continuum rule after we had seen our results for the
 four stars of `galah-dr4-four-przybylski-star-analogs` and three reviewers' re-measurements, but before any spectrum of the seven was downloaded.
 A3 is therefore not blind with respect to the method. Controls under A3: 0 of 495 null stars and 0 of 25 Am stars pass under any of the three continua; HD 69013 (roAp) passes under all three; the second
-roAp control used by `galah-dr4-seven-przybylski-star-analogs`, TIC 167695608 passes under 1 of 3 (its Eu II 6645 excess is near our detection limit), so a
+roAp control used by `galah-dr4-seven-przybylski-star-analogs` (roAp, Holdsworth et al. 2014), TIC 167695608 passes under 1 of 3 (its Eu II 6645 excess is near our detection limit), so a
 "partial" verdict is not evidence against an REE excess. Injected lines are recovered at 92-96% of their strength; EW90 = 80-100 mA (90% detection) depending on
 line and continuum. Under our first (raw-EW) classification TYC 5417-664-1 was borderline (see prereg.md and the
 history). RULES_A3.json and prereg.md are attached with the repository owner's name replaced, so the sha256 in the

@@ -97,7 +97,7 @@ under three continuum definitions fixed before measurement; "robust" means repro
 
 REF = """The comparison set is the {ref_pass} (Sr/Cr/Eu types) that pass the same rule:
 HD 69013 (Renson 19140; the only star of the Ghazaryan et al. 2019 roAp list in GALAH), Renson 28270, Renson 14110 and
-HD 161459 (Renson 45500, V834 Ara, for which a Skydex entry reports a roAp frequency). HD 101065 is not in GALAH."""
+HD 161459 (Renson 45500, V834 Ara; roAp, Martinez, Kurtz & Kauffmann 1991). HD 101065 is not in GALAH."""
 
 
 def method_notes(F):
@@ -107,7 +107,7 @@ Pre-registered (commit {PREREG}). Our first control rules failed before any targ
 (commit {A3}) added the seven stars of `{P1749}` and the three-continuum rule after we had seen our results for the
 four stars of `{P1712}` and three reviewers' re-measurements, but before any spectrum of the seven was downloaded.
 A3 is therefore not blind with respect to the method. Controls under A3: {F['controls']}; {F['hd69013']}; the second
-roAp control used by `{P1749}`, {F['tic']} (its Eu II 6645 excess is near our detection limit), so a
+roAp control used by `{P1749}` (roAp, Holdsworth et al. 2014), {F['tic']} (its Eu II 6645 excess is near our detection limit), so a
 "partial" verdict is not evidence against an REE excess. Injected lines are {F['ratio']}; {F['ew90']} (90% detection) depending on
 line and continuum. Under our first (raw-EW) classification TYC 5417-664-1 was borderline (see prereg.md and the
 history). RULES_A3.json and prereg.md are attached with the repository owner's name replaced, so the sha256 in the
@@ -179,14 +179,14 @@ of them out as a Przybylski's Star analog. Whether any is extreme needs abundanc
 The same analysis covers the stars of `{other}` (companion follow-up).
 
 ## Prior work
-GALAH DR3 (Buder et al. 2021) already lists strongly enhanced La and Eu or Nd abundances for the four stars of
-`{P1712}`. @WoshuaJolk's audits of two other claimed analogs (TYC 9263-765-1, UCAC4 300-080651) reached a similar
+GALAH DR3 (Buder et al. 2021) already lists strongly enhanced La and Eu, Nd or Sm abundances for all eleven stars
+of `{P1712}` and `{P1749}`, with no chemically-peculiar classification; none is in an Ap, CP or roAp catalogue we
+checked. We found no earlier re-test of either entry. @WoshuaJolk's audits of two other claimed analogs (TYC 9263-765-1, UCAC4 300-080651) reached a similar
 conclusion for those stars ("ordinary cool roAp" and "ordinary Ap (CrEu)", not Przybylski analogs);
 `bps-cs-22959-0126-and-ree-ap-r2-survey` ranked GALAH DR4 REE line strength against HD 69013 and V834 Ara.
 
 ## Left out and not checked
-Abundances, magnetic fields, TESS photometry, BPS CS 22959-0126, tellurics near Pr III 7782, the literature roAp status
-of HD 161459 and TIC 167695608. One GALAH visit per star, so no second-epoch test. {F['ruwe']}; {F['rvflag']}.
+Abundances, magnetic fields, TESS photometry, BPS CS 22959-0126, tellurics near Pr III 7782. One GALAH visit per star, so no second-epoch test. {F['ruwe']}; {F['rvflag']}.
 {F['measurable']}.
 
 {method_notes(F)}
