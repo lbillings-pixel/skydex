@@ -39,6 +39,8 @@ for t in s2["targets"]:
                              "teff_galah": R(t["teff"], 0), "vsini_galah": R(t["vsini"], 1),
                              "n_galah_visits": k2[t["name"]]["galah_visits"], "k2_flags": k2[t["name"]]["flags"],
                              "gaia_dr3_ruwe": R(k2[t["name"]]["gaia_dr3"]["ruwe"], 3),
+                             "reproduced_v1_rule": bool(t["features"]["EuII_6645"]["holds_v1"] and t["features"]["NdIII_5852"]["holds_v1"]
+                                                         and any(t["features"][k]["holds_v1"] for k in ("PrNdIII_5844", "PrIII_6707", "PrIII_7782"))),
                              "features": feat_rows(t["features"])})
 for c in s2["claimed_twin_null"]:
     for t in table["targets"]:
@@ -60,6 +62,8 @@ ctrl = {"frame_check": s1["frame_check"],
         "injection": [{"feature": i["feature"], "ew_in": i["ew_in"], "ew_rec": i["ew_rec"], "z": i["z"],
                        "z_broad": i["z_broad"]} for i in s1["injection"]],
         "stage1_v1_failed": {k: v1sum["verdict"][k] for k in ("pc_euII_holds", "pc_any_reeIII_holds", "n_pcs", "injection")},
+        "ap_in_galah_6000_9000K": sets["n_ap_available"],
+        "ap_measurable": sets["n_ap_available"] - len(sets["unmeasurable_A1"]["pcs"]),
         "verdict_A2": {"pc_HD69013_reproduced": v["pc_HD69013_reproduced"], "stage1_pass": v["stage1_pass"]}}
 json.dump(ctrl, open(out / "controls_summary.json", "w", encoding="utf-8"), indent=0)
 for f in ("retest_table.json", "controls_summary.json"):

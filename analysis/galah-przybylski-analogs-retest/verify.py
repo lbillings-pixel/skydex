@@ -61,7 +61,7 @@ for tg in t["targets"]:
     nd_x = s["NdIII_5852"]["excess"] > refmax["NdIII_5852"]
     pr_x = any(s[k]["excess"] > refmax[k] for k in PR)
     label = "analog_extreme" if rep and nd_x and pr_x else ("comparable_to_strong_REE_Ap" if rep else "not_reproduced")
-    print(f"  {tg['name']:18s} reproduced={rep}  label={label}  visits={tg['n_galah_visits']}  K2 flags={tg['k2_flags'] or 'none'}")
+    print(f"  {tg['name']:18s} reproduced={rep} (original v1 rule: {tg['reproduced_v1_rule']})  label={label}  visits={tg['n_galah_visits']}  K2 flags={tg['k2_flags'] or 'none'}")
     for k in ("EuII_6645", "NdIII_5852", "PrNdIII_5844", "PrIII_7782", "PrIII_6707", "CeII_4774", "OI_7774", "BaII_5854"):
         if k in s:
             print(f"      {k:13s} z {s[k]['z']:6.1f}  z_broad {s[k]['z_broad']:6.1f}  excess {s[k]['excess']:7.1f} mA"

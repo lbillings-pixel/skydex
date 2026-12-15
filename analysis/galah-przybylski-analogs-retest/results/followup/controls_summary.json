@@ -6703,6 +6703,8 @@
 }
 }
 },
+"ap_in_galah_6000_9000K": 65,
+"ap_measurable": 34,
 "verdict_A2": {
 "pc_HD69013_reproduced": true,
 "stage1_pass": true
