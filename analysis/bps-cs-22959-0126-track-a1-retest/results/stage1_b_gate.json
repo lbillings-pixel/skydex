@@ -1,0 +1,71 @@
+{
+ "HD69013_reproduced": {
+  "C1_p90": true,
+  "C2_p80": true,
+  "C3_lin": true
+ },
+ "null_n": 495,
+ "null_reproduced_any_continuum": 0,
+ "null_rate_any": 0.0,
+ "null_reproduced_per_continuum": {
+  "C1_p90": 0,
+  "C2_p80": 0,
+  "C3_lin": 0
+ },
+ "ap_reproduced": {
+  "C1_p90": [
+   "Renson 19140 (A2 Sr Eu)",
+   "Renson 28270 (F5 Sr Eu)",
+   "Renson 14110 (A2 Sr Eu Cr)",
+   "Renson 45500 (A2 Eu Sr Cr)"
+  ],
+  "C2_p80": [
+   "Renson 18970 (B9 Eu Sr Si)",
+   "Renson 19140 (A2 Sr Eu)",
+   "Renson 28270 (F5 Sr Eu)",
+   "Renson 14110 (A2 Sr Eu Cr)",
+   "Renson 45500 (A2 Eu Sr Cr)"
+  ],
+  "C3_lin": [
+   "Renson 19140 (A2 Sr Eu)",
+   "Renson 28270 (F5 Sr Eu)",
+   "Renson 14110 (A2 Sr Eu Cr)"
+  ]
+ },
+ "am_reproduced": {
+  "C1_p90": [],
+  "C2_p80": [],
+  "C3_lin": []
+ },
+ "extra_pcs": {
+  "C1_p90": {
+   "TIC 167695608": false
+  },
+  "C2_p80": {
+   "TIC 167695608": true
+  },
+  "C3_lin": {
+   "TIC 167695608": false
+  }
+ },
+ "EW90_mA": {
+  "C1_p90": {
+   "NdIII_5852": 100,
+   "EuII_6645": 100
+  },
+  "C2_p80": {
+   "NdIII_5852": 80,
+   "EuII_6645": 80
+  },
+  "C3_lin": {
+   "NdIII_5852": 100,
+   "EuII_6645": 80
+  }
+ },
+ "injection_ratio_ok": {
+  "C1_p90": true,
+  "C2_p80": true,
+  "C3_lin": true
+ },
+ "stage1_pass": true
+}
