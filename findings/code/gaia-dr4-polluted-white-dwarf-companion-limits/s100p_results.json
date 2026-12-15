@@ -1,0 +1,32 @@
+{
+ "n_sample": 564,
+ "n_with_output": 564,
+ "n_searched": 564,
+ "alpha": 4.4326241134751776e-05,
+ "n_P": 564,
+ "n_N": 0,
+ "K0": {
+  "ks_orb_p": 0.26467522562904644,
+  "ks_curv_p": 0.022315264468988176,
+  "exceed_p99": 0,
+  "expected": 0.0,
+  "poisson_999_range": [
+   0.0,
+   0.0
+  ],
+  "passed": false
+ },
+ "T_curv": 25.27339653224919,
+ "T_orb": 40.621402233523824,
+ "x99": 26.53566885740262,
+ "tail_scale": 2.5994368134188006,
+ "n_null_pool": 112800,
+ "null_max": 47.38148319721222,
+ "null_exceed_T_orb": 5,
+ "rule": "rs-only (K0 failed)",
+ "n_det": 2,
+ "n_det_P": 2,
+ "n_det_N": 0,
+ "inj_n": 169200,
+ "inj_det_frac": 0.18868794326241134
+}
