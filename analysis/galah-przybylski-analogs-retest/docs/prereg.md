@@ -57,3 +57,17 @@ Abundance synthesis; magnetic fields; TESS photometry (the entry's rotation peri
 - **Null stars scored against existing ensembles:** a claimed twin is scored against its target's ensembles, and a
   PC's random ensemble member against that PC's ensembles, each with the null star itself removed, instead of building
   new ensembles for them (they lie inside those boxes by construction).
+
+## Control outcome log
+### 2026-12-15 15:25 UTC: STAGE 1 FAILED (pre-registered stop; no target measured; no claim)
+Frame check passed (H-alpha core of the PC1 ensemble median at 6562.89 A). Results in results/stage1_summary.json.
+- PC rule FAILED: of 25 measurable Renson Ap (Sr/Cr/Eu) stars, Eu II 6645 holds in 4 (rule >= 50%) and any REE III
+  feature holds in 6 (rule >= 30%). Three PCs meet the full "reproduced" rule (Renson 28270 F5 Sr Eu, 14110 A2 Sr Eu
+  Cr, 45500 A2 Eu Sr Cr), with z up to 20-33 in Nd III, Pr III, Ce II and Eu II; most other catalogued Ap stars show no
+  REE excess at all against matched normal stars (z within +-2).
+- Injection FAILED narrowly: recovered/injected EW median 0.93-0.94 at 20, 40, 80 mA (within 25%: pass), but z >= 5
+  in 87.5% of 80 mA injections (rule >= 90%); 20% at 40 mA, 2.5% at 20 mA.
+- Null: 0 of 495 PC-ensemble members meet the "reproduced" rule.
+Reading: the method finds strong REE stars without false positives, but "catalogued Ap (Sr/Cr/Eu)" was a poor proxy
+for "star with a REE line excess at GALAH resolution", so the PC rule as written cannot pass; the expectation (>= 50%)
+was set without data. The targets' spectra have not been measured. Waiting for the operator's decision.
