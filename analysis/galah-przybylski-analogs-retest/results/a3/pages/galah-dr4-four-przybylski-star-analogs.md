@@ -12,7 +12,7 @@ evidence:
   - label: "Not distinctive"
     value: "Nd III 5852 excess 92-120 mA vs 108-171 mA in the 4 REE-strong Ap stars; none exceeds every reference star in Nd III 5852 and a Pr feature under any continuum"
   - label: "Weaker than claimed"
-    value: "O I 7772-7775 z = -6.3 to -2.6 (entry: -29.1 to -14.1 sigma); TYC 5417-664-1 Ba II 5854 z = -2.1 (entry -12.5 sigma); Pr III 6707 holds in 2 of 4"
+    value: "O I 7772-7775 z = -6.3 to -2.6 (entry: -29.1 to -14.1 sigma); TYC 5417-664-1 Ba II 6497 z = -3.9 to -3.4 and Ba II 5854 z = -2.1 (entry: median Ba II -12.5 sigma); Pr III 6707 holds in 2 of 4"
   - label: "Controls"
     value: "0 of 495 null stars and 0 of 25 Am stars pass under any of the three continua; HD 69013 (roAp) passes under all three"
 plot:
@@ -80,21 +80,22 @@ HD 161459 (Renson 45500, V834 Ara, for which a Skydex entry reports a roAp frequ
   92-120 mA, and none exceeds every reference star in Nd III 5852 and a Pr feature under any continuum.
 - **Weakest case.** TYC 8894-243-1 Eu II 6645 z = 5.2, 5.5 and 4.2 under the three continua: it passes under two.
 - **Weaker than the entry says.** Against ensembles of normal stars (star-to-star scatter included, not only pixel
-  noise): O I 7772-7775 z = -6.3 to -2.6 (entry: -29.1 to -14.1 sigma); TYC 5417-664-1 Ba II 5854 z = -2.1 (entry -12.5 sigma); Pr III 6707 holds in 2 of 4.
+  noise): O I 7772-7775 z = -6.3 to -2.6 (entry: -29.1 to -14.1 sigma); TYC 5417-664-1 Ba II 6497 z = -3.9 to -3.4 and Ba II 5854 z = -2.1 (entry: median Ba II -12.5 sigma); Pr III 6707 holds in 2 of 4.
 
 ## Measured
-z against the 30-star ensemble, continuum C1; excess = EW minus the ensemble median. In brackets: the entry's values.
+z against the 30-star ensemble, continuum C1; excess = EW minus the ensemble median. In brackets: the entry's values
+(for Ba, its median over Ba II lines).
 
-| Star | Robust (continua passed) | Eu II 6645 z | Nd III 5852 z | Pr/Nd III 5844 z | Pr III 6707 z | Pr III 7782 z | Nd III 5852 excess (mA) | Eu II minus claimed twin (mA) | Ba II 5854 z | O I z |
+| Star | Robust (continua passed) | Eu II 6645 z | Nd III 5852 z | Pr/Nd III 5844 z | Pr III 6707 z | Pr III 7782 z | Nd III 5852 excess (mA) | Eu II minus claimed twin (mA) | Ba II 6497 z | O I z |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| TYC 8197-278-1 | 3 of 3 | 12.4 | 11.6 | 8.5 | 4.2 (10.5) | 12.0 | 92 | 118 (104) | 2.8 (0.0) | -4.3 (-18.4) |
-| UCAC4 331-074622 | 3 of 3 | 19.5 | 11.3 | 9.2 | 6.8 (10.1) | 13.8 | 102 | 140 (140) | 5.1 (5.5) | -3.5 (-14.1) |
-| TYC 8894-243-1 | 2 of 3 | 5.2 | 12.5 | 9.2 | 8.8 (17.0) | 14.4 | 99 | 72 (71) | 2.6 (2.0) | -2.6 (-29.1) |
-| TYC 5417-664-1 | 3 of 3 | 9.6 | 10.2 | 6.3 | 3.8 (6.5) | 8.6 | 120 | 114 (89) | -2.1 (-12.5) | -6.3 (-22.1) |
-| Renson 19140 (A2 Sr Eu) | 3 of 3 | 7.2 | 14.3 | 13.8 | 5.9 | 13.9 | 108 | - | -1.3 | -3.7 |
-| Renson 28270 (F5 Sr Eu) | 3 of 3 | 19.7 | 25.6 | 17.7 | 11.7 | 22.7 | 171 | - | -1.0 | -4.0 |
-| Renson 14110 (A2 Sr Eu Cr) | 3 of 3 | 33.2 | 9.8 | 19.2 | 7.6 | 17.2 | 109 | - | -3.4 | -3.9 |
-| Renson 45500 (A2 Eu Sr Cr) | 2 of 3 | 6.0 | 10.7 | 13.7 | 4.2 | 10.3 | 114 | - | -3.0 | -3.4 |
+| TYC 8197-278-1 | 3 of 3 | 12.4 | 11.6 | 8.5 | 4.2 (10.5) | 12.0 | 92 | 118 (104) | -0.7 (0.0) | -4.3 (-18.4) |
+| UCAC4 331-074622 | 3 of 3 | 19.5 | 11.3 | 9.2 | 6.8 (10.1) | 13.8 | 102 | 140 (140) | 0.6 (5.5) | -3.5 (-14.1) |
+| TYC 8894-243-1 | 2 of 3 | 5.2 | 12.5 | 9.2 | 8.8 (17.0) | 14.4 | 99 | 72 (71) | 0.4 (2.0) | -2.6 (-29.1) |
+| TYC 5417-664-1 | 3 of 3 | 9.6 | 10.2 | 6.3 | 3.8 (6.5) | 8.6 | 120 | 114 (89) | -3.9 (-12.5) | -6.3 (-22.1) |
+| Renson 19140 (A2 Sr Eu) | 3 of 3 | 7.2 | 14.3 | 13.8 | 5.9 | 13.9 | 108 | - | -4.2 | -3.7 |
+| Renson 28270 (F5 Sr Eu) | 3 of 3 | 19.7 | 25.6 | 17.7 | 11.7 | 22.7 | 171 | - | -2.9 | -4.0 |
+| Renson 14110 (A2 Sr Eu Cr) | 3 of 3 | 33.2 | 9.8 | 19.2 | 7.6 | 17.2 | 109 | - | -2.0 | -3.9 |
+| Renson 45500 (A2 Eu Sr Cr) | 2 of 3 | 6.0 | 10.7 | 13.7 | 4.2 | 10.3 | 114 | - | -3.6 | -3.4 |
 
 ## Inferred
 These are REE-rich chemically peculiar (Ap-type) stars. On GALAH spectra their Nd III, Pr III and Eu II lines are as
@@ -119,7 +120,8 @@ ae8d1b2b) changed the line rule, the positive control and the classification aft
 (commit 1012ec73) added the seven stars of `galah-dr4-seven-przybylski-star-analogs` and the three-continuum rule after we had seen our results for the
 four stars of `galah-dr4-four-przybylski-star-analogs` and three reviewers' re-measurements, but before any spectrum of the seven was downloaded.
 A3 is therefore not blind with respect to the method. Controls under A3: 0 of 495 null stars and 0 of 25 Am stars pass under any of the three continua; HD 69013 (roAp) passes under all three; the second
-roAp control used by `galah-dr4-seven-przybylski-star-analogs`, TIC 167695608 passes under 1 of 3. Injected lines are recovered at 92-96% of their strength; EW90 = 80-100 mA (90% detection) depending on
+roAp control used by `galah-dr4-seven-przybylski-star-analogs`, TIC 167695608 passes under 1 of 3 (its Eu II 6645 excess is near our detection limit), so a
+"partial" verdict is not evidence against an REE excess. Injected lines are recovered at 92-96% of their strength; EW90 = 80-100 mA (90% detection) depending on
 line and continuum. Under our first (raw-EW) classification TYC 5417-664-1 was borderline (see prereg.md and the
 history). RULES_A3.json and prereg.md are attached with the repository owner's name replaced, so the sha256 in the
 pre-registration commit messages does not match the copies.

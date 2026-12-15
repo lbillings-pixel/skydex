@@ -1,11 +1,11 @@
 ---
 parent: galah-dr4-seven-przybylski-star-analogs
 id: independent-galah-retest
-title: "Independent re-test: REE excess reproduced in five of seven, none stronger than REE-strong catalogued Ap stars"
+title: "Independent re-test: REE excess reproduced in five of seven, at the level of REE-strong catalogued Ap stars"
 kind: follow-up
 author: "@lbillings-pixel with Claude (Anthropic)"
 date: "2026-12-15"
-summary: "Own-code GALAH DR4 re-measurement under three continuum choices: REE line excess robust in 5 of 7 (TYC 8242-3256-1 partial, UCAC4 566-009455 not); 0 of 495 null stars pass; none stronger than 4 REE-strong catalogued Ap stars incl. roAp HD 69013. Analog label not supported."
+summary: "Own-code GALAH DR4 re-measurement, three continua: REE excess robust in 5 of 7 (1 partial, 1 not); 0 of 495 null stars pass. Vs 4 REE-strong catalogued Ap stars incl. roAp HD 69013, HD 314622 exceeds them in two Pr III lines but not in Nd III 5852; none passes our extreme test."
 evidence:
   - label: "Excess reproduced"
     value: "robust in 5 of 7; TYC 8242-3256-1 partial (1 of 3); not reproduced: UCAC4 566-009455; 0 of 7 claimed twins show any REE line under any continuum"
@@ -82,14 +82,16 @@ HD 161459 (Renson 45500, V834 Ara, for which a Skydex entry reports a roAp frequ
   57-148 mA, and none exceeds every reference star in Nd III 5852 and a Pr feature under any continuum.
 - **UCAC4 566-009455 fails our rule narrowly.** Eu II 6645 and the Pr/Nd III 5844 blend hold, but its
   Nd III 5852 excess is centred -0.166 to -0.154 A from the line (tolerance 0.15 A); its Pr III 7782 and O I lines fall in a detector gap. It shows an REE excess in
-  some lines but does not pass the pre-registered test.
-- **Closest to the reference.** HD 314622's Pr III 7782 excess is 16-22 mA above the strongest reference star's, its Nd III 5852 excess is not, so it does not meet our "extreme" test.
+  some lines but does not pass the pre-registered test. Conversely, UCAC4 251-052277 passes with excess centroids up to +0.145 A from the lines, as close to the limit.
+- **Closest to the reference.** HD 314622 exceeds every reference star in Pr III 7782 (by 16-22 mA) and Pr III 6707 (by 11-22 mA) under all three continua; in Nd III 5852 it exceeds 2-3 of the 4, depending on the continuum (Renson 28270 is stronger), so it does not meet our pre-registered
+  "extreme" test, which needs Nd III 5852 and a Pr line.
 - **Weaker than the entry says.** Against ensembles of normal stars (star-to-star scatter included, not only pixel
   noise): O I 7772-7775 z = -6.1 to -1.3 (entry: -46.1 to -4.2 sigma); Ba II 6497 z = -4.8 to 0.2 (entry: -29.4 to 9.2 sigma, 7 stars); Pr III 6707 holds in 2 of 7.
 - **Binarity.** TYC 5146-1522-1, TYC 8242-3256-1, UCAC4 205-070015 (3 of 7) have Gaia DR3 RV chi-square p < 0.01; RV variability in Ap stars can also come from spots.
 
 ## Measured
-z against the 30-star ensemble, continuum C1; excess = EW minus the ensemble median. In brackets: the entry's values.
+z against the 30-star ensemble, continuum C1; excess = EW minus the ensemble median. In brackets: the entry's values
+(for Ba, its Ba II 6496).
 
 | Star | Robust (continua passed) | Eu II 6645 z | Nd III 5852 z | Pr/Nd III 5844 z | Pr III 6707 z | Pr III 7782 z | Nd III 5852 excess (mA) | Eu II minus claimed twin (mA) | Ba II 6497 z | O I z |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -128,7 +130,8 @@ ae8d1b2b) changed the line rule, the positive control and the classification aft
 (commit 1012ec73) added the seven stars of `galah-dr4-seven-przybylski-star-analogs` and the three-continuum rule after we had seen our results for the
 four stars of `galah-dr4-four-przybylski-star-analogs` and three reviewers' re-measurements, but before any spectrum of the seven was downloaded.
 A3 is therefore not blind with respect to the method. Controls under A3: 0 of 495 null stars and 0 of 25 Am stars pass under any of the three continua; HD 69013 (roAp) passes under all three; the second
-roAp control used by `galah-dr4-seven-przybylski-star-analogs`, TIC 167695608 passes under 1 of 3. Injected lines are recovered at 92-96% of their strength; EW90 = 80-100 mA (90% detection) depending on
+roAp control used by `galah-dr4-seven-przybylski-star-analogs`, TIC 167695608 passes under 1 of 3 (its Eu II 6645 excess is near our detection limit), so a
+"partial" verdict is not evidence against an REE excess. Injected lines are recovered at 92-96% of their strength; EW90 = 80-100 mA (90% detection) depending on
 line and continuum. Under our first (raw-EW) classification TYC 5417-664-1 was borderline (see prereg.md and the
 history). RULES_A3.json and prereg.md are attached with the repository owner's name replaced, so the sha256 in the
 pre-registration commit messages does not match the copies.

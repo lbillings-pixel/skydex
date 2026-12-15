@@ -166,7 +166,9 @@ def facts(res, which):
     F["rvflag"] = (", ".join(rvf) + f" ({len(rvf)} of {N}) have Gaia DR3 RV chi-square p < 0.01") if rvf else "no Gaia DR3 RV chi-square p < 0.01"
     if which == "1712":
         t = sc["TYC 5417-664-1"]
-        F["ba"] = f"TYC 5417-664-1 Ba II 5854 z = {t['BaII_5854']['z']:.1f} (entry {T['TYC 5417-664-1']['info']['parent_claims']['ba_snr']:.1f} sigma)"
+        b3 = [T["TYC 5417-664-1"]["per"][c]["scores"]["BaII_6497"]["z"] for c in CONT]
+        F["ba"] = (f"TYC 5417-664-1 Ba II 6497 z = {rng(b3, '{:.1f}')} and Ba II 5854 z = {t['BaII_5854']['z']:.1f} "
+                   f"(entry: median Ba II {T['TYC 5417-664-1']['info']['parent_claims']['ba_snr']:.1f} sigma)")
         e = T["TYC 8894-243-1"]["per"]
         F["weak"] = (f"TYC 8894-243-1 Eu II 6645 z = {e['C1_p90']['scores']['EuII_6645']['z']:.1f}, "
                      f"{e['C2_p80']['scores']['EuII_6645']['z']:.1f} and {e['C3_lin']['scores']['EuII_6645']['z']:.1f}")
@@ -174,26 +176,35 @@ def facts(res, which):
         bz = {n: s["BaII_6497"]["z"] for n, s in sc.items() if "BaII_6497" in s and T[n]["info"]["parent_claims"]["ba_snr"] is not None}
         eb = [T[n]["info"]["parent_claims"]["ba_snr"] for n in bz]
         F["ba"] = f"Ba II 6497 z = {rng(list(bz.values()), '{:.1f}')} (entry: {rng(eb, '{:.1f}')} sigma, {len(bz)} stars)"
+        u2 = T["UCAC4 251-052277"]["per"]
+        o2 = [u2[c]["scores"][f]["cen_off"] for c in CONT for f in ("EuII_6645", "NdIII_5852", "PrIII_7782") if u2[c]["scores"][f]["holds"]]
+        F["u251"] = f"UCAC4 251-052277 passes with excess centroids up to {max(o2):+.3f} A from the lines, as close to the limit"
         u = T["UCAC4 566-009455"]
         offs = [u["per"][c]["scores"]["NdIII_5852"]["cen_off"] for c in CONT]
         F["u566"] = f"Nd III 5852 excess is centred {rng(offs, '{:.3f}')} A from the line (tolerance 0.15 A)"
         h = T["HD 314622"]["per"]
         x = [h[c]["scores"]["PrIII_7782"]["excess"] - res["reference"][c]["max"]["PrIII_7782"] for c in CONT]
-        assert min(x) > 0 and all(h[c]["scores"]["NdIII_5852"]["excess"] < res["reference"][c]["max"]["NdIII_5852"] for c in CONT)
-        F["hd314622"] = f"HD 314622's Pr III 7782 excess is {rng(x)} mA above the strongest reference star's, its Nd III 5852 excess is not"
+        y = [h[c]["scores"]["PrIII_6707"]["excess"] - res["reference"][c]["max"]["PrIII_6707"] for c in CONT]
+        assert min(x) > 0 and min(y) > 0
+        nd = [(h[c]["scores"]["NdIII_5852"]["excess"], sorted(s["NdIII_5852"]["excess"] for s in res["reference"][c]["scores"].values())) for c in CONT]
+        nbeat = [sum(v > r for r in refs) for v, refs in nd]
+        assert all(v < refs[-1] for v, refs in nd)
+        F["hd314622"] = (f"HD 314622 exceeds every reference star in Pr III 7782 (by {rng(x)} mA) and Pr III 6707 (by {rng(y)} mA) "
+                         f"under all three continua; in Nd III 5852 it exceeds {rng(nbeat)} of the 4, depending on the continuum")
+        F["hd314622_short"] = "HD 314622 exceeds them in two Pr III lines but not in Nd III 5852"
     rows = []
     for n, d in T.items():
         s, pc = sc[n], d["info"]["parent_claims"]
         z = lambda f: f"{s[f]['z']:.1f}" if f in s else "-"  # noqa: E731
         en = lambda v: "-" if v is None else f"{v:.1f}".replace("-0.0", "0.0")  # noqa: E731
-        ba = "BaII_5854" if which == "1712" else "BaII_6497"
+        ba = "BaII_6497"
         rows.append(f"| {n} | {d['n_rep']} of 3 | {z('EuII_6645')} | {z('NdIII_5852')} | {z('PrNdIII_5844')} | {z('PrIII_6707')} ({en(pc['pr3_6706_snr'])}) | "
                     f"{z('PrIII_7782')} | {s['NdIII_5852']['excess']:.0f} | {d['per'][C1]['twin']['eu6645_target_minus_twin_mA']:.0f} "
                     f"({'-' if pc['eu_6645_dew_ma'] is None else format(pc['eu_6645_dew_ma'], '.0f')}) | {z(ba)} ({en(pc['ba_snr'])}) | {z('OI_7774')} ({en(pc['oi_snr'])}) |")
     for n, s in rs.items():
         z = lambda f: f"{s[f]['z']:.1f}" if f in s else "-"  # noqa: E731
         nrep = sum(res["reference"][c]["reproduced"][n] for c in CONT)
-        ba = "BaII_5854" if which == "1712" else "BaII_6497"
+        ba = "BaII_6497"
         rows.append(f"| {n} | {nrep} of 3 | {z('EuII_6645')} | {z('NdIII_5852')} | {z('PrNdIII_5844')} | {z('PrIII_6707')} | "
                     f"{z('PrIII_7782')} | {s['NdIII_5852']['excess']:.0f} | - | {z(ba)} | {z('OI_7774')} |")
     F["table"] = "\n".join(rows)

@@ -7,6 +7,8 @@ Writes <out dir>/galah-dr4-four-przybylski-star-analogs.md and <out dir>/galah-d
 """
 import importlib.util
 import sys
+
+sys.dont_write_bytecode = True
 from pathlib import Path
 
 D = Path(sys.argv[1])
@@ -105,7 +107,8 @@ Pre-registered (commit {PREREG}). Our first control rules failed before any targ
 (commit {A3}) added the seven stars of `{P1749}` and the three-continuum rule after we had seen our results for the
 four stars of `{P1712}` and three reviewers' re-measurements, but before any spectrum of the seven was downloaded.
 A3 is therefore not blind with respect to the method. Controls under A3: {F['controls']}; {F['hd69013']}; the second
-roAp control used by `{P1749}`, {F['tic']}. Injected lines are {F['ratio']}; {F['ew90']} (90% detection) depending on
+roAp control used by `{P1749}`, {F['tic']} (its Eu II 6645 excess is near our detection limit), so a
+"partial" verdict is not evidence against an REE excess. Injected lines are {F['ratio']}; {F['ew90']} (90% detection) depending on
 line and continuum. Under our first (raw-EW) classification TYC 5417-664-1 was borderline (see prereg.md and the
 history). RULES_A3.json and prereg.md are attached with the repository owner's name replaced, so the sha256 in the
 pre-registration commit messages does not match the copies."""
@@ -131,23 +134,24 @@ def page(which):
         specific = f"""- **Weakest case.** {F['weak']} under the three continua: it passes under two.
 - **Weaker than the entry says.** Against ensembles of normal stars (star-to-star scatter included, not only pixel
   noise): {F['oi']}; {F['ba']}; {F['pr6707']}."""
-        ba = "Ba II 5854"
+        ba = "Ba II 6497"
     else:
         parent = P1749
         W = "zero one two three four five six seven".split()
         nrob = sum(1 for n in T if res["targets"][n]["status"] == "robust")
-        title = f"Independent re-test: REE excess reproduced in {W[nrob]} of {W[len(T)]}, none stronger than REE-strong catalogued Ap stars"
-        summary = (f"Own-code GALAH DR4 re-measurement under three continuum choices: REE line excess {F['robust']} "
-                   f"(TYC 8242-3256-1 partial, UCAC4 566-009455 not); 0 of {res['controls']['C1_p90']['null_n']} null stars pass; none stronger than 4 "
-                   f"REE-strong catalogued Ap stars incl. roAp HD 69013. Analog label not supported.")
+        title = f"Independent re-test: REE excess reproduced in {W[nrob]} of {W[len(T)]}, at the level of REE-strong catalogued Ap stars"
+        summary = (f"Own-code GALAH DR4 re-measurement, three continua: REE excess {F['robust']} (1 partial, 1 not); "
+                   f"0 of {res['controls']['C1_p90']['null_n']} null stars pass. Vs 4 REE-strong catalogued Ap stars incl. roAp HD 69013, "
+                   f"{F['hd314622_short']}; none passes our extreme test.")
         ev = [("Excess reproduced", f"{F['robust']}; {F['partial']}; not reproduced: {F['notrep']}; {F['twins']}"),
               ("Not distinctive", f"Nd III 5852 excess {F['tg_nd']} vs {F['ref_nd']} in the 4 REE-strong Ap stars; {F['none_extreme']}"),
               ("Weaker than claimed", f"{F['oi']}; {F['ba']}; {F['pr6707']}"),
               ("Controls", f"{F['controls']}; {F['hd69013']}")]
         specific = f"""- **UCAC4 566-009455 fails our rule narrowly.** Eu II 6645 and the Pr/Nd III 5844 blend hold, but its
   {F['u566']}; its Pr III 7782 and O I lines fall in a detector gap. It shows an REE excess in
-  some lines but does not pass the pre-registered test.
-- **Closest to the reference.** {F['hd314622']}, so it does not meet our "extreme" test.
+  some lines but does not pass the pre-registered test. Conversely, {F['u251']}.
+- **Closest to the reference.** {F['hd314622']} (Renson 28270 is stronger), so it does not meet our pre-registered
+  "extreme" test, which needs Nd III 5852 and a Pr line.
 - **Weaker than the entry says.** Against ensembles of normal stars (star-to-star scatter included, not only pixel
   noise): {F['oi']}; {F['ba']}; {F['pr6707']}.
 - **Binarity.** {F['rvflag']}; RV variability in Ap stars can also come from spots."""
@@ -162,7 +166,8 @@ def page(which):
 {specific}
 
 ## Measured
-z against the 30-star ensemble, continuum C1; excess = EW minus the ensemble median. In brackets: the entry's values.
+z against the 30-star ensemble, continuum C1; excess = EW minus the ensemble median. In brackets: the entry's values
+({"for Ba, its median over Ba II lines" if which == "1712" else "for Ba, its Ba II 6496"}).
 
 {HEAD.format(ba=ba)}
 {F['table']}

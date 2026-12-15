@@ -103,7 +103,8 @@ therefore NOT a blind pre-registration at the control step. The targets remain u
 6. Order unchanged: stage 1 is re-run under A2 (measure.py stage1a2) and must pass before stage 2 (stage2a2).
 
 ## A3: extension to the seven stars of `galah-dr4-seven-przybylski-star-analogs` (PR #1749)
-Written 2026-12-15 ~16:45 UTC on the operator's go-ahead, after the A2 results for the four #1712 stars and three review
+Written and committed 2026-12-15 16:22 UTC (commit time; this line said "~16:45 UTC" until the red team found the
+error, corrected afterwards with no other change) on the operator's go-ahead, after the A2 results for the four #1712 stars and three review
 rounds were seen, and BEFORE any spectrum of the seven new targets or of TIC 167695608 was downloaded or measured.
 Not blind with respect to the method: the reviewers' re-measurements showed that the A2 z >= 5 call depends on the
 continuum choice while the mA excess does not; A3 builds that into the rule. Rules in RULES_A3.json.
