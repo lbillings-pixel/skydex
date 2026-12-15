@@ -81,17 +81,45 @@ def in_any(w, ivs):
     return m
 
 
+CONT_MODE = "C1_p90"  # A3 (RULES_A3.json continua_A3): "C1_p90" (v1/A2), "C2_p80", "C3_lin"
+
+
+def continuum(w, f, cm, wm):
+    """pseudo-continuum: (scalar, None) for percentile modes, (scalar at window centre, poly) for the linear mode"""
+    if CONT_MODE == "C1_p90":
+        return np.percentile(f[cm], 90), None
+    if CONT_MODE == "C2_p80":
+        return np.percentile(f[cm], 80), None
+    if CONT_MODE == "C3_lin":
+        lo, hi = w[cm].min(), w[cm].max()
+        good = cm & ~wm & np.isfinite(f)
+        xs, ys = [], []
+        for a in np.arange(lo, hi, 1.0):
+            b = good & (w >= a) & (w < a + 1.0)
+            if b.sum() >= 5:
+                xs.append(float(np.mean(w[b])))
+                ys.append(float(np.percentile(f[b], 90)))
+        if len(xs) < 3:
+            return None, None
+        poly = np.polyfit(xs, ys, 1)
+        return float(np.polyval(poly, np.mean(w[wm]))), poly
+    raise ValueError(CONT_MODE)
+
+
 def measure_feature(s, ft, lag=0.0):
     w = s["w"] - lag
     cm = (w >= ft["cont"][0]) & (w <= ft["cont"][1])
     wm = in_any(w, ft["win"])
     if cm.sum() < 20 or wm.sum() < 3:
         return None
-    cont = np.percentile(s["f"][cm], 90)
+    cont, poly = continuum(w, s["f"], cm, wm)
+    if cont is None:
+        return None
+    cv = cont if poly is None else np.polyval(poly, w[wm])
     dw = np.gradient(w)
-    ew = 1000.0 * np.sum((1 - s["f"][wm] / cont) * dw[wm])
-    err = 1000.0 * np.sqrt(np.sum((s["e"][wm] / cont * dw[wm]) ** 2))
-    return {"ew": float(ew), "err": float(err), "cont": float(cont)}
+    ew = 1000.0 * np.sum((1 - s["f"][wm] / cv) * dw[wm])
+    err = 1000.0 * np.sqrt(np.sum((s["e"][wm] / cv * dw[wm]) ** 2))
+    return {"ew": float(ew), "err": float(err), "cont": float(cont), "poly": poly}
 
 
 def norm_flux_on(s, lag, grid, ft):
@@ -99,7 +127,8 @@ def norm_flux_on(s, lag, grid, ft):
     m = measure_feature(s, ft, lag)
     if m is None:
         return None
-    return np.interp(grid, s["w"] - lag, s["f"] / m["cont"], left=np.nan, right=np.nan)
+    c = m["cont"] if m["poly"] is None else np.polyval(m["poly"], s["w"] - lag)
+    return np.interp(grid, s["w"] - lag, s["f"] / c, left=np.nan, right=np.nan)
 
 
 # ---------------------------------------------------------------- lags
@@ -266,6 +295,13 @@ def stage1(sets, spec_dir, allspec, rules):
                                         "n_holds": sum(1 for v in rr.values() if v.get("holds")),
                                         "max_ree_z": max([v["z"] for n_, v in rr.items() if v.get("ok") and
                                                           feats[n_]["group"].startswith("REE")] or [np.nan])})
+    # A3: extra positive controls (reported only)
+    out["extra_pcs"] = []
+    for e in sets.get("extra_pcs", []):
+        r = evaluate(e, spec_dir, params, rules)
+        r.pop("_cache", None)
+        out["extra_pcs"].append({"name": e["name"], "sobject_id": e["sobject_id"], "teff": e["teff"], "vsini": e["vsini"], **r})
+        print("extra PC", e["name"], "reproduced=", r.get("reproduced"), flush=True)
     # injection
     out["injection"] = injection(sets, spec_dir, allspec, rules)
     # verdicts
@@ -428,6 +464,15 @@ if __name__ == "__main__":
     sets = json.load(open(sys.argv[2], encoding="utf-8"))
     spec_dir, allspec = sys.argv[3], sys.argv[4]
     rules = json.load(open(sys.argv[5], encoding="utf-8"))
+    if ":" in mode:  # A3: e.g. "stage1a3:C2_p80"; A2 line rule under the given continuum
+        mode, CONT_MODE = mode.split(":")
+        assert mode.endswith("a3") and CONT_MODE in ("C1_p90", "C2_p80", "C3_lin")
+        mode = mode[:-1] + "2"
+        A3_GATE = sys.argv[8] if len(sys.argv) > 8 else None
+        if mode == "stage2a2":
+            gate = json.load(open(A3_GATE, encoding="utf-8"))
+            if not gate.get("stage1_pass"):
+                raise SystemExit("A3 stage-1 gate did not pass: targets are not measured (pre-registered stop)")
     if mode.endswith("a2"):
         RULESET = "A2"
         INJ_EWS = (20, 40, 60, 80, 100, 120, 160)
@@ -444,6 +489,8 @@ if __name__ == "__main__":
             return {k: clean(v) for k, v in o.items() if not str(k).startswith("_")}
         if isinstance(o, list):
             return [clean(v) for v in o]
+        if isinstance(o, np.ndarray):
+            return [float(x) for x in o]
         if isinstance(o, (np.floating, float)):
             return None if not np.isfinite(o) else float(o)
         if isinstance(o, (np.integer,)):

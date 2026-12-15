@@ -121,7 +121,11 @@ targets = []
 for name, sid in rules["targets"].items():
     j = int(np.where(G["sobject_id"] == sid)[0][0])
     targets.append(dict(info(j), name=name))
-target_gaia = {t["gaiadr3_source_id"] for t in targets}
+extra_pcs = []  # A3: extra positive controls (reported only)
+for name, sid in rules.get("extra_positive_controls", {}).items():
+    j = int(np.where(G["sobject_id"] == sid)[0][0])
+    extra_pcs.append(dict(info(j), name=name))
+target_gaia = {t["gaiadr3_source_id"] for t in targets} | {e["gaiadr3_source_id"] for e in extra_pcs}
 claimed_twins = {int(k): int(v) for k, v in rules["claimed_twins"].items()}
 
 # --- pool ---
@@ -175,6 +179,8 @@ ams_sel = [e for e in ams_all if len(e["narrow"]) >= 15][:25]
 print(f"measurable Ap PCs: {len(pcs_sel)} of {len(pcs_all)}; measurable Am: {len(ams_sel)} of {len(ams_all)}")
 for t in targets:
     t.update(ensembles(t))
+for e in extra_pcs:
+    e.update(ensembles(e))
 for t in targets:
     t["claimed_twin"] = claimed_twins[t["sobject_id"]]
 
@@ -184,7 +190,7 @@ for t in targets:
     t["repeats"] = [info(int(j)) for j in m]
 
 allsids = set()
-for grp in (pcs_sel, ams_sel, targets):
+for grp in (pcs_sel, ams_sel, targets, extra_pcs):
     for s in grp:
         allsids.add(s["sobject_id"])
         allsids.update(s["narrow"])
@@ -194,7 +200,7 @@ for t in targets:
     allsids.update(r["sobject_id"] for r in t["repeats"] if r["snr_px_ccd2"] >= 30)
 
 out = {"rules_sha256_note": "see commit message of the pre-registration", "named_controls": named_found,
-       "pcs": pcs_sel, "ams": ams_sel, "unmeasurable_A1": unmeasurable, "targets": targets, "n_ap_available": len(pcs), "n_am_available": len(ams),
+       "pcs": pcs_sel, "ams": ams_sel, "unmeasurable_A1": unmeasurable, "targets": targets, "extra_pcs": extra_pcs, "n_ap_available": len(pcs), "n_am_available": len(ams),
        "download": sorted(allsids)}
 json.dump(out, open(out_p, "w", encoding="utf-8"), indent=1)
 print("PCs selected:", len(pcs_sel), "Am selected:", len(ams_sel))
