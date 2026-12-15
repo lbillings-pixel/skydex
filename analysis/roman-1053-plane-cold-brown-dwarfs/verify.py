@@ -85,8 +85,12 @@ def main():
         f = [l / n for n, l in zip(d["n"], d["lost"]) if n]
         return 100 * min(f), 100 * max(f), 100 * sum(d["lost"]) / sum(d["n"])
     a_, r_ = pct(bl["all_cells"]), pct(bl["region_294p21"])
-    chk("B4 point-source loss", f"it removes {a_[0]:.1f}-{a_[1]:.1f}% per 1-mag F129 bin (16-22.5) across all {bl['cells_used']:,} cells "
-        f"({a_[2]:.1f}% overall) and {r_[0]:.1f}-{r_[1]:.1f}% in the {bl['cells_294p21']} cells of region 294p21 ({r_[2]:.1f}% overall")
+    chk("B4 point-source loss", f"it removes {a_[0]:.1f}-{a_[1]:.1f}% per F129 bin (1 mag; 21-22.5 last) over 16-22.5 across all {bl['cells_used']:,} cells")
+    chk("B4 point-source loss overall and 294p21", f"({a_[2]:.1f}% overall), and {r_[0]:.1f}-{r_[1]:.1f}% in the {bl['cells_294p21']} cells of region 294p21 ({r_[2]:.1f}% overall")
+    cl = rows(o53 / "cell_lb.csv")
+    L = [float(r["l"]) for r in cl]; B = [float(r["b"]) for r in cl]
+    chk("cell l/b range", f"cell centres l = {min(L):.1f}-{max(L):.1f} deg, b = {min(B):.1f} to {max(B):+.1f} deg")
+    checks.append(("cell_lb covers every searched cell", len(cl) == cut["cells_searched"], "len(cell_lb) == cells_searched"))
     chk("B4 either-visit rule", "reject if the F184 catalogue entry is flagged extended in either visit")
     cal = rows(o53 / "calib_cells.csv")
     searched = [r["cell"][:6] for r in cal if r["status"].startswith("ok")]

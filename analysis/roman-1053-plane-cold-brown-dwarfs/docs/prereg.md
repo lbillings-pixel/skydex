@@ -142,3 +142,6 @@ injection; spectral typing beyond "T4 and later"; the 1 single-pass cell.
   criterion applied to F184, which the image check had judged only in F129. Can only remove sources; also run on the 1062
   control, where it must keep the known T7. If no survivor remains, the outcome is the pre-registered null result. Also
   logged here: the claim text had already weakened "two independent passes" to "two visits taken minutes apart".
+
+### Note (2026-12-15 UTC, storage only)
+The invalid first 1053 run and the selection superseded by A5 (kept locally under A4) were deleted from local storage on the operator's instruction, together with the raw L4 catalogues (re-downloadable). They were never attached. Galactic coordinates of the searched cells are now computed from the kept two-visit source table (cell_lb.py).
