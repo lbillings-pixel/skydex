@@ -132,6 +132,7 @@ def page(which):
               ("Weaker than claimed", f"{F['oi']}; {F['ba']}; {F['pr6707']}"),
               ("Controls", f"{F['controls']}; {F['hd69013']}")]
         specific = f"""- **Weakest case.** {F['weak']} under the three continua: it passes under two.
+- **Other REE lines.** {F['other_lines']}.
 - **Weaker than the entry says.** Against ensembles of normal stars (star-to-star scatter included, not only pixel
   noise): {F['oi']}; {F['ba']}; {F['pr6707']}."""
         ba = "Ba II 6497"
@@ -152,6 +153,7 @@ def page(which):
   some lines but does not pass the pre-registered test. Conversely, {F['u251']}.
 - **Closest to the reference.** {F['hd314622']} (Renson 28270 is stronger), so it does not meet our pre-registered
   "extreme" test, which needs Nd III 5852 and a Pr line.
+- **Other REE lines.** {F['other_lines']}. The extreme test uses Nd III 5852 and the Pr lines only, as pre-registered.
 - **Weaker than the entry says.** Against ensembles of normal stars (star-to-star scatter included, not only pixel
   noise): {F['oi']}; {F['ba']}; {F['pr6707']}.
 - **Binarity.** {F['rvflag']}; RV variability in Ap stars can also come from spots."""
@@ -188,7 +190,8 @@ conclusion for those stars ("ordinary cool roAp" and "ordinary Ap (CrEu)", not P
 `bps-cs-22959-0126-and-ree-ap-r2-survey` ranked GALAH DR4 REE line strength against HD 69013 and V834 Ara.
 
 ## Left out and not checked
-Abundances, magnetic fields, TESS photometry, BPS CS 22959-0126, tellurics near Pr III 7782. One GALAH visit per star, so no second-epoch test. {F['ruwe']}; {F['rvflag']}.
+Abundances, magnetic fields, TESS photometry, BPS CS 22959-0126, tellurics near Pr III 7782. One GALAH visit per star, so no second-epoch test. {F['ruwe']} (the entries quote Gaia DR4); {F['rvflag']}.
+{(F['shared_twin'] + ' (counted once per target).') if 'shared_twin' in F else ''}
 {F['measurable']}.
 
 {method_notes(F)}

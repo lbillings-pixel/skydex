@@ -79,6 +79,7 @@ HD 69013 (Renson 19140; the only star of the Ghazaryan et al. 2019 roAp list in 
 HD 161459 (Renson 45500, V834 Ara; roAp, Martinez, Kurtz & Kauffmann 1991). HD 101065 is not in GALAH. Their Nd III 5852 excess is 108-171 mA; these stars have
   92-120 mA, and none exceeds every reference star in Nd III 5852 and a Pr feature under any continuum.
 - **Weakest case.** TYC 8894-243-1 Eu II 6645 z = 5.2, 5.5 and 4.2 under the three continua: it passes under two.
+- **Other REE lines.** In REE lines our extreme test does not use (Nd III 5677, Nd III 5802, Ce II 4774, Eu II 6645) none of these stars exceeds every reference star under any continuum.
 - **Weaker than the entry says.** Against ensembles of normal stars (star-to-star scatter included, not only pixel
   noise): O I 7772-7775 z = -6.3 to -2.6 (entry: -29.1 to -14.1 sigma); TYC 5417-664-1 Ba II 6497 z = -3.9 to -3.4 and Ba II 5854 z = -2.1 (entry: median Ba II -12.5 sigma); Pr III 6707 holds in 2 of 4.
 
@@ -113,7 +114,8 @@ conclusion for those stars ("ordinary cool roAp" and "ordinary Ap (CrEu)", not P
 `bps-cs-22959-0126-and-ree-ap-r2-survey` ranked GALAH DR4 REE line strength against HD 69013 and V834 Ara.
 
 ## Left out and not checked
-Abundances, magnetic fields, TESS photometry, BPS CS 22959-0126, tellurics near Pr III 7782. One GALAH visit per star, so no second-epoch test. Gaia DR3 RUWE 0.91-1.23; no Gaia DR3 RV chi-square p < 0.01 (lowest 0.0105, TYC 8894-243-1).
+Abundances, magnetic fields, TESS photometry, BPS CS 22959-0126, tellurics near Pr III 7782. One GALAH visit per star, so no second-epoch test. Gaia DR3 RUWE 0.91-1.23 (the entries quote Gaia DR4); no Gaia DR3 RV chi-square p < 0.01 (lowest 0.0105, TYC 8894-243-1).
+TYC 5417-664-1 and HD 314622 have the same claimed twin (GALAH 190211004301249) (counted once per target).
 Only 34 of 65 catalogued Ap stars in GALAH at 6,000-9,000 K have enough matched normal stars to be measured; we used the 25 with the highest S/N.
 
 ## Method notes and deviations

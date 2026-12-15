@@ -85,6 +85,7 @@ HD 161459 (Renson 45500, V834 Ara; roAp, Martinez, Kurtz & Kauffmann 1991). HD 1
   some lines but does not pass the pre-registered test. Conversely, UCAC4 251-052277 passes with excess centroids up to +0.145 A from the lines, as close to the limit.
 - **Closest to the reference.** HD 314622 exceeds every reference star in Pr III 7782 (by 16-22 mA) and Pr III 6707 (by 11-22 mA) under all three continua; in Nd III 5852 it exceeds 2-3 of the 4, depending on the continuum (Renson 28270 is stronger), so it does not meet our pre-registered
   "extreme" test, which needs Nd III 5852 and a Pr line.
+- **Other REE lines.** In REE lines our extreme test does not use, stars that exceed every reference star: in Nd III 5802: TYC 5146-1522-1 (by 11-26 mA under all three continua), HD 314622 (by 4-7 mA under all three continua); in Eu II 6645: TYC 5146-1522-1 (under 1 of 3 continua); none in Nd III 5677, Ce II 4774. The extreme test uses Nd III 5852 and the Pr lines only, as pre-registered.
 - **Weaker than the entry says.** Against ensembles of normal stars (star-to-star scatter included, not only pixel
   noise): O I 7772-7775 z = -6.1 to -1.3 (entry: -46.1 to -4.2 sigma); Ba II 6497 z = -4.8 to 0.2 (entry: -29.4 to 9.2 sigma, 7 stars); Pr III 6707 holds in 2 of 7.
 - **Binarity.** TYC 5146-1522-1, TYC 8242-3256-1, UCAC4 205-070015 (3 of 7) have Gaia DR3 RV chi-square p < 0.01; RV variability in Ap stars can also come from spots.
@@ -123,7 +124,8 @@ conclusion for those stars ("ordinary cool roAp" and "ordinary Ap (CrEu)", not P
 `bps-cs-22959-0126-and-ree-ap-r2-survey` ranked GALAH DR4 REE line strength against HD 69013 and V834 Ara.
 
 ## Left out and not checked
-Abundances, magnetic fields, TESS photometry, BPS CS 22959-0126, tellurics near Pr III 7782. One GALAH visit per star, so no second-epoch test. Gaia DR3 RUWE 0.74-1.15; TYC 5146-1522-1, TYC 8242-3256-1, UCAC4 205-070015 (3 of 7) have Gaia DR3 RV chi-square p < 0.01.
+Abundances, magnetic fields, TESS photometry, BPS CS 22959-0126, tellurics near Pr III 7782. One GALAH visit per star, so no second-epoch test. Gaia DR3 RUWE 0.74-1.15 (the entries quote Gaia DR4); TYC 5146-1522-1, TYC 8242-3256-1, UCAC4 205-070015 (3 of 7) have Gaia DR3 RV chi-square p < 0.01.
+TYC 5417-664-1 and HD 314622 have the same claimed twin (GALAH 190211004301249) (counted once per target).
 Only 34 of 65 catalogued Ap stars in GALAH at 6,000-9,000 K have enough matched normal stars to be measured; we used the 25 with the highest S/N.
 
 ## Method notes and deviations

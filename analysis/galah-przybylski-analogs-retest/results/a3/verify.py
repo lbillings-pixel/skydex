@@ -194,6 +194,26 @@ def facts(res, which):
         F["hd314622"] = (f"HD 314622 exceeds every reference star in Pr III 7782 (by {rng(x)} mA) and Pr III 6707 (by {rng(y)} mA) "
                          f"under all three continua; in Nd III 5852 it exceeds {rng(nbeat)} of the 4, depending on the continuum")
         F["hd314622_short"] = "HD 314622 exceeds them in two Pr III lines but not in Nd III 5852"
+    OTHER = {"NdIII_5677": "Nd III 5677", "NdIII_5802": "Nd III 5802", "CeII_4774": "Ce II 4774", "EuII_6645": "Eu II 6645"}
+    parts, quiet = [], []
+    for f, lab in OTHER.items():
+        hits = []
+        for n, d in T.items():
+            m = [d["per"][c]["scores"][f]["excess"] - max(r[f]["excess"] for r in res["reference"][c]["scores"].values() if f in r)
+                 for c in CONT if f in d["per"][c]["scores"]]
+            npos = sum(x > 0 for x in m)
+            if npos:
+                hits.append(f"{n} ({'by ' + rng(m) + ' mA under all three continua' if npos == len(m) == 3 else f'under {npos} of 3 continua'})")
+        (parts.append(f"in {lab}: " + ", ".join(hits)) if hits else quiet.append(lab))
+    F["other_lines"] = ("In REE lines our extreme test does not use, stars that exceed every reference star: " + "; ".join(parts) +
+                        (f"; none in {', '.join(quiet)}" if quiet else "")) if parts else \
+        f"In REE lines our extreme test does not use ({', '.join(OTHER.values())}) none of these stars exceeds every reference star under any continuum"
+    tw = {}
+    for n, d in res["targets"].items():
+        tw.setdefault(d["info"]["claimed_twin"], []).append(n)
+    shared = [(t, ns) for t, ns in tw.items() if len(ns) > 1 and any(x in T for x in ns)]
+    if shared:
+        F["shared_twin"] = "; ".join(f"{' and '.join(ns)} have the same claimed twin (GALAH {t})" for t, ns in shared)
     rows = []
     for n, d in T.items():
         s, pc = sc[n], d["info"]["parent_claims"]
