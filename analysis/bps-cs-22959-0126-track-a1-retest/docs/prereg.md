@@ -62,10 +62,30 @@ same procedure on HD 69013 at 125.195 d^-1 where 200-s data exist. Null: the sam
 Stage-1 gate fails: stop, no target read, note to the operator. Any later deviation: amendment logged here first.
 
 ## Amendments
-**B1 (2026-12-15 ~22:15 UTC, after build_sets.py, before any target spectrum was downloaded or read).** Gap in the
+**B1 (2026-12-15 22:03 UTC (commit time; first written as "~22:15" by mistake), after build_sets.py, before any target spectrum was downloaded or read).** Gap in the
 rules: TYC 5607-741-1's narrow ensemble has 14 stars after the one widening (RULES require >= 15; the rules define
 what happens to a control below the minimum, A1 "not measurable", but not to a target). Fixed now: a target with
 < 15 narrow stars after widening is still measured with the same rules and reported, but it is labelled "ensemble
 below minimum" and is not counted in "N of 11"; the summary states N of 10 measurable plus this star separately.
 Also noted: the stage-1 control ensembles are rebuilt with the 11 new targets excluded from the pool, so stage 1 is
 re-run (pre-registered); TYC 6808-1379-1 (16 narrow, 92 broad) and HD 161707 (16) are above the minimum.
+
+**B2 (2026-12-15 22:10 UTC, before any TESS pixel or light curve was downloaded or read; only the TESScut sector
+list was read).** MAST answers, so the optional TESS check runs, made more independent than written above: instead of
+the QLP/SPOC light curves the entry used, our own aperture photometry from TESScut cutouts of the SPOC-calibrated FFIs.
+- Sectors: every 200-s sector TESScut lists for the star: 66, 67, 93, 94, 101, 102, 103, 104 (the entry used seven;
+  S102 is not among them; S13 is 30-min and not used). Positive control HD 69013 (Renson 19140): sectors 61, 88, 111.
+- Cutout 15 x 15 px. Cadences with QUALITY != 0 or non-finite flux dropped. Background per cadence = median of the
+  pixels whose time-median flux is below the cutout's 30th percentile. Aperture = 3 x 3 px centred on the pixel holding
+  the star's Gaia DR3 position (cutout WCS). Detrend: divide by a 0.5-d running median; clip 5 sigma once.
+- Amplitude spectrum: Lomb-Scargle amplitude, 50-300 d^-1, step 0.002 d^-1. Detection per sector exactly as written
+  above (peak within +-0.05 d^-1 of 129.1738, S/N >= 4 against the median amplitude in +-5 d^-1, +-0.1 d^-1 around the
+  peak excluded). Null: 10 random frequencies per sector in 50-300 d^-1, avoiding +-1 d^-1 around 129.17 and 125.20.
+- Localisation (added): for each sector with a detection, the same amplitude at the detected frequency for every
+  single pixel's light curve; the signal is "on the star" if the highest-amplitude pixel lies within 1 px of the
+  star's pixel. Gaia DR3 neighbours with G < 16 within 60" are listed (reported only).
+- Verdict: "pulsation reproduced in our own photometry" if detected in >= 4 of the 8 sectors, on the star, and HD
+  69013 detected in >= 1 of its sectors; "not reproduced" if detected in <= 1 sector while HD 69013 is detected;
+  "uninformative" otherwise (including HD 69013 not detected).
+- Not tested: whether the true frequency is 129.17 d^-1 or its super-Nyquist alias 302.82 d^-1 (the entry's
+  barycentric test is not repeated).
