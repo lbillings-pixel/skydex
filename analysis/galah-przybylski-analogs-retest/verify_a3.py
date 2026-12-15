@@ -163,7 +163,9 @@ def facts(res, which):
     ru = [d["info"]["gaia_dr3_ruwe"] for d in T.values()]
     F["ruwe"] = f"Gaia DR3 RUWE {rng(ru, '{:.2f}')}"
     rvf = [n for n, d in T.items() if d["info"]["k2_flags"]]
-    F["rvflag"] = (", ".join(rvf) + f" ({len(rvf)} of {N}) have Gaia DR3 RV chi-square p < 0.01") if rvf else "no Gaia DR3 RV chi-square p < 0.01"
+    rvp = min((d["info"]["gaia_dr3_rv_chisq_pvalue"], n) for n, d in T.items() if d["info"]["gaia_dr3_rv_chisq_pvalue"] is not None)
+    F["rvflag"] = ((", ".join(rvf) + f" ({len(rvf)} of {N}) have Gaia DR3 RV chi-square p < 0.01") if rvf else
+                   f"no Gaia DR3 RV chi-square p < 0.01 (lowest {rvp[0]:.4f}, {rvp[1]})")
     if which == "1712":
         t = sc["TYC 5417-664-1"]
         b3 = [T["TYC 5417-664-1"]["per"][c]["scores"]["BaII_6497"]["z"] for c in CONT]

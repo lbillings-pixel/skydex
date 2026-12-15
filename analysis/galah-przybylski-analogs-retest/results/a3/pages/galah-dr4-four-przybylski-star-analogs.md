@@ -99,19 +99,21 @@ z against the 30-star ensemble, continuum C1; excess = EW minus the ensemble med
 
 ## Inferred
 These are REE-rich chemically peculiar (Ap-type) stars. On GALAH spectra their Nd III, Pr III and Eu II lines are as
-strong as those of the REE-strong catalogued Ap stars observed by the same survey, so these spectra do not single any
-of them out as a Przybylski's Star analog. Whether any is extreme needs abundances from higher-resolution spectra.
+strong as those of the REE-strong catalogued Ap stars observed by the same survey, and none meets our pre-registered
+"extreme" test, so these spectra do not support calling any of them a Przybylski's Star analog. Whether any is extreme needs abundances from higher-resolution spectra.
 The same analysis covers the stars of `galah-dr4-seven-przybylski-star-analogs` (companion follow-up).
 
 ## Prior work
 GALAH DR3 (Buder et al. 2021) already lists strongly enhanced La and Eu, Nd or Sm abundances for all eleven stars
 of `galah-dr4-four-przybylski-star-analogs` and `galah-dr4-seven-przybylski-star-analogs`, with no chemically-peculiar classification; none is in an Ap, CP or roAp catalogue we
-checked. We found no earlier re-test of either entry. @WoshuaJolk's audits of two other claimed analogs (TYC 9263-765-1, UCAC4 300-080651) reached a similar
+checked. The Zenodo record of `galah-dr4-seven-przybylski-star-analogs` (@rpinho, 10.5281/zenodo.25245136) says its pipeline recovered the four
+stars of `galah-dr4-four-przybylski-star-analogs` as positive controls (no per-star numbers) and keeps the analog label; we found no other re-test of
+either entry. @WoshuaJolk's audits of two other claimed analogs (TYC 9263-765-1, UCAC4 300-080651) reached a similar
 conclusion for those stars ("ordinary cool roAp" and "ordinary Ap (CrEu)", not Przybylski analogs);
 `bps-cs-22959-0126-and-ree-ap-r2-survey` ranked GALAH DR4 REE line strength against HD 69013 and V834 Ara.
 
 ## Left out and not checked
-Abundances, magnetic fields, TESS photometry, BPS CS 22959-0126, tellurics near Pr III 7782. One GALAH visit per star, so no second-epoch test. Gaia DR3 RUWE 0.91-1.23; no Gaia DR3 RV chi-square p < 0.01.
+Abundances, magnetic fields, TESS photometry, BPS CS 22959-0126, tellurics near Pr III 7782. One GALAH visit per star, so no second-epoch test. Gaia DR3 RUWE 0.91-1.23; no Gaia DR3 RV chi-square p < 0.01 (lowest 0.0105, TYC 8894-243-1).
 Only 34 of 65 catalogued Ap stars in GALAH at 6,000-9,000 K have enough matched normal stars to be measured; we used the 25 with the highest S/N.
 
 ## Method notes and deviations
