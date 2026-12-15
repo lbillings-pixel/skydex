@@ -70,7 +70,7 @@ below minimum" and is not counted in "N of 11"; the summary states N of 10 measu
 Also noted: the stage-1 control ensembles are rebuilt with the 11 new targets excluded from the pool, so stage 1 is
 re-run (pre-registered); TYC 6808-1379-1 (16 narrow, 92 broad) and HD 161707 (16) are above the minimum.
 
-**B2 (2026-12-15 22:10 UTC, before any TESS pixel or light curve was downloaded or read; only the TESScut sector
+**B2 (2026-12-15 22:05 UTC (commit 8dfc65b0; first written as "22:10" by mistake), before any TESS pixel or light curve was downloaded or read; only the TESScut sector
 list was read).** MAST answers, so the optional TESS check runs, made more independent than written above: instead of
 the QLP/SPOC light curves the entry used, our own aperture photometry from TESScut cutouts of the SPOC-calibrated FFIs.
 - Sectors: every 200-s sector TESScut lists for the star: 66, 67, 93, 94, 101, 102, 103, 104 (the entry used seven;
