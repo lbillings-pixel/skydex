@@ -243,9 +243,11 @@ higher-resolution spectra, as the entry also says.
 GALAH DR3 (Buder et al. 2021) already lists strongly enhanced La and Eu or Nd abundances for all four, without a
 classification. On Skydex, @WoshuaJolk's audits of two other claimed analogs (TYC 9263-765-1, UCAC4 300-080651)
 reached a similar conclusion for those stars ("ordinary cool roAp" and "ordinary Ap (CrEu)", not Przybylski analogs); `bps-cs-22959-0126-and-ree-ap-r2-survey` ranked GALAH DR4
-REE line strength against HD 69013 and V834 Ara. An open Skydex submission (PR #1749, @rpinho; Zenodo 25245136, both
-2026-12-15) uses these four stars as positive controls and keeps the analog label; it tabulates HD 69013 alongside its
-candidates. We know of no earlier re-measurement of these four.
+REE line strength against HD 69013 and V834 Ara. `galah-dr4-seven-przybylski-star-analogs` (@rpinho, PR #1749, merged
+2026-12-15) claims seven more analogs with the same twin method, including four peers the parent held out, and uses
+HD 69013 as a positive control; its Zenodo record (25245136) says its pipeline also recovered these four. Our
+comparison with catalogued Ap stars applies to its candidates too, but we did not measure them. We know of no earlier
+re-measurement of these four.
 
 ## Left out and not checked
 - Abundances, magnetic fields, TESS photometry (the entry's rotation periods are not re-tested), the entry's held-out
