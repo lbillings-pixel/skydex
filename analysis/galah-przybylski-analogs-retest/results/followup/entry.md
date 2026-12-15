@@ -1,7 +1,7 @@
 ---
 parent: galah-dr4-four-przybylski-star-analogs
 id: independent-galah-retest
-title: "Independent re-test: REE excess confirmed in all four, at the level of REE-strong catalogued Ap stars in GALAH"
+title: "Independent re-test: REE excess reproduced in all four, at the level of REE-strong catalogued Ap stars in GALAH"
 kind: follow-up
 author: "@lbillings-pixel with Claude (Anthropic)"
 date: "2026-12-15"
@@ -69,7 +69,8 @@ the line.
 - **The rare-earth excess is real.** In all four, Eu II 6645, Nd III 5852 and Pr III 7782 hold. The entry's matched
   twins show none of it. Our Eu II excess over each claimed twin differs from the entry's by +14, +0, +1, +25 mA (table
   order). The weakest case is Eu II in TYC 8894-243-1: z = 5.2, just above our threshold, with an
-  excess (63 mA) below the 100 mA our injection test detects 90% of the time.
+  excess (63 mA) below the 100 mA our injection test detects 90% of the time;
+  the two independent reviewers' own re-measurements (other continuum choices) put it just below z = 5.
 - **REE-strong catalogued Ap stars in GALAH match it.** Of the 25 catalogued Ap (Sr/Cr/Eu) stars we measured (the
   highest-S/N 25 of 34 measurable), 4 show the same pattern, among them HD 69013, the only star of the
   Ghazaryan et al. 2019 roAp list that GALAH observed, and HD 161459 (V834 Ara), for which a Skydex entry reports a
@@ -111,7 +112,7 @@ higher-resolution spectra, as the entry also says.
 ## Prior work
 GALAH DR3 (Buder et al. 2021) already lists strongly enhanced La and Eu or Nd abundances for all four, without a
 classification. On Skydex, @WoshuaJolk's audits of two other claimed analogs (TYC 9263-765-1, UCAC4 300-080651)
-reached a similar conclusion, "ordinary cool roAp/Ap"; `bps-cs-22959-0126-and-ree-ap-r2-survey` ranked GALAH DR4
+reached a similar conclusion for those stars ("ordinary cool roAp" and "ordinary Ap (CrEu)", not Przybylski analogs); `bps-cs-22959-0126-and-ree-ap-r2-survey` ranked GALAH DR4
 REE line strength against HD 69013 and V834 Ara. An open Skydex submission (PR #1749, @rpinho; Zenodo 25245136, both
 2026-12-15) uses these four stars as positive controls and keeps the analog label; it tabulates HD 69013 alongside its
 candidates. We know of no earlier re-measurement of these four.
@@ -123,7 +124,7 @@ candidates. We know of no earlier re-measurement of these four.
   (single-peaked GALAH CCF; Gaia DR3 RUWE 0.91-1.23; lowest Gaia RV chi-square p = 0.0105,
   TYC 8894-243-1).
 - Only 34 of 65 catalogued Ap stars in GALAH at 6,000-9,000 K could be measured; of the other 31,
-  15 sit at GALAH's 8,001 K Teff cap and 24 have v sin i above 30 km/s, where there are too few matched
+  15 sit at GALAH's 8,001 K Teff cap and 24 have v sin i above 30 km/s (some both), where there are too few matched
   normal stars. Two roAp stars of the Ghazaryan list (HD 225914, TYC 3545-2756-1) have no Renson position and were not
   matched to GALAH.
 
@@ -136,7 +137,7 @@ could set; (2) HD 69013 became the positive control and the injection test becam
 (3) the classification compares excess EW (not raw EW) with the Ap stars that pass the rule (not all Ap stars within
 700 K). Under the original line rule all four targets are also reproduced; under the original classification see
 "Borderline" above. RULES.json and prereg.md are attached with the repository owner's name replaced; otherwise as
-committed. Full log in prereg.md.
+committed (so the sha256 in the pre-registration commit message, taken before redaction, does not match the copy). Full log in prereg.md.
 
 ## Reproduce
 `python3 findings/followups/galah-dr4-four-przybylski-star-analogs/code/independent-galah-retest/verify.py findings/followups/galah-dr4-four-przybylski-star-analogs/code/independent-galah-retest findings/followups/galah-dr4-four-przybylski-star-analogs/independent-galah-retest.md` (standard library, offline).

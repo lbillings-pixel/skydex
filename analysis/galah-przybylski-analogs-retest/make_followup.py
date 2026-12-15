@@ -105,7 +105,7 @@ v1_txt = (f"TYC 5417-664-1's raw Nd III 5852 EW ({c5417['NdIII_5852']['ew']:.0f}
           f"{c5417['PrIII_6707']['pc_max']:.0f} mA), but its stronger Pr feature, the 5844 blend, does not "
           f"({c5417['PrNdIII_5844']['ew']:.0f} vs {c5417['PrNdIII_5844']['pc_max']:.0f} mA)")
 
-title = "Independent re-test: REE excess confirmed in all four, at the level of REE-strong catalogued Ap stars in GALAH"
+title = "Independent re-test: REE excess reproduced in all four, at the level of REE-strong catalogued Ap stars in GALAH"
 summary = (f"Own-code re-measurement of the GALAH DR4 spectra reproduces the Eu II, Nd III and Pr III excess in 4 of 4 "
            f"(0 of {null_n} null stars), no stronger than the {n_ap_rep} REE-strong catalogued Ap stars incl. roAp HD 69013; "
            f"TYC 5417-664-1 is borderline under our first rule.")
@@ -197,7 +197,8 @@ the line.
 - **The rare-earth excess is real.** In all four, Eu II 6645, Nd III 5852 and Pr III 7782 hold. The entry's matched
   twins show none of it. Our Eu II excess over each claimed twin differs from the entry's by {twin_txt} mA (table
   order). The weakest case is Eu II in TYC 8894-243-1: z = {s8894['EuII_6645']['z']:.1f}, just above our threshold, with an
-  excess ({s8894['EuII_6645']['exc']:.0f} mA) below the {ew90['EuII_6645']} mA our injection test detects 90% of the time.
+  excess ({s8894['EuII_6645']['exc']:.0f} mA) below the {ew90['EuII_6645']} mA our injection test detects 90% of the time;
+  the two independent reviewers' own re-measurements (other continuum choices) put it just below z = 5.
 - **REE-strong catalogued Ap stars in GALAH match it.** Of the {n_ap} catalogued Ap (Sr/Cr/Eu) stars we measured (the
   highest-S/N {n_ap} of {n_ap_meas} measurable), {n_ap_rep} show the same pattern, among them HD 69013, the only star of the
   Ghazaryan et al. 2019 roAp list that GALAH observed, and HD 161459 (V834 Ara), for which a Skydex entry reports a
@@ -233,7 +234,7 @@ higher-resolution spectra, as the entry also says.
 ## Prior work
 GALAH DR3 (Buder et al. 2021) already lists strongly enhanced La and Eu or Nd abundances for all four, without a
 classification. On Skydex, @WoshuaJolk's audits of two other claimed analogs (TYC 9263-765-1, UCAC4 300-080651)
-reached a similar conclusion, "ordinary cool roAp/Ap"; `bps-cs-22959-0126-and-ree-ap-r2-survey` ranked GALAH DR4
+reached a similar conclusion for those stars ("ordinary cool roAp" and "ordinary Ap (CrEu)", not Przybylski analogs); `bps-cs-22959-0126-and-ree-ap-r2-survey` ranked GALAH DR4
 REE line strength against HD 69013 and V834 Ara. An open Skydex submission (PR #1749, @rpinho; Zenodo 25245136, both
 2026-12-15) uses these four stars as positive controls and keeps the analog label; it tabulates HD 69013 alongside its
 candidates. We know of no earlier re-measurement of these four.
@@ -245,7 +246,7 @@ candidates. We know of no earlier re-measurement of these four.
   (single-peaked GALAH CCF; Gaia DR3 RUWE {min(ruwe):.2f}-{max(ruwe):.2f}; lowest Gaia RV chi-square p = {rvp_min[1]:.4f},
   {rvp_min[0]}).
 - Only {n_ap_meas} of {n_ap_all} catalogued Ap stars in GALAH at 6,000-9,000 K could be measured; of the other {len(unm)},
-  {n_cap} sit at GALAH's {teff_cap:,} K Teff cap and {n_fast} have v sin i above 30 km/s, where there are too few matched
+  {n_cap} sit at GALAH's {teff_cap:,} K Teff cap and {n_fast} have v sin i above 30 km/s (some both), where there are too few matched
   normal stars. Two roAp stars of the Ghazaryan list (HD 225914, TYC 3545-2756-1) have no Renson position and were not
   matched to GALAH.
 
@@ -258,7 +259,7 @@ could set; (2) HD 69013 became the positive control and the injection test becam
 (3) the classification compares excess EW (not raw EW) with the Ap stars that pass the rule (not all Ap stars within
 700 K). Under the original line rule all four targets are also reproduced; under the original classification see
 "Borderline" above. RULES.json and prereg.md are attached with the repository owner's name replaced; otherwise as
-committed. Full log in prereg.md.
+committed (so the sha256 in the pre-registration commit message, taken before redaction, does not match the copy). Full log in prereg.md.
 
 ## Reproduce
 `python3 {CODE}/verify.py {CODE} findings/followups/{PARENT}/{SLUG}.md` (standard library, offline).
