@@ -71,3 +71,33 @@ Frame check passed (H-alpha core of the PC1 ensemble median at 6562.89 A). Resul
 Reading: the method finds strong REE stars without false positives, but "catalogued Ap (Sr/Cr/Eu)" was a poor proxy
 for "star with a REE line excess at GALAH resolution", so the PC rule as written cannot pass; the expectation (>= 50%)
 was set without data. The targets' spectra have not been measured. Waiting for the operator's decision.
+
+## Amendments after the stage-1 stop
+### A2 (2026-12-15 15:29 UTC; operator chose to re-register; written after seeing stage-1 control results, BEFORE any target, claimed-twin or repeat spectrum of a target was measured)
+Everything below was decided with knowledge of the stage-1 control results (results/stage1_summary.json). It is
+therefore NOT a blind pre-registration at the control step. The targets remain unmeasured.
+1. **Line rule.** "EW above the 99.5th percentile of the broad ensemble" is replaced by "robust z >= 5 against the broad
+   ensemble" (z_broad = (EW - median_broad) / sqrt((1.4826 MAD_broad)^2 + err^2)); z >= 5 against the narrow ensemble and
+   the centroid test are unchanged. Reason: with ~100 broad members the 99.5th percentile is set by the single highest
+   member, and the flag_sp = 0 "normal" pool contains uncatalogued chemically peculiar stars (one broad member of
+   HD 69013's ensemble has Eu II 6645 EW 244 mA). The broad comparison was meant to guard against a temperature
+   mismatch, which a robust z over a +-500 K ensemble still does.
+2. **Positive control.** The PC is HD 69013 (Renson 19140, A2 Sr Eu), the only one of the 40 roAp stars in Ghazaryan et
+   al. 2019 (J/MNRAS/487/5922) that is in GALAH DR4 (roap_in_galah.py; positions from Renson by HD number; HD 225914 and
+   TYC 3545-2756-1 have no Renson position and were not checked). roAp stars show the Nd III/Pr III anomaly as a class,
+   which makes HD 69013 a literature-defined control; but its stage-1 numbers were already seen (Nd III and Pr III
+   z = 13-14), so this control is NOT blind. Rule: HD 69013 must be "reproduced" under the A2 line rule.
+   The stage-1 population rule (>= 50% of catalogued Ap stars) is dropped: catalogued "Sr/Cr/Eu" Ap stars mostly show no
+   REE excess at GALAH resolution against matched stars, so it tested the catalogue, not the method.
+3. **Null.** At most 1% of the ~500 PC-ensemble null stars may be "reproduced" under the A2 rule (stage 1 under v1: 0%).
+   Claimed twins: reported.
+4. **Injection becomes a sensitivity curve.** Injected EW 20, 40, 60, 80, 100, 120, 160 mA at Nd III 5852 and Eu II
+   6645; "detected" = z >= 5 and z_broad >= 5. EW90 = smallest injected EW detected in >= 90% of hosts. Required: median
+   recovered/injected within 25% at >= 40 mA. A target line that does not hold is called "not reproduced" only where
+   the entry's claimed excess is at least EW90 (Eu II 6645: claimed dEW from the entry's catalog.csv); otherwise "not
+   confirmed (below our sensitivity)".
+5. **Classification.** Reference = the PCs reproduced under A2 (strong-REE Ap stars in GALAH, HD 69013 included).
+   Primary comparison on excess EW (EW - narrow-ensemble median), not raw EW, because the reference stars and targets
+   differ in Teff and v sin i. "analog_extreme" if a reproduced target's excess exceeds every reference star's in
+   Nd III 5852 and in at least one Pr III feature; otherwise "comparable_to_strong_REE_Ap".
+6. Order unchanged: stage 1 is re-run under A2 (measure.py stage1a2) and must pass before stage 2 (stage2a2).

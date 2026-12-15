@@ -180,11 +180,22 @@ def score_star(star, star_lag, narrow, nlags, broad, blags, feats):
             D = np.where(in_any(grid, ft["win"]) & np.isfinite(D) & (D > 0), D, 0.0)
             if D.sum() > 0:
                 cen = float(np.sum(grid * D) / D.sum())
-        holds = bool(z >= 5 and ms["ew"] > p995 and centroid_ok(ft, cen)) if ft["group"].startswith("REE") else None
+        medb, sigb = robust(eb)
+        zb = (ms["ew"] - medb) / np.sqrt(sigb ** 2 + ms["err"] ** 2)
+        is_ree = ft["group"].startswith("REE")
+        h_v1 = bool(z >= 5 and ms["ew"] > p995 and centroid_ok(ft, cen)) if is_ree else None
+        h_a2 = bool(z >= 5 and zb >= 5 and centroid_ok(ft, cen)) if is_ree else None
         res[name] = {"ok": True, "ew": ms["ew"], "err": ms["err"], "narrow_med": float(med), "narrow_sig": float(sig),
-                     "z": float(z), "broad_pct": pct, "broad_p995": p995, "centroid": cen,
-                     "centroid_ok": centroid_ok(ft, cen), "holds": holds, "n_narrow": len(en), "n_broad": len(eb)}
+                     "z": float(z), "broad_pct": pct, "broad_p995": p995, "broad_med": float(medb),
+                     "z_broad": float(zb), "centroid": cen, "centroid_ok": centroid_ok(ft, cen),
+                     "holds_v1": h_v1, "holds_A2": h_a2, "holds": h_a2 if RULESET == "A2" else h_v1,
+                     "n_narrow": len(en), "n_broad": len(eb)}
     return res
+
+
+RULESET = "v1"          # "A2" in stage1a2 / stage2a2 (amendment A2, docs/prereg.md)
+INJ_EWS = (20, 40, 80)  # A2: (20, 40, 60, 80, 100, 120, 160)
+PC_A2_SID = 171207004601331  # HD 69013 = Renson 19140, the only Ghazaryan+2019 roAp star in GALAH DR4
 
 
 def reproduced(r):
@@ -278,7 +289,35 @@ def stage1(sets, spec_dir, allspec, rules):
                       "null_n": len(nul), "null_reproduced_rate": null_rate, "injection": ist,
                       "injection_pass": bool(inj_pass),
                       "stage1_pass": bool(pc_pass and inj_pass and out["frame_check"]["pass"])}
+    if RULESET == "A2":
+        out["verdict_A2"] = verdict_a2(out)
     return out
+
+
+def verdict_a2(out):
+    """Amendment A2 (docs/prereg.md): PC = HD 69013 reproduced; null rate <= 1%; injection gives a sensitivity curve."""
+    pc = next((p for p in out["pcs"] if p["sobject_id"] == PC_A2_SID), None)
+    pc_ok = bool(pc and pc.get("reproduced"))
+    nul = out["null"]
+    null_rate = sum(1 for x in nul if x["reproduced"]) / max(1, len(nul))
+    curve = {}
+    for fname in ("NdIII_5852", "EuII_6645"):
+        curve[fname] = {}
+        for ew in INJ_EWS:
+            rows = [x for x in out["injection"] if x["ew_in"] == ew and x["feature"] == fname]
+            if not rows:
+                continue
+            curve[fname][str(ew)] = {
+                "n": len(rows),
+                "median_ratio": float(np.median([x["ew_rec"] / ew for x in rows])),
+                "frac_detect": float(np.mean([(x["z"] or 0) >= 5 and (x["z_broad"] or 0) >= 5 for x in rows]))}
+        ews = [int(k) for k, v in curve[fname].items() if v["frac_detect"] >= 0.9]
+        curve[fname]["EW90_mA"] = min(ews) if ews else None
+    ratio_ok = all(abs(v["median_ratio"] - 1) <= 0.25 for f in curve.values() for k, v in f.items()
+                   if k != "EW90_mA" and int(k) >= 40)
+    return {"pc_HD69013_reproduced": pc_ok, "null_n": len(nul), "null_reproduced_rate": null_rate,
+            "null_ok": null_rate <= 0.01, "injection_curve": curve, "injection_ratio_ok": bool(ratio_ok),
+            "stage1_pass": bool(out["frame_check"]["pass"] and pc_ok and null_rate <= 0.01 and ratio_ok)}
 
 
 def injection(sets, spec_dir, allspec, rules):
@@ -305,7 +344,7 @@ def injection(sets, spec_dir, allspec, rules):
         for fname, l0 in (("NdIII_5852", 5851.54), ("EuII_6645", 6645.10)):
             ft = {fname: feats[fname]}
             base = measure_feature(host, feats[fname], hlag)
-            for ew in (20, 40, 80):
+            for ew in INJ_EWS:
                 fwhm = np.sqrt((l0 / 28000) ** 2 + (1.5 * l0 * vs / C_KMS) ** 2)
                 sg = fwhm / 2.3548
                 depth = (ew / 1000.0) / (sg * np.sqrt(2 * np.pi))
@@ -314,14 +353,16 @@ def injection(sets, spec_dir, allspec, rules):
                 rr = score_star(inj, hlag, narrow, nlags, broad, blags, ft)[fname]
                 after = measure_feature(inj, feats[fname], hlag)
                 rows.append({"host": k, "feature": fname, "ew_in": ew,
-                             "ew_rec": after["ew"] - base["ew"], "z": rr.get("z", np.nan)})
+                             "ew_rec": after["ew"] - base["ew"], "z": rr.get("z", np.nan),
+                             "z_broad": rr.get("z_broad", np.nan)})
     return rows
 
 
 # ---------------------------------------------------------------- stage 2
 def stage2(sets, spec_dir, allspec, rules, s1):
-    if not s1.get("verdict", {}).get("stage1_pass"):
-        raise SystemExit("stage1 did not pass: targets are not measured (pre-registered stop)")
+    key = "verdict_A2" if RULESET == "A2" else "verdict"
+    if not s1.get(key, {}).get("stage1_pass"):
+        raise SystemExit(f"stage1 ({key}) did not pass: targets are not measured (pre-registered stop)")
     out = {"targets": [], "claimed_twin_null": [], "repeats": []}
     for t in sets["targets"]:
         r = evaluate(t, spec_dir, None, rules, extra_exclude=[t["claimed_twin"]])
@@ -359,7 +400,26 @@ def stage2(sets, spec_dir, allspec, rules, s1):
             out["repeats"].append({"target": t["name"], "sobject_id": rep["sobject_id"], "snr2": rep["snr_px_ccd2"],
                                    "rv_comp_1": rep["rv_comp_1"], "rv_comp_nr": rep["rv_comp_nr"],
                                    "z": {k: v.get("z") for k, v in rr.items() if v.get("ok")}})
+    if RULESET == "A2":
+        out["classification_A2"] = classify_a2(out, s1)
     return out
+
+
+def classify_a2(out, s1):
+    """A2 classification: excess EW (EW - narrow median) vs the strong-REE reference (PCs reproduced under A2)."""
+    ref = [p for p in s1["pcs"] if p.get("reproduced")]
+    res = {"reference": [{"name": p["name"], "teff": p["teff"]} for p in ref], "targets": {}}
+    pr = ("PrNdIII_5844", "PrIII_6707", "PrIII_7782")
+    for t in out["targets"]:
+        f = t["features"]
+        exc = {k: f[k]["ew"] - f[k]["narrow_med"] for k in ("NdIII_5852",) + pr if f.get(k, {}).get("ok")}
+        refmax = {k: max(p["features"][k]["ew"] - p["features"][k]["narrow_med"] for p in ref) for k in exc}
+        nd = exc.get("NdIII_5852", -1e9) > refmax.get("NdIII_5852", 1e9)
+        prx = any(exc[k] > refmax[k] for k in pr if k in exc)
+        res["targets"][t["name"]] = {"reproduced": t["reproduced"], "excess_mA": exc, "reference_max_excess_mA": refmax,
+                                     "label": ("analog_extreme" if (t["reproduced"] and nd and prx) else
+                                               "comparable_to_strong_REE_Ap" if t["reproduced"] else "not_reproduced")}
+    return res
 
 
 if __name__ == "__main__":
@@ -367,6 +427,10 @@ if __name__ == "__main__":
     sets = json.load(open(sys.argv[2], encoding="utf-8"))
     spec_dir, allspec = sys.argv[3], sys.argv[4]
     rules = json.load(open(sys.argv[5], encoding="utf-8"))
+    if mode.endswith("a2"):
+        RULESET = "A2"
+        INJ_EWS = (20, 40, 60, 80, 100, 120, 160)
+        mode = mode[:-2]
     if mode == "stage1":
         res = stage1(sets, spec_dir, allspec, rules)
     elif mode == "stage2":
@@ -387,5 +451,6 @@ if __name__ == "__main__":
             return bool(o)
         return o
     json.dump(clean(res), open(sys.argv[6], "w", encoding="utf-8"), indent=1)
-    if "verdict" in res:
-        print(json.dumps(clean(res["verdict"]), indent=1))
+    for key in ("verdict", "verdict_A2", "classification_A2"):
+        if key in res:
+            print(key, json.dumps(clean(res[key]), indent=1))
