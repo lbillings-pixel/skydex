@@ -101,3 +101,37 @@ therefore NOT a blind pre-registration at the control step. The targets remain u
    differ in Teff and v sin i. "analog_extreme" if a reproduced target's excess exceeds every reference star's in
    Nd III 5852 and in at least one Pr III feature; otherwise "comparable_to_strong_REE_Ap".
 6. Order unchanged: stage 1 is re-run under A2 (measure.py stage1a2) and must pass before stage 2 (stage2a2).
+
+## A3: extension to the seven stars of `galah-dr4-seven-przybylski-star-analogs` (PR #1749)
+Written 2026-12-15 ~16:45 UTC on the operator's go-ahead, after the A2 results for the four #1712 stars and three review
+rounds were seen, and BEFORE any spectrum of the seven new targets or of TIC 167695608 was downloaded or measured.
+Not blind with respect to the method: the reviewers' re-measurements showed that the A2 z >= 5 call depends on the
+continuum choice while the mA excess does not; A3 builds that into the rule. Rules in RULES_A3.json.
+Already seen and disclosed: two claimed twins of the new set are among spectra measured before (190211004301249 is
+also TYC 5417-664-1's claimed twin and was measured as a null star; 170118003801293 is a member of an existing
+ensemble). The seven targets were checked in the allspec catalogue only for presence, Teff, log g, [Fe/H], v sin i,
+S/N, flags and number of visits (one each; so no repeat-visit test is possible).
+1. **Targets.** All 11 stars: the four of #1712 (re-measured under A3) and the seven of #1749 (TYC 5146-1522-1,
+   HD 314622, UCAC4 566-009455, UCAC4 251-052277, TYC 8242-3256-1, UCAC4 205-070015, UCAC4 270-191388), with the
+   entry's claimed twins as null stars. Ensembles exactly as before (build_sets.py with RULES_A3.json).
+2. **Three continua** fixed now (RULES_A3.json continua_A3): C1 = 90th percentile (A2, unchanged), C2 = 80th percentile,
+   C3 = straight line through per-1-A-bin 90th percentiles, line windows excluded. The A2 line rule is applied under
+   each. A star is "robust" if reproduced under all three, "partial" under one or two.
+3. **Stage 1 again under A3, before any target:** HD 69013 must be reproduced under all three continua and at most 1%
+   of null stars reproduced under any continuum; otherwise stop, no claim, check in. Reported only: Am stars, the
+   second roAp control TIC 167695608 (= GALAH 170115004201017, used as a control by PR #1749; roAp status from that
+   entry, not checked in the literature here), EW90 per continuum.
+4. **Classification** against the 4 fixed REE-strong reference stars of A2, per continuum; "analog_extreme" only if
+   extreme under all three continua, "comparable_to_strong_REE_Ap" if under none, "mixed" otherwise.
+5. **Parent claims tested** (descriptive, both sets): Eu II 6645 excess over the claimed twin vs the entry's; Nd III
+   5852, Pr III 6707, Ba II (5854; and 6497, added for #1749's Ba II 6496 claim), O I 7772-7775 z vs the entry's sigma.
+   Binarity: GALAH CCF peaks and Gaia DR3 RUWE / RV chi-square p via ESA TAP (k2_binarity.py), flags as before.
+6. **Outcome wording** (per set and combined):
+   - all reproduced stars "comparable": "REE line excess reproduced (robustly in n of N, partly in m), no stronger than
+     the REE-strong catalogued Ap stars in GALAH; these spectra do not support the Przybylski-analog label."
+   - any "analog_extreme": "<star> exceeds every REE-strong catalogued Ap star in GALAH under all three continua: a
+     candidate extreme-REE star; high-resolution abundances needed." The rest as above.
+   - any "mixed": reported as "borderline" for that star.
+   - stars not reproduced under any continuum: "excess not reproduced" where the entry's claimed Eu II excess is
+     >= EW90 (per continuum, smallest of the three), else "below our sensitivity".
+7. **Publication form:** two Skydex follow-ups, one under each parent entry, sharing the same code and tables.
