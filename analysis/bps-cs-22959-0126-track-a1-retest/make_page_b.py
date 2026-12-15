@@ -49,7 +49,7 @@ files = [("verify.py", "Standard-library verifier: recomputes every z, verdict a
          ("prior_records.py", "Earlier-record verdicts from the saved catalogue replies"),
          ("k2_binarity.py", "Binarity flags (GALAH, Gaia DR3)"),
          ("make_page_b.py", "Writes this page from the tables"),
-         ("RULES_B.json", "Pre-registered rules (frozen A3 rules of #1769 with the 11 targets)"),
+         ("RULES_B.json", "Pre-registered rules (frozen A3 rules of #1769 with the 11 targets); copy with the repository owner's name replaced"),
          ("prereg.md", "Pre-registration with amendments B1-B4")]
 fl = "\n".join(f'    - path: "{CODE}/{f}"\n      label: "{lab}"' for f, lab in files)
 
@@ -175,7 +175,8 @@ TESS method after only the sector list had been read; B3 (e90385ef) excluded S10
 before any light curve was computed; B4 corrects a sentence of the pre-registration that described the line rule wrongly
 (no rule or code change). The stage-1 gate passed unchanged: HD 69013 reproduced under all three continua, {F['null_any']} null stars.
 The method is not blind (we designed it in #1769), but the targets' results were not seen before it was frozen. We
-also wrote the time of B1 and B2 wrongly at first and corrected it to the commit times.
+also wrote the time of B1 and B2 wrongly at first and corrected it to the commit times. RULES_B.json is attached with
+the repository owner's name replaced, so its sha256 differs from the one in the pre-registration commit message.
 
 ## Reproduce
 `python3 {CODE}/verify.py {CODE} findings/followups/{P}/{ID}.md`
