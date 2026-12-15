@@ -1,0 +1,138 @@
+{
+ "version": "B (2026-12-15): the frozen A3 rules of run galah-przybylski-analogs-retest (Skydex #1769) applied to the 11 Track A1 stars of Skydex entry bps-cs-22959-0126-and-ree-ap-r2-survey (PR #1694); see docs/prereg.md",
+ "question": "Do the 11 GALAH DR4 'Track A1' rare-earth Ap stars of bps-cs-22959-0126-and-ree-ap-r2-survey, led by BPS CS 22959-0126, show REE II/III line excess against matched normal-star ensembles, and is any of them stronger than the 4 REE-strong catalogued Ap reference stars (incl. roAp HD 69013 and roAp HD 161459)?",
+ "targets": {
+  "BPS CS 22959-0126": 170910002101261,
+  "GALAH 200515003701040": 200515003701040,
+  "UCAC4 243-181189": 150606004901159,
+  "UCAC4 291-051814": 150428000101171,
+  "TYC 9268-1267-1": 170805001601147,
+  "TYC 8609-871-1": 180126003201268,
+  "TYC 6808-1379-1": 150411005101096,
+  "TYC 503-1614-1": 160524006601005,
+  "TYC 5607-741-1": 170508004301096,
+  "HD 161707": 200831002101234,
+  "HD 182178": 171003001601221
+ },
+ "claimed_twins": {},
+ "data": {
+  "catalogue": "GALAH DR4 allspec (galah_dr4_allspec_240705.fits, Data Central, one row per spectrum)",
+  "spectra": "GALAH DR4 analysis_products_single/<yymmdd>/<sobject_id>/<sobject_id>_single_fit_spectrum.fits (columns wave, sob, uob, smod, mob)",
+  "pixels": "use pixels with finite sob and uob > 0; mob (fit mask) is NOT used to drop pixels, because the pipeline may mask peculiar lines"
+ },
+ "features_air_A": {
+  "REE_III": {
+   "NdIII_5677": [
+    5677.18
+   ],
+   "NdIII_5802": [
+    5802.54
+   ],
+   "NdIII_5852": [
+    5851.54
+   ],
+   "PrNdIII_5844": [
+    5844.41,
+    5845.02
+   ],
+   "PrIII_6707": [
+    6706.7
+   ],
+   "PrIII_7782": [
+    7781.98
+   ]
+  },
+  "REE_II": {
+   "CeII_4774": [
+    4773.94
+   ],
+   "EuII_6645": [
+    6645.1
+   ]
+  },
+  "check": {
+   "BaII_5854": [
+    5853.67
+   ],
+   "OI_7774": [
+    7771.94,
+    7774.17,
+    7775.39
+   ],
+   "BaII_6497": [
+    6496.9
+   ]
+  },
+  "control": {
+   "FeI_4891": [
+    4890.76
+   ],
+   "FeI_5862": [
+    5862.36
+   ],
+   "FeII_6516": [
+    6516.08
+   ],
+   "CaI_6718": [
+    6717.68
+   ]
+  },
+  "sources": "Nd III and Pr III: Ryabchikova et al. 2004 (arXiv:astro-ph/0401048) and NIST ASD, as in run lamost-apogee-przybylski-analogs RULES.json; Ce II, Eu II, Ba II, O I, Fe, Ca: NIST ASD air wavelengths",
+  "note": "PrNdIII_5844 is one feature: Pr III 5844.41 and Nd III 5845.02 are 0.6 A apart and blend at these v sin i. PrIII_6707 lies 1.06 A from Li I 6707.76; a Li-dominated excess is caught by the centroid test."
+ },
+ "wavelength_frame": "GALAH single_fit wave is taken as rest-frame air. Checked before any line is measured: the H-alpha core minimum of the median of the PC1 ensemble must lie within 0.3 A of 6562.80 (air); otherwise stop and amend.",
+ "measure": {
+  "half_width_A": "w = max(0.30, 1.2 * lambda0 * vsini_target / c + 0.15); for multi-line features the window spans [min-w, max+w], overlapping windows merged",
+  "continuum": "local pseudo-continuum = 90th percentile of sob within +-4 A of the feature (window pixels included)",
+  "ew_mA": "EW = 1000 * sum over window pixels of (1 - sob/continuum) * pixel width",
+  "ew_err_mA": "1000 * sqrt(sum((uob/continuum * pixel width)^2))",
+  "residual_shift": "before measuring, each spectrum is cross-correlated with its ensemble median over 6400-6700 A excluding +-3 A around EuII_6645 and PrIII_6707 (lag range +-0.5 A, step 0.01 A); the best lag is removed by linear interpolation. Ensemble median uses the ensemble stars' own (shifted) spectra, iterated once.",
+  "same_window": "a star's ensemble is measured with the star's own windows (its vsini)"
+ },
+ "ensembles": {
+  "pool": "allspec rows with finite teff, logg, fe_h, vsini; snr_px_ccd2 >= 30; rv_comp_nr == 1; flag_sp == 0; one row per gaiadr3_source_id (highest snr_px_ccd2); excluding the four targets, all PCs and all Renson III/260 stars",
+  "narrow": "up to 30 nearest pool stars with |dTeff| <= 200 K, |dlogg| <= 0.25, |d[Fe/H]| <= 0.20, |dvsini| <= 5 km/s; distance = sqrt((dTeff/200)^2 + (dlogg/0.25)^2 + (dFeH/0.2)^2 + (dvsini/5)^2); at least 15 required, else the box is widened once by x1.5 (logged)",
+  "broad": "up to 100 nearest pool stars with |dTeff| <= 500 K, |dlogg| <= 0.5, |d[Fe/H]| <= 0.4, |dvsini| <= 8 km/s (same metric with these scales); the narrow ensemble is drawn from the broad one",
+  "z": "z = (EW_star - median(EW_narrow)) / sqrt((1.4826 * MAD(EW_narrow))^2 + ew_err_star^2)",
+  "pct": "percentile of EW_star within the broad ensemble's EW distribution"
+ },
+ "line_holds": "a REE feature HOLDS for a star if z >= 5 AND EW_star > 99.5th percentile of the broad ensemble AND the centroid of (ensemble median flux - star flux) over the window lies within 0.15 A of the flux-weighted lab position",
+ "star_reproduced": "EuII_6645 holds AND NdIII_5852 holds AND (PrNdIII_5844 or PrIII_6707 or PrIII_7782 holds)",
+ "controls": {
+  "PC_set": "HD 101065, HD 965 and HD 217522 if present in GALAH DR4 (nearest allspec row within 5 arcsec of the Renson J2000 position, proper motion ignored, offset reported); plus Renson III/260 stars whose SpType has a whitespace-separated token Sr, Cr or Eu (e.g. 'A0 Sr Cr Eu', 'B9 Si Sr'), matched to the nearest allspec row within 3 arcsec, with GALAH teff 6000-9000 K; at most 25 PCs, highest snr_px_ccd2 first (the three named stars always kept)",
+  "PC_rule": "at least 3 PCs available AND EuII_6645 holds in at least 50% of PCs AND at least one REE_III feature holds in at least 30% of PCs. Fail: stop before any target is measured; no claim; check in with the operator",
+  "Am_set": "Renson stars whose SpType matches ^[AF][0-9.]*-[AF][0-9] (Renson's Am notation: K-line type - metal-line type) with no element token, matched the same way, teff 6000-9000 K, at most 25 by snr: measured and reported; no rule",
+  "null": "each target's 4 claimed twins and 20 random narrow-ensemble members of each PC are scored as if they were stars (against ensembles that exclude them): the rate of star_reproduced must be 0; a nonzero rate is reported and every target verdict is marked 'unreliable'",
+  "injection": "Gaussian absorption lines (FWHM from R = 28000 combined with vsini of the host) of EW 20, 40, 80 mA injected at NdIII_5852 and EuII_6645 into 40 random narrow-ensemble spectra drawn from the PC ensembles; pass if median recovered EW is within 25% of injected for 40 and 80 mA and z >= 5 in >= 90% of 80 mA injections. Fail: stop and amend the measure before any target is measured"
+ },
+ "order": "1 PC/Am/null/injection measured and judged; 2 only then the targets; target numbers are not computed before step 1 passes",
+ "kills": {
+  "K1_repeat": "every other allspec spectrum of a target (same gaiadr3_source_id) with snr_px_ccd2 >= 30 is measured; a line that holds in the main spectrum must give z >= 3 in each repeat, else that line is marked 'not reproducible'",
+  "K2_binary": "flag (not reject) if any allspec row of the target has rv_comp_nr >= 2, or repeat rv_comp_1 differ by > 5 km/s, or Gaia DR3 ruwe > 1.4, or non_single_star > 0, or rv_chisq_pvalue < 0.01 with rv_nb_transits >= 10",
+  "K3_reproduction": "our EW difference of target minus its claimed single twin for EuII_6645 is compared with the entry's +ve dEW (mA); reported, not a rule"
+ },
+ "classification": {
+  "analog_extreme": "the star exceeds the maximum EW of all PCs within +-700 K in Teff in both NdIII_5852 and the strongest of PrNdIII_5844/PrIII_6707 (and HD 101065 is the reference if it is in GALAH)",
+  "ordinary_Ap": "reproduced but not analog_extreme",
+  "note": "label claims only on these measured line strengths; no abundances"
+ },
+ "outcomes": {
+  "PC_or_injection_fail": "Method failure: no claim; check in with the operator",
+  "all_reproduced_extreme": "Independent confirmation: REE II/III excess in all four (N) stars, stronger than every catalogued Ap control in GALAH; candidate Przybylski-like stars (confirmation)",
+  "reproduced_ordinary": "Independent confirmation of REE line excess in N stars, but no stronger than ordinary catalogued Ap stars in GALAH: the excess is real, the 'Przybylski analog' label is not supported by these spectra (partial refutation of the label)",
+  "not_reproduced": "Refutation for the stars whose REE excess is not reproduced (named, with which test failed)",
+  "mixed": "per-star verdicts using the three sentences above"
+ },
+ "extra_positive_controls": {
+  "TIC 167695608": 170115004201017
+ },
+ "continua_A3": {
+  "C1_p90": "90th percentile of the flux within the feature's continuum region (unchanged from v1/A2)",
+  "C2_p80": "80th percentile of the flux within the same region",
+  "C3_lin": "straight line fitted to the 90th percentile of each 1-A bin of the same region, line windows excluded (bins with < 5 pixels dropped; at least 3 bins, else the feature is not measured); per-pixel continuum"
+ },
+ "star_reproduced_A3": "A2 line rule (z >= 5 narrow, z >= 5 broad, centroid) applied under each continuum; 'robust' if the star is reproduced (Eu II 6645, Nd III 5852 and >= 1 Pr feature hold) under all three continua, 'partial' under 1-2, 'not_reproduced' under none",
+ "classification_A3": "reference = the 4 REE-strong Ap stars of A2 (Renson 19140 = HD 69013, 28270, 14110, 45500), fixed; per continuum: extreme if the star's excess (EW - narrow median) exceeds every reference star's in Nd III 5852 AND in >= 1 Pr feature. Label (stars reproduced under >= 1 continuum): 'analog_extreme' if extreme under all three continua, 'comparable_to_strong_REE_Ap' if under none, 'mixed' otherwise",
+ "stage1_gate_A3": "HD 69013 reproduced under all three continua; null stars reproduced under ANY continuum <= 1%; else stop, no claim, check in with the operator. Reported, not gating: Am stars and the TIC 167695608 control per continuum; injection EW90 per continuum",
+ "flagship": "BPS CS 22959-0126"
+}
