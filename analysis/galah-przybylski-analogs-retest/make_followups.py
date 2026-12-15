@@ -163,7 +163,7 @@ def page(which):
 {METHOD}
 
 - **The rare-earth excess is real** in most of these stars: {F['robust']}, {F['partial']}. {F['twins']}.
-- **It is not unusual for an Ap star in GALAH.** {REF.format(ref_pass=F['ref_pass'], ref_extra=(' ' + F['ref_extra'] + '.') if 'ref_extra' in F else '')} Their Nd III 5852 excess is {F['ref_nd']}; these stars have
+- **It is not unusual for an Ap star in GALAH.** {REF.format(ref_pass=F['ref_pass'], ref_extra=(' ' + F['ref_extra'] + '.') if 'ref_extra' in F else '')} The {len(refn)} reference stars' Nd III 5852 excess is {F['ref_nd']}; these stars have
   {F['tg_nd']}, and {F['none_extreme']}.
 {specific}
 
