@@ -1,0 +1,87 @@
+{
+ "cells_searched": 1041,
+ "cells_with_passes": 1188,
+ "area_deg2_upper": 6.07,
+ "two_pass_pairs": 15855888,
+ "stageA": 19,
+ "stageA_tiers": [
+  7,
+  2,
+  10
+ ],
+ "b1_rejected": 9,
+ "b1_edge": 8,
+ "b1_blend": 1,
+ "b4_rejected": 10,
+ "b0_rejected": 2,
+ "survivors_final": 0,
+ "b4_fwhm_ratio_range": [
+  2.33,
+  3.67
+ ],
+ "b4_fwhm_ratio_saturated": [
+  1.57,
+  3.01
+ ],
+ "b4_both_visits": 10,
+ "r1_t4": [
+  0.59,
+  0.88,
+  0.15,
+  0.38
+ ],
+ "pc1_pass": true,
+ "pc1_cA": -1.34,
+ "pc1_cB": -1.39,
+ "pc1_b4_kept": true,
+ "pc1_fwhm_ratio": [
+  1.4,
+  1.37
+ ],
+ "pc2_selected": 9,
+ "pc2_recoverable": 16,
+ "b4_1062_rejected": 2,
+ "b4_1062_lost_confirmed": 0,
+ "purity_1062_tiers": {
+  "1": [
+   6,
+   6
+  ],
+  "2": [
+   4,
+   7
+  ],
+  "3": [
+   0,
+   6
+  ]
+ },
+ "r1_range": [
+  16.0,
+  22.5
+ ],
+ "r1_colour_min": 0.97,
+ "r1_total": [
+  0.18,
+  0.56
+ ],
+ "r2_expected": 0.181,
+ "r2_observed": 19,
+ "veto_blind_frac": 0.7267,
+ "b4_point_loss_pct_all": [
+  3.2,
+  7.1,
+  5.2
+ ],
+ "b4_point_loss_pct_294p21": [
+  9.1,
+  23.5,
+  18.5
+ ],
+ "cluster_280m12": {
+  "survivors": 5,
+  "cells_searched": 166,
+  "expected": 1.28,
+  "poisson_p_ge": 0.0099
+ }
+}
