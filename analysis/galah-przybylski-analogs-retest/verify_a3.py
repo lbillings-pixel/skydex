@@ -116,6 +116,9 @@ def rng(vals, f="{:.0f}"):
     return a if a == b else (f"{a} to {b}" if min(vals) < 0 else f"{a}-{b}")
 
 
+LAB = {"EuII_6645": "Eu II 6645", "PrNdIII_5844": "Pr/Nd III 5844", "PrIII_6707": "Pr III 6707", "PrIII_7782": "Pr III 7782"}
+
+
 def facts(res, which):
     """Every number quoted on the follow-up page for one parent ("1712" or "1749"), as the exact text the page uses."""
     F = {}
@@ -132,7 +135,9 @@ def facts(res, which):
     F["ew90"] = f"EW90 = {rng(ew90)} mA"
     ratios = [r for c in CONT for f in ("NdIII_5852", "EuII_6645") for r in k[c]["injection"][f]["ratio"]]
     F["ratio"] = f"recovered at {min(ratios) * 100:.0f}-{max(ratios) * 100:.0f}% of their strength"
-    F["ref_pass"] = f"{len(k[C1]['ap_rep'])} of {k[C1]['ap_n']} measured catalogued Ap stars"
+    extra = sorted(set(sum((k[c]["ap_rep"] for c in CONT), [])) - set(k[C1]["ap_rep"]))
+    F["ref_pass"] = (f"{len(k[C1]['ap_rep'])} of {k[C1]['ap_n']} measured catalogued Ap stars (under C1"
+                     + (f"; {', '.join(extra)} also passes under another continuum but is not in the fixed reference set" if extra else "") + ")")
     rob = [n for n, d in T.items() if d["status"] == "robust"]
     par = [n for n, d in T.items() if d["status"] == "partial"]
     non = [n for n, d in T.items() if d["status"] == "not_reproduced"]
@@ -184,6 +189,11 @@ def facts(res, which):
         u = T["UCAC4 566-009455"]
         offs = [u["per"][c]["scores"]["NdIII_5852"]["cen_off"] for c in CONT]
         F["u566"] = f"Nd III 5852 excess is centred {rng(offs, '{:.3f}')} A from the line (tolerance 0.15 A)"
+        held = [LAB[f] for f in ("EuII_6645", "PrNdIII_5844", "PrIII_6707", "PrIII_7782")
+                if f in u["per"][C1]["scores"] and u["per"][C1]["scores"][f]["holds"]]
+        F["u566_tiny"] = f"UCAC4 566-009455 fails only on Nd III 5852 centring"
+        F["u566_short"] = (f"UCAC4 566-009455 fails narrowly ({', '.join(held)} excess present; Nd III 5852 excess "
+                           f"off-centre by {rng([abs(o) for o in offs], '{:.2f}')} A)")
         h = T["HD 314622"]["per"]
         x = [h[c]["scores"]["PrIII_7782"]["excess"] - res["reference"][c]["max"]["PrIII_7782"] for c in CONT]
         y = [h[c]["scores"]["PrIII_6707"]["excess"] - res["reference"][c]["max"]["PrIII_6707"] for c in CONT]

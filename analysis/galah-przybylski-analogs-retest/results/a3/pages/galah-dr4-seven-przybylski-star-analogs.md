@@ -5,10 +5,10 @@ title: "Independent re-test: REE excess reproduced in five of seven, at the leve
 kind: follow-up
 author: "@lbillings-pixel with Claude (Anthropic)"
 date: "2026-12-15"
-summary: "Own-code GALAH DR4 re-measurement, three continua: REE excess robust in 5 of 7 (1 partial, 1 not); 0 of 495 null stars pass. Vs 4 REE-strong catalogued Ap stars incl. roAp HD 69013, HD 314622 exceeds them in two Pr III lines but not in Nd III 5852; none passes our extreme test."
+summary: "GALAH DR4, three continua: REE excess robust in 5 of 7, 1 partial; UCAC4 566-009455 fails only on Nd III 5852 centring. Vs 4 REE-strong catalogued Ap stars incl. roAp HD 69013, HD 314622 exceeds them in two Pr III lines but not in Nd III 5852; none is extreme."
 evidence:
   - label: "Excess reproduced"
-    value: "robust in 5 of 7; TYC 8242-3256-1 partial (1 of 3); not reproduced: UCAC4 566-009455; 0 of 7 claimed twins show any REE line under any continuum"
+    value: "robust in 5 of 7; TYC 8242-3256-1 partial (1 of 3); not reproduced under our rule: UCAC4 566-009455 fails narrowly (Eu II 6645, Pr/Nd III 5844, Pr III 6707 excess present; Nd III 5852 excess off-centre by 0.15-0.17 A); 0 of 7 claimed twins show any REE line under any continuum"
   - label: "Not distinctive"
     value: "Nd III 5852 excess 57-148 mA vs 108-171 mA in the 4 REE-strong Ap stars; none exceeds every reference star in Nd III 5852 and a Pr feature under any continuum"
   - label: "Weaker than claimed"
@@ -76,8 +76,8 @@ Eu II 6645, Nd III 5852 and a Pr feature hold. Because z depends on how the cont
 under three continuum definitions fixed before measurement; "robust" means reproduced under all three.
 
 - **The rare-earth excess is real** in most of these stars: robust in 5 of 7, TYC 8242-3256-1 partial (1 of 3). 0 of 7 claimed twins show any REE line under any continuum.
-- **It is not unusual for an Ap star in GALAH.** The comparison set is the 4 of 25 measured catalogued Ap stars (Sr/Cr/Eu types) that pass the same rule:
-HD 69013 (Renson 19140; the only star of the Ghazaryan et al. 2019 roAp list in GALAH), Renson 28270, Renson 14110 and
+- **It is not unusual for an Ap star in GALAH.** The comparison set is the 4 of 25 measured catalogued Ap stars (under C1; Renson 18970 (B9 Eu Sr Si) also passes under another continuum but is not in the fixed reference set) (Sr/Cr/Eu types) that pass the same rule:
+HD 69013 (Renson 19140; the only star of the Ghazaryan et al. 2019 roAp list found in GALAH; two members without a Renson position not checked), Renson 28270, Renson 14110 and
 HD 161459 (Renson 45500, V834 Ara; roAp, Martinez, Kurtz & Kauffmann 1991). HD 101065 is not in GALAH. Their Nd III 5852 excess is 108-171 mA; these stars have
   57-148 mA, and none exceeds every reference star in Nd III 5852 and a Pr feature under any continuum.
 - **UCAC4 566-009455 fails our rule narrowly.** Eu II 6645 and the Pr/Nd III 5844 blend hold, but its
@@ -85,7 +85,8 @@ HD 161459 (Renson 45500, V834 Ara; roAp, Martinez, Kurtz & Kauffmann 1991). HD 1
   some lines but does not pass the pre-registered test. Conversely, UCAC4 251-052277 passes with excess centroids up to +0.145 A from the lines, as close to the limit.
 - **Closest to the reference.** HD 314622 exceeds every reference star in Pr III 7782 (by 16-22 mA) and Pr III 6707 (by 11-22 mA) under all three continua; in Nd III 5852 it exceeds 2-3 of the 4, depending on the continuum (Renson 28270 is stronger), so it does not meet our pre-registered
   "extreme" test, which needs Nd III 5852 and a Pr line.
-- **Other REE lines.** In REE lines our extreme test does not use, stars that exceed every reference star: in Nd III 5802: TYC 5146-1522-1 (by 11-26 mA under all three continua), HD 314622 (by 4-7 mA under all three continua); in Eu II 6645: TYC 5146-1522-1 (under 1 of 3 continua); none in Nd III 5677, Ce II 4774. The extreme test uses Nd III 5852 and the Pr lines only, as pre-registered.
+- **Other REE lines.** In REE lines our extreme test does not use, stars that exceed every reference star: in Nd III 5802: TYC 5146-1522-1 (by 11-26 mA under all three continua), HD 314622 (by 4-7 mA under all three continua); in Eu II 6645: TYC 5146-1522-1 (under 1 of 3 continua); none in Nd III 5677, Ce II 4774. The extreme test uses Nd III 5852 and the Pr lines only, as pre-registered; margins of a few mA depend on the
+  measurement method (an independent reviewer's re-measurement put HD 314622 below Renson 28270 in Nd III 5802).
 - **Weaker than the entry says.** Against ensembles of normal stars (star-to-star scatter included, not only pixel
   noise): O I 7772-7775 z = -6.1 to -1.3 (entry: -46.1 to -4.2 sigma); Ba II 6497 z = -4.8 to 0.2 (entry: -29.4 to 9.2 sigma, 7 stars); Pr III 6707 holds in 2 of 7.
 - **Binarity.** TYC 5146-1522-1, TYC 8242-3256-1, UCAC4 205-070015 (3 of 7) have Gaia DR3 RV chi-square p < 0.01; RV variability in Ap stars can also come from spots.

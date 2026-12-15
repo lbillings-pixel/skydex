@@ -96,7 +96,7 @@ Eu II 6645, Nd III 5852 and a Pr feature hold. Because z depends on how the cont
 under three continuum definitions fixed before measurement; "robust" means reproduced under all three."""
 
 REF = """The comparison set is the {ref_pass} (Sr/Cr/Eu types) that pass the same rule:
-HD 69013 (Renson 19140; the only star of the Ghazaryan et al. 2019 roAp list in GALAH), Renson 28270, Renson 14110 and
+HD 69013 (Renson 19140; the only star of the Ghazaryan et al. 2019 roAp list found in GALAH; two members without a Renson position not checked), Renson 28270, Renson 14110 and
 HD 161459 (Renson 45500, V834 Ara; roAp, Martinez, Kurtz & Kauffmann 1991). HD 101065 is not in GALAH."""
 
 
@@ -141,10 +141,9 @@ def page(which):
         W = "zero one two three four five six seven".split()
         nrob = sum(1 for n in T if res["targets"][n]["status"] == "robust")
         title = f"Independent re-test: REE excess reproduced in {W[nrob]} of {W[len(T)]}, at the level of REE-strong catalogued Ap stars"
-        summary = (f"Own-code GALAH DR4 re-measurement, three continua: REE excess {F['robust']} (1 partial, 1 not); "
-                   f"0 of {res['controls']['C1_p90']['null_n']} null stars pass. Vs 4 REE-strong catalogued Ap stars incl. roAp HD 69013, "
-                   f"{F['hd314622_short']}; none passes our extreme test.")
-        ev = [("Excess reproduced", f"{F['robust']}; {F['partial']}; not reproduced: {F['notrep']}; {F['twins']}"),
+        summary = (f"GALAH DR4, three continua: REE excess {F['robust']}, 1 partial; {F['u566_tiny']}. "
+                   f"Vs 4 REE-strong catalogued Ap stars incl. roAp HD 69013, {F['hd314622_short']}; none is extreme.")
+        ev = [("Excess reproduced", f"{F['robust']}; {F['partial']}; not reproduced under our rule: {F['u566_short']}; {F['twins']}"),
               ("Not distinctive", f"Nd III 5852 excess {F['tg_nd']} vs {F['ref_nd']} in the 4 REE-strong Ap stars; {F['none_extreme']}"),
               ("Weaker than claimed", f"{F['oi']}; {F['ba']}; {F['pr6707']}"),
               ("Controls", f"{F['controls']}; {F['hd69013']}")]
@@ -153,7 +152,8 @@ def page(which):
   some lines but does not pass the pre-registered test. Conversely, {F['u251']}.
 - **Closest to the reference.** {F['hd314622']} (Renson 28270 is stronger), so it does not meet our pre-registered
   "extreme" test, which needs Nd III 5852 and a Pr line.
-- **Other REE lines.** {F['other_lines']}. The extreme test uses Nd III 5852 and the Pr lines only, as pre-registered.
+- **Other REE lines.** {F['other_lines']}. The extreme test uses Nd III 5852 and the Pr lines only, as pre-registered; margins of a few mA depend on the
+  measurement method (an independent reviewer's re-measurement put HD 314622 below Renson 28270 in Nd III 5802).
 - **Weaker than the entry says.** Against ensembles of normal stars (star-to-star scatter included, not only pixel
   noise): {F['oi']}; {F['ba']}; {F['pr6707']}.
 - **Binarity.** {F['rvflag']}; RV variability in Ap stars can also come from spots."""

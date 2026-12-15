@@ -74,8 +74,8 @@ Eu II 6645, Nd III 5852 and a Pr feature hold. Because z depends on how the cont
 under three continuum definitions fixed before measurement; "robust" means reproduced under all three.
 
 - **The rare-earth excess is real** in most of these stars: robust in 3 of 4, TYC 8894-243-1 partial (2 of 3). 0 of 4 claimed twins show any REE line under any continuum.
-- **It is not unusual for an Ap star in GALAH.** The comparison set is the 4 of 25 measured catalogued Ap stars (Sr/Cr/Eu types) that pass the same rule:
-HD 69013 (Renson 19140; the only star of the Ghazaryan et al. 2019 roAp list in GALAH), Renson 28270, Renson 14110 and
+- **It is not unusual for an Ap star in GALAH.** The comparison set is the 4 of 25 measured catalogued Ap stars (under C1; Renson 18970 (B9 Eu Sr Si) also passes under another continuum but is not in the fixed reference set) (Sr/Cr/Eu types) that pass the same rule:
+HD 69013 (Renson 19140; the only star of the Ghazaryan et al. 2019 roAp list found in GALAH; two members without a Renson position not checked), Renson 28270, Renson 14110 and
 HD 161459 (Renson 45500, V834 Ara; roAp, Martinez, Kurtz & Kauffmann 1991). HD 101065 is not in GALAH. Their Nd III 5852 excess is 108-171 mA; these stars have
   92-120 mA, and none exceeds every reference star in Nd III 5852 and a Pr feature under any continuum.
 - **Weakest case.** TYC 8894-243-1 Eu II 6645 z = 5.2, 5.5 and 4.2 under the three continua: it passes under two.
