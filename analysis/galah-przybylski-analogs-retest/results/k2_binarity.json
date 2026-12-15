@@ -1,0 +1,94 @@
+{
+ "TYC 8197-278-1": {
+  "galah_visits": 1,
+  "galah_rv": [
+   11.546854019165039
+  ],
+  "galah_ccf_peaks": [
+   1
+  ],
+  "gaia_dr3": {
+   "source_id": "5367195783984500608",
+   "ruwe": "1.0765779",
+   "non_single_star": "0",
+   "radial_velocity": "11.095681",
+   "radial_velocity_error": "1.2718632",
+   "rv_chisq_pvalue": "0.24794121",
+   "rv_renormalised_gof": "0.3128214",
+   "rv_nb_transits": "31",
+   "rv_amplitude_robust": "29.206017",
+   "ipd_frac_multi_peak": "0",
+   "phot_variable_flag": "NOT_AVAILABLE"
+  },
+  "flags": []
+ },
+ "UCAC4 331-074622": {
+  "galah_visits": 1,
+  "galah_rv": [
+   -24.92302894592285
+  ],
+  "galah_ccf_peaks": [
+   1
+  ],
+  "gaia_dr3": {
+   "source_id": "6229565083178964864",
+   "ruwe": "1.006392",
+   "non_single_star": "0",
+   "radial_velocity": "-29.660181",
+   "radial_velocity_error": "4.766219",
+   "rv_chisq_pvalue": "",
+   "rv_renormalised_gof": "",
+   "rv_nb_transits": "10",
+   "rv_amplitude_robust": "",
+   "ipd_frac_multi_peak": "0",
+   "phot_variable_flag": "NOT_AVAILABLE"
+  },
+  "flags": []
+ },
+ "TYC 8894-243-1": {
+  "galah_visits": 1,
+  "galah_rv": [
+   63.1414794921875
+  ],
+  "galah_ccf_peaks": [
+   1
+  ],
+  "gaia_dr3": {
+   "source_id": "5481502421553414144",
+   "ruwe": "0.91059613",
+   "non_single_star": "0",
+   "radial_velocity": "63.219486",
+   "radial_velocity_error": "1.7967647",
+   "rv_chisq_pvalue": "0.010483308",
+   "rv_renormalised_gof": "2.2420287",
+   "rv_nb_transits": "16",
+   "rv_amplitude_robust": "23.35812",
+   "ipd_frac_multi_peak": "1",
+   "phot_variable_flag": "NOT_AVAILABLE"
+  },
+  "flags": []
+ },
+ "TYC 5417-664-1": {
+  "galah_visits": 1,
+  "galah_rv": [
+   26.96518325805664
+  ],
+  "galah_ccf_peaks": [
+   1
+  ],
+  "gaia_dr3": {
+   "source_id": "3039367764891883776",
+   "ruwe": "1.2335883",
+   "non_single_star": "0",
+   "radial_velocity": "25.89866",
+   "radial_velocity_error": "4.176668",
+   "rv_chisq_pvalue": "0.47591558",
+   "rv_renormalised_gof": "0.2448781",
+   "rv_nb_transits": "12",
+   "rv_amplitude_robust": "37.354877",
+   "ipd_frac_multi_peak": "4",
+   "phot_variable_flag": "NOT_AVAILABLE"
+  },
+  "flags": []
+ }
+}
