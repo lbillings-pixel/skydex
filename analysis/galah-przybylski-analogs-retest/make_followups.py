@@ -95,9 +95,9 @@ A line holds at z >= 5 against both ensembles with the excess centred on the lin
 Eu II 6645, Nd III 5852 and a Pr feature hold. Because z depends on how the continuum is set, every star was measured
 under three continuum definitions fixed before measurement; "robust" means reproduced under all three."""
 
-REF = """The comparison set is the {ref_pass} (Sr/Cr/Eu types) that pass the same rule:
+REF = """The comparison set is the {ref_pass} (Sr/Cr/Eu types) that pass the same rule under C1:
 HD 69013 (Renson 19140; the only star of the Ghazaryan et al. 2019 roAp list found in GALAH; two members without a Renson position not checked), Renson 28270, Renson 14110 and
-HD 161459 (Renson 45500, V834 Ara; roAp, Martinez, Kurtz & Kauffmann 1991). HD 101065 is not in GALAH."""
+HD 161459 (Renson 45500, V834 Ara; roAp, Martinez, Kurtz & Kauffmann 1991). HD 101065 is not in GALAH.{ref_extra}"""
 
 
 def method_notes(F):
@@ -147,7 +147,7 @@ def page(which):
               ("Not distinctive", f"Nd III 5852 excess {F['tg_nd']} vs {F['ref_nd']} in the 4 REE-strong Ap stars; {F['none_extreme']}"),
               ("Weaker than claimed", f"{F['oi']}; {F['ba']}; {F['pr6707']}"),
               ("Controls", f"{F['controls']}; {F['hd69013']}")]
-        specific = f"""- **UCAC4 566-009455 fails our rule narrowly.** Eu II 6645 and the Pr/Nd III 5844 blend hold, but its
+        specific = f"""- **UCAC4 566-009455 fails our rule narrowly.** {F['u566_held']} hold under all three continua, but its
   {F['u566']}; its Pr III 7782 and O I lines fall in a detector gap. It shows an REE excess in
   some lines but does not pass the pre-registered test. Conversely, {F['u251']}.
 - **Closest to the reference.** {F['hd314622']} (Renson 28270 is stronger), so it does not meet our pre-registered
@@ -163,7 +163,7 @@ def page(which):
 {METHOD}
 
 - **The rare-earth excess is real** in most of these stars: {F['robust']}, {F['partial']}. {F['twins']}.
-- **It is not unusual for an Ap star in GALAH.** {REF.format(ref_pass=F['ref_pass'])} Their Nd III 5852 excess is {F['ref_nd']}; these stars have
+- **It is not unusual for an Ap star in GALAH.** {REF.format(ref_pass=F['ref_pass'], ref_extra=(' ' + F['ref_extra'] + '.') if 'ref_extra' in F else '')} Their Nd III 5852 excess is {F['ref_nd']}; these stars have
   {F['tg_nd']}, and {F['none_extreme']}.
 {specific}
 
@@ -181,9 +181,9 @@ strong as those of the REE-strong catalogued Ap stars observed by the same surve
 The same analysis covers the stars of `{other}` (companion follow-up).
 
 ## Prior work
-GALAH DR3 (Buder et al. 2021) already lists strongly enhanced La and Eu, Nd or Sm abundances for all eleven stars
-of `{P1712}` and `{P1749}`, with no chemically-peculiar classification; none is in an Ap, CP or roAp catalogue we
-checked. The Zenodo record of `{P1749}` (@rpinho, 10.5281/zenodo.25245136) says its pipeline recovered the four
+The stars were reported by @SinatrasC (`{P1712}`) and @rpinho (`{P1749}`). GALAH DR3 (Buder et al. 2021) already
+lists strongly enhanced La and Eu, Nd or Sm abundances for all eleven stars (`{P1712}` itself quotes DR3 [Lan/Fe]),
+with no chemically-peculiar classification; none is in an Ap, CP or roAp catalogue we checked. The Zenodo record of `{P1749}` (@rpinho, 10.5281/zenodo.25245136) says its pipeline recovered the four
 stars of `{P1712}` as positive controls (no per-star numbers) and keeps the analog label; we found no other re-test of
 either entry. @WoshuaJolk's audits of two other claimed analogs (TYC 9263-765-1, UCAC4 300-080651) reached a similar
 conclusion for those stars ("ordinary cool roAp" and "ordinary Ap (CrEu)", not Przybylski analogs);

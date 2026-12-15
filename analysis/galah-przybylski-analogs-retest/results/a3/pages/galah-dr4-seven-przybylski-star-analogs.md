@@ -5,10 +5,10 @@ title: "Independent re-test: REE excess reproduced in five of seven, at the leve
 kind: follow-up
 author: "@lbillings-pixel with Claude (Anthropic)"
 date: "2026-12-15"
-summary: "GALAH DR4, three continua: REE excess robust in 5 of 7, 1 partial; UCAC4 566-009455 fails only on Nd III 5852 centring. Vs 4 REE-strong catalogued Ap stars incl. roAp HD 69013, HD 314622 exceeds them in two Pr III lines but not in Nd III 5852; none is extreme."
+summary: "GALAH DR4, three continua: REE excess robust in 5 of 7, 1 partial; UCAC4 566-009455 fails only on Nd III 5852 (off-centre; z 4.9 under C1). Vs 4 REE-strong catalogued Ap stars incl. roAp HD 69013, HD 314622 exceeds them in two Pr III lines but not in Nd III 5852; none is extreme."
 evidence:
   - label: "Excess reproduced"
-    value: "robust in 5 of 7; TYC 8242-3256-1 partial (1 of 3); not reproduced under our rule: UCAC4 566-009455 fails narrowly (Eu II 6645, Pr/Nd III 5844, Pr III 6707 excess present; Nd III 5852 excess off-centre by 0.15-0.17 A); 0 of 7 claimed twins show any REE line under any continuum"
+    value: "robust in 5 of 7; TYC 8242-3256-1 partial (1 of 3); not reproduced under our rule: UCAC4 566-009455 fails narrowly (Eu II 6645, Pr/Nd III 5844, Pr III 6707 excess present; Nd III 5852 excess off-centre by 0.154-0.166 A, z = 4.9-6.0); 0 of 7 claimed twins show any REE line under any continuum"
   - label: "Not distinctive"
     value: "Nd III 5852 excess 57-148 mA vs 108-171 mA in the 4 REE-strong Ap stars; none exceeds every reference star in Nd III 5852 and a Pr feature under any continuum"
   - label: "Weaker than claimed"
@@ -76,12 +76,12 @@ Eu II 6645, Nd III 5852 and a Pr feature hold. Because z depends on how the cont
 under three continuum definitions fixed before measurement; "robust" means reproduced under all three.
 
 - **The rare-earth excess is real** in most of these stars: robust in 5 of 7, TYC 8242-3256-1 partial (1 of 3). 0 of 7 claimed twins show any REE line under any continuum.
-- **It is not unusual for an Ap star in GALAH.** The comparison set is the 4 of 25 measured catalogued Ap stars (under C1; Renson 18970 (B9 Eu Sr Si) also passes under another continuum but is not in the fixed reference set) (Sr/Cr/Eu types) that pass the same rule:
+- **It is not unusual for an Ap star in GALAH.** The comparison set is the 4 of 25 measured catalogued Ap stars (Sr/Cr/Eu types) that pass the same rule under C1:
 HD 69013 (Renson 19140; the only star of the Ghazaryan et al. 2019 roAp list found in GALAH; two members without a Renson position not checked), Renson 28270, Renson 14110 and
-HD 161459 (Renson 45500, V834 Ara; roAp, Martinez, Kurtz & Kauffmann 1991). HD 101065 is not in GALAH. Their Nd III 5852 excess is 108-171 mA; these stars have
+HD 161459 (Renson 45500, V834 Ara; roAp, Martinez, Kurtz & Kauffmann 1991). HD 101065 is not in GALAH. Renson 18970 (B9 Eu Sr Si) also passes under another continuum but is not in the fixed reference set. Their Nd III 5852 excess is 108-171 mA; these stars have
   57-148 mA, and none exceeds every reference star in Nd III 5852 and a Pr feature under any continuum.
-- **UCAC4 566-009455 fails our rule narrowly.** Eu II 6645 and the Pr/Nd III 5844 blend hold, but its
-  Nd III 5852 excess is centred -0.166 to -0.154 A from the line (tolerance 0.15 A); its Pr III 7782 and O I lines fall in a detector gap. It shows an REE excess in
+- **UCAC4 566-009455 fails our rule narrowly.** Eu II 6645, Pr/Nd III 5844 and Pr III 6707 hold under all three continua, but its
+  Nd III 5852 excess is centred -0.166 to -0.154 A from the line (tolerance 0.15 A), and its z is 4.9 under C1; its Pr III 7782 and O I lines fall in a detector gap. It shows an REE excess in
   some lines but does not pass the pre-registered test. Conversely, UCAC4 251-052277 passes with excess centroids up to +0.145 A from the lines, as close to the limit.
 - **Closest to the reference.** HD 314622 exceeds every reference star in Pr III 7782 (by 16-22 mA) and Pr III 6707 (by 11-22 mA) under all three continua; in Nd III 5852 it exceeds 2-3 of the 4, depending on the continuum (Renson 28270 is stronger), so it does not meet our pre-registered
   "extreme" test, which needs Nd III 5852 and a Pr line.
@@ -116,9 +116,9 @@ strong as those of the REE-strong catalogued Ap stars observed by the same surve
 The same analysis covers the stars of `galah-dr4-four-przybylski-star-analogs` (companion follow-up).
 
 ## Prior work
-GALAH DR3 (Buder et al. 2021) already lists strongly enhanced La and Eu, Nd or Sm abundances for all eleven stars
-of `galah-dr4-four-przybylski-star-analogs` and `galah-dr4-seven-przybylski-star-analogs`, with no chemically-peculiar classification; none is in an Ap, CP or roAp catalogue we
-checked. The Zenodo record of `galah-dr4-seven-przybylski-star-analogs` (@rpinho, 10.5281/zenodo.25245136) says its pipeline recovered the four
+The stars were reported by @SinatrasC (`galah-dr4-four-przybylski-star-analogs`) and @rpinho (`galah-dr4-seven-przybylski-star-analogs`). GALAH DR3 (Buder et al. 2021) already
+lists strongly enhanced La and Eu, Nd or Sm abundances for all eleven stars (`galah-dr4-four-przybylski-star-analogs` itself quotes DR3 [Lan/Fe]),
+with no chemically-peculiar classification; none is in an Ap, CP or roAp catalogue we checked. The Zenodo record of `galah-dr4-seven-przybylski-star-analogs` (@rpinho, 10.5281/zenodo.25245136) says its pipeline recovered the four
 stars of `galah-dr4-four-przybylski-star-analogs` as positive controls (no per-star numbers) and keeps the analog label; we found no other re-test of
 either entry. @WoshuaJolk's audits of two other claimed analogs (TYC 9263-765-1, UCAC4 300-080651) reached a similar
 conclusion for those stars ("ordinary cool roAp" and "ordinary Ap (CrEu)", not Przybylski analogs);

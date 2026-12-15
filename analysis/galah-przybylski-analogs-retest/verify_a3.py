@@ -136,8 +136,9 @@ def facts(res, which):
     ratios = [r for c in CONT for f in ("NdIII_5852", "EuII_6645") for r in k[c]["injection"][f]["ratio"]]
     F["ratio"] = f"recovered at {min(ratios) * 100:.0f}-{max(ratios) * 100:.0f}% of their strength"
     extra = sorted(set(sum((k[c]["ap_rep"] for c in CONT), [])) - set(k[C1]["ap_rep"]))
-    F["ref_pass"] = (f"{len(k[C1]['ap_rep'])} of {k[C1]['ap_n']} measured catalogued Ap stars (under C1"
-                     + (f"; {', '.join(extra)} also passes under another continuum but is not in the fixed reference set" if extra else "") + ")")
+    F["ref_pass"] = f"{len(k[C1]['ap_rep'])} of {k[C1]['ap_n']} measured catalogued Ap stars"
+    if extra:
+        F["ref_extra"] = f"{', '.join(extra)} also passes under another continuum but is not in the fixed reference set"
     rob = [n for n, d in T.items() if d["status"] == "robust"]
     par = [n for n, d in T.items() if d["status"] == "partial"]
     non = [n for n, d in T.items() if d["status"] == "not_reproduced"]
@@ -187,13 +188,24 @@ def facts(res, which):
         o2 = [u2[c]["scores"][f]["cen_off"] for c in CONT for f in ("EuII_6645", "NdIII_5852", "PrIII_7782") if u2[c]["scores"][f]["holds"]]
         F["u251"] = f"UCAC4 251-052277 passes with excess centroids up to {max(o2):+.3f} A from the lines, as close to the limit"
         u = T["UCAC4 566-009455"]
-        offs = [u["per"][c]["scores"]["NdIII_5852"]["cen_off"] for c in CONT]
-        F["u566"] = f"Nd III 5852 excess is centred {rng(offs, '{:.3f}')} A from the line (tolerance 0.15 A)"
+        us = {c: u["per"][c]["scores"] for c in CONT}
+        offs = [us[c]["NdIII_5852"]["cen_off"] for c in CONT]
+        nz = {c: us[c]["NdIII_5852"]["z"] for c in CONT}
+        # "fails only on Nd III 5852": under every continuum Eu II 6645 and a Pr feature hold, Nd III 5852 does not
+        assert all(us[c]["EuII_6645"]["holds"] and any(f in us[c] and us[c][f]["holds"] for f in PR)
+                   and not us[c]["NdIII_5852"]["holds"] for c in CONT)
+        assert all(abs(o) > 0.15 for o in offs)  # off-centre under every continuum
+        lowz = [c for c in CONT if nz[c] < 5]  # narrow-ensemble z, as in the Measured table
+        cn = lambda c: c.split("_")[0]  # noqa: E731
+        lowtxt = "; ".join(f"z {nz[c]:.1f} under {cn(c)}" for c in lowz)
+        F["u566_tiny"] = "UCAC4 566-009455 fails only on Nd III 5852 (off-centre" + (f"; {lowtxt})" if lowz else ")")
+        F["u566"] = (f"Nd III 5852 excess is centred {rng(offs, '{:.3f}')} A from the line (tolerance 0.15 A)"
+                     + (f", and its z is {' and '.join(f'{nz[c]:.1f} under {cn(c)}' for c in lowz)}" if lowz else ""))
         held = [LAB[f] for f in ("EuII_6645", "PrNdIII_5844", "PrIII_6707", "PrIII_7782")
-                if f in u["per"][C1]["scores"] and u["per"][C1]["scores"][f]["holds"]]
-        F["u566_tiny"] = f"UCAC4 566-009455 fails only on Nd III 5852 centring"
+                if all(f in us[c] and us[c][f]["holds"] for c in CONT)]
+        F["u566_held"] = (", ".join(held[:-1]) + " and " + held[-1]) if len(held) > 1 else held[0]
         F["u566_short"] = (f"UCAC4 566-009455 fails narrowly ({', '.join(held)} excess present; Nd III 5852 excess "
-                           f"off-centre by {rng([abs(o) for o in offs], '{:.2f}')} A)")
+                           f"off-centre by {rng([abs(o) for o in offs], '{:.3f}')} A, z = {rng(list(nz.values()), '{:.1f}')})")
         h = T["HD 314622"]["per"]
         x = [h[c]["scores"]["PrIII_7782"]["excess"] - res["reference"][c]["max"]["PrIII_7782"] for c in CONT]
         y = [h[c]["scores"]["PrIII_6707"]["excess"] - res["reference"][c]["max"]["PrIII_6707"] for c in CONT]
