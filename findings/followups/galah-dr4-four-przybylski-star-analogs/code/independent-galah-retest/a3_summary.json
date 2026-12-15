@@ -1,0 +1,526 @@
+{
+"continua": [
+"C1_p90",
+"C2_p80",
+"C3_lin"
+],
+"reference": [
+"Renson 19140",
+"Renson 28270",
+"Renson 14110",
+"Renson 45500"
+],
+"gate": {
+"HD69013_reproduced": {
+"C1_p90": true,
+"C2_p80": true,
+"C3_lin": true
+},
+"null_n": 495,
+"null_reproduced_any_continuum": 0,
+"null_rate_any": 0.0,
+"null_reproduced_per_continuum": {
+"C1_p90": 0,
+"C2_p80": 0,
+"C3_lin": 0
+},
+"ap_reproduced": {
+"C1_p90": [
+"Renson 19140 (A2 Sr Eu)",
+"Renson 28270 (F5 Sr Eu)",
+"Renson 14110 (A2 Sr Eu Cr)",
+"Renson 45500 (A2 Eu Sr Cr)"
+],
+"C2_p80": [
+"Renson 18970 (B9 Eu Sr Si)",
+"Renson 19140 (A2 Sr Eu)",
+"Renson 28270 (F5 Sr Eu)",
+"Renson 14110 (A2 Sr Eu Cr)",
+"Renson 45500 (A2 Eu Sr Cr)"
+],
+"C3_lin": [
+"Renson 19140 (A2 Sr Eu)",
+"Renson 28270 (F5 Sr Eu)",
+"Renson 14110 (A2 Sr Eu Cr)"
+]
+},
+"am_reproduced": {
+"C1_p90": [],
+"C2_p80": [],
+"C3_lin": []
+},
+"extra_pcs": {
+"C1_p90": {
+"TIC 167695608": false
+},
+"C2_p80": {
+"TIC 167695608": true
+},
+"C3_lin": {
+"TIC 167695608": false
+}
+},
+"EW90_mA": {
+"C1_p90": {
+"NdIII_5852": 100,
+"EuII_6645": 100
+},
+"C2_p80": {
+"NdIII_5852": 80,
+"EuII_6645": 80
+},
+"C3_lin": {
+"NdIII_5852": 100,
+"EuII_6645": 80
+}
+},
+"injection_ratio_ok": {
+"C1_p90": true,
+"C2_p80": true,
+"C3_lin": true
+},
+"stage1_pass": true
+},
+"stage1_v1_failed": {
+"pc_euII_holds": 4,
+"pc_any_reeIII_holds": 6,
+"n_pcs": 25,
+"injection": {
+"20": {
+"n": 80,
+"median_ratio": 0.9336604328495768,
+"frac_z_ge5": 0.025
+},
+"40": {
+"n": 80,
+"median_ratio": 0.9379585377841573,
+"frac_z_ge5": 0.2
+},
+"80": {
+"n": 80,
+"median_ratio": 0.9386232323724395,
+"frac_z_ge5": 0.875
+}
+}
+},
+"ap_in_galah_6000_9000K": 65,
+"ap_measurable": 34,
+"unmeasurable_ap": [
+[
+"Renson 45300 (A0 Si Cr)",
+8001,
+38.4
+],
+[
+"Renson 61780 (A1 Si Sr)",
+8001,
+36.2
+],
+[
+"Renson 12100 (A0 Cr Eu Sr)",
+8001,
+31.6
+],
+[
+"Renson 18140 (A0 Si Cr Eu)",
+7446,
+22.1
+],
+[
+"Renson 22590 (A2 Sr Eu Cr)",
+8001,
+6.3
+],
+[
+"Renson 46420 (A1 Eu Cr Sr)",
+7686,
+39.5
+],
+[
+"Renson 10330 (A0 Sr)",
+8001,
+37.3
+],
+[
+"Renson 42430 (B9 Cr Eu)",
+7960,
+38.4
+],
+[
+"Renson 26500 (A5 Sr Cr Eu)",
+8001,
+7.3
+],
+[
+"Renson 7830 (A0 Sr Eu Cr)",
+7890,
+36.4
+],
+[
+"Renson 50000 (A3 Sr)",
+7850,
+33.6
+],
+[
+"Renson 16460 (A2 Sr Eu)",
+8001,
+36.2
+],
+[
+"Renson 48360 (A2 Sr Cr Eu)",
+7909,
+10.0
+],
+[
+"Renson 51060 (A0 Sr Cr Eu)",
+8001,
+39.4
+],
+[
+"Renson 14920 (A2 Sr Cr Eu)",
+7899,
+34.9
+],
+[
+"Renson 31300 (A1 Cr)",
+7738,
+38.7
+],
+[
+"Renson 13990 (A3 Sr Eu)",
+7941,
+40.4
+],
+[
+"Renson 33840 (A3 Eu Cr Sr)",
+7967,
+15.3
+],
+[
+"Renson 21040 (A4 Eu Si)",
+8001,
+40.3
+],
+[
+"Renson 39110 (B8 Si Cr)",
+8001,
+42.6
+],
+[
+"Renson 32160 (A8 Sr)",
+7069,
+40.0
+],
+[
+"Renson 9050 (A2 Cr Eu)",
+7856,
+34.3
+],
+[
+"Renson 44540 (A0 Cr Eu Sr)",
+8001,
+13.7
+],
+[
+"Renson 14350 (A0 Sr Cr Eu)",
+8001,
+40.1
+],
+[
+"Renson 37990 (F2 Sr)",
+6473,
+35.9
+],
+[
+"Renson 7060 (F0 Eu Cr Sr)",
+7361,
+37.1
+],
+[
+"Renson 46180 (F0 Sr)",
+6990,
+40.0
+],
+[
+"Renson 36590 (A0 Cr Si Eu)",
+8001,
+33.8
+],
+[
+"Renson 42230 (A0 Eu Cr)",
+7744,
+36.8
+],
+[
+"Renson 50322 (A0 Eu Cr Sr)",
+8001,
+12.2
+],
+[
+"Renson 35900 (A0 Eu Sr Cr)",
+8001,
+34.0
+]
+],
+"targets": {
+"TYC 8197-278-1": {
+"set": "1712",
+"sobject_id": 170510001801077,
+"claimed_twin": 170510007801171,
+"n_galah_visits": 1,
+"galah_ccf_peaks": [
+1
+],
+"k2_flags": [],
+"gaia_dr3_ruwe": 1.077,
+"gaia_dr3_rv_chisq_pvalue": 0.2479,
+"parent_claims": {
+"entry": "galah-dr4-four-przybylski-star-analogs",
+"eu_6645_dew_ma": 104.1,
+"eu_6645_snr": 22.57,
+"nd3_5851_snr": 18.48,
+"pr3_5844_snr": 7.49,
+"pr3_6706_snr": 10.48,
+"ba_snr": -0.01,
+"ba_line": "median Ba II",
+"oi_snr": -18.4
+}
+},
+"UCAC4 331-074622": {
+"set": "1712",
+"sobject_id": 170614003101240,
+"claimed_twin": 161218001601020,
+"n_galah_visits": 1,
+"galah_ccf_peaks": [
+1
+],
+"k2_flags": [],
+"gaia_dr3_ruwe": 1.006,
+"gaia_dr3_rv_chisq_pvalue": null,
+"parent_claims": {
+"entry": "galah-dr4-four-przybylski-star-analogs",
+"eu_6645_dew_ma": 140.4,
+"eu_6645_snr": 26.74,
+"nd3_5851_snr": 18.59,
+"pr3_5844_snr": 7.18,
+"pr3_6706_snr": 10.05,
+"ba_snr": 5.55,
+"ba_line": "median Ba II",
+"oi_snr": -14.06
+}
+},
+"TYC 8894-243-1": {
+"set": "1712",
+"sobject_id": 170130003601024,
+"claimed_twin": 170110002101023,
+"n_galah_visits": 1,
+"galah_ccf_peaks": [
+1
+],
+"k2_flags": [],
+"gaia_dr3_ruwe": 0.911,
+"gaia_dr3_rv_chisq_pvalue": 0.0105,
+"parent_claims": {
+"entry": "galah-dr4-four-przybylski-star-analogs",
+"eu_6645_dew_ma": 71.1,
+"eu_6645_snr": 15.52,
+"nd3_5851_snr": 22.28,
+"pr3_5844_snr": 11.91,
+"pr3_6706_snr": 17.04,
+"ba_snr": 2.02,
+"ba_line": "median Ba II",
+"oi_snr": -29.1
+}
+},
+"TYC 5417-664-1": {
+"set": "1712",
+"sobject_id": 160130003101273,
+"claimed_twin": 190211004301249,
+"n_galah_visits": 1,
+"galah_ccf_peaks": [
+1
+],
+"k2_flags": [],
+"gaia_dr3_ruwe": 1.234,
+"gaia_dr3_rv_chisq_pvalue": 0.4759,
+"parent_claims": {
+"entry": "galah-dr4-four-przybylski-star-analogs",
+"eu_6645_dew_ma": 88.9,
+"eu_6645_snr": 10.49,
+"nd3_5851_snr": 10.87,
+"pr3_5844_snr": 4.7,
+"pr3_6706_snr": 6.48,
+"ba_snr": -12.47,
+"ba_line": "median Ba II",
+"oi_snr": -22.09
+}
+},
+"TYC 5146-1522-1": {
+"set": "1749",
+"sobject_id": 161007002301083,
+"claimed_twin": 170615003401085,
+"n_galah_visits": 1,
+"galah_ccf_peaks": [
+1
+],
+"k2_flags": [
+"Gaia RV chi2 p < 0.01"
+],
+"gaia_dr3_ruwe": 0.942,
+"gaia_dr3_rv_chisq_pvalue": 0.0033,
+"parent_claims": {
+"entry": "galah-dr4-seven-przybylski-star-analogs",
+"eu_6645_dew_ma": 162.0,
+"eu_6645_snr": 53.3,
+"nd3_5851_snr": 35.4,
+"pr3_5844_snr": 10.8,
+"pr3_6706_snr": 11.1,
+"ba_snr": -22.3,
+"ba_line": "Ba II 6496",
+"oi_snr": -39.8
+}
+},
+"HD 314622": {
+"set": "1749",
+"sobject_id": 170509005701276,
+"claimed_twin": 190211004301249,
+"n_galah_visits": 1,
+"galah_ccf_peaks": [
+1
+],
+"k2_flags": [],
+"gaia_dr3_ruwe": 0.742,
+"gaia_dr3_rv_chisq_pvalue": null,
+"parent_claims": {
+"entry": "galah-dr4-seven-przybylski-star-analogs",
+"eu_6645_dew_ma": 103.3,
+"eu_6645_snr": 26.5,
+"nd3_5851_snr": 18.3,
+"pr3_5844_snr": 16.5,
+"pr3_6706_snr": 15.0,
+"ba_snr": -29.4,
+"ba_line": "Ba II 6496",
+"oi_snr": -46.1
+}
+},
+"UCAC4 566-009455": {
+"set": "1749",
+"sobject_id": 181226001601163,
+"claimed_twin": 150830002301118,
+"n_galah_visits": 1,
+"galah_ccf_peaks": [
+1
+],
+"k2_flags": [],
+"gaia_dr3_ruwe": 0.894,
+"gaia_dr3_rv_chisq_pvalue": null,
+"parent_claims": {
+"entry": "galah-dr4-seven-przybylski-star-analogs",
+"eu_6645_dew_ma": 83.3,
+"eu_6645_snr": 17.5,
+"nd3_5851_snr": 10.4,
+"pr3_5844_snr": 14.2,
+"pr3_6706_snr": 10.3,
+"ba_snr": 1.0,
+"ba_line": "Ba II 6496",
+"oi_snr": null
+}
+},
+"UCAC4 251-052277": {
+"set": "1749",
+"sobject_id": 170413003101283,
+"claimed_twin": 150603004801322,
+"n_galah_visits": 1,
+"galah_ccf_peaks": [
+1
+],
+"k2_flags": [],
+"gaia_dr3_ruwe": 0.939,
+"gaia_dr3_rv_chisq_pvalue": null,
+"parent_claims": {
+"entry": "galah-dr4-seven-przybylski-star-analogs",
+"eu_6645_dew_ma": 86.9,
+"eu_6645_snr": 24.1,
+"nd3_5851_snr": 15.5,
+"pr3_5844_snr": 5.8,
+"pr3_6706_snr": 5.9,
+"ba_snr": -6.1,
+"ba_line": "Ba II 6496",
+"oi_snr": -20.8
+}
+},
+"TYC 8242-3256-1": {
+"set": "1749",
+"sobject_id": 160513001101371,
+"claimed_twin": 170118003801293,
+"n_galah_visits": 1,
+"galah_ccf_peaks": [
+1
+],
+"k2_flags": [
+"Gaia RV chi2 p < 0.01"
+],
+"gaia_dr3_ruwe": 1.145,
+"gaia_dr3_rv_chisq_pvalue": 0.0,
+"parent_claims": {
+"entry": "galah-dr4-seven-przybylski-star-analogs",
+"eu_6645_dew_ma": 73.7,
+"eu_6645_snr": 18.6,
+"nd3_5851_snr": 13.8,
+"pr3_5844_snr": 5.0,
+"pr3_6706_snr": 5.0,
+"ba_snr": -12.5,
+"ba_line": "Ba II 6496",
+"oi_snr": -28.2
+}
+},
+"UCAC4 205-070015": {
+"set": "1749",
+"sobject_id": 170531002801108,
+"claimed_twin": 151230002201065,
+"n_galah_visits": 1,
+"galah_ccf_peaks": [
+1
+],
+"k2_flags": [
+"Gaia RV chi2 p < 0.01"
+],
+"gaia_dr3_ruwe": 0.881,
+"gaia_dr3_rv_chisq_pvalue": 0.0,
+"parent_claims": {
+"entry": "galah-dr4-seven-przybylski-star-analogs",
+"eu_6645_dew_ma": 92.5,
+"eu_6645_snr": 27.9,
+"nd3_5851_snr": 12.2,
+"pr3_5844_snr": 3.9,
+"pr3_6706_snr": 2.6,
+"ba_snr": 4.3,
+"ba_line": "Ba II 6496",
+"oi_snr": -27.1
+}
+},
+"UCAC4 270-191388": {
+"set": "1749",
+"sobject_id": 170907002601390,
+"claimed_twin": 230107003501392,
+"n_galah_visits": 1,
+"galah_ccf_peaks": [
+1
+],
+"k2_flags": [],
+"gaia_dr3_ruwe": 1.027,
+"gaia_dr3_rv_chisq_pvalue": 0.4107,
+"parent_claims": {
+"entry": "galah-dr4-seven-przybylski-star-analogs",
+"eu_6645_dew_ma": 74.6,
+"eu_6645_snr": 24.8,
+"nd3_5851_snr": 13.7,
+"pr3_5844_snr": 5.0,
+"pr3_6706_snr": 1.9,
+"ba_snr": 9.2,
+"ba_line": "Ba II 6496",
+"oi_snr": -4.2
+}
+}
+}
+}
