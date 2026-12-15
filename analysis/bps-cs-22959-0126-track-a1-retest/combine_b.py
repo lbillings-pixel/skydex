@@ -35,10 +35,17 @@ for c in CONT:
     for t in S2[c]["targets"]:
         keep["targets"].append({k: t[k] for k in ("name", "sobject_id", "teff", "vsini", "lag", "n_narrow", "n_broad",
                                                   "reproduced", "features")})
-    hd = [p for p in S1[c]["pcs"] if p["name"].startswith(HD69013)][0]
-    keep["hd69013"] = {"name": hd["name"], "features": {f: {k: hd["features"][f][k] for k in
-                                                            ("ok", "ew", "err", "narrow_med", "narrow_ews")}
-                                                        for f in REE if hd["features"][f].get("ok")}}
+    keep["references"] = []  # the fixed 4-star REE-strong reference set (RULES classification_A3); HD 69013 first
+    for ref in ("Renson 19140", "Renson 28270", "Renson 14110", "Renson 45500"):
+        hd = [p for p in S1[c]["pcs"] if p["name"].startswith(ref)][0]
+        keep["references"].append({"name": hd["name"], "sobject_id": hd["sobject_id"], "teff": hd["teff"],
+                                   "reproduced": hd["reproduced"],
+                                   "features": {f: {k: hd["features"][f].get(k) for k in
+                                                    ("ok", "ew", "err", "narrow_med", "narrow_ews", "broad_ews",
+                                                     "z", "z_broad", "centroid", "centroid_ok")}
+                                                for f in REE + ("BaII_5854", "BaII_6497", "OI_7774")
+                                                if hd["features"][f].get("ok")}})
+    keep["null"] = {"n": len(S1[c]["null"]), "n_reproduced": sum(1 for x in S1[c]["null"] if x["reproduced"])}
     json.dump(keep, open(out / f"b_{c}.json", "w", encoding="utf-8"), indent=0)
 
 names = [t["name"] for t in S2[CONT[0]]["targets"]]

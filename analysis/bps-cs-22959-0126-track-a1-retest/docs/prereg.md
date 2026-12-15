@@ -96,3 +96,9 @@ any light curve or amplitude spectrum was computed).** The S102 cutout holds no 
 sector whose cutout median flux is below 1 e-/s is reported as "no usable flux" and not measured; the 4-of-8 threshold
 becomes 4 of the measurable sectors (7). Code fix (no rule change): detrend() ignores cadences whose running median is
 <= 0. The S111 cutout of HD 69013 is short (2,945 cadences) but measured as is.
+
+**B4 (2026-12-15 ~23:45 UTC, after stage 2; description only, no rule or code change).** The "Method" paragraph above describes
+the line rule as "z >= 5 narrow and broad, 99.5th percentile, centroid within 0.15 A". The frozen A3 rule
+(RULES_B.json `star_reproduced_A3`, i.e. the A2 line rule, as used in #1769) has no 99.5th-percentile condition:
+z >= 5 against the narrow ensemble, z >= 5 against the broad ensemble, and the centroid test. The code applied the
+RULES_B.json rule throughout; the sentence above was a mis-description.
