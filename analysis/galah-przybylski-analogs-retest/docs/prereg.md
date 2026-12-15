@@ -47,10 +47,11 @@ Abundance synthesis; magnetic fields; TESS photometry (the entry's rotation peri
 - **Named controls absent:** HD 101065, HD 965 and HD 217522 are not in GALAH DR4 (no allspec row within 5 arcsec). The
   PC set is therefore catalogued Renson Ap stars only; there is no Przybylski-like reference star in GALAH, so the
   `analog_extreme` test compares against ordinary catalogued Ap stars only (as RULES.json allows).
-- **Measurable controls only:** 40 of the 65 Renson Ap (Sr/Cr/Eu) stars in GALAH at 6000-9000 K, and 35 of 60 Am
+- **Measurable controls only:** 31 of the 65 Renson Ap (Sr/Cr/Eu) stars in GALAH at 6000-9000 K, and 35 of 60 Am
   stars, sit at GALAH's parameter edges (teff = 8001 K grid cap, v sin i ~ 30-40 km/s), where the flag_sp = 0 pool has
   fewer than 15 matched normal stars even after widening. Such a star cannot be measured by this method. The 25
-  highest-snr MEASURABLE controls of each class are used instead of the 25 highest-snr overall. Bias: the measured
+  highest-snr MEASURABLE controls of each class (of 34 Ap and 25 Am measurable) are used instead of the 25 highest-snr
+  overall. Counts from work/sets.json, corrected before commit-time text was used. Bias: the measured
   controls are cooler and slower-rotating than the full Ap list, which is closer to the four targets
   (6,600-7,800 K, v sin i 7-19 km/s). Unmeasurable controls are listed in work/sets.json (`unmeasurable_A1`).
 - **Null stars scored against existing ensembles:** a claimed twin is scored against its target's ensembles, and a
