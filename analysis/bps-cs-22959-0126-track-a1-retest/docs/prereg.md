@@ -60,3 +60,12 @@ same procedure on HD 69013 at 125.195 d^-1 where 200-s data exist. Null: the sam
 
 ## Stop rules
 Stage-1 gate fails: stop, no target read, note to the operator. Any later deviation: amendment logged here first.
+
+## Amendments
+**B1 (2026-12-15 ~22:15 UTC, after build_sets.py, before any target spectrum was downloaded or read).** Gap in the
+rules: TYC 5607-741-1's narrow ensemble has 14 stars after the one widening (RULES require >= 15; the rules define
+what happens to a control below the minimum, A1 "not measurable", but not to a target). Fixed now: a target with
+< 15 narrow stars after widening is still measured with the same rules and reported, but it is labelled "ensemble
+below minimum" and is not counted in "N of 11"; the summary states N of 10 measurable plus this star separately.
+Also noted: the stage-1 control ensembles are rebuilt with the 11 new targets excluded from the pool, so stage 1 is
+re-run (pre-registered); TYC 6808-1379-1 (16 narrow, 92 broad) and HD 161707 (16) are above the minimum.
