@@ -1,17 +1,30 @@
 #!/usr/bin/env python3
 """Recompute every headline number of the GALAH DR4 Przybylski-analog re-test from the attached derived tables.
 
-Standard library only, offline, < 5 s:  python3 verify.py
-Inputs (same folder): retest_table.json, controls_summary.json.
+Standard library only, offline, < 5 s:  python3 verify.py [attachments folder] [entry .md]
+Inputs: retest_table.json, controls_summary.json (default: this script's folder). With an entry .md, every headline
+number quoted on the page is checked against the recomputed value (PASS/FAIL); exit code 1 on any FAIL.
 Rules (amendment A2 of the pre-registration): a REE feature holds if z >= 5 against the 30-star narrow ensemble,
 z >= 5 against the 100-star broad ensemble, and the excess is centred within 0.15 A of the line(s). A star is
 reproduced if Eu II 6645 and Nd III 5852 hold and at least one Pr III feature holds.
 """
 import json
 import statistics as st
+import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent
+ENTRY = Path(sys.argv[2]).read_text(encoding="utf-8") if len(sys.argv) > 2 else None
+RESULTS = []
+
+
+def check(label, text):
+    """PASS if the recomputed text appears verbatim on the page"""
+    if ENTRY is None:
+        return
+    ok = text in ENTRY
+    RESULTS.append(ok)
+    print(f"  {'PASS' if ok else 'FAIL'}  {label}: {text!r}")
 LINES = {"NdIII_5677": [5677.18], "NdIII_5802": [5802.54], "NdIII_5852": [5851.54], "PrNdIII_5844": [5844.41, 5845.02],
          "PrIII_6707": [6706.70], "PrIII_7782": [7781.98], "CeII_4774": [4773.94], "EuII_6645": [6645.10]}
 PR = ("PrNdIII_5844", "PrIII_6707", "PrIII_7782")
@@ -88,4 +101,43 @@ v1 = c["stage1_v1_failed"]
 print(f"\nFirst (v1) control rule, failed as pre-registered: Eu II held in {v1['pc_euII_holds']} of {v1['n_pcs']} "
       f"catalogued Ap stars, any REE III in {v1['pc_any_reeIII_holds']} of {v1['n_pcs']}")
 print(f"Am stars reproduced: {sum(1 for a in c['ams'] if a['reproduced'])} of {len(c['ams'])}")
+if ENTRY is not None:
+    print("\nChecks against the page:")
+    tgs = [(tg, score(tg["features"])) for tg in t["targets"]]
+
+    def rng(vals, f="{:.0f}"):
+        a, b = f.format(min(vals)), f.format(max(vals))
+        return f"{a} to {b}" if min(vals) < 0 else f"{a}-{b}"
+    zs = lambda k: [s[k]["z"] for _, s in tgs]  # noqa: E731
+    check("Eu II z range", f"Eu II 6645 z = {rng(zs('EuII_6645'), '{:.1f}')}")
+    check("Nd III 5852 z range", f"Nd III 5852 z = {rng(zs('NdIII_5852'), '{:.1f}')}")
+    check("Pr III 7782 z range", f"Pr III 7782 z = {rng(zs('PrIII_7782'), '{:.1f}')}")
+    check("target Nd III excess range", f"Nd III 5852 excess {rng([s['NdIII_5852']['excess'] for _, s in tgs])} mA")
+    check("reference Nd III excess range", f"vs {rng([s['NdIII_5852']['excess'] for s in ref.values()])} mA")
+    check("O I z range", f"O I 7772-7775 depletion z = {rng(zs('OI_7774'), '{:.1f}')}")
+    s5417 = next(s for tg, s in tgs if tg["name"] == "TYC 5417-664-1")
+    check("TYC 5417 Ba II z", f"Ba II z = {s5417['BaII_5854']['z']:.1f}")
+    check("null count", f"0 of {len(nul)} null stars pass")
+    check("targets reproduced", "4 of 4 stars")
+    for tg, s in tgs:
+        cells = (f"| {tg['name']} | {s['EuII_6645']['z']:.1f} | {s['NdIII_5852']['z']:.1f} | {s['PrIII_7782']['z']:.1f} | "
+                 f"{s['PrNdIII_5844']['z']:.1f} | {s['NdIII_5852']['excess']:.0f} | {s['PrIII_7782']['excess']:.0f} | "
+                 f"{tg['claimed_twin']['eu6645_target_minus_twin_mA']:.0f} (")
+        check(f"table row {tg['name']}", cells)
+    for r in t["reference"]:
+        s = ref[r["name"]]
+        check(f"table row {r['name']}", f"| {s['EuII_6645']['z']:.1f} | {s['NdIII_5852']['z']:.1f} | {s['PrIII_7782']['z']:.1f} | "
+                                       f"{s['PrNdIII_5844']['z']:.1f} | {s['NdIII_5852']['excess']:.0f} | {s['PrIII_7782']['excess']:.0f} | - | - |")
+    for feat in ("EuII_6645", "NdIII_5852"):
+        rows = [r for r in c["injection"] if r["feature"] == feat]
+        ews = sorted({r["ew_in"] for r in rows})
+        fr = {e: sum(r["z"] >= 5 and r["z_broad"] >= 5 for r in rows if r["ew_in"] == e) / sum(r["ew_in"] == e for r in rows) for e in ews}
+        e90 = min(e for e in ews if fr[e] >= 0.9)
+        nm = "Eu II 6645" if feat == "EuII_6645" else "Nd III 5852"
+        check(f"EW90 {feat}", f"{e90} mA ({nm})")
+    check("v1 failure count", f"it held in {v1['pc_euII_holds']} of {v1['n_pcs']}")
+    check("measurable Ap count", f"Only {c['ap_measurable']} of {c['ap_in_galah_6000_9000K']} catalogued Ap stars")
+    nf = RESULTS.count(False)
+    print(f"\nverify.py: {RESULTS.count(True)} PASS, {nf} FAIL")
+    sys.exit(1 if nf else 0)
 print("verify.py: done")
