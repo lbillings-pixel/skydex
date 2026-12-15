@@ -1,0 +1,26 @@
+NSS flag solution types: {'OrbitalAlternativeJerk': 81}
+[pipeline, s_G=0.049] n=80 chi2_5=33.1 chi2_curv=26.9 dchi2=6.2 (p=0.186)
+   acc_ra* -0.0026 +- 0.0121  acc_dec -0.0268 +- 0.0124 mas/yr^2 | jerk_ra* -0.0063 +- 0.0258  jerk_dec +0.0130 +- 0.0230 mas/yr^3
+   DR4: acc_ra +0.6150 +- 0.0135  acc_dec -1.1804 +- 0.0087 | jerk_ra -0.1205  jerk_dec -0.0454
+   chi2 with DR4 acc/jerk imposed (a*dt^2/2): 16897.2  (vs free 26.9; 5-par 33.1)
+   chi2 with DR4 acc/jerk imposed (a*dt^2): 68782.3  (vs free 26.9; 5-par 33.1)
+[NSS mask 'OrbitalAlternativeJerk', DR4 jitter 0.0154] n=81 chi2_5=114.5 chi2_curv=98.3 dchi2=16.2 (p=0.00277)
+   acc_ra* -0.0035 +- 0.0068  acc_dec -0.0246 +- 0.0071 mas/yr^2 | jerk_ra* -0.0029 +- 0.0144  jerk_dec +0.0152 +- 0.0132 mas/yr^3
+   DR4: acc_ra +0.6150 +- 0.0135  acc_dec -1.1804 +- 0.0087 | jerk_ra -0.1205  jerk_dec -0.0454
+   chi2 with DR4 acc/jerk imposed (a*dt^2/2): 53305.8  (vs free 98.3; 5-par 114.5)
+   chi2 with DR4 acc/jerk imposed (a*dt^2): 216530.2  (vs free 98.3; 5-par 114.5)
+
+DR4 orbit test (P, e, tp fixed):
+  [pipeline] dchi2 orbit 7.0 (p=0.136); orbit+acc+jerk vs acc+jerk 6.0 (p=0.196); TI A,B,F,G = [-0.034 -0.009 -0.009  0.003] +- [0.015 0.032 0.017 0.028]; a0 0.036 mas
+  [NSS mask + DR4 jitter] dchi2 orbit 23.6 (p=9.49e-05); orbit+acc+jerk vs acc+jerk 25.6 (p=3.87e-05); TI A,B,F,G = [-0.028 -0.015 -0.021 -0.001] +- [0.008 0.018 0.009 0.015]; a0 0.038 mas
+  DR4 TI A,B,F,G = -0.035 -0.212 -0.029 0.161; a0 0.266 +- 0.050
+
+Complete DR4 model imposed (5 astrometric parameters refit):
+  [pipeline] orbit sign +1, acc sign +1: chi2 15785.9 (free 13-par fit 20.8, n=80)
+  [pipeline] orbit sign +1, acc sign -1: chi2 19253.2 (free 13-par fit 20.8, n=80)
+  [pipeline] orbit sign -1, acc sign +1: chi2 18224.1 (free 13-par fit 20.8, n=80)
+  [pipeline] orbit sign -1, acc sign -1: chi2 16924.0 (free 13-par fit 20.8, n=80)
+  [NSS mask + DR4 jitter] orbit sign +1, acc sign +1: chi2 49677.5 (free 13-par fit 72.7, n=81)
+  [NSS mask + DR4 jitter] orbit sign +1, acc sign -1: chi2 60406.4 (free 13-par fit 72.7, n=81)
+  [NSS mask + DR4 jitter] orbit sign -1, acc sign +1: chi2 57632.5 (free 13-par fit 72.7, n=81)
+  [NSS mask + DR4 jitter] orbit sign -1, acc sign -1: chi2 52859.5 (free 13-par fit 72.7, n=81)

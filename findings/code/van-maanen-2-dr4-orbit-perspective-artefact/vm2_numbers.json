@@ -1,0 +1,21 @@
+{
+ "mu_mas_yr": 2978.3,
+ "parallax_mas": 231.75,
+ "rvs_single": 902.5,
+ "rvs_single_err": 3.9,
+ "rvs_valid": "false",
+ "rvs_invalid_reason": "512",
+ "rvs_transits": 41,
+ "rvs_min": -927,
+ "rvs_max": 963,
+ "rvs_std": 560,
+ "rv_used": "3",
+ "persp_acc_at_rvs": 1.27,
+ "dr4_acc": 1.33,
+ "dr4_acc_along_pm": 1.33,
+ "dr4_acc_angle_from_pm_deg": 3.1,
+ "dr4_period_d": 6.238,
+ "dr4_a0_mas": 0.266,
+ "dr4_a0_err": 0.05,
+ "dr4_significance": 5.32
+}
