@@ -189,7 +189,8 @@ def score_star(star, star_lag, narrow, nlags, broad, blags, feats):
                      "z": float(z), "broad_pct": pct, "broad_p995": p995, "broad_med": float(medb),
                      "z_broad": float(zb), "centroid": cen, "centroid_ok": centroid_ok(ft, cen),
                      "holds_v1": h_v1, "holds_A2": h_a2, "holds": h_a2 if RULESET == "A2" else h_v1,
-                     "n_narrow": len(en), "n_broad": len(eb)}
+                     "n_narrow": len(en), "n_broad": len(eb),
+                     "narrow_ews": [float(x) for x in en], "broad_ews": [float(x) for x in eb]}
     return res
 
 
