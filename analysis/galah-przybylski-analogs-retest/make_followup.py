@@ -107,9 +107,9 @@ v1_txt = (f"TYC 5417-664-1's raw Nd III 5852 EW ({c5417['NdIII_5852']['ew']:.0f}
           f"({c5417['PrNdIII_5844']['ew']:.0f} vs {c5417['PrNdIII_5844']['pc_max']:.0f} mA)")
 
 title = "Independent re-test: REE excess reproduced in all four, at the level of REE-strong catalogued Ap stars in GALAH"
-summary = (f"Own-code re-measurement of the GALAH DR4 spectra reproduces the Eu II, Nd III and Pr III excess in 4 of 4 "
-           f"(0 of {null_n} null stars), no stronger than the {n_ap_rep} REE-strong catalogued Ap stars incl. roAp HD 69013; "
-           f"TYC 5417-664-1 is borderline under our first rule.")
+summary = (f"Re-measured GALAH DR4 spectra show the Eu II, Nd III and Pr III excess in all four (0 of {null_n} null stars), "
+           f"no stronger than {n_ap_rep} REE-strong catalogued Ap stars incl. roAp HD 69013. The mA excess is robust; with "
+           f"other continua only 2-3 of 4 pass our z >= 5 rule.")
 assert 24 <= len(summary) <= 280, len(summary)
 assert 8 <= len(title) <= 140
 
@@ -200,11 +200,12 @@ these spectra.
   twins show none of it. Our Eu II excess over each claimed twin differs from the entry's by {twin_txt} mA (table
   order). The weakest case is Eu II in TYC 8894-243-1: z = {s8894['EuII_6645']['z']:.1f}, just above our threshold, with an
   excess ({s8894['EuII_6645']['exc']:.0f} mA) below the {ew90['EuII_6645']} mA our injection test detects 90% of the time;
-  the two independent reviewers' own re-measurements (other continuum choices) put it just below z = 5.
-- **z depends on the continuum choice; the excess does not.** Reviewers' independent re-measurements of the same spectra
-  agreed with our line excesses (mA) closely but, with a different continuum, gave lower z for some lines; under one of
-  them two of the four stars fall just below z = 5 in one line each. The excess is robust; the z >= 5 call is marginal
-  for the weakest lines.
+  all three independent reviewers' re-measurements (other continuum choices) put it below z = 5.
+- **z depends on the continuum choice; the excess does not.** Three reviewers re-measured the same spectra with their
+  own code (scripts not attached). Their line excesses (mA) agree closely with ours and "not distinctive" holds in all
+  of them, but their z values are lower: TYC 8894-243-1 fails z >= 5 in Eu II in every re-measurement, and in one of
+  them TYC 5417-664-1 has no Pr feature at z >= 5. So with other continua not 4 but 2-3 of the 4 stars pass our
+  pre-registered z >= 5 star rule. The excess is robust; the z >= 5 call is not for the two weakest stars.
 - **REE-strong catalogued Ap stars in GALAH match it.** Of the {n_ap} catalogued Ap (Sr/Cr/Eu) stars we measured (the
   highest-S/N {n_ap} of {n_ap_meas} measurable), {n_ap_rep} show the same pattern, among them HD 69013, the only star of the
   Ghazaryan et al. 2019 roAp list that GALAH observed, and HD 161459 (V834 Ara), for which a Skydex entry reports a
