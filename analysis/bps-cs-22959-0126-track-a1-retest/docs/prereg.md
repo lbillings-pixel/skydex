@@ -89,3 +89,10 @@ the QLP/SPOC light curves the entry used, our own aperture photometry from TESSc
   "uninformative" otherwise (including HD 69013 not detected).
 - Not tested: whether the true frequency is 129.17 d^-1 or its super-Nyquist alias 302.82 d^-1 (the entry's
   barycentric test is not repeated).
+
+**B3 (2026-12-15 ~22:10 UTC, after the cutouts were downloaded and inspected for star position and flux level, before
+any light curve or amplitude spectrum was computed).** The S102 cutout holds no usable flux: every pixel's median is
+0.2-0.6 e-/s (other sectors: star pixel 286-381 e-/s), i.e. the calibrated FFI pixels are empty there. Rule added: a
+sector whose cutout median flux is below 1 e-/s is reported as "no usable flux" and not measured; the 4-of-8 threshold
+becomes 4 of the measurable sectors (7). Code fix (no rule change): detrend() ignores cadences whose running median is
+<= 0. The S111 cutout of HD 69013 is short (2,945 cadences) but measured as is.

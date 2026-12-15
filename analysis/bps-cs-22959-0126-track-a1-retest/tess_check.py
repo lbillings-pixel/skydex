@@ -76,8 +76,9 @@ def detrend(t, f):
     dt = np.median(np.diff(t))
     n = max(3, int(round(0.5 / dt)) | 1)
     trend = median_filter(f, size=n, mode="nearest")
-    y = f / trend - 1.0
-    ok = np.isfinite(y)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        y = f / trend - 1.0
+    ok = np.isfinite(y) & (trend > 0)
     s = 1.4826 * np.median(np.abs(y[ok] - np.median(y[ok])))
     ok &= np.abs(y - np.median(y[ok])) <= 5 * s
     return ok, y
@@ -108,6 +109,9 @@ def measure(cdir, out):
             ap = np.zeros((ny, nx), bool)
             ap[max(iy - 1, 0):iy + 2, max(ix - 1, 0):ix + 2] = True
             med = np.nanmedian(cube, axis=0)
+            if not np.nanmedian(med) >= 1.0:  # B3: uncalibrated cutout (S102 has 0.2-0.6 e-/s in every pixel)
+                rows.append({"sector": s, "error": "no usable flux (cutout median %.2f e-/s)" % float(np.nanmedian(med))})
+                continue
             bkg_mask = med < np.nanpercentile(med, 30)
             good, f = lightcurve(cube, t, q, ap, bkg_mask)
             tt, ff = t[good], f[good]
