@@ -1,0 +1,63 @@
+A3 stage-1 gate: PASS
+[C1_p90] HD 69013 reproduced=True; null 0 of 495; Am 0 of 25; Ap reproduced 4 of 25; extra PCs {'TIC 167695608': False}; EW90 Nd III 100 / Eu II 100 mA
+      reference max excess (mA): NdIII_5852 171, PrNdIII_5844 272, PrIII_6707 76, PrIII_7782 185
+[C2_p80] HD 69013 reproduced=True; null 0 of 495; Am 0 of 25; Ap reproduced 5 of 25; extra PCs {'TIC 167695608': True}; EW90 Nd III 80 / Eu II 80 mA
+      reference max excess (mA): NdIII_5852 166, PrNdIII_5844 263, PrIII_6707 71, PrIII_7782 185
+[C3_lin] HD 69013 reproduced=True; null 0 of 495; Am 0 of 25; Ap reproduced 3 of 25; extra PCs {'TIC 167695608': False}; EW90 Nd III 100 / Eu II 80 mA
+      reference max excess (mA): NdIII_5852 168, PrNdIII_5844 233, PrIII_6707 63, PrIII_7782 187
+
+TYC 8197-278-1 (#1712): robust (3/3 continua), label comparable_to_strong_REE_Ap; K2 flags none
+   C1_p90: reproduced=True extreme=False | EuII_6645 z 12.4/11.6 x 106*  NdIII_5852 z 11.6/9.2 x 92*  PrNdIII_5844 z 8.5/8.2 x 109*  PrIII_6707 z 4.2/3.9 x 40  PrIII_7782 z 12.0/11.6 x 137*  BaII_6497 z -0.7/-0.9 x -14  BaII_5854 z 2.8/2.0 x 38  OI_7774 z -4.3/-4.2 x -348 | twin rep=False holds=0 dEu=118.3
+   C2_p80: reproduced=True extreme=False | EuII_6645 z 18.0/15.8 x 103*  NdIII_5852 z 12.2/10.9 x 91*  PrNdIII_5844 z 12.2/9.5 x 107*  PrIII_6707 z 5.2/4.8 x 40  PrIII_7782 z 15.8/14.9 x 137*  BaII_6497 z -0.8/-0.8 x -14  BaII_5854 z 2.6/1.9 x 33  OI_7774 z -5.3/-4.5 x -346 | twin rep=False holds=0 dEu=111.3
+   C3_lin: reproduced=True extreme=False | EuII_6645 z 11.8/12.4 x 101*  NdIII_5852 z 9.2/8.5 x 86*  PrNdIII_5844 z 10.6/7.8 x 104*  PrIII_6707 z 5.0/4.5 x 40  PrIII_7782 z 9.5/10.2 x 128*  BaII_6497 z -0.6/-0.9 x -13  BaII_5854 z 1.8/1.2 x 25  OI_7774 z -4.6/-4.8 x -375 | twin rep=False holds=0 dEu=112.1
+
+UCAC4 331-074622 (#1712): robust (3/3 continua), label comparable_to_strong_REE_Ap; K2 flags none
+   C1_p90: reproduced=True extreme=False | EuII_6645 z 19.5/18.0 x 134*  NdIII_5852 z 11.3/10.6 x 102*  PrNdIII_5844 z 9.2/7.8 x 136*  PrIII_6707 z 6.8/5.6 x 45*  PrIII_7782 z 13.8/12.6 x 136*  BaII_6497 z 0.6/0.5 x 8  BaII_5854 z 5.1/6.0 x 56  OI_7774 z -3.5/-2.9 x -265 | twin rep=False holds=0 dEu=139.9
+   C2_p80: reproduced=True extreme=False | EuII_6645 z 25.3/22.2 x 133*  NdIII_5852 z 13.9/12.9 x 103*  PrNdIII_5844 z 13.5/10.5 x 135*  PrIII_6707 z 10.7/7.4 x 45*  PrIII_7782 z 17.3/15.9 x 136*  BaII_6497 z 0.3/0.1 x 3  BaII_5854 z 6.8/6.3 x 54  OI_7774 z -3.6/-2.9 x -263 | twin rep=False holds=0 dEu=134.1
+   C3_lin: reproduced=True extreme=False | EuII_6645 z 22.7/20.4 x 131*  NdIII_5852 z 10.0/10.3 x 101*  PrNdIII_5844 z 11.1/8.7 x 133*  PrIII_6707 z 8.1/5.6 x 46*  PrIII_7782 z 13.2/11.2 x 136*  BaII_6497 z 0.6/0.5 x 8  BaII_5854 z 5.0/5.6 x 53  OI_7774 z -3.7/-2.9 x -272 | twin rep=False holds=0 dEu=134.1
+
+TYC 8894-243-1 (#1712): partial (2/3 continua), label comparable_to_strong_REE_Ap; K2 flags none
+   C1_p90: reproduced=True extreme=False | EuII_6645 z 5.2/6.3 x 63*  NdIII_5852 z 12.5/13.2 x 99*  PrNdIII_5844 z 9.2/11.4 x 163*  PrIII_6707 z 8.8/8.9 x 58*  PrIII_7782 z 14.4/18.6 x 163*  BaII_6497 z 0.4/0.6 x 22  BaII_5854 z 2.6/2.4 x 55  OI_7774 z -2.6/-3.0 x -360 | twin rep=False holds=0 dEu=71.7
+   C2_p80: reproduced=True extreme=False | EuII_6645 z 5.5/6.8 x 64*  NdIII_5852 z 16.9/18.7 x 101*  PrNdIII_5844 z 11.5/14.3 x 162*  PrIII_6707 z 9.4/10.6 x 59*  PrIII_7782 z 18.9/24.4 x 166*  BaII_6497 z 0.5/0.6 x 22  BaII_5854 z 2.2/2.7 x 54  OI_7774 z -3.1/-3.1 x -366 | twin rep=False holds=0 dEu=71.4
+   C3_lin: reproduced=False extreme=False | EuII_6645 z 4.2/5.6 x 59  NdIII_5852 z 12.6/12.7 x 99*  PrNdIII_5844 z 9.6/10.5 x 159*  PrIII_6707 z 8.5/8.7 x 58*  PrIII_7782 z 16.9/18.6 x 163*  BaII_6497 z 0.4/0.5 x 21  BaII_5854 z 2.5/2.4 x 56  OI_7774 z -2.7/-3.2 x -366 | twin rep=False holds=0 dEu=68.5
+
+TYC 5417-664-1 (#1712): robust (3/3 continua), label comparable_to_strong_REE_Ap; K2 flags none
+   C1_p90: reproduced=True extreme=False | EuII_6645 z 9.6/9.2 x 107*  NdIII_5852 z 10.2/8.0 x 120*  PrNdIII_5844 z 6.3/6.2 x 142*  PrIII_6707 z 3.8/4.6 x 60  PrIII_7782 z 8.6/7.9 x 109*  BaII_6497 z -3.9/-2.4 x -140  BaII_5854 z -2.1/-1.4 x -58  OI_7774 z -6.3/-4.9 x -526 | twin rep=False holds=0 dEu=113.7
+   C2_p80: reproduced=True extreme=False | EuII_6645 z 12.2/11.9 x 103*  NdIII_5852 z 11.1/8.7 x 115*  PrNdIII_5844 z 7.9/9.4 x 135*  PrIII_6707 z 4.5/5.2 x 53  PrIII_7782 z 9.7/9.2 x 106*  BaII_6497 z -3.9/-2.4 x -137  BaII_5854 z -2.5/-1.8 x -68  OI_7774 z -6.6/-5.0 x -535 | twin rep=False holds=0 dEu=111.4
+   C3_lin: reproduced=True extreme=False | EuII_6645 z 10.5/10.1 x 100*  NdIII_5852 z 10.4/7.4 x 113*  PrNdIII_5844 z 6.2/7.0 x 133*  PrIII_6707 z 4.3/4.5 x 56  PrIII_7782 z 5.4/7.9 x 111*  BaII_6497 z -3.4/-2.4 x -132  BaII_5854 z -2.7/-2.2 x -79  OI_7774 z -7.0/-4.7 x -560 | twin rep=False holds=0 dEu=105.3
+
+TYC 5146-1522-1 (#1749): robust (3/3 continua), label comparable_to_strong_REE_Ap; K2 flags ['Gaia RV chi2 p < 0.01']
+   C1_p90: reproduced=True extreme=False | EuII_6645 z 18.3/17.4 x 187*  NdIII_5852 z 16.3/12.8 x 148*  PrNdIII_5844 z 11.4/9.7 x 159*  PrIII_6707 z 3.5/3.5 x 46  PrIII_7782 z 9.9/7.6 x 126*  BaII_6497 z -4.6/-3.7 x -123  BaII_5854 z -2.5/-2.0 x -50  OI_7774 z -2.5/-2.1 x -257 | twin rep=False holds=0 dEu=208.3
+   C2_p80: reproduced=True extreme=False | EuII_6645 z 25.4/18.8 x 187*  NdIII_5852 z 16.1/16.3 x 142*  PrNdIII_5844 z 15.7/12.5 x 158*  PrIII_6707 z 4.1/3.8 x 38  PrIII_7782 z 11.8/11.3 x 125*  BaII_6497 z -4.6/-3.4 x -128  BaII_5854 z -3.1/-2.6 x -60  OI_7774 z -2.2/-2.2 x -255 | twin rep=False holds=0 dEu=204.3
+   C3_lin: reproduced=True extreme=False | EuII_6645 z 15.7/14.8 x 181*  NdIII_5852 z 10.7/13.1 x 142*  PrNdIII_5844 z 12.2/10.7 x 155*  PrIII_6707 z 3.1/2.9 x 34  PrIII_7782 z 9.6/7.7 x 124*  BaII_6497 z -4.8/-3.6 x -119  BaII_5854 z -3.6/-2.4 x -68  OI_7774 z -2.3/-2.3 x -322 | twin rep=False holds=0 dEu=202.7
+
+HD 314622 (#1749): robust (3/3 continua), label comparable_to_strong_REE_Ap; K2 flags none
+   C1_p90: reproduced=True extreme=False | EuII_6645 z 10.5/11.6 x 99*  NdIII_5852 z 14.9/17.5 x 122*  PrNdIII_5844 z 16.5/16.2 x 230*  PrIII_6707 z 11.1/8.8 x 87*  PrIII_7782 z 20.9/20.3 x 201*  BaII_6497 z -4.8/-4.3 x -164  BaII_5854 z -3.8/-4.2 x -106  OI_7774 z -3.2/-2.8 x -461 | twin rep=False holds=0 dEu=110.2
+   C2_p80: reproduced=True extreme=False | EuII_6645 z 10.3/11.5 x 99*  NdIII_5852 z 16.3/24.2 x 120*  PrNdIII_5844 z 19.7/20.2 x 227*  PrIII_6707 z 12.1/12.4 x 88*  PrIII_7782 z 25.9/26.8 x 204*  BaII_6497 z -5.0/-4.4 x -179  BaII_5854 z -3.9/-4.1 x -113  OI_7774 z -3.4/-2.8 x -455 | twin rep=False holds=0 dEu=112.4
+   C3_lin: reproduced=True extreme=False | EuII_6645 z 11.1/11.4 x 93*  NdIII_5852 z 14.0/19.9 x 117*  PrNdIII_5844 z 17.2/16.3 x 224*  PrIII_6707 z 11.3/9.4 x 85*  PrIII_7782 z 19.4/20.7 x 209*  BaII_6497 z -4.7/-4.5 x -170  BaII_5854 z -3.9/-4.2 x -117  OI_7774 z -3.2/-3.0 x -476 | twin rep=False holds=0 dEu=105.5
+
+UCAC4 566-009455 (#1749): not_reproduced (0/3 continua), label not_reproduced; K2 flags none
+   C1_p90: reproduced=False extreme=False | EuII_6645 z 7.6/7.0 x 97*  NdIII_5852 z 4.9/5.8 x 62  PrNdIII_5844 z 7.0/6.8 x 141*  PrIII_6707 z 5.8/6.1 x 58*  BaII_6497 z -0.5/-0.5 x -18  BaII_5854 z -0.2/-0.3 x -8 | twin rep=False holds=0 dEu=109.7
+   C2_p80: reproduced=False extreme=False | EuII_6645 z 7.3/8.0 x 94*  NdIII_5852 z 6.0/6.9 x 60  PrNdIII_5844 z 8.7/8.5 x 138*  PrIII_6707 z 6.6/7.0 x 57*  BaII_6497 z -0.6/-0.6 x -24  BaII_5854 z -0.3/-0.5 x -12 | twin rep=False holds=0 dEu=104.4
+   C3_lin: reproduced=False extreme=False | EuII_6645 z 6.8/6.9 x 93*  NdIII_5852 z 5.1/6.7 x 66  PrNdIII_5844 z 7.4/7.1 x 133*  PrIII_6707 z 5.4/6.5 x 60*  BaII_6497 z -0.5/-0.5 x -18  BaII_5854 z -0.3/-0.5 x -13 | twin rep=False holds=0 dEu=107.2
+
+UCAC4 251-052277 (#1749): robust (3/3 continua), label comparable_to_strong_REE_Ap; K2 flags none
+   C1_p90: reproduced=True extreme=False | EuII_6645 z 5.7/6.3 x 71*  NdIII_5852 z 7.4/7.3 x 81*  PrNdIII_5844 z 7.2/5.8 x 96*  PrIII_6707 z 4.6/3.8 x 33  PrIII_7782 z 9.5/10.6 x 116*  BaII_6497 z -1.1/-1.4 x -24  BaII_5854 z 3.5/2.0 x 37  OI_7774 z -5.0/-3.8 x -422 | twin rep=False holds=0 dEu=88.1
+   C2_p80: reproduced=True extreme=False | EuII_6645 z 8.6/8.5 x 72*  NdIII_5852 z 10.9/9.3 x 80*  PrNdIII_5844 z 8.3/6.6 x 92*  PrIII_6707 z 5.8/5.1 x 33*  PrIII_7782 z 11.1/12.2 x 117*  BaII_6497 z -1.1/-1.5 x -24  BaII_5854 z 3.2/2.2 x 36  OI_7774 z -4.2/-3.9 x -402 | twin rep=False holds=0 dEu=83.0
+   C3_lin: reproduced=True extreme=False | EuII_6645 z 6.9/6.9 x 73*  NdIII_5852 z 7.5/7.3 x 77*  PrNdIII_5844 z 5.8/5.3 x 89*  PrIII_6707 z 4.7/4.2 x 33  PrIII_7782 z 8.8/11.8 x 116*  BaII_6497 z -1.0/-1.2 x -20  BaII_5854 z 4.4/1.9 x 34  OI_7774 z -4.0/-3.8 x -410 | twin rep=False holds=0 dEu=84.7
+
+TYC 8242-3256-1 (#1749): partial (1/3 continua), label comparable_to_strong_REE_Ap; K2 flags ['Gaia RV chi2 p < 0.01']
+   C1_p90: reproduced=False extreme=False | EuII_6645 z 6.8/6.5 x 99*  NdIII_5852 z 6.6/5.3 x 76*  PrNdIII_5844 z 4.4/3.8 x 85  PrIII_6707 z 2.6/3.0 x 40  PrIII_7782 z 3.7/3.6 x 83  BaII_6497 z -2.4/-3.1 x -112  BaII_5854 z -1.6/-2.0 x -46  OI_7774 z -1.3/-1.0 x -190 | twin rep=False holds=0 dEu=117.2
+   C2_p80: reproduced=True extreme=False | EuII_6645 z 7.5/8.4 x 100*  NdIII_5852 z 9.2/7.0 x 77*  PrNdIII_5844 z 5.7/5.2 x 86*  PrIII_6707 z 3.2/3.7 x 38  PrIII_7782 z 3.9/4.6 x 83  BaII_6497 z -2.4/-2.9 x -119  BaII_5854 z -1.7/-2.0 x -51  OI_7774 z -1.3/-1.0 x -195 | twin rep=False holds=0 dEu=112.8
+   C3_lin: reproduced=False extreme=False | EuII_6645 z 9.6/8.1 x 102*  NdIII_5852 z 5.4/5.1 x 77*  PrNdIII_5844 z 4.2/4.0 x 84  PrIII_6707 z 2.5/2.8 x 37  PrIII_7782 z 3.6/3.7 x 91  BaII_6497 z -2.2/-2.5 x -95  BaII_5854 z -1.8/-2.1 x -52  OI_7774 z -1.4/-1.0 x -219 | twin rep=False holds=0 dEu=115.7
+
+UCAC4 205-070015 (#1749): robust (3/3 continua), label comparable_to_strong_REE_Ap; K2 flags ['Gaia RV chi2 p < 0.01']
+   C1_p90: reproduced=True extreme=False | EuII_6645 z 15.0/13.7 x 93*  NdIII_5852 z 7.7/7.5 x 57*  PrNdIII_5844 z 5.8/5.4 x 80*  PrIII_6707 z 2.9/2.2 x 18  PrIII_7782 z 7.7/8.4 x 66*  BaII_6497 z 0.2/0.7 x 4  BaII_5854 z 3.0/3.1 x 30  OI_7774 z -6.1/-4.8 x -449 | twin rep=False holds=0 dEu=100.0
+   C2_p80: reproduced=True extreme=False | EuII_6645 z 21.0/18.0 x 94*  NdIII_5852 z 8.8/9.4 x 58*  PrNdIII_5844 z 7.1/7.9 x 74*  PrIII_6707 z 2.2/2.9 x 17  PrIII_7782 z 10.9/10.4 x 70*  BaII_6497 z 0.2/0.7 x 3  BaII_5854 z 2.5/2.7 x 30  OI_7774 z -6.2/-4.8 x -439 | twin rep=False holds=0 dEu=98.4
+   C3_lin: reproduced=True extreme=False | EuII_6645 z 16.0/15.9 x 92*  NdIII_5852 z 8.1/7.6 x 59*  PrNdIII_5844 z 5.1/5.2 x 65*  PrIII_6707 z 1.9/2.3 x 16  PrIII_7782 z 8.7/7.9 x 70*  BaII_6497 z 0.2/0.7 x 3  BaII_5854 z 2.1/2.6 x 28  OI_7774 z -5.8/-4.2 x -395 | twin rep=False holds=0 dEu=97.5
+
+UCAC4 270-191388 (#1749): robust (3/3 continua), label comparable_to_strong_REE_Ap; K2 flags none
+   C1_p90: reproduced=True extreme=False | EuII_6645 z 8.6/6.6 x 70*  NdIII_5852 z 8.4/5.6 x 67*  PrNdIII_5844 z 3.2/3.8 x 66  PrIII_6707 z 2.9/2.4 x 26  PrIII_7782 z 11.2/8.4 x 95*  BaII_6497 z 0.0/-0.0 x 0  BaII_5854 z 2.3/1.7 x 24  OI_7774 z -3.5/-3.3 x -217 | twin rep=False holds=0 dEu=81.1
+   C2_p80: reproduced=True extreme=False | EuII_6645 z 12.5/8.8 x 73*  NdIII_5852 z 10.3/8.3 x 67*  PrNdIII_5844 z 4.5/4.7 x 66  PrIII_6707 z 3.4/3.6 x 26  PrIII_7782 z 13.1/10.2 x 97*  BaII_6497 z -0.1/0.0 x -2  BaII_5854 z 2.2/1.9 x 24  OI_7774 z -3.1/-3.8 x -213 | twin rep=False holds=0 dEu=78.5
+   C3_lin: reproduced=True extreme=False | EuII_6645 z 9.1/7.3 x 72*  NdIII_5852 z 9.5/6.4 x 66*  PrNdIII_5844 z 3.4/3.7 x 65  PrIII_6707 z 2.6/2.7 x 25  PrIII_7782 z 8.0/6.5 x 93*  BaII_6497 z 0.4/0.3 x 5  BaII_5854 z 2.5/1.4 x 22  OI_7774 z -3.4/-3.3 x -221 | twin rep=False holds=0 dEu=78.4
+verify.py: done
