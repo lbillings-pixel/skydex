@@ -188,7 +188,7 @@ if ENTRY is not None:
     u = c["unmeasurable_ap"]
     cap = max(x[1] for x in u)
     check("measurable Ap count", f"Only {c['ap_measurable']} of {c['ap_in_galah_6000_9000K']} catalogued Ap stars")
-    check("unmeasurable reasons", f"{sum(x[1] == cap for x in u)} sit at GALAH's {cap:,} K Teff cap and {sum(x[2] > 30 for x in u)} have v sin i above 30 km/s")
+    check("unmeasurable reasons", f"{sum(x[1] == cap or x[2] > 30 for x in u)} of them sit at GALAH's {cap:,} K Teff cap ({sum(x[1] == cap for x in u)}) or have\n  v sin i above 30 km/s ({sum(x[2] > 30 for x in u)}; some both)")
     nf = RESULTS.count(False)
     print(f"\nverify.py: {RESULTS.count(True)} PASS, {nf} FAIL")
     sys.exit(1 if nf else 0)

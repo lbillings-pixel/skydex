@@ -8,7 +8,7 @@ date: "2026-12-15"
 summary: "Own-code re-measurement of the GALAH DR4 spectra reproduces the Eu II, Nd III and Pr III excess in 4 of 4 (0 of 495 null stars), no stronger than the 4 REE-strong catalogued Ap stars incl. roAp HD 69013; TYC 5417-664-1 is borderline under our first rule."
 evidence:
   - label: "Line excess reproduced"
-    value: "4 of 4 stars: Eu II 6645 z = 5.2-19.5, Nd III 5852 z = 10.2-12.5, Pr III 7782 z = 8.6-14.4 vs 30-star matched ensembles, centred within 0.09 A of each single line. Weakest: TYC 8894-243-1 Eu II (z = 5.2, excess 63 mA, below EW90)"
+    value: "4 of 4 stars: Eu II 6645 z = 5.2-19.5, Nd III 5852 z = 10.2-12.5, Pr III 7782 z = 8.6-14.4 vs 30-star matched ensembles, centred within 0.09 A of each single line. Weakest: TYC 8894-243-1 Eu II (z = 5.2, excess 63 mA, below EW90); z is continuum-dependent at the margin, the mA excess is not"
   - label: "Not distinctive"
     value: "Nd III 5852 excess 92-120 mA vs 108-171 mA in the 4 of 25 measured catalogued Ap stars that show REE excess (incl. roAp HD 69013); none of the four exceeds the strongest. Under our first (raw-EW) rule TYC 5417-664-1 is borderline"
   - label: "Weaker than claimed"
@@ -64,13 +64,18 @@ reproduce:
 We re-measured the four stars from their GALAH DR4 spectra with our own code: our own line windows, local continuum and
 equivalent widths, each star compared with its 30 nearest normal GALAH stars in (Teff, log g, [Fe/H], v sin i) and a
 100-star ensemble spanning +-500 K. A line counts only at z >= 5 against both ensembles and with the excess centred on
-the line.
+the line. Claim type: independent reproduction of the line excess; the "Przybylski analog" label is not supported by
+these spectra.
 
 - **The rare-earth excess is real.** In all four, Eu II 6645, Nd III 5852 and Pr III 7782 hold. The entry's matched
   twins show none of it. Our Eu II excess over each claimed twin differs from the entry's by +14, +0, +1, +25 mA (table
   order). The weakest case is Eu II in TYC 8894-243-1: z = 5.2, just above our threshold, with an
   excess (63 mA) below the 100 mA our injection test detects 90% of the time;
   the two independent reviewers' own re-measurements (other continuum choices) put it just below z = 5.
+- **z depends on the continuum choice; the excess does not.** Reviewers' independent re-measurements of the same spectra
+  agreed with our line excesses (mA) closely but, with a different continuum, gave lower z for some lines; under one of
+  them two of the four stars fall just below z = 5 in one line each. The excess is robust; the z >= 5 call is marginal
+  for the weakest lines.
 - **REE-strong catalogued Ap stars in GALAH match it.** Of the 25 catalogued Ap (Sr/Cr/Eu) stars we measured (the
   highest-S/N 25 of 34 measurable), 4 show the same pattern, among them HD 69013, the only star of the
   Ghazaryan et al. 2019 roAp list that GALAH observed, and HD 161459 (V834 Ara), for which a Skydex entry reports a
@@ -105,7 +110,8 @@ Injected lines are recovered at 93-95% of their strength; an injected line is de
 
 ## Inferred
 The four stars are REE-rich chemically peculiar (Ap-type) stars. On GALAH spectra their Nd III, Pr III and Eu II lines
-are as strong as those of the REE-strong catalogued Ap stars observed by the same survey, two of them roAp stars, so
+are as strong as those of the REE-strong catalogued Ap stars observed by the same survey (one a catalogued roAp star,
+  HD 69013; another, HD 161459, with a roAp frequency reported on Skydex), so
 these spectra do not single them out as Przybylski's Star analogs. Whether any is extreme needs abundances from
 higher-resolution spectra, as the entry also says.
 
@@ -124,8 +130,8 @@ candidates. We know of no earlier re-measurement of these four.
   (single-peaked GALAH CCF; Gaia DR3 RUWE 0.91-1.23; lowest Gaia RV chi-square p = 0.0105,
   TYC 8894-243-1).
 - Only 34 of 65 catalogued Ap stars in GALAH at 6,000-9,000 K could be measured; of the other 31,
-  15 sit at GALAH's 8,001 K Teff cap and 24 have v sin i above 30 km/s (some both), where there are too few matched
-  normal stars. Two roAp stars of the Ghazaryan list (HD 225914, TYC 3545-2756-1) have no Renson position and were not
+  all have fewer than 15 matched normal stars; 28 of them sit at GALAH's 8,001 K Teff cap (15) or have
+  v sin i above 30 km/s (24; some both). Two roAp stars of the Ghazaryan list (HD 225914, TYC 3545-2756-1) have no Renson position and were not
   matched to GALAH.
 
 ## Method notes and deviations
