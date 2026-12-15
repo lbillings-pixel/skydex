@@ -129,7 +129,7 @@ def main():
             b1 = b1.replace("close pair about 0.5 arcsec (blend), both passes", "blend (pair ~0.5 arcsec, both visits)")
             return "B1 " + b1 + note
         if r.reject_B4:
-            extra = "; 2MASS: reddened star" if r.reject_B0 else ""
+            extra = "; 2MASS: reddened star, F184 flux wrong" if r.reject_B0 else ""
             vis = "" if (r.ext184_A and r.ext184_B) else " (one visit)"
             return f"B4{vis} {r.fwhm184_ratio_A:.1f}x/{r.fwhm184_ratio_B:.1f}x{extra}{note}"
         return "survives"
@@ -169,7 +169,7 @@ def main():
     tab = "\n".join(f"| {r['name'].split()[1]} | {r.cell} | {r.m129_A:.2f} | {r.c_A:.2f} / {r.c_B:.2f} | {int(r.tier)} | {r.why} |"
                     for _, r in sb.sort_values(["tier", "m129_A"]).iterrows())
     claim = (f"Null result: a search of {cut['cells_searched']:,} Roman program 1053 Galactic-plane sky cells (at most {area:.2f} deg2; "
-             f"cell centres l = {lr[0]:.1f}-{lr[1]:.1f} deg, b = {br[0]:.1f} to {br[1]:+.1f} deg; {cut['sn_ok_pairs']:,} sources matched between two visits) "
+             f"approximate cell centres (median source position) l = {lr[0]:.1f}-{lr[1]:.1f} deg, b = {br[0]:.1f} to {br[1]:+.1f} deg; {cut['sn_ok_pairs']:,} sources matched between two visits) "
              f"for methane T dwarfs by F129-F184 colour finds no credible candidate. All {len(sb)} two-visit colour selections were rejected: "
              f"{edge_rej} at sky-cell edges, {blend_rej} blend, and {N['b4_rejected']} flagged extended in the F184 catalogue in "
              f"{'both visits' if both == N['b4_rejected'] else 'at least one visit'} (catalogue FWHM {fw.min():.1f}-{fw.max():.1f} times "
@@ -186,9 +186,9 @@ def main():
         "moving": False, "discoverer": "@lbillings-pixel with Claude (Anthropic)", "discovered_date": "2026-12-14",
         "viewer": "figure",
         "images": {"cutout": None, "cutout_label": None,
-                   "cutouts": [{"src": f"findings/assets/{SLUG}/{n}", "label": f"{nm}: {w}"} for n, nm, w in imgs],
+                   "cutouts": [{"src": f"findings/assets/{SLUG}/{n}", "label": f"{nm} (rejected; {w})"} for n, nm, w in imgs],
                    "crosshair": False, "fov_arcsec": 6.0, "survey": "auto",
-                   "figure": f"findings/assets/{SLUG}/{imgs[0][0]}", "figure_caption": f"{imgs[0][1]}: F062/F129/F184 6 arcsec cutouts in both visits and 30 arcsec context. It passed the image check; its F184 catalogue entry is flagged extended"},
+                   "figure": f"findings/assets/{SLUG}/{imgs[0][0]}", "figure_caption": f"{imgs[0][1]}: F062/F129/F184 6 arcsec cutouts in both visits and 30 arcsec context. It passed the image check; rejected because its F184 catalogue entry is flagged extended in both visits"},
         "coords": {"ra_deg": None, "dec_deg": None, "epoch_mjd": None},
         "identifiers": ["Roman WFI program 1053"],
         "summary_rows": [
@@ -248,8 +248,9 @@ FWHM / field FWHM in visit 1/2; 2MASS = also failed the 2MASS test; F062 = F062-
 - {clus['survivors']} of the {n_pass} sources that passed the image and 2MASS checks were in region 280m12 ({clus['cells_searched']} of {cut['cells_searched']} cells; Poisson p = {clus['poisson_p_ge']}).
 - **Not checked:** UKIDSS GPS (mirror failures), hence motion below CatWISE depth; unWISE, VVV (probably no coverage at
   l > 20 deg) and GitHub in the prior-claim check; spectra; image-level injection; F184 dropouts (Y dwarfs); L and early-T
-  dwarfs; the {cut['cells_with_passes'] - cut['cells_searched']} cells excluded by calibration. A first run without recalibration was invalid (large visit-to-visit
-  zero-point offsets) and is not used.
+  dwarfs; the {cut['cells_with_passes'] - cut['cells_searched']} cells excluded by calibration and the {cut['cells_skipped_no_visits']} without two visits; the absolute 2MASS check of the first
+  visit in {cut['calib_status']['ok (abs unchecked)']} searched cells (too few isolated 2MASS stars). A first run without recalibration was invalid (large
+  visit-to-visit zero-point offsets) and is not used.
 
 ## Pre-registration and amendments
 Pre-registered in commit 5dfd4b2d859b (Code and history link below) before any 1053 colour was formed. Amendments A1-A9

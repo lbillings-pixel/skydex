@@ -89,7 +89,10 @@ def main():
     chk("B4 point-source loss overall and 294p21", f"({a_[2]:.1f}% overall), and {r_[0]:.1f}-{r_[1]:.1f}% in the {bl['cells_294p21']} cells of region 294p21 ({r_[2]:.1f}% overall")
     cl = rows(o53 / "cell_lb.csv")
     L = [float(r["l"]) for r in cl]; B = [float(r["b"]) for r in cl]
-    chk("cell l/b range", f"cell centres l = {min(L):.1f}-{max(L):.1f} deg, b = {min(B):.1f} to {max(B):+.1f} deg")
+    chk("cell l/b range", f"(median source position) l = {min(L):.1f}-{max(L):.1f} deg, b = {min(B):.1f} to {max(B):+.1f} deg")
+    chk("cells without two visits and abs-unchecked", f"the {cut['cells_with_passes'] - cut['cells_searched']} cells excluded by calibration and the {cut['cells_skipped_no_visits']} without two visits; "
+        f"the absolute 2MASS check of the first visit in {sum(r['status'] == 'ok (abs unchecked)' for r in rows(o53 / 'calib_cells.csv'))} searched cells")
+    checks.append(("images labelled rejected", entry.count("(rejected;") >= 3 and "rejected because its F184 catalogue entry" in entry, "labels and caption say rejected"))
     checks.append(("cell_lb covers every searched cell", len(cl) == cut["cells_searched"], "len(cell_lb) == cells_searched"))
     chk("B4 either-visit rule", "reject if the F184 catalogue entry is flagged extended in either visit")
     cal = rows(o53 / "calib_cells.csv")
