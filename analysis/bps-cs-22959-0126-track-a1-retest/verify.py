@@ -29,6 +29,12 @@ def robust(x):
     return m, 1.4826 * median([abs(v - m) for v in x])
 
 
+def rng(a, b, fmt):
+    """'a to b', or a single value when both round the same"""
+    x, y = format(a, fmt), format(b, fmt)
+    return x if x == y else f"{x} to {y}"
+
+
 def line(f, lab):
     """recompute z, z_broad and the A2 line rule for one feature row"""
     med, sig = robust(f["narrow_ews"])
@@ -92,7 +98,7 @@ def compute(d):
     above = [f for f in REE if all(v > 0 for v in diff[f])]
     F["flag_above_hd69013"] = f"{len(above)} of {len(REE)}"
     F["flag_above_hd69013_list"] = above
-    F["flag_pr6707_vs_hd69013"] = f"{min(diff['PrIII_6707']):+.0f} to {max(diff['PrIII_6707']):+.0f}"
+    F["flag_pr6707_vs_hd69013"] = rng(min(diff['PrIII_6707']), max(diff['PrIII_6707']), "+.1f")
     F["flag_pr7782_vs_hd69013"] = f"{min(diff['PrIII_7782']):+.0f} to {max(diff['PrIII_7782']):+.0f}"
     F["flag_eu_excess"] = f"{min(fl[c]['L']['EuII_6645']['excess'] for c in CONT):.0f}-{max(fl[c]['L']['EuII_6645']['excess'] for c in CONT):.0f}"
     F["refs_eu_excess_max"] = f"{max(max(fl[c]['refs'][r]['EuII_6645']['excess'] for r in fl[c]['refs']) for c in CONT):.0f}"
@@ -124,10 +130,31 @@ def compute(d):
                         ("EuII_6645", "NdIII_5852", "PrNdIII_5844", "PrIII_6707", "PrIII_7782")),
                         f"{L['NdIII_5852']['excess']:.0f}"))
     F["rows"], F["refrows"] = rows, refrows
+    F["table_rows"] = None  # filled after the earlier records are read
     F["refs_nd5852_range"] = f"{min(float(x[-1]) for x in refrows):.0f}-{max(float(x[-1]) for x in refrows):.0f}"
     # weakest failing line of the not-reproduced stars (C1..C3 ranges of Eu II z)
-    F["eu_z_ranges"] = {n: f"{min(T[n][c]['L']['EuII_6645']['z'] for c in CONT):.1f} to "
-                           f"{max(T[n][c]['L']['EuII_6645']['z'] for c in CONT):.1f}" for n in names}
+    F["eu_z_ranges"] = {n: rng(min(T[n][c]['L']['EuII_6645']['z'] for c in CONT),
+                               max(T[n][c]['L']['EuII_6645']['z'] for c in CONT), ".1f") for n in names}
+    # which star-rule test fails, per not-reproduced star: Eu II 6645, Nd III 5852, any Pr feature (continua failing)
+    fails = {}
+    for n in F["notrep_names"]:
+        fe = sum(not T[n][c]["L"]["EuII_6645"]["holds"] for c in CONT)
+        fn = sum(not T[n][c]["L"]["NdIII_5852"]["holds"] for c in CONT)
+        fp = sum(not any(T[n][c]["L"][p]["holds"] for p in PR if p in T[n][c]["L"]) for c in CONT)
+        fails[n] = (fe, fn, fp)
+        parts = [f"Eu II 6645 in {fe} of 3"]
+        if fn:
+            parts.append(f"Nd III 5852 in {fn} of 3")
+        if fp:
+            parts.append(f"every Pr feature in {fp} of 3")
+        F.setdefault("fail_text", {})[n] = "fails " + ", ".join(parts) + " continua"
+    F["eu_only"] = [n for n in fails if fails[n][1] == 0 and fails[n][2] == 0]
+    # strongest Eu II excess among the Track A1 stars
+    eux = {n: [T[n][c]["L"]["EuII_6645"]["excess"] for c in CONT] for n in names}
+    top = max(names, key=lambda n: min(eux[n]))
+    F["eu_top_star"] = top
+    F["eu_top_excess"] = f"{min(eux[top]):.0f}-{max(eux[top]):.0f}"
+    assert min(eux[top]) > max(eux[FLAG]) and top != FLAG
     # controls
     F["null"] = f"{max(B[c]['null']['n_reproduced'] for c in CONT)} of {B['C1_p90']['null']['n']}"
     gate = json.load(open(d / "stage1_b_gate.json", encoding="utf-8"))
@@ -171,7 +198,12 @@ def compute(d):
     F["prior_dr3"] = str(sum(1 for n, s in pr["stars"].items() if s["dr3_rule_hits"]))
     F["prior_rows"] = {n: (", ".join(f"[{e}/Fe] {s['galah_dr3'][e]['x_fe']:+.2f}" for e in s["dr3_rule_hits"]) or "-",
                            "; ".join(s["catalogue_hits"]) or "-") for n, s in pr["stars"].items()}
+    F["table_rows"] = ["| " + " | ".join(r) + f" | {F['prior_rows'][r[0]][0]} | {F['prior_rows'][r[0]][1]} |" for r in rows] + \
+        ["| " + " | ".join(r) + " | - | catalogued Ap (Renson) |" for r in refrows]
     g = pr["stars"][FLAG]["galah_dr3"]
+    F["flag_flag_sp"] = str(summ["params"][FLAG]["flag_sp"])
+    F["n_flagged"] = str(sum(1 for p in summ["params"].values() if p["flag_sp"]))
+    F["n_params"] = str(len(summ["params"]))
     F["flag_dr3_teff"] = f"{g['teff']:,.0f}"
     F["flag_sm"] = f"{g['Sm']['x_fe']:+.2f}" if g and g["Sm"]["x_fe"] is not None and g["Sm"]["flag"] == 0 else None
     F["flag_holds_per_cont"] = sorted((sum(fl[c]["L"][f]["holds"] for f in REE) for c in CONT), reverse=True)
@@ -221,24 +253,55 @@ def compute(d):
                       for r in T[FLAG]["C1_p90"]["refs"]]
     k2 = json.load(open(d / "k2_binarity_b.json", encoding="utf-8"))
     F["k2_flagged"] = [n for n in k2 if k2[n]["flags"]]
-    return F
-
-
-def phrases(F):
-    """wording that depends on computed results: the page must contain each exactly (a changed count or a reversed
-    comparison makes verify fail)"""
+    # wording that depends on computed results; the page must contain each phrase exactly
     H = F["flag_holds_per_cont"]
-    return [f"Of {F['n_measurable']} measurable stars, {F['n_robust']} are robust, {F['n_partial']} partial",
-            f"and {F['n_notrep']} not reproduced",
-            f"All {H[0]} REE features hold under two continua and {H[2]} under the third",
-            "is stronger in Nd III 5852" if F["r28270_stronger"] else "IMPOSSIBLE",
-            "and in all three Pr features" if F["r28270_stronger"] else "IMPOSSIBLE",
-            f"exceeds HD 69013's in {F['flag_above_hd69013']} REE features",
-            f"beats {F['flag_nd_beats']} reference stars in Nd III 5852",
-            "is the largest of the five",
-            f"the reference stars are {F['refs_hotter']} K hotter",
-            f"\"Previously uncatalogued\" holds for {F['n_no_prior']}",
-            "within 1 TESS pixel (21 arcsec) of the star"]
+    bm_n, bm_k = F["below_min_detail"]["TYC 5607-741-1"]
+    ER = F["eu_z_ranges"]
+    assert len(F["tess_unusable"]) == 1 and F["neighbours_g16"] == "0"
+    F["ph"] = {
+        "counts": f"Of {F['n_measurable']} measurable stars, {F['n_robust']} are robust, {F['n_partial']} partial",
+        "notrep": f"and {F['n_notrep']} not reproduced",
+        "holds": f"All {H[0]} REE features hold under two continua and {H[2]} under the third",
+        "r28": "is stronger in Nd III 5852",
+        "r28pr": "and in all three Pr features",
+        "hd69": f"exceeds HD 69013's in {F['flag_above_hd69013']} REE features",
+        "beats": f"beats {F['flag_nd_beats']} reference stars in Nd III 5852",
+        "eu5": "is the largest of the five stars compared",
+        "eutop": f"{F['eu_top_star']} in Track A1 is stronger still ({F['eu_top_excess']} mA)",
+        "hotter": f"the reference stars are {F['refs_hotter']} K hotter",
+        "flagsp": f"GALAH DR4 flags these parameters (flag_sp = {F['flag_flag_sp']}; {F['n_flagged']} of {F['n_params']} stars compared here carry a nonzero flag)",
+        "uncat": f'"Previously uncatalogued" holds for {F["n_no_prior"]}',
+        "pix": "within 1 TESS pixel (21 arcsec) of the star",
+        "below": f"TYC 5607-741-1 has only {bm_n} matched normal stars (rule minimum 15) and is reported separately: partial, {bm_k}",
+        "unusable": f"S{F['tess_unusable'][0]} has no usable flux in the cutout",
+        "nb": 'no other Gaia DR3 source with G < 16 within 60"',
+        "k2": f"Gaia DR3 RV variability (p < 0.01) flags {', '.join(F['k2_flagged'])}",
+        "grid": f"({F['grid_n']} spectra share it)",
+        "euonly": f"only {', '.join(F['eu_only'])} fails on Eu II 6645 alone",
+        **{f"fail:{n}": f"{n} (Eu II 6645 z = {ER[n]}) {F['fail_text'][n]}" for n in F["notrep_names"]},
+    }
+    F["title"] = (f"Re-test: BPS CS 22959-0126's REE lines and 11.15-min signal reproduced; one GALAH Ap star has "
+                  f"stronger Nd/Pr III; {F['n_prior']} on record")
+    assert 8 <= len(F["title"]) <= 140
+    F["fm"] = {  # must appear inside the front matter
+        "title": F["title"],
+        "sum1": f"11.15-min signal on its TESS pixel in {F['tess_det']} usable sectors",
+        "sum2": f"Track A1: robust {F['n_robust']} of {F['n_measurable']}, not reproduced {F['n_notrep']}",
+        "sum3": f"{F['n_prior']} already on record",
+        "ev1": f"Eu II 6645 z = {F['flag_eu_z_range']}, Nd III 5852 z = {F['flag_nd5852_z_range']}",
+        "ev2": f"in {F['tess_det']} usable TESS sectors (S/N {F['tess_snr']}), {F['ph']['pix']}",
+        "ev3": f"exceeds roAp HD 69013's in {F['flag_above_hd69013']} REE features",
+        "ev4": f"({F['r28270_nd5852_excess']} vs {F['flag_nd5852_excess']} mA) and in all three Pr features under every continuum",
+        "ev5": f"the reference stars are {F['refs_hotter']} K hotter in GALAH DR4",
+        "ev6": f"robust {F['n_robust']}, partial {F['n_partial']}, not reproduced {F['n_notrep']}",
+        "ev7": f"{F['ph']['euonly']}; HD 161707 and HD 182178 also lack an Nd III 5852 excess",
+        "ev8": f"their Eu II excesses ({F['notrep_eu_excess']} mA) are below the test's {F['ew90_eu']} mA detection level",
+        "ev9": f"{F['n_prior']}: {F['prior_dr3']} with [La, Ce, Nd or Eu/Fe] >= +1.0 (flag 0) in GALAH DR3",
+        "ev10": f"(DR3 [Sm/Fe] {F['flag_sm']})",
+        **{f"pt{i}": f"[{p[0]}, {p[1]}]" for i, p in enumerate(F["plot_targets"] + F["plot_flag"] + F["plot_refs"])},
+    }
+    assert all(F["fail_text"][n].count("Nd III 5852") for n in ("HD 161707", "HD 182178"))
+    return F
 
 
 def strings(F):
@@ -253,9 +316,7 @@ def strings(F):
     out += [F["k1_n_spectra"], F["k1_min_z"], F["notrep_eu_zmax"], F["n_no_prior"]]
     out += [F[k] for k in ("flag_nd_beats", "flag_teff", "refs_hotter", "r28270_teff", "grid_tmax", "grid_n", "ew90_eu",
                            "notrep_eu_excess", "notrep_ew_vs_entry", "flag_dr3_teff")]
-    out += phrases(F)
-    for pt in F["plot_targets"] + F["plot_flag"] + F["plot_refs"]:
-        out.append(f"[{pt[0]}, {pt[1]}]")
+    out += list(F["ph"].values()) + F["table_rows"] + [F["eu_top_excess"], F["flag_flag_sp"]]
     for r in F["tess_rows"]:
         out.append(" | ".join(str(x) for x in r))
     for n in F["notrep_names"] + F["partial_names"]:
@@ -266,8 +327,11 @@ def strings(F):
 if __name__ == "__main__":
     F = compute(sys.argv[1])
     page = Path(sys.argv[2]).read_text(encoding="utf-8")
-    bad = [s for s in strings(F) if s not in page]
-    print(f"{len(strings(F)) - len(bad)} of {len(strings(F))} numbers found on the page")
+    parts = page.split("---\n")
+    fm, body = parts[1], "---\n".join(parts[2:])
+    checks = [(x, body) for x in strings(F)] + [(x, fm) for x in F["fm"].values()]
+    bad = [x for x, where in checks if x not in where]
+    print(f"{len(checks) - len(bad)} of {len(checks)} numbers and phrases found (front matter and body checked separately)")
     if bad:
         print("MISSING:", *bad, sep="\n  ")
         sys.exit(1)

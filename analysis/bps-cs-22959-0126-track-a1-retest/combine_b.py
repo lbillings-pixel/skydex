@@ -116,7 +116,7 @@ with fits.open(sys.argv[5], memmap=True) as h:
     te = np.array(h[1].data["teff"], float)
 tmax = float(np.nanmax(te))
 summary["allspec_teff_max"] = tmax
-summary["allspec_n_at_teff_max"] = int(np.sum(te >= tmax - 0.5))
+summary["allspec_n_at_teff_max"] = int(np.sum(te == te[np.nanargmax(te)]))  # exactly at the ceiling
 json.dump(summary, open(out / "b_summary.json", "w", encoding="utf-8"), indent=1)
 for n in names:
     s = summary["targets"][n]
