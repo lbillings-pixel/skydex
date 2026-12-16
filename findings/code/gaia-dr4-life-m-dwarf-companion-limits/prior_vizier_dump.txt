@@ -1,0 +1,232 @@
+
+##### G 250-34 | J_A+A_693_A228
+  J_A_A_693_A228_tablea1: IDstar=854; IDsystem=0; Name=GJ 3425; Karmn=J07078+672; RA_ICRS=07 07 49.68; DE_ICRS=+67 12 03.7; SpType=M1.0 V; Comp=-; Nplanet=0; Mass=0.5089; Rad=0.4925; LBol=4.03422e-02; GMAG=8.8969; Teff=3600; logg=5.00; [Fe/H]=-0.21; GaiaDR3=1102868303634261632; 2MASS=07075044+6712046; AllWISE=J070749.93+671203.9; _RA.icrs=07 07 50.43; _DE.icrs=+67 12 04.9
+
+##### G 250-34 | J_AJ_157_216
+  J_AJ_157_216_table3: Name=LTT 11972; PM=0.288; PA=258.5; r_PA=28; Plx=56.80; e_Plx=2.07; o_Plx=1; r_Plx=69
+  J_AJ_157_216_table4: Name=LTT 11972; Nsys=1; Vmag=11.18; Rmag=10.20; Imag=9.08; ORef=35; Jmag=7.87; Hmag=7.270; Ksmag=7.03; ph-ccd=16.0; e_ph-ccd=2.6; Vdb=11.18; M*=0.461; SimbadName=LTT 11972
+
+##### G 250-34 | J_ApJS_254_42
+  J_ApJS_254_42_catalog: HIP=34392; Gaia=1102868303634261632; RA_ICRS=106.95691403487; DE_ICRS=+67.20101309021; RV=-6.994; e_RV=0.326; r_RV=Gaia_DR2; plx=52.7203; e_plx=0.1031; pmRA=-270.854; pmDE=-73.738; e_pmRA=0.097; e_pmDE=0.164; pmRAhg=-279.799; pmDEhg=-58.089; e_pmRAhg=0.039; e_pmDEhg=0.052; pmRAhip=-289.827; pmDEhip=-45.046; e_pmRAhip=1.060; e_pmDEhip=1.531; EpochRAgaia=2016.4; EpochDEgaia=2016.4; EpochRAhip=1991.7; EpochDEhip=1991.7; dpmRA=0.0003; dpmDE=-0.0111; chi2=1.632e+04; Simbad=Simbad
+
+##### G 250-34 | J_ApJS_271_55
+  J_ApJS_271_55_table4: Name=G 250-34; NcTR=1; IMass=0.4980; e_IMass=0.0160; n_IMass=M_Ks; MassTIC=0.499; e_MassTIC=0.020; MassSH=0.510; e_MassSH=0.003; MassKs=0.498; e_MassKs=0.016; MassG=0.493; e_MassG=0.027; RUWE=6.819; Bin?=yes; Acc?=yes; Mass3AU=0.1070; Mass30AU=0.7770; Syst=793; Ncomp=1; SystCode=7930000; Giclas=G 250-34; NLTT=NLTT 17387; LTT=LTT 11972; LSPM=LSPM J0707+6712; PMJID=PM J07078+6712; 2MASS=2MASS J07075044+6712046; WISE=WISEJ070749.95+671203.9; Gaia=Gaia EDR3 1102868303634261632; HIC=HIC 34392; HIP=HIP 34392; TYC=TYC 4122-160-1; UCAC4=UCAC4 787-017466; TIC=TIC 417760241; GJ=GJ 3425; NamesRef=SIMBAD; RAPdeg=106.956986200; e_RAPdeg=0.048300000; DEPdeg=67.201020000; e_DEPdeg=0.0857; NoteEpoch=2016.00; Plx=52.7203; e_Plx=0.1031; pmRA=-270.8540; e_pmRA=0.0710; pmDE=-73.738; e_pmDE=0.120; PlxPMRef=Gaia EDR3; Const=Cam; SpTOpt=M1.5; SpTOptCode=41.5; r_SpTOpt=Lepine2013; GaiaRV=-6.40; e_GaiaRV=0.15; Gmag=10.287000; e_Gmag=0.003000; BPmag=11.403; e_BPmag=0.003; RPmag=9.231; e_RPmag=0.004; Jmag=7.872; e_Jmag=0.024; Hmag=7.267; e_Hmag=0.038; Ksmag=7.032; e_Ksmag=0.027; NIRref=-22-2; W1mag=6.881; e_W1mag=0.035; W2mag=6.783; e_W2mag=0.020; W3mag=6.704; e_W3mag=0.015; W4mag=6.689; e_W4mag=0.058; WISERef=WWWW
+  J_ApJS_271_55_notes4: Name=G 250-34; NcTR=1
+  J_ApJS_271_55_table8: Name=G 250-34; SpT=M1.5; chi2=16320.00; Mest-3au=0.1070; Mest-30au=0.7770; Ncomp=1; Note=Keck/NIRC2 data; SimbadName=G 250-34
+
+##### LP  443-17 | J_AJ_159_139
+  J_AJ_159_139_table5: LSPM=J1534+1800; Gaia=1209432042883668480; Obs=2016-06-28; NAO=0; NGaia=0; TIC=355922635; SimbadName=LSPM J1534+1800
+
+##### LP  443-17 | J_AJ_167_56
+  J_AJ_167_56_table1: Ndet=0; Name=15345086+1800131; Gaia=1209432042883668480; Gmag=13.9; RPmag=12.6; Dist=17.1; r_Dist=8; RUWE=2.6; IPDFMP=0; Comp?=N; SimbadName=2MASS J15345086+1800131
+
+##### LP  443-17 | J_ApJS_271_55
+  J_ApJS_271_55_table4: Name=LP 443-17 AB; NcTR=2; RUWE=2.556; Syst=1770; Ncomp=2; SystCode=17700000; LP=LP 443-17; NLTT=NLTT 40600; LSPM=LSPM J1534+1800; 2MASS=2MASS J15345086+1800131; WISE=WISEA J153450.66+180008.9; Gaia=Gaia EDR3 1209432042883668480; TIC=TIC 355922635; NamesRef=SIMBAD; RAPdeg=233.710729568; e_RAPdeg=0.032100000; DEPdeg=18.001963000; e_DEPdeg=0.0334; NoteEpoch=2016.00; Plx=58.4061; e_Plx=0.0370; pmRA=-207.5570; e_pmRA=0.1300; pmDE=-333.418; e_pmDE=0.113; PlxPMRef=Gaia DR3-NSS; Const=Ser; SpTOpt=M5 V; SpTOptCode=45.0; r_SpTOpt=Reid2003; Gmag=13.886000; e_Gmag=0.003000; BPmag=15.923; e_BPmag=0.004; RPmag=12.565; e_RPmag=0.004; Jmag=10.595; e_Jmag=0.022; Hmag=10.010; e_Hmag=0.020; Ksmag=9.713; e_Ksmag=0.019; NIRref=-22-2; W1mag=9.534; e_W1mag=0.022; W2mag=9.324; e_W2mag=0.019; W3mag=9.119; e_W3mag=0.027; W4mag=9.151; e_W4mag=0.419; WISERef=AAAA
+  J_ApJS_271_55_table4: Name=--LP 443-17 A; NcTR=1; IMass=0.1400; e_IMass=0.0140; n_IMass=see GeneralNotes; Syst=1770.1; SystCode=17701000; Plx=58.4061; e_Plx=0.0370; pmRA=-207.5570; e_pmRA=0.1300; pmDE=-333.418; e_pmDE=0.113; PlxPMRef=Gaia DR3-NSS*; NIRref=-----; WISERef=----
+  J_ApJS_271_55_table4: Name=--LP 443-17 B; NcTR=1; IMass=0.0700; e_IMass=0.0230; n_IMass=see GeneralNotes; Syst=1770.2; SystCode=17702000; Plx=58.4061; e_Plx=0.0370; pmRA=-207.5570; e_pmRA=0.1300; pmDE=-333.418; e_pmDE=0.113; PlxPMRef=Gaia DR3-NSS*; NIRref=-----; WISERef=----
+  J_ApJS_271_55_notes4: Name=LP 443-17 AB; NcTR=2; Note=Gaia DR3 has NSS=1 -- acceleration_astro (Acceleration9). We use the composite spectral type to estimate the primary's mass, and we choose a wide mass range for the presumably lower-mass companion.
+  J_ApJS_271_55_notes4: Name=--LP 443-17 A; NcTR=1
+  J_ApJS_271_55_notes4: Name=--LP 443-17 B; NcTR=1
+
+##### LP  440-17 | J_ApJS_271_55
+  J_ApJS_271_55_table4: Name=LP 440-17; NcTR=1; IMass=0.1190; e_IMass=0.0040; n_IMass=M_Ks; MassKs=0.119; e_MassKs=0.004; MassG=0.111; e_MassG=0.016; RUWE=5.765; Bin?=yes; Syst=1642; Ncomp=1; SystCode=16420000; LP=LP 440-17; LHS=LHS 2909; NLTT=NLTT 37189; LSPM=LSPM J1423+1426; 2MASS=2MASS J14234378+1426515; WISE=WISEA J142344.02+142645.7; Gaia=Gaia EDR3 1228555023991501184; TIC=TIC 450350861; NamesRef=SIMBAD; RAPdeg=215.933912900; e_RAPdeg=0.184100000; DEPdeg=14.445206000; e_DEPdeg=0.1780; NoteEpoch=2016.00; Plx=55.0088; e_Plx=0.2361; pmRA=358.3690; e_pmRA=0.2690; pmDE=-544.221; e_pmDE=0.260; PlxPMRef=Gaia EDR3; Const=Boo; SpTNIR=M7; SpTNIRCode=47.0; r_SpTNIR=Kirkpatrick2024; Gmag=14.996000; e_Gmag=0.003000; BPmag=17.564; e_BPmag=0.007; RPmag=13.556; e_RPmag=0.004; Jmag=11.218; e_Jmag=0.023; Hmag=10.655; e_Hmag=0.034; Ksmag=10.256; e_Ksmag=0.020; NIRref=-22-2; W1mag=10.000; e_W1mag=0.022; W2mag=9.774; e_W2mag=0.020; W3mag=9.519; e_W3mag=0.036; W4mag=9.051; WISERef=AAAA
+  J_ApJS_271_55_notes4: Name=LP 440-17; NcTR=1
+  J_ApJS_271_55_table9: Name=LP 440-17; SpT=M7 (NIR); Simbad=Simbad
+  J_ApJS_271_55_tablea2: Name=LP 440-17; SName=1423+1426; Inst=IRTF/SpeX; Obs=2021-06-30; ObsCode=3; SpTNIR=M7
+
+##### StM 193 | J_ApJS_271_55
+  J_ApJS_271_55_table4: Name=StM 193; NcTR=1; IMass=0.3250; e_IMass=0.0100; n_IMass=M_Ks; MassTIC=0.324; e_MassTIC=0.020; MassKs=0.325; e_MassKs=0.010; MassG=0.291; e_MassG=0.011; RUWE=1.685; Syst=1600; Ncomp=1; SystCode=16000000; UPM=UPM J1402+2102; 2MASS=2MASS J14020606+2102454; WISE=WISE J140206.10+210245.7; Gaia=Gaia EDR3 1247332788512753536; TIC=TIC 233435605; NamesRef=SIMBAD; RAPdeg=210.525415600; e_RAPdeg=0.023000000; DEPdeg=21.046019000; e_DEPdeg=0.0229; NoteEpoch=2016.00; Plx=54.1318; e_Plx=0.0358; pmRA=16.0910; e_pmRA=0.0300; pmDE=25.695; e_pmDE=0.027; PlxPMRef=Gaia EDR3; Const=Boo; GaiaRV=-16.62; e_GaiaRV=0.53; Gmag=11.971000; e_Gmag=0.003000; BPmag=13.578; e_BPmag=0.003; RPmag=10.711; e_RPmag=0.004; Jmag=8.958; e_Jmag=0.021; Hmag=8.313; e_Hmag=0.026; Ksmag=8.076; e_Ksmag=0.021; NIRref=-22-2; W1mag=7.876; e_W1mag=0.024; W2mag=7.722; e_W2mag=0.020; W3mag=7.590; e_W3mag=0.016; W4mag=7.486; e_W4mag=0.089; WISERef=WWWW
+  J_ApJS_271_55_notes4: Name=StM 193; NcTR=1
+
+##### [MFL2000] J210104.18+030705.1 | J_AJ_157_216
+  J_AJ_157_216_table3: Name=USN 2101+0307; m_Name=AB; PM=1.004; PA=91.9; r_PA=49; Plx=56.43; e_Plx=1.71; o_Plx=1; r_Plx=32
+  J_AJ_157_216_table4: Name=USN 2101+0307; m_Name=A; more=*; Nsys=2; Vmag=18.67; Rmag=16.64; Imag=14.32; ORef=19; Jmag=11.70; Hmag=10.960; Ksmag=10.57; ph-ccd=13.9; e_ph-ccd=2.2; Vdb=18.67; M*=0.093; SimbadName=2MASS J21010483+0307047
+  J_AJ_157_216_table4: Name=USN 2101+0307; m_Name=B; more=*; Nsys=0; dV=4.08; Vdb=22.75; M*=0.075; SimbadName=2MASS J21010483+0307047
+  J_AJ_157_216_table11: Name=USN 2101+0307; Nsys=2; Map=AB; l_Sep=<; Sep=1.0000; Epoch=2015; Tech=astdet; r_Tech=1; SimbadName=2MASS J21010483+0307047
+
+##### [MFL2000] J210104.18+030705.1 | J_AJ_160_215
+  J_AJ_160_215_table2: Name=USN2101+0307  AB; plxRECO=54.72; e_plxRECO=1.06; r_plxRECO=*
+
+##### [MFL2000] J210104.18+030705.1 | J_ApJS_271_55
+  J_ApJS_271_55_table4: Name=[MFL2000] J210104.18+030705.1 AB; NcTR=2; RUWE=2.991; Syst=2421; Ncomp=2; SystCode=24210000; 2MASS=2MASS J21010483+0307047; WISE=WISEA J210105.51+030704.2; Gaia=Gaia EDR3 1731137528439917568; TIC=TIC 396643448; NamesRef=SIMBAD; RAPdeg=315.274509900; e_RAPdeg=0.148600000; DEPdeg=3.117803000; e_DEPdeg=0.0839; NoteEpoch=2016.00; Plx=53.2853; e_Plx=0.2065; pmRA=1017.5860; e_pmRA=0.2300; pmDE=-61.092; e_pmDE=0.147; PlxPMRef=Gaia EDR3; Const=Equ; SpTOpt=M6.5; SpTOptCode=46.5; r_SpTOpt=Kirkpatrick2024; Gmag=15.885000; e_Gmag=0.003000; BPmag=18.977; e_BPmag=0.022; RPmag=14.363; e_RPmag=0.004; Jmag=11.704; e_Jmag=0.023; Hmag=10.961; e_Hmag=0.024; Ksmag=10.567; e_Ksmag=0.024; NIRref=-22-2; W1mag=10.312; e_W1mag=0.023; W2mag=10.106; e_W2mag=0.021; W3mag=9.760; e_W3mag=0.057; W4mag=8.457; WISERef=AAAA
+  J_ApJS_271_55_table4: Name=--[MFL2000] J210104.18+030705.1 A; NcTR=1; IMass=0.1020; e_IMass=0.0100; n_IMass=see GeneralNotes; Syst=2421.1; SystCode=24211000; Plx=53.2853; e_Plx=0.2065; pmRA=1017.5860; e_pmRA=0.2300; pmDE=-61.092; e_pmDE=0.147; PlxPMRef=Gaia EDR3*; NIRref=-----; WISERef=----
+  J_ApJS_271_55_table4: Name=--[MFL2000] J210104.18+030705.1 B; NcTR=1; IMass=0.0510; e_IMass=0.0170; n_IMass=see GeneralNotes; Syst=2421.2; SystCode=24212000; Plx=53.2853; e_Plx=0.2065; pmRA=1017.5860; e_pmRA=0.2300; pmDE=-61.092; e_pmDE=0.147; PlxPMRef=Gaia EDR3*; NIRref=-----; WISERef=----
+  J_ApJS_271_55_notes4: Name=[MFL2000] J210104.18+030705.1 AB; NcTR=2; Note=Double (Vrijmoet2020). We use the composite type to estimate the mass of the primary then adopt a wide mass range for the lower mass secondary.
+  J_ApJS_271_55_notes4: Name=--[MFL2000] J210104.18+030705.1 A; NcTR=1
+  J_ApJS_271_55_notes4: Name=--[MFL2000] J210104.18+030705.1 B; NcTR=1
+  J_ApJS_271_55_tablea2: Name=MFL2000 J210104.18+030705.1; SName=2101+0307; Inst=Palomar/DBSP; Obs=2022-08-27; ObsCode=S; SpTOpt=M6.5
+
+##### G 205-47 | J_A+A_693_A228
+  J_A_A_693_A228_tablea1: IDstar=2110; IDsystem=0; Name=GJ 4089; Karmn=J18564+463; RA_ICRS=18 56 26.40; DE_ICRS=+46 22 58.5; SpType=M4.0 V; Comp=-; Nplanet=0; Mass=0.2748; Rad=0.2832; LBol=7.57743e-03; GMAG=11.1549; Teff=3200; logg=4.50; [Fe/H]=0.00; GaiaDR3=2107257297843283584; 2MASS=18562628+4622532; AllWISE=J185626.35+462256.8; _RA.icrs=18 56 26.31; _DE.icrs=+46 22 53.6
+
+##### G 205-47 | J_ApJS_271_55
+  J_ApJS_271_55_table4: Name=G 205-47; NcTR=1; IMass=0.2550; e_IMass=0.0080; n_IMass=M_Ks; MassTIC=0.255; e_MassTIC=0.020; MassKs=0.255; e_MassKs=0.008; MassG=0.242; e_MassG=0.009; RUWE=1.833; Syst=2196; Ncomp=1; SystCode=21960000; Giclas=G 205-47; NLTT=NLTT 47225; LSPM=LSPM J1856+4622; PMJID=PM J18564+4622; 2MASS=2MASS J18562628+4622532; WISE=WISEA J185626.35+462256.8; Gaia=Gaia EDR3 2107257297843283584; UCAC4=UCAC4 682-064127; TIC=TIC 164669398; GJ=GJ 4089; NamesRef=SIMBAD; RAPdeg=284.110011900; e_RAPdeg=0.021500000; DEPdeg=46.382927000; e_DEPdeg=0.0237; NoteEpoch=2016.00; Plx=51.1827; e_Plx=0.0241; pmRA=59.3660; e_pmRA=0.0290; pmDE=304.045; e_pmDE=0.032; PlxPMRef=Gaia EDR3; Const=Lyr; SpTOpt=M4 V; SpTOptCode=44.0; r_SpTOpt=Reid1995; GaiaRV=2.04; e_GaiaRV=0.88; Gmag=12.609000; e_Gmag=0.003000; BPmag=14.163; e_BPmag=0.004; RPmag=11.337; e_RPmag=0.004; Jmag=9.598; e_Jmag=0.021; Hmag=9.010; e_Hmag=0.017; Ksmag=8.717; e_Ksmag=0.015; NIRref=-22-2; W1mag=8.538; e_W1mag=0.022; W2mag=8.367; e_W2mag=0.020; W3mag=8.206; e_W3mag=0.019; W4mag=8.308; e_W4mag=0.232; WISERef=AAAA
+  J_ApJS_271_55_notes4: Name=G 205-47; NcTR=1
+
+##### LP  716-10 | J_AJ_163_178
+  J_AJ_163_178_table1: WDS=04521-1058; Name=LP716-010AB; plx=59.113; e_plx=0.495; r_plx=EDR3; Vmag=16.24; r_Vmag=Win15; (V-K)=6.63; DR2mult=x; SOARRes=Y, T2; Nobs=3
+
+##### LP  716-10 | J_AJ_167_56
+  J_AJ_167_56_table1: Ndet=0; Name=04520400-1058218; Gaia=3181367767472670080; Gmag=14.1; RPmag=12.7; Dist=16.9; r_Dist=8; RUWE=16.8; IPDFMP=0; Comp?=N; SimbadName=2MASS J04520400-1058218
+
+##### LP  716-10 | J_ApJS_271_55
+  J_ApJS_271_55_table4: Name=LP 716-10 AB; NcTR=2; MassSH=0.120; e_MassSH=0.014; RUWE=16.813; Bin?=yes; Syst=542; Ncomp=2; SystCode=5420000; LP=LP 716-10; NLTT=NLTT 14099; 2MASS=2MASS J04520400-1058218; WISE=WISEA J045203.72-105824.2; Gaia=Gaia EDR3 3181367767472670080; TIC=TIC 9354932; NamesRef=SIMBAD; RAPdeg=73.014965620; e_RAPdeg=0.379200000; DEPdeg=-10.973691000; e_DEPdeg=0.3204; NoteEpoch=2016.00; Plx=59.1128; e_Plx=0.4950; pmRA=-391.3760; e_pmRA=0.5090; pmDE=-218.224; e_pmDE=0.428; PlxPMRef=Gaia EDR3; Const=Eri; SpTOpt=M5.5; SpTOptCode=45.5; r_SpTOpt=Cruz2002; Gmag=14.141000; e_Gmag=0.003000; BPmag=16.469; e_BPmag=0.005; RPmag=12.736; e_RPmag=0.004; Jmag=10.502; e_Jmag=0.022; Hmag=9.965; e_Hmag=0.022; Ksmag=9.606; e_Ksmag=0.019; NIRref=-22-2; W1mag=9.376; e_W1mag=0.023; W2mag=9.142; e_W2mag=0.020; W3mag=8.927; e_W3mag=0.030; W4mag=8.706; e_W4mag=0.420; WISERef=AAAA
+  J_ApJS_271_55_table4: Name=--LP 716-10 A; NcTR=1; IMass=0.1100; e_IMass=0.0110; n_IMass=see GeneralNotes; Syst=542.1; SystCode=5421000; Plx=59.1128; e_Plx=0.4950; pmRA=-391.3760; e_pmRA=0.5090; pmDE=-218.224; e_pmDE=0.428; PlxPMRef=Gaia EDR3*; NIRref=-----; WISERef=----
+  J_ApJS_271_55_table4: Name=--LP 716-10 B; NcTR=1; IMass=0.0870; e_IMass=0.0090; n_IMass=see GeneralNotes; Syst=542.2; SystCode=5422000; Plx=59.1128; e_Plx=0.4950; pmRA=-391.3760; e_pmRA=0.5090; pmDE=-218.224; e_pmDE=0.428; PlxPMRef=Gaia EDR3*; NIRref=-----; WISERef=----
+  J_ApJS_271_55_notes4: Name=LP 716-10 AB; NcTR=2; Note=Double (Vrijmoet2022). The median delta I value from Vrijmoet2022 is 2.8 mag. Using the composite type of M5.5, we thus estimate that the component types are M5.5 and M8.5 and we estimate masses based on those types.
+  J_ApJS_271_55_notes4: Name=--LP 716-10 A; NcTR=1
+  J_ApJS_271_55_notes4: Name=--LP 716-10 B; NcTR=1
+
+##### RX J0448.7+1003 | J_A+A_693_A228
+  J_A_A_693_A228_tablea1: IDstar=591; IDsystem=163; Name=1RXS J044847.6+100302; Karmn=J04488+100; RA_ICRS=04 48 47.32; DE_ICRS=+10 03 01.4; SpType=M3.0 V; Class=Double; Comp=Aab; SB=SB2; Nplanet=0; GMAG=9.7312; [Fe/H]=-0.20; GaiaDR3=3293154736711966976; 2MASS=04484738+1003025; AllWISE=J044847.33+100301.8; _RA.icrs=04 48 47.38; _DE.icrs=+10 03 02.7
+
+##### RX J0448.7+1003 | J_AJ_163_178
+  J_AJ_163_178_table1: WDS=04488+1003; Name=LEP0448+1003AB; plx=57.896; e_plx=0.397; r_plx=EDR3; Vmag=12.09; r_Vmag=APdr9; (V-K)=4.78; Mult=x; DR2mult=x; SOARRes=Y, T2; Nobs=4
+
+##### RX J0448.7+1003 | J_ApJS_271_55
+  J_ApJS_271_55_table4: Name=RX J0448.7+1003 AB; NcTR=2; RUWE=17.430; Bin?=yes; Syst=535; Ncomp=2; SystCode=5350000; PMJID=PM J04487+1003; 2MASS=2MASS J04484738+1003025; WISE=WISE J044847.33+100301.9; Gaia=Gaia EDR3 3293154736711966976; UCAC4=UCAC4 501-008649; TIC=TIC 399618009; Karmn=Karmn J04488+100; NamesRef=SIMBAD; RAPdeg=72.197157870; e_RAPdeg=0.302500000; DEPdeg=10.050394000; e_DEPdeg=0.1532; NoteEpoch=2016.00; Plx=57.8956; e_Plx=0.3969; pmRA=-58.9780; e_pmRA=0.4170; pmDE=-82.497; e_pmDE=0.297; PlxPMRef=Gaia EDR3; Const=Ori; SpTOpt=M3; SpTOptCode=43.0; r_SpTOpt=Lepine2013; GaiaRV=10.35; e_GaiaRV=0.60; Gmag=10.918000; e_Gmag=0.003000; BPmag=12.346; e_BPmag=0.003; RPmag=9.737; e_RPmag=0.004; Jmag=8.127; e_Jmag=0.023; Hmag=7.599; e_Hmag=0.034; Ksmag=7.306; e_Ksmag=0.023; NIRref=-22-2; W1mag=7.153; e_W1mag=0.030; W2mag=6.996; e_W2mag=0.021; W3mag=6.889; e_W3mag=0.017; W4mag=6.777; e_W4mag=0.077; WISERef=WWWW
+  J_ApJS_271_55_table4: Name=--RX J0448.7+1003 A; NcTR=1; IMass=0.3900; e_IMass=0.0390; n_IMass=see GeneralNotes; Syst=535.1; SystCode=5351000; Plx=57.8956; e_Plx=0.3969; pmRA=-58.9780; e_pmRA=0.4170; pmDE=-82.497; e_pmDE=0.297; PlxPMRef=Gaia EDR3*; NIRref=-----; WISERef=----
+  J_ApJS_271_55_table4: Name=--RX J0448.7+1003 B; NcTR=1; IMass=0.2950; e_IMass=0.0300; n_IMass=see GeneralNotes; Syst=535.2; SystCode=5352000; Plx=57.8956; e_Plx=0.3969; pmRA=-58.9780; e_pmRA=0.4170; pmDE=-82.497; e_pmDE=0.297; PlxPMRef=Gaia EDR3*; NIRref=-----; WISERef=----
+  J_ApJS_271_55_notes4: Name=RX J0448.7+1003 AB; NcTR=2; Note=Double (Vrijmoet2022). The median delta I value from Vrijmoet2022 is 0.4 mag. Using the composite type of M3, we thus estimate that the component types are M3 and M3.5 and we estimate masses based on those types.
+  J_ApJS_271_55_notes4: Name=--RX J0448.7+1003 A; NcTR=1
+  J_ApJS_271_55_notes4: Name=--RX J0448.7+1003 B; NcTR=1
+
+##### G 154-43 | J_AJ_157_216
+  J_AJ_157_216_table3: Name=G 154-43; m_Name=AB; PM=0.395; PA=141.8; r_PA=72; Plx=77.21; e_Plx=1.08; o_Plx=1; r_Plx=73
+  J_AJ_157_216_table4: Name=G 154-43; m_Name=A; more=*; Nsys=2; Vmag=14.13; Rmag=12.72; Imag=10.90; ORef=40; Jmag=9.13; Hmag=8.530; Ksmag=8.28; ph-ccd=9.9; e_ph-ccd=1.5; Vdb=14.27; M*=0.161; SimbadName=G 154-43
+  J_AJ_157_216_table4: Name=G 154-43; m_Name=B; more=*; Nsys=0; dV=2.12; Vdb=16.39; M*=0.111; SimbadName=G 154-43
+  J_AJ_157_216_table11: Name=G 154-43; Nsys=2; Map=AB; l_Sep=<; Sep=1.0000; Epoch=2015; Tech=astdet; r_Tech=113; SimbadName=G 154-43
+
+##### G 154-43 | J_AJ_160_215
+  J_AJ_160_215_table2: Name=G154-043      AB; plxRECO=73.76; e_plxRECO=0.87; r_plxRECO=*; RECONS=*
+  J_AJ_160_215_table1: Name=G154-043      AB; Filt=R; Nsea=8s; Nfrm=103; Cover-b=2010.20
+
+##### G 154-43 | J_AJ_163_178
+  J_AJ_163_178_table1: WDS=18036-1859; Name=G154-043AB; plx=75.604; e_plx=0.681; r_plx=EDR3; Vmag=14.13; r_Vmag=Win15; (V-K)=5.85; PB=x; Mult=x; DR2mult=x; SOARRes=Y, T2; Nobs=2
+
+##### G 154-43 | J_AJ_167_174
+  J_AJ_167_174_table2: Name=18033605-1858503; GaiaDR3=4095396422225930624; Gmag=12.5; RPmag=11.1; Dist=13.2; r_Dist=6; Comp=Y; 2M=2M; SimbadName=2MASS J18033605-1858503
+
+##### G 154-43 | J_AJ_167_56
+  J_AJ_167_56_table1: Ndet=0; Name=18033605-1858503; Gaia=4095396422225930624; Gmag=12.5; RPmag=11.1; Dist=13.2; r_Dist=8; RUWE=13.6; IPDFMP=28; Comp?=N; SimbadName=2MASS J18033605-1858503
+
+##### G 154-43 | J_ApJS_271_55
+  J_ApJS_271_55_table4: Name=G 154-43 AB; NcTR=2; MassSH=0.243; e_MassSH=0.067; RUWE=13.555; Syst=2067; Ncomp=2; SystCode=20670000; Giclas=G 154-43; NLTT=NLTT 45843; PMJID=PM J18036-1858; 2MASS=2MASS J18033605-1858503; WISE=WISEA J180336.18-185853.3; Gaia=Gaia EDR3 4095396422225930624; UCAC4=UCAC4 356-122854; TIC=TIC 103218117; Karmn=Karmn J18036-189; NamesRef=SIMBAD; RAPdeg=270.900957900; e_RAPdeg=0.456000000; DEPdeg=-18.982054000; e_DEPdeg=0.4096; NoteEpoch=2016.00; Plx=75.6040; e_Plx=0.6810; pmRA=171.7870; e_pmRA=0.6710; pmDE=-338.337; e_pmDE=0.401; PlxPMRef=Gaia EDR3; Const=Sgr; SpTOpt=M5 V; SpTOptCode=45.0; r_SpTOpt=Alonso-Floriano2015; GaiaRV=-49.18; e_GaiaRV=3.52; Gmag=12.455000; e_Gmag=0.004000; BPmag=14.389; e_BPmag=0.004; RPmag=11.118; e_RPmag=0.004; Jmag=9.131; e_Jmag=0.019; Hmag=8.530; e_Hmag=0.031; Ksmag=8.275; e_Ksmag=0.034; NIRref=-22-2; W1mag=7.977; e_W1mag=0.024; W2mag=7.812; e_W2mag=0.020; W3mag=7.727; e_W3mag=0.024; W4mag=7.343; e_W4mag=0.164; WISERef=AAAA
+  J_ApJS_271_55_table4: Name=--G 154-43 A; NcTR=1; IMass=0.1500; e_IMass=0.0150; n_IMass=literature; Massl=0.150; n_Massl=delta mag; r_Massl=Vrijmoet2022; Syst=2067.1; SystCode=20671000; Plx=75.6040; e_Plx=0.6810; pmRA=171.7870; e_pmRA=0.6710; pmDE=-338.337; e_pmDE=0.401; PlxPMRef=Gaia EDR3*; NIRref=-----; WISERef=----
+  J_ApJS_271_55_table4: Name=--G 154-43 B; NcTR=1; IMass=0.1200; e_IMass=0.0120; n_IMass=literature; Massl=0.120; n_Massl=delta mag; r_Massl=Vrijmoet2022; Syst=2067.2; SystCode=20672000; Plx=75.6040; e_Plx=0.6810; pmRA=171.7870; e_pmRA=0.6710; pmDE=-338.337; e_pmDE=0.401; PlxPMRef=Gaia EDR3*; NIRref=-----; WISERef=----
+  J_ApJS_271_55_notes4: Name=G 154-43 AB; NcTR=2; Note=Double (Winters2017). See also Vrijmoet2022.
+  J_ApJS_271_55_notes4: Name=--G 154-43 A; NcTR=1
+  J_ApJS_271_55_notes4: Name=--G 154-43 B; NcTR=1
+
+##### LSR J1809-0219 | J_AJ_163_178
+  J_AJ_163_178_table1: WDS=18097-0220; Name=LSR1809-0219; plx=61.245; e_plx=0.453; r_plx=DR2; Vmag=15.10; r_Vmag=Win15; (V-K)=5.83; DR2mult=x; SOARRes=N, T2; Nobs=1
+
+##### LSR J1809-0219 | J_AJ_167_56
+  J_AJ_167_56_table1: Ndet=0; Name=18094366-0219347; Gaia=4177855052651068928; Gmag=13.4; RPmag=12.1; Dist=16.3; r_Dist=7; IPDFMP=0; Comp?=N; SimbadName=2MASS J18094366-0219347
+
+##### LSR J1809-0219 | J_ApJS_271_55
+  J_ApJS_271_55_table4: Name=LSR J1809-0219; NcTR=1; IMass=0.1630; e_IMass=0.0050; n_IMass=M_Ks; MassKs=0.163; e_MassKs=0.005; MassG=0.156; e_MassG=0.022; Syst=2082; Ncomp=1; SystCode=20820000; 2MASS=2MASS J18094366-0219347; WISE=WISEA J180943.69-021940.7; TIC=TIC 250647917; NamesRef=SIMBAD; RAPdeg=272.432125700; e_RAPdeg=0.370400000; DEPdeg=-2.328701000; e_DEPdeg=0.3762; NoteEpoch=2015.50; Plx=61.2451; e_Plx=0.4534; pmRA=6.3290; e_pmRA=0.7150; pmDE=-533.337; e_pmDE=0.637; PlxPMRef=Gaia DR2; Const=Ser; SpTOpt=M4.5 V; SpTOptCode=44.5; r_SpTOpt=Lepine2003; GaiaRV=60.73; e_GaiaRV=20.35; Gmag=13.452000; e_Gmag=0.001000; BPmag=15.382; e_BPmag=0.003; RPmag=12.135; e_RPmag=0.002; Jmag=10.121; e_Jmag=0.023; Hmag=9.609; e_Hmag=0.024; Ksmag=9.271; e_Ksmag=0.023; NIRref=-22-2; W1mag=9.067; e_W1mag=0.023; W2mag=8.874; e_W2mag=0.019; W3mag=8.618; e_W3mag=0.028; W4mag=7.974; e_W4mag=0.228; WISERef=AAAA
+  J_ApJS_271_55_notes4: Name=LSR J1809-0219; NcTR=1; Note=Source has no parallax or proper motion solution in Gaia eDR3.
+
+##### LSPM J1925+0938 | J_A+A_693_A228
+  J_A_A_693_A228_tablea1: IDstar=2161; IDsystem=0; Name=LSPM J1925+0938; Karmn=J19255+096; RA_ICRS=19 25 31.00; DE_ICRS=+09 38 19.4; SpType=M8.5 V; Comp=-; Nplanet=0; Mass=0.1020; Rad=0.1064; LBol=1.16349e-03; GMAG=14.5337; Teff=2400; logg=4.00; GaiaDR3=4308488780772030336; 2MASS=19253089+0938235; AllWISE=J192530.97+093820.7; _RA.icrs=19 25 30.91; _DE.icrs=+09 38 23.3
+
+##### LSPM J1925+0938 | J_ApJS_271_55
+  J_ApJS_271_55_table4: Name=2MASS J19253089+0938235; NcTR=2; RUWE=2.745; Syst=2246; Ncomp=2; SystCode=22460000; LSPM=LSPM J1925+0938; 2MASS=2MASS J19253089+0938235; WISE=WISEA J192530.97+093820.7; Gaia=Gaia EDR3 4308488780772030336; TIC=TIC 133312726; NamesRef=SIMBAD; RAPdeg=291.379171100; e_RAPdeg=0.153100000; DEPdeg=9.638733000; e_DEPdeg=0.1618; NoteEpoch=2016.00; Plx=58.9120; e_Plx=0.1897; pmRA=80.1860; e_pmRA=0.1870; pmDE=-242.866; e_pmDE=0.193; PlxPMRef=Gaia EDR3; Const=Aql; SpTOpt=M8; SpTOptCode=48.0; r_SpTOpt=West2015; Gmag=15.683000; e_Gmag=0.004000; BPmag=19.175; e_BPmag=0.030; RPmag=14.094; e_RPmag=0.004; Jmag=11.214; e_Jmag=0.026; Hmag=10.519; e_Hmag=0.022; Ksmag=10.024; e_Ksmag=0.022; NIRref=-22-2; W1mag=9.707; e_W1mag=0.023; W2mag=9.468; e_W2mag=0.020; W3mag=9.071; e_W3mag=0.029; W4mag=8.531; WISERef=AAAA
+  J_ApJS_271_55_table4: Name=--2MASS J19253089+0938235 A; NcTR=1; IMass=0.0910; e_IMass=0.0090; n_IMass=see GeneralNotes; Syst=2246.1; SystCode=22461000; Plx=58.9120; e_Plx=0.1897; pmRA=80.1860; e_pmRA=0.1870; pmDE=-242.866; e_pmDE=0.193; PlxPMRef=Gaia EDR3*; KMKO=10.530; e_KMKO=0.030; NIRref=---x-; WISERef=----
+  J_ApJS_271_55_table4: Name=--2MASS J19253089+0938235 B; NcTR=1; IMass=0.0870; e_IMass=0.0090; n_IMass=see GeneralNotes; Syst=2246.2; SystCode=22462000; Plx=58.9120; e_Plx=0.1897; pmRA=80.1860; e_pmRA=0.1870; pmDE=-242.866; e_pmDE=0.193; PlxPMRef=Gaia EDR3*; KMKO=10.820; e_KMKO=0.030; NIRref=---x-; WISERef=----
+  J_ApJS_271_55_notes4: Name=2MASS J19253089+0938235; NcTR=2; Note=Common-proper-motion double (Kirkpatrick2024). Using the measured delta K value of 0.29 mag (Kirkpatrick2024), we use the composite spectral type to estimate individual types of M8 and M8.5. We estimate individual masses based on these types.
+  J_ApJS_271_55_notes4: Name=--2MASS J19253089+0938235 A; NcTR=1
+  J_ApJS_271_55_notes4: Name=--2MASS J19253089+0938235 B; NcTR=1
+
+##### V* V1274 Her | J_A+A_693_A228
+  J_A_A_693_A228_tablea1: IDstar=1964; IDsystem=0; Name=V1274 Her; Karmn=J17338+169; RA_ICRS=17 33 53.03; DE_ICRS=+16 55 11.0; SpType=M5.5 V; Comp=-; Nplanet=0; Mass=0.3165; Rad=0.3227; LBol=9.41557e-03; GMAG=11.3232; Teff=3165; logg=3.50; [Fe/H]=-0.02; GaiaDR3=4549983418742839808; 2MASS=17335314+1655129; AllWISE=J173353.07+165511.6; _RA.icrs=17 33 53.18; _DE.icrs=+16 55 13.1
+
+##### V* V1274 Her | J_AJ_159_139
+  J_AJ_159_139_table5: LSPM=J1733+1655; Gaia=4549983418742839808; Obs=2017-04-30; NAO=0; NGaia=0; TIC=400361232; SimbadName=LSPM J1733+1655
+
+##### V* V1274 Her | J_AJ_167_56
+  J_AJ_167_56_table1: Ndet=2; Name=17335314+1655129; Gaia=4549983418742839808; Gmag=12.4; RPmag=11.0; Dist=16.4; r_Dist=8; RUWE=16.4; IPDFMP=0; Comp?=Y; SimbadName=2MASS J17335314+1655129
+
+##### V* V1274 Her | J_ApJS_271_55
+  J_ApJS_271_55_table4: Name=LSPM J1733+1655; NcTR=1; IMass=0.3000; e_IMass=0.0100; n_IMass=M_Ks; MassKs=0.300; e_MassKs=0.010; MassG=0.227; e_MassG=0.017; RUWE=16.409; Bin?=yes; Syst=2008; Ncomp=1; SystCode=20080000; LSPM=LSPM J1733+1655; PMJID=PM J17338+1655; 2MASS=2MASS J17335314+1655129; WISE=WISEA J173353.07+165511.6; Gaia=Gaia EDR3 4549983418742839808; UCAC4=UCAC4 535-065571; TIC=TIC 400361232; Var=V* V1274 Her; VarType=BY Dra; Karmn=Karmn J17338+169; NamesRef=SIMBAD; RAPdeg=263.470948600; e_RAPdeg=0.306800000; DEPdeg=16.919716000; e_DEPdeg=0.3285; NoteEpoch=2016.00; Plx=60.9122; e_Plx=0.4797; pmRA=-135.0470; e_pmRA=0.4600; pmDE=-130.470; e_pmDE=0.445; PlxPMRef=Gaia EDR3; Const=Her; SpTOpt=M5.5; SpTOptCode=45.5; r_SpTOpt=Lepine2013; GaiaRV=-15.27; e_GaiaRV=2.29; Gmag=12.400000; e_Gmag=0.003000; BPmag=14.557; e_BPmag=0.009; RPmag=11.021; e_RPmag=0.005; Jmag=8.895; e_Jmag=0.027; Hmag=8.299; e_Hmag=0.033; Ksmag=7.995; e_Ksmag=0.023; NIRref=-22-2; W1mag=7.791; e_W1mag=0.028; W2mag=7.575; e_W2mag=0.020; W3mag=7.412; e_W3mag=0.017; W4mag=7.31; e_W4mag=0.137; WISERef=AAAA
+  J_ApJS_271_55_notes4: Name=LSPM J1733+1655; NcTR=1; Note=Clark2022 identify a candidate companion at sep = 0.14 arcsec, theta = 101 deg, epoch = 2017.3 and again at sep = 0.36 arcsec, theta = 63 deg, epoch = 2019.7, but this appears to better match a background source than a physical companion.
+  J_ApJS_271_55_table9: Name=LSPM J1733+1655; SpT=M5.5; Simbad=Simbad
+
+##### BD+25  3173 | J_A+A_693_A228
+  J_A_A_693_A228_tablea1: IDstar=1908; IDsystem=0; Name=Ross 860; Karmn=J16581+257; RA_ICRS=16 58 08.71; DE_ICRS=+25 44 30.8; SpType=M1.0 V; Comp=-; Nplanet=1; Mass=0.4870; Rad=0.4843; LBol=4.50030e-02; GMAG=8.7402; Teff=3782; logg=5.50; [Fe/H]=-0.05; GaiaDR3=4572835535272627712; 2MASS=16580884+2544392; AllWISE=J165808.75+254433.6; _RA.icrs=16 58 08.85; _DE.icrs=+25 44 38.9
+
+##### BD+25  3173 | J_AJ_157_216
+  J_AJ_157_216_table3: Name=GJ 649; PM=0.520; PA=192.6; r_PA=28; Plx=97.28; e_Plx=1.32; o_Plx=2; r_Plx=68,69
+  J_AJ_157_216_table4: Name=GJ 649; Nsys=1; Vmag=9.69; Rmag=8.72; Imag=7.64; ORef=37; Jmag=6.45; Hmag=5.870; Ksmag=5.62; ph-ccd=8.8; e_ph-ccd=1.4; Vdb=9.69; M*=0.505; SimbadName=GJ 649
+
+##### BD+25  3173 | J_AJ_159_139
+  J_AJ_159_139_table5: LSPM=J1658+2544; Gaia=4572835535272064768; Obs=2016-07-05; NAO=0; NGaia=0; TIC=236743275; SimbadName=LSPM J1658+2544
+
+##### BD+25  3173 | J_AJ_167_174
+  J_AJ_167_174_table2: Name=16580884+2544392; GaiaDR3=4572835535272627712; Gmag=8.8; RPmag=7.8; Dist=10.4; r_Dist=6; Comp=N; 2M=2M; SimbadName=2MASS J16580884+2544392
+
+##### BD+25  3173 | J_AJ_167_56
+  J_AJ_167_56_table1: Ndet=0; Name=16580884+2544392; Gaia=4572835535272627712; Gmag=8.8; RPmag=7.8; Dist=10.4; r_Dist=8; RUWE=1.2; IPDFMP=0; Comp?=N; SimbadName=2MASS J16580884+2544392
+
+##### BD+25  3173 | J_ApJS_254_42
+  J_ApJS_254_42_catalog: HIP=83043; Gaia=4572835535272627712; RA_ICRS=254.53630396650; DE_ICRS=+25.74187427289; RV=3.566; e_RV=0.405; r_RV=Gaia_DR2; plx=96.2333; e_plx=0.0244; pmRA=-115.314; pmDE=-508.087; e_pmRA=0.029; e_pmDE=0.035; pmRAhg=-115.294; pmDEhg=-508.059; e_pmRAhg=0.030; e_pmDEhg=0.042; pmRAhip=-114.057; pmDEhip=-506.842; e_pmRAhip=0.985; e_pmDEhip=1.309; EpochRAgaia=2016.0; EpochDEgaia=2016.2; EpochRAhip=1991.2; EpochDEhip=1991.1; dpmRA=0.0027; dpmDE=0.0041; chi2=4.431e-01; Simbad=Simbad
+
+##### BD+25  3173 | J_ApJS_271_55
+  J_ApJS_271_55_table4: Name=BD+25 3173; NcTR=1; IMass=0.5140; e_IMass=0.0160; n_IMass=M_Ks; Massl=0.533; e_Massl=0.007; n_Massl=spec-model; r_Massl=Schweitzer2019; MassSH=0.505; e_MassSH=0.055; MassKs=0.514; e_MassKs=0.016; MassG=0.512; e_MassG=0.023; Npl=1; RUWE=1.164; Syst=1930; Ncomp=1; SystCode=19300000; BD=BD+25 3173; Ross=Ross 860; Giclas=G 169-38,G 170-6; LHS=LHS 3257; LFT=LFT 1313; NLTT=NLTT 43922; LTT=LTT 15016; LSPM=LSPM J1658+2544; PMID=PM 16561+2550; PMJID=PM J16581+2544; 2MASS=2MASS J16580884+2544392; WISE=WISE J165808.77+254433.9; Gaia=Gaia EDR3 4572835535272627712; HIC=HIC 83043; HIP=HIP 83043; TYC=TYC 2063-479-1; UCAC4=UCAC4 579-054393; TIC=TIC 236743275; GJ=GJ 649; Karmn=Karmn J16581+257; NamesRef=SIMBAD; RAPdeg=254.536304400; e_RAPdeg=0.015900000; DEPdeg=25.741901000; e_DEPdeg=0.0190; NoteEpoch=2016.00; Plx=96.2333; e_Plx=0.0244; pmRA=-115.3140; e_pmRA=0.0210; pmDE=-508.087; e_pmDE=0.026; PlxPMRef=Gaia EDR3; Const=Her; SpTOpt=M1.5; SpTOptCode=41.5; r_SpTOpt=Lepine2013; GaiaRV=3.76; e_GaiaRV=0.13; Gmag=8.824000; e_Gmag=0.003000; BPmag=9.900; e_BPmag=0.003; RPmag=7.788; e_RPmag=0.004; Jmag=6.448; e_Jmag=0.021; Hmag=5.865; e_Hmag=0.020; Ksmag=5.624; e_Ksmag=0.016; NIRref=-22-2; W1mag=5.502; e_W1mag=0.065; W2mag=5.289; e_W2mag=0.032; W3mag=5.376; e_W3mag=0.015; W4mag=5.234; e_W4mag=0.029; WISERef=WWWW
+  J_ApJS_271_55_notes4: Name=BD+25 3173; NcTR=1
+  J_ApJS_271_55_table15: Name=BD+25 3173; SName=1658+2544; Np=1; Note=consider; Mpsini=0.32800; e_Mpsini=0.03200; r_Mp=53; SimbadName=BD+25 3173
+
+##### LEHPM 3115 | J_ApJS_271_55
+  J_ApJS_271_55_table4: Name=LEHPM 3115; NcTR=1; IMass=0.1480; e_IMass=0.0160; n_IMass=M_Ks; MassKs=0.148; e_MassKs=0.016; Syst=344; Ncomp=1; SystCode=3440000; LEHPM=LEHPM 3115; 2MASS=2MASS J03090022-4924513; WISE=WISEA J030900.39-492450.1; UCAC4=UCAC4 203-002958; TIC=TIC 200700661; NamesRef=SIMBAD; RAPdeg=47.251945500; DEPdeg=-49.413785000; NoteEpoch=2015.50; Plx=57.5000; e_Plx=6.2000; pmRA=129.9000; e_pmRA=1.4000; pmDE=102.400; e_pmDE=1.300; PlxPMRef=Finch2018; Const=Hor; SpTOpt=M4.5e; SpTOptCode=44.5; r_SpTOpt=Reyle2006; Jmag=10.486; e_Jmag=0.024; Hmag=9.916; e_Hmag=0.023; Ksmag=9.629; e_Ksmag=0.021; NIRref=-22-2; W1mag=9.478; e_W1mag=0.023; W2mag=9.284; e_W2mag=0.020; W3mag=9.117; e_W3mag=0.029; W4mag=8.728; e_W4mag=0.331; WISERef=AAAA
+  J_ApJS_271_55_notes4: Name=LEHPM 3115; NcTR=1; Note=No astrometric solution in either Gaia DR2 or EDR3. Likely a binary.
+
+##### LP  848-50 | J_AJ_157_216
+  J_AJ_157_216_table3: Name=LP 848-50; m_Name=AB; PM=0.205; PA=15.4; r_PA=72; Plx=94.11; e_Plx=1.30; o_Plx=1; r_Plx=73
+  J_AJ_157_216_table4: Name=LP 848-50; m_Name=A; more=*; Nsys=2; Vmag=16.53; Rmag=14.60; Imag=12.47; ORef=41; Jmag=10.28; Hmag=9.670; Ksmag=9.34; ph-ccd=9.7; e_ph-ccd=1.6; Vdb=16.53; M*=0.105; SimbadName=LP 848-50
+  J_AJ_157_216_table4: Name=LP 848-50; m_Name=B; more=*; Nsys=0; dV=3.18; Vdb=19.71; M*=0.075; SimbadName=LP 848-50
+  J_AJ_157_216_table11: Name=LP 848-50; Nsys=2; Map=AB; l_Sep=<; Sep=1.0000; Epoch=2016; Tech=astdet; r_Tech=113; SimbadName=LP 848-50
+
+##### LP  848-50 | J_AJ_160_215
+  J_AJ_160_215_table2: Name=LP848-050     AB; plxRECO=91.46; e_plxRECO=1.18; r_plxRECO=*; RECONS=*
+  J_AJ_160_215_table1: Name=LP848-050     AB; Filt=R; Nsea=8s; Nfrm=93; Cover-b=2010.16
+
+##### LP  848-50 | J_AJ_163_178
+  J_AJ_163_178_table1: WDS=10427-2416; Name=LP848-050AB; plx=96.149; e_plx=0.469; r_plx=DR2; Vmag=16.53; r_Vmag=Win17; (V-K)=7.19; PB=x; Mult=x; DR2mult=x; SOARRes=N, T2; Nobs=2
+
+##### LP  848-50 | J_ApJS_271_55
+  J_ApJS_271_55_table4: Name=LP 848-50 AB; NcTR=2; Syst=1211; Ncomp=2; SystCode=12110000; LP=LP 848-50; NLTT=NLTT 25128; SIPS=SIPS J1042-2416; 2MASS=2MASS J10424135-2416050; WISE=WISEA J104241.39-241602.6; TIC=TIC 188035578; NamesRef=SIMBAD; RAPdeg=160.672533000; e_RAPdeg=0.375400000; DEPdeg=-24.267132000; e_DEPdeg=0.3906; NoteEpoch=2015.50; Plx=96.1493; e_Plx=0.4686; pmRA=40.7870; e_pmRA=0.7660; pmDE=156.582; e_pmDE=0.693; PlxPMRef=Gaia DR2; Const=Hya; SpTOpt=M6.5; SpTOptCode=46.5; r_SpTOpt=Kirkpatrick2024; Gmag=14.092000; e_Gmag=0.001000; BPmag=16.747; e_BPmag=0.008; RPmag=12.641; e_RPmag=0.004; Jmag=10.277; e_Jmag=0.026; Hmag=9.672; e_Hmag=0.024; Ksmag=9.338; e_Ksmag=0.021; NIRref=-22-2; W1mag=9.074; e_W1mag=0.023; W2mag=8.854; e_W2mag=0.020; W3mag=8.555; e_W3mag=0.026; W4mag=8.787; e_W4mag=0.427; WISERef=AAAA
+  J_ApJS_271_55_table4: Name=--LP 848-50 A; NcTR=1; IMass=0.1020; e_IMass=0.0100; n_IMass=see GeneralNotes; Syst=1211.1; SystCode=12111000; Plx=96.1493; e_Plx=0.4686; pmRA=40.7870; e_pmRA=0.7660; pmDE=156.582; e_pmDE=0.693; PlxPMRef=Gaia DR2*; NIRref=-----; WISERef=----
+  J_ApJS_271_55_table4: Name=--LP 848-50 B; NcTR=1; IMass=0.0510; e_IMass=0.0170; n_IMass=see GeneralNotes; Syst=1211.2; SystCode=12112000; Plx=96.1493; e_Plx=0.4686; pmRA=40.7870; e_pmRA=0.7660; pmDE=156.582; e_pmDE=0.693; PlxPMRef=Gaia DR2*; NIRref=-----; WISERef=----
+  J_ApJS_271_55_notes4: Name=LP 848-50 AB; NcTR=2; Note=Binary (Winters2019b). See Vrijmoet2022, who failed to detect the secondary. Has no parallax or proper motion solution in Gaia eDR3. As this is an astrometric detection from Winters2019b, little is known about the secondary. We use the composite type to estimate the primary's mass, and we adopt a wide range of lower masses for the secondary's estimate.
+  J_ApJS_271_55_notes4: Name=--LP 848-50 A; NcTR=1
+  J_ApJS_271_55_notes4: Name=--LP 848-50 B; NcTR=1
+  J_ApJS_271_55_tablea2: Name=LP 848-50; SName=1042-2416; Inst=Palomar/DBSP; Obs=2021-12-06; ObsCode=S; SpTOpt=M6.5
+
+##### L  106-15 | J_AJ_160_215
+  J_AJ_160_215_table2: Name=NLTT36064; plxRECO=65.00; e_plxRECO=1.97; r_plxRECO=Win17
+
+##### L  106-15 | J_AJ_163_178
+  J_AJ_163_178_table1: WDS=14041-6615; Name=NLTT36064AB; plx=61.860; e_plx=0.461; r_plx=EDR3; Vmag=11.59; r_Vmag=Win15; (V-K)=4.67; DR2mult=x; SOARRes=Y, T2; Nobs=3
+
+##### L  106-15 | J_ApJS_271_55
+  J_ApJS_271_55_table4: Name=L 106-15 AB; NcTR=2; MassSH=0.503; e_MassSH=0.002; RUWE=29.511; Bin?=yes; Syst=1606; Ncomp=2; SystCode=16060000; L=L 106-15; NLTT=NLTT 36064; PMJID=PM J14041-6614; 2MASS=2MASS J14040823-6614378; WISE=WISE J140408.99-661436.6; Gaia=Gaia EDR3 5851167679807239808; UCAC4=UCAC4 119-095017; TIC=TIC 448465432; NamesRef=SIMBAD; RAPdeg=211.039237400; e_RAPdeg=0.292100000; DEPdeg=-66.243331000; e_DEPdeg=0.3879; NoteEpoch=2016.00; Plx=61.8603; e_Plx=0.4608; pmRA=455.3880; e_pmRA=0.3380; pmDE=111.887; e_pmDE=0.452; PlxPMRef=Gaia EDR3; Const=Cir; SpTOpt=M3; SpTOptCode=43.0; r_SpTOpt=Gaidos2014; GaiaRV=18.25; e_GaiaRV=1.36; Gmag=10.498000; e_Gmag=0.003000; BPmag=11.842; e_BPmag=0.003; RPmag=9.347; e_RPmag=0.004; Jmag=7.783; e_Jmag=0.024; Hmag=7.145; e_Hmag=0.024; Ksmag=6.915; e_Ksmag=0.020; NIRref=-22-2; W1mag=6.700; e_W1mag=0.037; W2mag=6.652; e_W2mag=0.019; W3mag=6.565; e_W3mag=0.016; W4mag=6.551; e_W4mag=0.064; WISERef=WWWW
+  J_ApJS_271_55_table4: Name=--L 106-15 A; NcTR=1; IMass=0.3900; e_IMass=0.0390; n_IMass=see GeneralNotes; Syst=1606.1; SystCode=16061000; Plx=61.8603; e_Plx=0.4608; pmRA=455.3880; e_pmRA=0.3380; pmDE=111.887; e_pmDE=0.452; PlxPMRef=Gaia EDR3*; NIRref=-----; WISERef=----
+  J_ApJS_271_55_table4: Name=--L 106-15 B; NcTR=1; IMass=0.1020; e_IMass=0.0100; n_IMass=see GeneralNotes; Syst=1606.2; SystCode=16062000; Plx=61.8603; e_Plx=0.4608; pmRA=455.3880; e_pmRA=0.3380; pmDE=111.887; e_pmDE=0.452; PlxPMRef=Gaia EDR3*; NIRref=-----; WISERef=----
+  J_ApJS_271_55_notes4: Name=L 106-15 AB; NcTR=2; Note=Double (Vrijmoet2022). We use the delta I magnitude of 3.9 mag from Vrijmoet2020 to decompose the composite spectral type into individual types of M3 and M6.5, which we use to estimate individual masses.
+  J_ApJS_271_55_notes4: Name=--L 106-15 A; NcTR=1
+  J_ApJS_271_55_notes4: Name=--L 106-15 B; NcTR=1
+
+##### LEHPM 4771 | J_AJ_160_215
+  J_AJ_160_215_table2: Name=LEHPM1-4771   AB; plxRECO=63.70; e_plxRECO=1.11; r_plxRECO=Win17
+
+##### LEHPM 4771 | J_AJ_163_178
+  J_AJ_163_178_table1: WDS=22302-5345; Name=LEHPM1-4771AB; plx=64.358; e_plx=0.389; r_plx=EDR3; Vmag=14.47; r_Vmag=Win15; (V-K)=5.84; PB=x; Mult=x; DR2mult=x; SOARRes=Y, T2; rOrbit=Vri20; Nobs=5
+
+##### LEHPM 4771 | J_ApJS_271_55
+  J_ApJS_271_55_table4: Name=LEHPM 4771 AB; NcTR=2; RUWE=17.300; Bin?=yes; Syst=2588; Ncomp=2; SystCode=25880000; LEHPM=LEHPM 4771; PMJID=PM J22301-5344; 2MASS=2MASS J22300946-5344551; WISE=WISEA J223009.37-534503.2; Gaia=Gaia EDR3 6509993810151618304; UCAC4=UCAC4 182-217021; TIC=TIC 144067450; NamesRef=SIMBAD; RAPdeg=337.538827300; e_RAPdeg=0.222300000; DEPdeg=-53.752054000; e_DEPdeg=0.2834; NoteEpoch=2016.00; Plx=64.3577; e_Plx=0.3893; pmRA=-54.6770; e_pmRA=0.2960; pmDE=-737.753; e_pmDE=0.403; PlxPMRef=Gaia EDR3; Const=Gru; SpTOpt=M4.5; SpTOptCode=44.5; r_SpTOpt=Reyle2006; GaiaRV=29.58; e_GaiaRV=0.77; Gmag=12.792000; e_Gmag=0.003000; BPmag=14.719; e_BPmag=0.005; RPmag=11.476; e_RPmag=0.004; Jmag=9.538; e_Jmag=0.023; Hmag=8.955; e_Hmag=0.022; Ksmag=8.629; e_Ksmag=0.020; NIRref=-22-2; W1mag=8.430; e_W1mag=0.023; W2mag=8.267; e_W2mag=0.020; W3mag=8.096; e_W3mag=0.019; W4mag=7.999; e_W4mag=0.165; WISERef=AAAA
+  J_ApJS_271_55_table4: Name=--LEHPM 4771 A; NcTR=1; IMass=0.1700; e_IMass=0.0170; n_IMass=see GeneralNotes; Syst=2588.1; SystCode=25881000; Plx=64.3577; e_Plx=0.3893; pmRA=-54.6770; e_pmRA=0.2960; pmDE=-737.753; e_pmDE=0.403; PlxPMRef=Gaia EDR3*; NIRref=-----; WISERef=----
+  J_ApJS_271_55_table4: Name=--LEHPM 4771 B; NcTR=1; IMass=0.1100; e_IMass=0.0110; n_IMass=see GeneralNotes; Syst=2588.2; SystCode=25882000; Plx=64.3577; e_Plx=0.3893; pmRA=-54.6770; e_pmRA=0.2960; pmDE=-737.753; e_pmDE=0.403; PlxPMRef=Gaia EDR3*; NIRref=-----; WISERef=----
+  J_ApJS_271_55_notes4: Name=LEHPM 4771 AB; NcTR=2; Note=Double (Vrijmoet2020). See also Vrijmoet2022, who measures a median delta I of 1.1 mag. Using the composite type of M4.5, we estimate component spectral types of M4.5 and M5.5, which we use to estimate the individual masses.
+  J_ApJS_271_55_notes4: Name=--LEHPM 4771 A; NcTR=1
+  J_ApJS_271_55_notes4: Name=--LEHPM 4771 B; NcTR=1
