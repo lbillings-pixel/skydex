@@ -1,0 +1,1424 @@
+{
+ "rules": "RULES_B.json + docs/prereg.md (B1-B3)",
+ "continua": [
+  "C1_p90",
+  "C2_p80",
+  "C3_lin"
+ ],
+ "targets": {
+  "BPS CS 22959-0126": {
+   "status": "robust",
+   "n_continua_reproduced": 3,
+   "label": "comparable_to_strong_REE_Ap",
+   "n_continua_extreme": 0,
+   "ensemble_below_minimum_B1": false,
+   "n_narrow_built": 30,
+   "per_continuum": {
+    "C1_p90": {
+     "reproduced": true,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": true,
+      "PrIII_7782": true,
+      "CeII_4774": true,
+      "EuII_6645": true
+     },
+     "z": {
+      "NdIII_5677": 21.24485600396852,
+      "NdIII_5802": 21.560234500682167,
+      "NdIII_5852": 14.267914560370533,
+      "PrNdIII_5844": 13.875820663637956,
+      "PrIII_6707": 7.206800563938059,
+      "PrIII_7782": 15.570460348997429,
+      "CeII_4774": 17.679547173140925,
+      "EuII_6645": 32.556629204232465,
+      "BaII_5854": 6.802797669187731,
+      "BaII_6497": 5.458320295650368,
+      "OI_7774": -6.725472514108779
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -24.714617186414245,
+      "PrNdIII_5844": -62.82826963606283,
+      "PrIII_6707": -31.51720014607045,
+      "PrIII_7782": -52.64144844021368
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    },
+    "C2_p80": {
+     "reproduced": true,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": true,
+      "PrIII_7782": true,
+      "CeII_4774": true,
+      "EuII_6645": true
+     },
+     "z": {
+      "NdIII_5677": 30.434969092589405,
+      "NdIII_5802": 33.71343223826885,
+      "NdIII_5852": 17.126575319028706,
+      "PrNdIII_5844": 15.728657348941768,
+      "PrIII_6707": 7.9393223678907905,
+      "PrIII_7782": 18.924504431337926,
+      "CeII_4774": 18.62531898281206,
+      "EuII_6645": 36.802948809602746,
+      "BaII_5854": 8.29255158053202,
+      "BaII_6497": 4.801654611124107,
+      "OI_7774": -6.81916296272001
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -20.196320295105238,
+      "PrNdIII_5844": -64.95103550495332,
+      "PrIII_6707": -27.859215396321837,
+      "PrIII_7782": -50.71498615509927
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    },
+    "C3_lin": {
+     "reproduced": true,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": false,
+      "PrIII_7782": true,
+      "CeII_4774": true,
+      "EuII_6645": true
+     },
+     "z": {
+      "NdIII_5677": 23.606430476933966,
+      "NdIII_5802": 22.038044773488277,
+      "NdIII_5852": 14.16513214263909,
+      "PrNdIII_5844": 11.876540805116294,
+      "PrIII_6707": 5.3896437517951785,
+      "PrIII_7782": 12.539823875610919,
+      "CeII_4774": 13.816535266801113,
+      "EuII_6645": 31.118665567839333,
+      "BaII_5854": 5.926651389141068,
+      "BaII_6497": 4.116701220082434,
+      "OI_7774": -6.304678321147635
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -28.598697491092537,
+      "PrNdIII_5844": -51.793808034854834,
+      "PrIII_6707": -24.98684726501397,
+      "PrIII_7782": -52.340291093410855
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    }
+   },
+   "k2_flags": []
+  },
+  "GALAH 200515003701040": {
+   "status": "partial",
+   "n_continua_reproduced": 2,
+   "label": "comparable_to_strong_REE_Ap",
+   "n_continua_extreme": 0,
+   "ensemble_below_minimum_B1": false,
+   "n_narrow_built": 30,
+   "per_continuum": {
+    "C1_p90": {
+     "reproduced": true,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": true,
+      "PrIII_7782": true,
+      "CeII_4774": false,
+      "EuII_6645": true
+     },
+     "z": {
+      "NdIII_5677": 11.87988824553033,
+      "NdIII_5802": 13.582047033332358,
+      "NdIII_5852": 10.521929898373953,
+      "PrNdIII_5844": 13.483102793319265,
+      "PrIII_6707": 10.338651228887137,
+      "PrIII_7782": 15.742786825506004,
+      "CeII_4774": 4.259677302714949,
+      "EuII_6645": 5.160046091932648,
+      "BaII_5854": -5.25319429157607,
+      "BaII_6497": -7.77502736333914,
+      "OI_7774": -2.767634376081115
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -73.54729704967909,
+      "PrNdIII_5844": -77.01050372698649,
+      "PrIII_6707": -5.90593905834055,
+      "PrIII_7782": -28.76869469791356
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    },
+    "C2_p80": {
+     "reproduced": true,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": true,
+      "PrIII_7782": true,
+      "CeII_4774": false,
+      "EuII_6645": true
+     },
+     "z": {
+      "NdIII_5677": 14.554861193446182,
+      "NdIII_5802": 16.27927010027739,
+      "NdIII_5852": 14.090509192738232,
+      "PrNdIII_5844": 17.232811734747628,
+      "PrIII_6707": 11.291742723663063,
+      "PrIII_7782": 17.83194569109248,
+      "CeII_4774": 4.055561517139487,
+      "EuII_6645": 6.465481913592765,
+      "BaII_5854": -5.721080745287302,
+      "BaII_6497": -7.390579536725411,
+      "OI_7774": -3.058870296925992
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -68.85569475376573,
+      "PrNdIII_5844": -69.63648672660528,
+      "PrIII_6707": -2.1124155541892122,
+      "PrIII_7782": -28.005190374642666
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    },
+    "C3_lin": {
+     "reproduced": false,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": true,
+      "PrIII_7782": true,
+      "CeII_4774": false,
+      "EuII_6645": false
+     },
+     "z": {
+      "NdIII_5677": 11.905135653621963,
+      "NdIII_5802": 12.609434615811837,
+      "NdIII_5852": 11.131370303382136,
+      "PrNdIII_5844": 13.133891443408181,
+      "PrIII_6707": 9.951391153811215,
+      "PrIII_7782": 17.710329777402684,
+      "CeII_4774": 4.074260986645747,
+      "EuII_6645": 4.823522023879169,
+      "BaII_5854": -6.428409440205013,
+      "BaII_6497": -6.823714714865749,
+      "OI_7774": -4.679571369177174
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -69.53623139727034,
+      "PrNdIII_5844": -49.89873004180501,
+      "PrIII_6707": 7.516083739251023,
+      "PrIII_7782": -31.435348589620673
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    }
+   },
+   "k2_flags": []
+  },
+  "UCAC4 243-181189": {
+   "status": "robust",
+   "n_continua_reproduced": 3,
+   "label": "comparable_to_strong_REE_Ap",
+   "n_continua_extreme": 0,
+   "ensemble_below_minimum_B1": false,
+   "n_narrow_built": 30,
+   "per_continuum": {
+    "C1_p90": {
+     "reproduced": true,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": false,
+      "PrIII_7782": true,
+      "CeII_4774": false,
+      "EuII_6645": true
+     },
+     "z": {
+      "NdIII_5677": 12.60255919228535,
+      "NdIII_5802": 14.752028069661321,
+      "NdIII_5852": 8.26719630037204,
+      "PrNdIII_5844": 13.942676541674317,
+      "PrIII_6707": 5.268492982984413,
+      "PrIII_7782": 15.339334702090623,
+      "CeII_4774": 4.722132270367819,
+      "EuII_6645": 14.022488715948988,
+      "BaII_5854": -3.8103230596261364,
+      "BaII_6497": -3.5461863170962893,
+      "OI_7774": -5.010683713458486
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -85.50403000470061,
+      "PrNdIII_5844": -92.27772826863517,
+      "PrIII_6707": -25.722231363334586,
+      "PrIII_7782": -17.5699576495459
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    },
+    "C2_p80": {
+     "reproduced": true,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": true,
+      "PrIII_7782": true,
+      "CeII_4774": false,
+      "EuII_6645": true
+     },
+     "z": {
+      "NdIII_5677": 14.162611588685559,
+      "NdIII_5802": 15.305119656604868,
+      "NdIII_5852": 12.16484606221753,
+      "PrNdIII_5844": 18.971346750853172,
+      "PrIII_6707": 6.397045561356971,
+      "PrIII_7782": 22.584950342860044,
+      "CeII_4774": 5.051935613245276,
+      "EuII_6645": 13.100692839965548,
+      "BaII_5854": -4.1021093775027015,
+      "BaII_6497": -3.854448687771249,
+      "OI_7774": -5.09088462713292
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -80.76946221341674,
+      "PrNdIII_5844": -81.11605693220585,
+      "PrIII_6707": -21.33486361615838,
+      "PrIII_7782": -15.720190609080419
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    },
+    "C3_lin": {
+     "reproduced": true,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": true,
+      "PrIII_7782": true,
+      "CeII_4774": false,
+      "EuII_6645": true
+     },
+     "z": {
+      "NdIII_5677": 11.219113948467779,
+      "NdIII_5802": 13.068517517980201,
+      "NdIII_5852": 8.821239747404642,
+      "PrNdIII_5844": 13.901153494072323,
+      "PrIII_6707": 5.891663651453421,
+      "PrIII_7782": 15.216427340002838,
+      "CeII_4774": 2.053792451020987,
+      "EuII_6645": 13.61325738503396,
+      "BaII_5854": -4.239548516329161,
+      "BaII_6497": -3.7130284860723615,
+      "OI_7774": -5.887520099074003
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -85.10949259653917,
+      "PrNdIII_5844": -53.17546599277097,
+      "PrIII_6707": -15.127714685056752,
+      "PrIII_7782": -19.3837806221388
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    }
+   },
+   "k2_flags": []
+  },
+  "UCAC4 291-051814": {
+   "status": "robust",
+   "n_continua_reproduced": 3,
+   "label": "comparable_to_strong_REE_Ap",
+   "n_continua_extreme": 0,
+   "ensemble_below_minimum_B1": false,
+   "n_narrow_built": 30,
+   "per_continuum": {
+    "C1_p90": {
+     "reproduced": true,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": false,
+      "PrIII_7782": true,
+      "CeII_4774": true,
+      "EuII_6645": true
+     },
+     "z": {
+      "NdIII_5677": 20.95406242838797,
+      "NdIII_5802": 11.976968463071852,
+      "NdIII_5852": 14.528240554933536,
+      "PrNdIII_5844": 9.360105010096653,
+      "PrIII_6707": 4.841636344738022,
+      "PrIII_7782": 15.490662651364056,
+      "CeII_4774": 10.425886243350046,
+      "EuII_6645": 18.23413363732515,
+      "BaII_5854": 1.5181113738136807,
+      "BaII_6497": -0.20197669268938245,
+      "OI_7774": -6.153691871103379
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -62.61277808103597,
+      "PrNdIII_5844": -135.16350974270432,
+      "PrIII_6707": -44.708907180181534,
+      "PrIII_7782": -65.26936517521112
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    },
+    "C2_p80": {
+     "reproduced": true,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": false,
+      "PrIII_7782": true,
+      "CeII_4774": true,
+      "EuII_6645": true
+     },
+     "z": {
+      "NdIII_5677": 24.19911280235427,
+      "NdIII_5802": 17.343787972730468,
+      "NdIII_5852": 16.2676720718048,
+      "PrNdIII_5844": 12.157394979382818,
+      "PrIII_6707": 5.630797518630833,
+      "PrIII_7782": 17.25573953843077,
+      "CeII_4774": 13.35949132937817,
+      "EuII_6645": 19.025519761828495,
+      "BaII_5854": 1.5780923951716093,
+      "BaII_6497": -0.24723271037042338,
+      "OI_7774": -5.808391960739528
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -58.77140301402365,
+      "PrNdIII_5844": -126.75539647842987,
+      "PrIII_6707": -42.19150421369711,
+      "PrIII_7782": -68.97348540851179
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    },
+    "C3_lin": {
+     "reproduced": true,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": false,
+      "PrIII_7782": true,
+      "CeII_4774": true,
+      "EuII_6645": true
+     },
+     "z": {
+      "NdIII_5677": 20.829299645341944,
+      "NdIII_5802": 14.252824066377801,
+      "NdIII_5852": 13.390656933782884,
+      "PrNdIII_5844": 9.632295910002462,
+      "PrIII_6707": 5.511886285002972,
+      "PrIII_7782": 13.818861101604586,
+      "CeII_4774": 14.289466542881263,
+      "EuII_6645": 17.054593243181063,
+      "BaII_5854": 1.4203198607396885,
+      "BaII_6497": -0.28453814262821653,
+      "OI_7774": -5.283764971530119
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -63.81523176747247,
+      "PrNdIII_5844": -102.92444474223328,
+      "PrIII_6707": -36.436914990306676,
+      "PrIII_7782": -43.997503759767966
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    }
+   },
+   "k2_flags": []
+  },
+  "TYC 9268-1267-1": {
+   "status": "robust",
+   "n_continua_reproduced": 3,
+   "label": "comparable_to_strong_REE_Ap",
+   "n_continua_extreme": 0,
+   "ensemble_below_minimum_B1": false,
+   "n_narrow_built": 30,
+   "per_continuum": {
+    "C1_p90": {
+     "reproduced": true,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": false,
+      "PrIII_7782": true,
+      "CeII_4774": true,
+      "EuII_6645": true
+     },
+     "z": {
+      "NdIII_5677": 9.515742327246834,
+      "NdIII_5802": 10.23981554839554,
+      "NdIII_5852": 5.053381862074953,
+      "PrNdIII_5844": 8.313038132192014,
+      "PrIII_6707": 3.675485640283116,
+      "PrIII_7782": 9.374590647208674,
+      "CeII_4774": 9.859779650670836,
+      "EuII_6645": 13.31818648813777,
+      "BaII_5854": -2.4986739431365326,
+      "BaII_6497": -3.4869285378148525,
+      "OI_7774": -4.477028017592198
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -95.57666793912614,
+      "PrNdIII_5844": -115.4267317750274,
+      "PrIII_6707": -26.75292804543183,
+      "PrIII_7782": -65.67773494950666
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    },
+    "C2_p80": {
+     "reproduced": true,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": true,
+      "PrIII_7782": true,
+      "CeII_4774": true,
+      "EuII_6645": true
+     },
+     "z": {
+      "NdIII_5677": 12.513686649195098,
+      "NdIII_5802": 15.380732648372527,
+      "NdIII_5852": 9.071501862063547,
+      "PrNdIII_5844": 11.355386668594063,
+      "PrIII_6707": 6.333218132216037,
+      "PrIII_7782": 12.909571358297908,
+      "CeII_4774": 12.984700750155822,
+      "EuII_6645": 17.82082706944711,
+      "BaII_5854": -2.59924168429459,
+      "BaII_6497": -3.6586675074553705,
+      "OI_7774": -4.022802613412369
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -88.29208024165023,
+      "PrNdIII_5844": -108.36883193964843,
+      "PrIII_6707": -20.765520258446116,
+      "PrIII_7782": -63.53652164820426
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    },
+    "C3_lin": {
+     "reproduced": true,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": false,
+      "PrIII_7782": true,
+      "CeII_4774": true,
+      "EuII_6645": true
+     },
+     "z": {
+      "NdIII_5677": 11.092942323739742,
+      "NdIII_5802": 12.161173689888708,
+      "NdIII_5852": 6.496396337470105,
+      "PrNdIII_5844": 8.183734058186792,
+      "PrIII_6707": 3.442182979284812,
+      "PrIII_7782": 8.63290909079615,
+      "CeII_4774": 10.02596694545124,
+      "EuII_6645": 12.712641301630434,
+      "BaII_5854": -3.022350417659856,
+      "BaII_6497": -3.5466808509347003,
+      "OI_7774": -4.299042298111705
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -96.1265330058306,
+      "PrNdIII_5844": -87.2468594301942,
+      "PrIII_6707": -22.09918090447926,
+      "PrIII_7782": -71.2666416109428
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    }
+   },
+   "k2_flags": []
+  },
+  "TYC 8609-871-1": {
+   "status": "robust",
+   "n_continua_reproduced": 3,
+   "label": "comparable_to_strong_REE_Ap",
+   "n_continua_extreme": 0,
+   "ensemble_below_minimum_B1": false,
+   "n_narrow_built": 30,
+   "per_continuum": {
+    "C1_p90": {
+     "reproduced": true,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": true,
+      "PrIII_7782": true,
+      "CeII_4774": false,
+      "EuII_6645": true
+     },
+     "z": {
+      "NdIII_5677": 9.553605018625865,
+      "NdIII_5802": 10.638627653370083,
+      "NdIII_5852": 6.830847103752109,
+      "PrNdIII_5844": 10.909586412035917,
+      "PrIII_6707": 5.857004989361145,
+      "PrIII_7782": 16.833828328186506,
+      "CeII_4774": 2.2998134509492827,
+      "EuII_6645": 53.126631701077024,
+      "BaII_5854": -5.985380024468121,
+      "BaII_6497": -3.9745113950509783,
+      "OI_7774": -5.007837432938428
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -105.53338950683114,
+      "PrNdIII_5844": -126.09637301526124,
+      "PrIII_6707": -11.140392455416233,
+      "PrIII_7782": -34.587196809062505
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    },
+    "C2_p80": {
+     "reproduced": true,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": true,
+      "PrIII_7782": true,
+      "CeII_4774": false,
+      "EuII_6645": true
+     },
+     "z": {
+      "NdIII_5677": 9.826257662000767,
+      "NdIII_5802": 14.796396148788949,
+      "NdIII_5852": 11.11121304147122,
+      "PrNdIII_5844": 14.015199691489576,
+      "PrIII_6707": 9.625825257244008,
+      "PrIII_7782": 16.98184919229543,
+      "CeII_4774": 3.2463210260078856,
+      "EuII_6645": 45.74223605162164,
+      "BaII_5854": -5.19666811370575,
+      "BaII_6497": -4.305983169209039,
+      "OI_7774": -4.676456962930847
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -99.23740717033084,
+      "PrNdIII_5844": -119.09423470799791,
+      "PrIII_6707": -5.319875213958483,
+      "PrIII_7782": -36.34708757733068
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    },
+    "C3_lin": {
+     "reproduced": true,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": true,
+      "PrIII_7782": true,
+      "CeII_4774": false,
+      "EuII_6645": true
+     },
+     "z": {
+      "NdIII_5677": 7.756076286540112,
+      "NdIII_5802": 12.21634881253283,
+      "NdIII_5852": 7.157229391063557,
+      "PrNdIII_5844": 10.453388529124318,
+      "PrIII_6707": 7.4927164238303305,
+      "PrIII_7782": 13.858932464256497,
+      "CeII_4774": 0.9457899089114126,
+      "EuII_6645": 41.00566372529847,
+      "BaII_5854": -6.374737939735346,
+      "BaII_6497": -4.028066759153588,
+      "OI_7774": -5.111718785099703
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -107.19493807360092,
+      "PrNdIII_5844": -95.93050330926042,
+      "PrIII_6707": 0.8486622850216392,
+      "PrIII_7782": -43.94494520663633
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    }
+   },
+   "k2_flags": []
+  },
+  "TYC 6808-1379-1": {
+   "status": "robust",
+   "n_continua_reproduced": 3,
+   "label": "comparable_to_strong_REE_Ap",
+   "n_continua_extreme": 0,
+   "ensemble_below_minimum_B1": false,
+   "n_narrow_built": 16,
+   "per_continuum": {
+    "C1_p90": {
+     "reproduced": true,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": false,
+      "PrIII_7782": false,
+      "CeII_4774": false,
+      "EuII_6645": true
+     },
+     "z": {
+      "NdIII_5677": 13.929293288448102,
+      "NdIII_5802": 12.687269458673265,
+      "NdIII_5852": 12.06513445503275,
+      "PrNdIII_5844": 5.695078423185619,
+      "PrIII_6707": 1.3823382580016281,
+      "PrIII_7782": 4.795323237092203,
+      "CeII_4774": 2.3407512181677923,
+      "EuII_6645": 12.47620759741724,
+      "BaII_5854": -5.157182905183786,
+      "BaII_6497": -4.412562130663587,
+      "OI_7774": -7.5277959616818695
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -62.234842057233124,
+      "PrNdIII_5844": -154.2198167900391,
+      "PrIII_6707": -57.1334567004738,
+      "PrIII_7782": -135.48436183671902
+     },
+     "n_narrow": 16,
+     "n_broad": 92
+    },
+    "C2_p80": {
+     "reproduced": true,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": false,
+      "PrIII_7782": true,
+      "CeII_4774": false,
+      "EuII_6645": true
+     },
+     "z": {
+      "NdIII_5677": 23.899757634150824,
+      "NdIII_5802": 25.21972962578668,
+      "NdIII_5852": 18.937745231230117,
+      "PrNdIII_5844": 8.73966542588826,
+      "PrIII_6707": 1.8825324938091366,
+      "PrIII_7782": 9.169223831485096,
+      "CeII_4774": 4.153474961757205,
+      "EuII_6645": 19.940923476557344,
+      "BaII_5854": -4.744479836941249,
+      "BaII_6497": -4.460864036369,
+      "OI_7774": -8.666323445776563
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -55.73493481030087,
+      "PrNdIII_5844": -140.81634446963324,
+      "PrIII_6707": -50.82192250042545,
+      "PrIII_7782": -132.47851879728904
+     },
+     "n_narrow": 16,
+     "n_broad": 92
+    },
+    "C3_lin": {
+     "reproduced": true,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": false,
+      "PrIII_7782": true,
+      "CeII_4774": false,
+      "EuII_6645": true
+     },
+     "z": {
+      "NdIII_5677": 17.267909080601807,
+      "NdIII_5802": 15.22093825501923,
+      "NdIII_5852": 9.835497576709097,
+      "PrNdIII_5844": 6.242596050446887,
+      "PrIII_6707": 1.6470565155538281,
+      "PrIII_7782": 5.503785635678059,
+      "CeII_4774": 2.3953304932223545,
+      "EuII_6645": 12.908176162393088,
+      "BaII_5854": -6.108023986318619,
+      "BaII_6497": -4.4712046130676395,
+      "OI_7774": -7.412405125918612
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -59.6828326955946,
+      "PrNdIII_5844": -119.30542935336373,
+      "PrIII_6707": -44.15484701192198,
+      "PrIII_7782": -138.9909498653207
+     },
+     "n_narrow": 16,
+     "n_broad": 92
+    }
+   },
+   "k2_flags": []
+  },
+  "TYC 503-1614-1": {
+   "status": "not_reproduced",
+   "n_continua_reproduced": 0,
+   "label": null,
+   "n_continua_extreme": 0,
+   "ensemble_below_minimum_B1": false,
+   "n_narrow_built": 30,
+   "per_continuum": {
+    "C1_p90": {
+     "reproduced": false,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": false,
+      "PrIII_7782": true,
+      "CeII_4774": false,
+      "EuII_6645": false
+     },
+     "z": {
+      "NdIII_5677": 5.784843287253581,
+      "NdIII_5802": 7.220106394309756,
+      "NdIII_5852": 7.3462849791242215,
+      "PrNdIII_5844": 6.888308047532714,
+      "PrIII_6707": 3.234274813998451,
+      "PrIII_7782": 12.909877511958648,
+      "CeII_4774": 1.3905788490408113,
+      "EuII_6645": 1.0173758681463674,
+      "BaII_5854": -1.1010941894115083,
+      "BaII_6497": -2.893598751712581,
+      "OI_7774": -3.6692000422169193
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -126.41743548196528,
+      "PrNdIII_5844": -182.00350906664434,
+      "PrIII_6707": -55.56820891000932,
+      "PrIII_7782": -101.82046776671929
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    },
+    "C2_p80": {
+     "reproduced": false,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": false,
+      "PrIII_7782": true,
+      "CeII_4774": false,
+      "EuII_6645": false
+     },
+     "z": {
+      "NdIII_5677": 7.387345337920064,
+      "NdIII_5802": 8.327452671167489,
+      "NdIII_5852": 8.23180975027842,
+      "PrNdIII_5844": 7.43792621500036,
+      "PrIII_6707": 2.9364232935556758,
+      "PrIII_7782": 13.713125367902128,
+      "CeII_4774": 1.5019853783565102,
+      "EuII_6645": 1.0567991947817852,
+      "BaII_5854": -1.26970875057528,
+      "BaII_6497": -3.0308536005640887,
+      "OI_7774": -3.390546240912236
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -124.2299845448795,
+      "PrNdIII_5844": -179.74500203087723,
+      "PrIII_6707": -54.69187773330408,
+      "PrIII_7782": -106.23309244072853
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    },
+    "C3_lin": {
+     "reproduced": false,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": false,
+      "PrIII_7782": true,
+      "CeII_4774": false,
+      "EuII_6645": false
+     },
+     "z": {
+      "NdIII_5677": 5.6050076982028205,
+      "NdIII_5802": 7.273262660395929,
+      "NdIII_5852": 7.762837241934991,
+      "PrNdIII_5844": 5.6210872577209186,
+      "PrIII_6707": 2.721254665377753,
+      "PrIII_7782": 33.2862856946648,
+      "CeII_4774": 0.393870429495767,
+      "EuII_6645": 1.2229372618527226,
+      "BaII_5854": -1.2206319718325862,
+      "BaII_6497": -2.9271299818877736,
+      "OI_7774": -3.6525895535982302
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -127.47598980528645,
+      "PrNdIII_5844": -145.45103102764295,
+      "PrIII_6707": -43.70505109415818,
+      "PrIII_7782": 38.90994977786599
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    }
+   },
+   "k2_flags": [
+    "Gaia RV chi2 p < 0.01"
+   ]
+  },
+  "TYC 5607-741-1": {
+   "status": "partial",
+   "n_continua_reproduced": 1,
+   "label": "comparable_to_strong_REE_Ap",
+   "n_continua_extreme": 0,
+   "ensemble_below_minimum_B1": true,
+   "n_narrow_built": 14,
+   "per_continuum": {
+    "C1_p90": {
+     "reproduced": true,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": false,
+      "PrIII_7782": true,
+      "CeII_4774": false,
+      "EuII_6645": true
+     },
+     "z": {
+      "NdIII_5677": 5.707325219543407,
+      "NdIII_5802": 8.651247530852409,
+      "NdIII_5852": 5.510633618658215,
+      "PrNdIII_5844": 12.218764683434912,
+      "PrIII_6707": 1.8605062658017417,
+      "PrIII_7782": 8.95426605821491,
+      "CeII_4774": 0.9393205477848887,
+      "EuII_6645": 8.998079120809965,
+      "BaII_5854": -4.0074325305858745,
+      "BaII_6497": -2.759226718009499,
+      "OI_7774": -3.461808314058692
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -121.61881827405972,
+      "PrNdIII_5844": -160.33761803810432,
+      "PrIII_6707": -65.19754223591772,
+      "PrIII_7782": -119.41900603574484
+     },
+     "n_narrow": 14,
+     "n_broad": 100
+    },
+    "C2_p80": {
+     "reproduced": false,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": false,
+      "PrIII_7782": true,
+      "CeII_4774": false,
+      "EuII_6645": false
+     },
+     "z": {
+      "NdIII_5677": 7.430782877800112,
+      "NdIII_5802": 12.253895967453804,
+      "NdIII_5852": 7.614775271061864,
+      "PrNdIII_5844": 14.317269369163986,
+      "PrIII_6707": 2.4493268124963854,
+      "PrIII_7782": 9.127984333134812,
+      "CeII_4774": 1.8806825145759332,
+      "EuII_6645": 11.080681751363338,
+      "BaII_5854": -3.8843367716552466,
+      "BaII_6497": -2.8347625366787175,
+      "OI_7774": -3.7600332006888477
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -115.68239299328327,
+      "PrNdIII_5844": -151.17158587756478,
+      "PrIII_6707": -57.227574815224315,
+      "PrIII_7782": -119.54626916510621
+     },
+     "n_narrow": 14,
+     "n_broad": 100
+    },
+    "C3_lin": {
+     "reproduced": false,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": true,
+      "PrIII_6707": false,
+      "PrIII_7782": true,
+      "CeII_4774": false,
+      "EuII_6645": false
+     },
+     "z": {
+      "NdIII_5677": 6.291494372931164,
+      "NdIII_5802": 9.163777733786272,
+      "NdIII_5852": 5.4531588082948295,
+      "PrNdIII_5844": 11.254468891558759,
+      "PrIII_6707": 2.07164289246937,
+      "PrIII_7782": 6.200723461215202,
+      "CeII_4774": -0.21741540637741807,
+      "EuII_6645": 8.550093322048284,
+      "BaII_5854": -4.457929252743431,
+      "BaII_6497": -2.9166331083122814,
+      "OI_7774": -3.6583097157879547
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -121.61177651797804,
+      "PrNdIII_5844": -121.06018528743846,
+      "PrIII_6707": -49.351118721434084,
+      "PrIII_7782": -120.76036633235233
+     },
+     "n_narrow": 14,
+     "n_broad": 100
+    }
+   },
+   "k2_flags": []
+  },
+  "HD 161707": {
+   "status": "not_reproduced",
+   "n_continua_reproduced": 0,
+   "label": null,
+   "n_continua_extreme": 0,
+   "ensemble_below_minimum_B1": false,
+   "n_narrow_built": 16,
+   "per_continuum": {
+    "C1_p90": {
+     "reproduced": false,
+     "holds": {
+      "NdIII_5677": false,
+      "NdIII_5802": false,
+      "NdIII_5852": false,
+      "PrNdIII_5844": false,
+      "PrIII_6707": false,
+      "PrIII_7782": true,
+      "CeII_4774": false,
+      "EuII_6645": false
+     },
+     "z": {
+      "NdIII_5677": 3.631111562253919,
+      "NdIII_5802": 4.942258054564415,
+      "NdIII_5852": 2.3136277178021407,
+      "PrNdIII_5844": 2.9781544733027685,
+      "PrIII_6707": 1.1705257772695792,
+      "PrIII_7782": 5.784481150866207,
+      "CeII_4774": 1.5358044182090533,
+      "EuII_6645": 1.1717429841070326,
+      "BaII_5854": -4.27440111831338,
+      "BaII_6497": -4.094725712313114,
+      "OI_7774": -5.401808287412867
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -123.94679826363932,
+      "PrNdIII_5844": -190.31689713674245,
+      "PrIII_6707": -60.2150101787779,
+      "PrIII_7782": -107.01252399169888
+     },
+     "n_narrow": 16,
+     "n_broad": 100
+    },
+    "C2_p80": {
+     "reproduced": false,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": false,
+      "PrNdIII_5844": true,
+      "PrIII_6707": false,
+      "PrIII_7782": true,
+      "CeII_4774": false,
+      "EuII_6645": false
+     },
+     "z": {
+      "NdIII_5677": 6.599662371521034,
+      "NdIII_5802": 8.731115369890778,
+      "NdIII_5852": 3.489120503914739,
+      "PrNdIII_5844": 6.586799148078869,
+      "PrIII_6707": 2.3584221134936145,
+      "PrIII_7782": 13.20549827530186,
+      "CeII_4774": 3.929426168869694,
+      "EuII_6645": 2.9677497234117385,
+      "BaII_5854": -5.549410484150743,
+      "BaII_6497": -3.9392866287961956,
+      "OI_7774": -5.360660563932734
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -113.61055448745051,
+      "PrNdIII_5844": -176.39701122290623,
+      "PrIII_6707": -48.317653379490096,
+      "PrIII_7782": -98.46303890009341
+     },
+     "n_narrow": 16,
+     "n_broad": 100
+    },
+    "C3_lin": {
+     "reproduced": false,
+     "holds": {
+      "NdIII_5677": false,
+      "NdIII_5802": true,
+      "NdIII_5852": false,
+      "PrNdIII_5844": false,
+      "PrIII_6707": false,
+      "PrIII_7782": true,
+      "CeII_4774": false,
+      "EuII_6645": false
+     },
+     "z": {
+      "NdIII_5677": 4.355198213624101,
+      "NdIII_5802": 5.290658224111127,
+      "NdIII_5852": 2.8410387902135077,
+      "PrNdIII_5844": 3.404940514293269,
+      "PrIII_6707": 1.4557451242346213,
+      "PrIII_7782": 9.126192535098161,
+      "CeII_4774": 1.7988355984301676,
+      "EuII_6645": 1.753149081943985,
+      "BaII_5854": -4.4808050525224825,
+      "BaII_6497": -3.493861389248199,
+      "OI_7774": -5.414742825387212
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -117.36665421613972,
+      "PrNdIII_5844": -151.52151276908944,
+      "PrIII_6707": -42.98169427779392,
+      "PrIII_7782": -103.40989966958092
+     },
+     "n_narrow": 16,
+     "n_broad": 100
+    }
+   },
+   "k2_flags": []
+  },
+  "HD 182178": {
+   "status": "not_reproduced",
+   "n_continua_reproduced": 0,
+   "label": null,
+   "n_continua_extreme": 0,
+   "ensemble_below_minimum_B1": false,
+   "n_narrow_built": 30,
+   "per_continuum": {
+    "C1_p90": {
+     "reproduced": false,
+     "holds": {
+      "NdIII_5677": false,
+      "NdIII_5802": false,
+      "NdIII_5852": false,
+      "PrNdIII_5844": false,
+      "PrIII_6707": false,
+      "PrIII_7782": false,
+      "CeII_4774": false,
+      "EuII_6645": false
+     },
+     "z": {
+      "NdIII_5677": 4.119143632803377,
+      "NdIII_5802": 4.052807222634508,
+      "NdIII_5852": 5.226287175770475,
+      "PrNdIII_5844": 2.6837751391117157,
+      "PrIII_6707": 0.819010801996259,
+      "PrIII_7782": 3.7657321556682524,
+      "CeII_4774": 0.10519991891334037,
+      "EuII_6645": 1.9065968398728816,
+      "BaII_5854": -3.643505913745877,
+      "BaII_6497": -5.125747775649385,
+      "OI_7774": -1.5915905821404825
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -137.1152960190414,
+      "PrNdIII_5844": -229.8306512812262,
+      "PrIII_6707": -70.11506290186743,
+      "PrIII_7782": -141.94832985600115
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    },
+    "C2_p80": {
+     "reproduced": false,
+     "holds": {
+      "NdIII_5677": true,
+      "NdIII_5802": true,
+      "NdIII_5852": true,
+      "PrNdIII_5844": false,
+      "PrIII_6707": false,
+      "PrIII_7782": true,
+      "CeII_4774": false,
+      "EuII_6645": false
+     },
+     "z": {
+      "NdIII_5677": 6.210817944043916,
+      "NdIII_5802": 5.841991090856919,
+      "NdIII_5852": 6.81309532266039,
+      "PrNdIII_5844": 4.113912928861833,
+      "PrIII_6707": 1.8711909669948932,
+      "PrIII_7782": 6.38911851377131,
+      "CeII_4774": 0.8257971782058192,
+      "EuII_6645": 1.9374096186048262,
+      "BaII_5854": -3.4547606492331027,
+      "BaII_6497": -5.532202570266088,
+      "OI_7774": -1.5096734603744877
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -129.49287823291877,
+      "PrNdIII_5844": -217.3416627033946,
+      "PrIII_6707": -62.415518643786775,
+      "PrIII_7782": -135.50439008882955
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    },
+    "C3_lin": {
+     "reproduced": false,
+     "holds": {
+      "NdIII_5677": false,
+      "NdIII_5802": false,
+      "NdIII_5852": false,
+      "PrNdIII_5844": false,
+      "PrIII_6707": false,
+      "PrIII_7782": false,
+      "CeII_4774": false,
+      "EuII_6645": false
+     },
+     "z": {
+      "NdIII_5677": 4.27598174032349,
+      "NdIII_5802": 4.043033702808952,
+      "NdIII_5852": 6.7008803537233605,
+      "PrNdIII_5844": 3.07705656317611,
+      "PrIII_6707": 1.1562395368697465,
+      "PrIII_7782": 5.080537192171407,
+      "CeII_4774": 0.09239847874400389,
+      "EuII_6645": 1.8868343099575928,
+      "BaII_5854": -3.5753404427761906,
+      "BaII_6497": -5.026124990638391,
+      "OI_7774": -1.5434255925112534
+     },
+     "extreme": false,
+     "excess_minus_refmax_mA": {
+      "NdIII_5852": -133.0131124810021,
+      "PrNdIII_5844": -191.8090331061003,
+      "PrIII_6707": -57.242603952269064,
+      "PrIII_7782": -138.23885465687715
+     },
+     "n_narrow": 30,
+     "n_broad": 100
+    }
+   },
+   "k2_flags": []
+  }
+ },
+ "flagship_vs_HD69013": {
+  "excess_minus_HD69013_excess_mA": {
+   "C1_p90": {
+    "NdIII_5677": 58.21749312164701,
+    "NdIII_5802": 43.96478148688209,
+    "NdIII_5852": 39.04768638648535,
+    "PrNdIII_5844": 32.65849794582391,
+    "PrIII_6707": 0.8665744163814963,
+    "PrIII_7782": -9.431100801506346,
+    "CeII_4774": 65.25503614693028,
+    "EuII_6645": 132.99276256009125
+   },
+   "C2_p80": {
+    "NdIII_5677": 57.20149416259227,
+    "NdIII_5802": 40.05747947190915,
+    "NdIII_5852": 40.67263027277967,
+    "PrNdIII_5844": 22.221250160047674,
+    "PrIII_6707": 0.3387183841743351,
+    "PrIII_7782": -12.913569271447216,
+    "CeII_4774": 49.7807780224647,
+    "EuII_6645": 130.2002574960042
+   },
+   "C3_lin": {
+    "NdIII_5677": 59.4498721939768,
+    "NdIII_5802": 40.39009823942325,
+    "NdIII_5852": 37.461011576276434,
+    "PrNdIII_5844": 26.252837784361105,
+    "PrIII_6707": 0.6978738506424023,
+    "PrIII_7782": -9.22429959638012,
+    "CeII_4774": 56.071950458452925,
+    "EuII_6645": 130.88108860164778
+   }
+  },
+  "features_exceeding_under_all3": [
+   "NdIII_5677",
+   "NdIII_5802",
+   "NdIII_5852",
+   "PrNdIII_5844",
+   "PrIII_6707",
+   "CeII_4774",
+   "EuII_6645"
+  ],
+  "features_below_under_all3": [
+   "PrIII_7782"
+  ],
+  "n_features_compared": 8
+ },
+ "counts": {
+  "n_targets": 11,
+  "n_measurable_B1": 10,
+  "robust_of_measurable": 6,
+  "partial_of_measurable": 1,
+  "not_reproduced_of_measurable": 3,
+  "analog_extreme_of_measurable": 0,
+  "mixed_of_measurable": 0,
+  "comparable_of_measurable": 7
+ },
+ "params": {
+  "BPS CS 22959-0126": {
+   "teff": 6554.22998046875,
+   "logg": 4.116684589177373,
+   "flag_sp": 8272
+  },
+  "GALAH 200515003701040": {
+   "teff": 7532.634765625,
+   "logg": 3.9248102248494248,
+   "flag_sp": 64
+  },
+  "UCAC4 243-181189": {
+   "teff": 7788.62109375,
+   "logg": 4.161091678160497,
+   "flag_sp": 8256
+  },
+  "UCAC4 291-051814": {
+   "teff": 7226.57177734375,
+   "logg": 4.139880018350677,
+   "flag_sp": 4096
+  },
+  "TYC 9268-1267-1": {
+   "teff": 7592.095703125,
+   "logg": 4.140426830321076,
+   "flag_sp": 80
+  },
+  "TYC 8609-871-1": {
+   "teff": 7825.43408203125,
+   "logg": 4.026295693606636,
+   "flag_sp": 8208
+  },
+  "TYC 6808-1379-1": {
+   "teff": 8001.39990234375,
+   "logg": 4.348217859577188,
+   "flag_sp": 8280
+  },
+  "TYC 503-1614-1": {
+   "teff": 7325.50341796875,
+   "logg": 3.8422504788495138,
+   "flag_sp": 8256
+  },
+  "TYC 5607-741-1": {
+   "teff": 7774.20849609375,
+   "logg": 4.067907016480449,
+   "flag_sp": 8256
+  },
+  "HD 161707": {
+   "teff": 8001.39990234375,
+   "logg": 4.325738569077608,
+   "flag_sp": 80
+  },
+  "HD 182178": {
+   "teff": 7160.85009765625,
+   "logg": 4.082165323009821,
+   "flag_sp": 80
+  },
+  "Renson 19140 (A2 Sr Eu)": {
+   "teff": 7290.88232421875,
+   "logg": 4.11138150439882,
+   "flag_sp": 88
+  },
+  "Renson 28270 (F5 Sr Eu)": {
+   "teff": 7067.9521484375,
+   "logg": 3.8549999515693556,
+   "flag_sp": 88
+  },
+  "Renson 14110 (A2 Sr Eu Cr)": {
+   "teff": 7765.11181640625,
+   "logg": 4.274098728134787,
+   "flag_sp": 8272
+  },
+  "Renson 45500 (A2 Eu Sr Cr)": {
+   "teff": 7566.4794921875,
+   "logg": 4.126683582006802,
+   "flag_sp": 80
+  }
+ },
+ "allspec_teff_max": 8001.39990234375,
+ "allspec_n_at_teff_max": 14486
+}

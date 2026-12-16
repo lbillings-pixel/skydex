@@ -1,0 +1,415 @@
+{
+ "rule": "\"already published as REE-rich\" if GALAH DR3 (J/MNRAS/506/150) gives [Eu/Fe], [Nd/Fe], [La/Fe]\nor [Ce/Fe] >= +1.0 with that element's flag = 0, or a catalogue lists the star as Ap / CP / roAp (here: Gaia DR3\nvari_classifier_result, Gaia DR4 classifier, Renson III/260, Balona 2022 roAp tables).",
+ "stars": {
+  "BPS CS 22959-0126": {
+   "gaia_dr3_source_id": "6438147116190958720",
+   "galah_dr3": {
+    "sobject_id": "170910002101261",
+    "sep_arcsec": 0.35,
+    "teff": 7067.8,
+    "flag_sp": 0.0,
+    "La": {
+     "x_fe": null,
+     "flag": 32.0
+    },
+    "Ce": {
+     "x_fe": null,
+     "flag": 32.0
+    },
+    "Nd": {
+     "x_fe": null,
+     "flag": 32.0
+    },
+    "Eu": {
+     "x_fe": null,
+     "flag": 32.0
+    },
+    "Sm": {
+     "x_fe": 2.173533,
+     "flag": 0.0
+    }
+   },
+   "dr3_rule_hits": [],
+   "catalogue_hits": [],
+   "checked": {
+    "galah_dr3": true,
+    "renson": true,
+    "balona": true,
+    "gaia_dr3_class": true,
+    "gaia_dr4_class": true
+   },
+   "verdict": "no earlier REE or Ap record found"
+  },
+  "GALAH 200515003701040": {
+   "gaia_dr3_source_id": "5888872201255908864",
+   "galah_dr3": null,
+   "dr3_rule_hits": [],
+   "catalogue_hits": [],
+   "checked": {
+    "galah_dr3": true,
+    "renson": true,
+    "balona": true,
+    "gaia_dr3_class": true,
+    "gaia_dr4_class": true
+   },
+   "verdict": "no earlier REE or Ap record found"
+  },
+  "UCAC4 243-181189": {
+   "gaia_dr3_source_id": "6713951804059073664",
+   "galah_dr3": {
+    "sobject_id": "150606004901159",
+    "sep_arcsec": 0.147,
+    "teff": 7766.1,
+    "flag_sp": 0.0,
+    "La": {
+     "x_fe": null,
+     "flag": 32.0
+    },
+    "Ce": {
+     "x_fe": 1.316672,
+     "flag": 0.0
+    },
+    "Nd": {
+     "x_fe": 1.752593,
+     "flag": 0.0
+    },
+    "Eu": {
+     "x_fe": null,
+     "flag": 32.0
+    },
+    "Sm": {
+     "x_fe": 1.493697,
+     "flag": 0.0
+    }
+   },
+   "dr3_rule_hits": [
+    "Ce",
+    "Nd"
+   ],
+   "catalogue_hits": [],
+   "checked": {
+    "galah_dr3": true,
+    "renson": true,
+    "balona": true,
+    "gaia_dr3_class": true,
+    "gaia_dr4_class": true
+   },
+   "verdict": "already published as REE-rich or CP"
+  },
+  "UCAC4 291-051814": {
+   "gaia_dr3_source_id": "5628988918442394496",
+   "galah_dr3": {
+    "sobject_id": "160415002101171",
+    "sep_arcsec": 0.418,
+    "teff": 7050.97,
+    "flag_sp": 0.0,
+    "La": {
+     "x_fe": 1.922912,
+     "flag": 0.0
+    },
+    "Ce": {
+     "x_fe": 1.970667,
+     "flag": 0.0
+    },
+    "Nd": {
+     "x_fe": null,
+     "flag": 32.0
+    },
+    "Eu": {
+     "x_fe": null,
+     "flag": 32.0
+    },
+    "Sm": {
+     "x_fe": 1.676713,
+     "flag": 0.0
+    }
+   },
+   "dr3_rule_hits": [
+    "La",
+    "Ce"
+   ],
+   "catalogue_hits": [],
+   "checked": {
+    "galah_dr3": true,
+    "renson": true,
+    "balona": true,
+    "gaia_dr3_class": true,
+    "gaia_dr4_class": true
+   },
+   "verdict": "already published as REE-rich or CP"
+  },
+  "TYC 9268-1267-1": {
+   "gaia_dr3_source_id": "5794565336546795904",
+   "galah_dr3": {
+    "sobject_id": "170805001601147",
+    "sep_arcsec": 0.596,
+    "teff": 7511.85,
+    "flag_sp": 0.0,
+    "La": {
+     "x_fe": 1.675614,
+     "flag": 0.0
+    },
+    "Ce": {
+     "x_fe": 2.418693,
+     "flag": 0.0
+    },
+    "Nd": {
+     "x_fe": null,
+     "flag": 32.0
+    },
+    "Eu": {
+     "x_fe": null,
+     "flag": 32.0
+    },
+    "Sm": {
+     "x_fe": null,
+     "flag": 32.0
+    }
+   },
+   "dr3_rule_hits": [
+    "La",
+    "Ce"
+   ],
+   "catalogue_hits": [
+    "Gaia DR4 classifier OvrCv CP (p = 0.975)",
+    "Gaia DR4 classifier Ovr CP (p = 0.206)"
+   ],
+   "checked": {
+    "galah_dr3": true,
+    "renson": true,
+    "balona": true,
+    "gaia_dr3_class": true,
+    "gaia_dr4_class": true
+   },
+   "verdict": "already published as REE-rich or CP"
+  },
+  "TYC 8609-871-1": {
+   "gaia_dr3_source_id": "5351566054410283392",
+   "galah_dr3": {
+    "sobject_id": "180126003201268",
+    "sep_arcsec": 0.176,
+    "teff": 7826.32,
+    "flag_sp": 0.0,
+    "La": {
+     "x_fe": 1.371321,
+     "flag": 0.0
+    },
+    "Ce": {
+     "x_fe": null,
+     "flag": 32.0
+    },
+    "Nd": {
+     "x_fe": null,
+     "flag": 32.0
+    },
+    "Eu": {
+     "x_fe": null,
+     "flag": 32.0
+    },
+    "Sm": {
+     "x_fe": 1.163448,
+     "flag": 0.0
+    }
+   },
+   "dr3_rule_hits": [
+    "La"
+   ],
+   "catalogue_hits": [],
+   "checked": {
+    "galah_dr3": true,
+    "renson": true,
+    "balona": true,
+    "gaia_dr3_class": true,
+    "gaia_dr4_class": true
+   },
+   "verdict": "already published as REE-rich or CP"
+  },
+  "TYC 6808-1379-1": {
+   "gaia_dr3_source_id": "6032330117545914624",
+   "galah_dr3": {
+    "sobject_id": "150411005101096",
+    "sep_arcsec": 0.085,
+    "teff": 7835.6,
+    "flag_sp": 0.0,
+    "La": {
+     "x_fe": null,
+     "flag": 32.0
+    },
+    "Ce": {
+     "x_fe": 1.117164,
+     "flag": 0.0
+    },
+    "Nd": {
+     "x_fe": null,
+     "flag": 32.0
+    },
+    "Eu": {
+     "x_fe": 2.199552,
+     "flag": 0.0
+    },
+    "Sm": {
+     "x_fe": null,
+     "flag": 32.0
+    }
+   },
+   "dr3_rule_hits": [
+    "Ce",
+    "Eu"
+   ],
+   "catalogue_hits": [],
+   "checked": {
+    "galah_dr3": true,
+    "renson": true,
+    "balona": true,
+    "gaia_dr3_class": true,
+    "gaia_dr4_class": true
+   },
+   "verdict": "already published as REE-rich or CP"
+  },
+  "TYC 503-1614-1": {
+   "gaia_dr3_source_id": "4247750491437549312",
+   "galah_dr3": {
+    "sobject_id": "160524006601005",
+    "sep_arcsec": 0.14,
+    "teff": 7351.94,
+    "flag_sp": 0.0,
+    "La": {
+     "x_fe": 1.390845,
+     "flag": 0.0
+    },
+    "Ce": {
+     "x_fe": 0.806789,
+     "flag": 0.0
+    },
+    "Nd": {
+     "x_fe": null,
+     "flag": 32.0
+    },
+    "Eu": {
+     "x_fe": 1.475819,
+     "flag": 0.0
+    },
+    "Sm": {
+     "x_fe": 0.747861,
+     "flag": 0.0
+    }
+   },
+   "dr3_rule_hits": [
+    "La",
+    "Eu"
+   ],
+   "catalogue_hits": [],
+   "checked": {
+    "galah_dr3": true,
+    "renson": true,
+    "balona": true,
+    "gaia_dr3_class": true,
+    "gaia_dr4_class": true
+   },
+   "verdict": "already published as REE-rich or CP"
+  },
+  "TYC 5607-741-1": {
+   "gaia_dr3_source_id": "6265051893986160256",
+   "galah_dr3": {
+    "sobject_id": "170508004301096",
+    "sep_arcsec": 0.272,
+    "teff": 7925.11,
+    "flag_sp": 0.0,
+    "La": {
+     "x_fe": null,
+     "flag": 32.0
+    },
+    "Ce": {
+     "x_fe": 0.963844,
+     "flag": 0.0
+    },
+    "Nd": {
+     "x_fe": null,
+     "flag": 32.0
+    },
+    "Eu": {
+     "x_fe": 2.129332,
+     "flag": 0.0
+    },
+    "Sm": {
+     "x_fe": null,
+     "flag": 32.0
+    }
+   },
+   "dr3_rule_hits": [
+    "Eu"
+   ],
+   "catalogue_hits": [],
+   "checked": {
+    "galah_dr3": true,
+    "renson": true,
+    "balona": true,
+    "gaia_dr3_class": true,
+    "gaia_dr4_class": true
+   },
+   "verdict": "already published as REE-rich or CP"
+  },
+  "HD 161707": {
+   "gaia_dr3_source_id": "5954127907098284288",
+   "galah_dr3": null,
+   "dr3_rule_hits": [],
+   "catalogue_hits": [
+    "Gaia DR3 classifier ACV|CP|MCP|ROAM|ROAP|SXARI",
+    "Gaia DR4 classifier Ovr CP (p = 0.992)"
+   ],
+   "checked": {
+    "galah_dr3": true,
+    "renson": true,
+    "balona": true,
+    "gaia_dr3_class": true,
+    "gaia_dr4_class": true
+   },
+   "verdict": "already published as REE-rich or CP"
+  },
+  "HD 182178": {
+   "gaia_dr3_source_id": "4083158441179053184",
+   "galah_dr3": {
+    "sobject_id": "171003001601221",
+    "sep_arcsec": 0.14,
+    "teff": 7111.93,
+    "flag_sp": 0.0,
+    "La": {
+     "x_fe": 1.291463,
+     "flag": 0.0
+    },
+    "Ce": {
+     "x_fe": 0.917275,
+     "flag": 0.0
+    },
+    "Nd": {
+     "x_fe": 1.384943,
+     "flag": 0.0
+    },
+    "Eu": {
+     "x_fe": 1.394863,
+     "flag": 0.0
+    },
+    "Sm": {
+     "x_fe": 1.083282,
+     "flag": 0.0
+    }
+   },
+   "dr3_rule_hits": [
+    "La",
+    "Nd",
+    "Eu"
+   ],
+   "catalogue_hits": [],
+   "checked": {
+    "galah_dr3": true,
+    "renson": true,
+    "balona": true,
+    "gaia_dr3_class": true,
+    "gaia_dr4_class": true
+   },
+   "verdict": "already published as REE-rich or CP"
+  }
+ },
+ "n_already": 9,
+ "n_stars": 11
+}

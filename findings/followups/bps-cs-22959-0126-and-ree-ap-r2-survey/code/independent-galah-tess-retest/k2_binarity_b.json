@@ -1,0 +1,261 @@
+{
+ "BPS CS 22959-0126": {
+  "galah_visits": 1,
+  "galah_rv": [
+   -77.14228057861328
+  ],
+  "galah_ccf_peaks": [
+   1
+  ],
+  "gaia_dr3": {
+   "source_id": "6438147116190958720",
+   "ruwe": "1.1443843",
+   "non_single_star": "0",
+   "radial_velocity": "-78.38495",
+   "radial_velocity_error": "7.0601",
+   "rv_chisq_pvalue": "",
+   "rv_renormalised_gof": "",
+   "rv_nb_transits": "33",
+   "rv_amplitude_robust": "",
+   "ipd_frac_multi_peak": "0",
+   "phot_variable_flag": "NOT_AVAILABLE"
+  },
+  "flags": []
+ },
+ "GALAH 200515003701040": {
+  "galah_visits": 1,
+  "galah_rv": [
+   -16.326101303100586
+  ],
+  "galah_ccf_peaks": [
+   1
+  ],
+  "gaia_dr3": {
+   "source_id": "5888872201255908864",
+   "ruwe": "1.0994627",
+   "non_single_star": "0",
+   "radial_velocity": "",
+   "radial_velocity_error": "",
+   "rv_chisq_pvalue": "",
+   "rv_renormalised_gof": "",
+   "rv_nb_transits": "",
+   "rv_amplitude_robust": "",
+   "ipd_frac_multi_peak": "2",
+   "phot_variable_flag": "NOT_AVAILABLE"
+  },
+  "flags": []
+ },
+ "UCAC4 243-181189": {
+  "galah_visits": 1,
+  "galah_rv": [
+   8.428367614746094
+  ],
+  "galah_ccf_peaks": [
+   1
+  ],
+  "gaia_dr3": {
+   "source_id": "6713951804059073664",
+   "ruwe": "1.1957814",
+   "non_single_star": "0",
+   "radial_velocity": "7.5354977",
+   "radial_velocity_error": "15.818644",
+   "rv_chisq_pvalue": "0.45459765",
+   "rv_renormalised_gof": "13.712966",
+   "rv_nb_transits": "19",
+   "rv_amplitude_robust": "54.089775",
+   "ipd_frac_multi_peak": "0",
+   "phot_variable_flag": "NOT_AVAILABLE"
+  },
+  "flags": []
+ },
+ "UCAC4 291-051814": {
+  "galah_visits": 3,
+  "galah_rv": [
+   22.62641716003418,
+   22.355022430419922,
+   22.13205909729004
+  ],
+  "galah_ccf_peaks": [
+   1,
+   1,
+   1
+  ],
+  "gaia_dr3": {
+   "source_id": "5628988918442394496",
+   "ruwe": "0.9391823",
+   "non_single_star": "0",
+   "radial_velocity": "24.018867",
+   "radial_velocity_error": "5.849034",
+   "rv_chisq_pvalue": "0.69777954",
+   "rv_renormalised_gof": "12.714111",
+   "rv_nb_transits": "32",
+   "rv_amplitude_robust": "30.493172",
+   "ipd_frac_multi_peak": "0",
+   "phot_variable_flag": "NOT_AVAILABLE"
+  },
+  "flags": []
+ },
+ "TYC 9268-1267-1": {
+  "galah_visits": 1,
+  "galah_rv": [
+   -27.10030174255371
+  ],
+  "galah_ccf_peaks": [
+   1
+  ],
+  "gaia_dr3": {
+   "source_id": "5794565336546795904",
+   "ruwe": "0.9245932",
+   "non_single_star": "0",
+   "radial_velocity": "",
+   "radial_velocity_error": "",
+   "rv_chisq_pvalue": "",
+   "rv_renormalised_gof": "",
+   "rv_nb_transits": "",
+   "rv_amplitude_robust": "",
+   "ipd_frac_multi_peak": "0",
+   "phot_variable_flag": "VARIABLE"
+  },
+  "flags": []
+ },
+ "TYC 8609-871-1": {
+  "galah_visits": 1,
+  "galah_rv": [
+   -4.060868740081787
+  ],
+  "galah_ccf_peaks": [
+   1
+  ],
+  "gaia_dr3": {
+   "source_id": "5351566054410283392",
+   "ruwe": "0.8817483",
+   "non_single_star": "0",
+   "radial_velocity": "-4.153299",
+   "radial_velocity_error": "1.6811432",
+   "rv_chisq_pvalue": "0.865336",
+   "rv_renormalised_gof": "-1.6011034",
+   "rv_nb_transits": "20",
+   "rv_amplitude_robust": "21.155453",
+   "ipd_frac_multi_peak": "0",
+   "phot_variable_flag": "NOT_AVAILABLE"
+  },
+  "flags": []
+ },
+ "TYC 6808-1379-1": {
+  "galah_visits": 1,
+  "galah_rv": [
+   15.680838584899902
+  ],
+  "galah_ccf_peaks": [
+   1
+  ],
+  "gaia_dr3": {
+   "source_id": "6032330117545914624",
+   "ruwe": "0.9314384",
+   "non_single_star": "0",
+   "radial_velocity": "16.544876",
+   "radial_velocity_error": "1.9558065",
+   "rv_chisq_pvalue": "0.44611418",
+   "rv_renormalised_gof": "-0.06591394",
+   "rv_nb_transits": "10",
+   "rv_amplitude_robust": "16.928078",
+   "ipd_frac_multi_peak": "0",
+   "phot_variable_flag": "NOT_AVAILABLE"
+  },
+  "flags": []
+ },
+ "TYC 503-1614-1": {
+  "galah_visits": 1,
+  "galah_rv": [
+   -24.987272262573242
+  ],
+  "galah_ccf_peaks": [
+   1
+  ],
+  "gaia_dr3": {
+   "source_id": "4247750491437549312",
+   "ruwe": "1.1344283",
+   "non_single_star": "0",
+   "radial_velocity": "8.137161",
+   "radial_velocity_error": "5.612232",
+   "rv_chisq_pvalue": "4.690166E-5",
+   "rv_renormalised_gof": "3.7649345",
+   "rv_nb_transits": "16",
+   "rv_amplitude_robust": "53.907974",
+   "ipd_frac_multi_peak": "0",
+   "phot_variable_flag": "NOT_AVAILABLE"
+  },
+  "flags": [
+   "Gaia RV chi2 p < 0.01"
+  ]
+ },
+ "TYC 5607-741-1": {
+  "galah_visits": 1,
+  "galah_rv": [
+   -62.52555847167969
+  ],
+  "galah_ccf_peaks": [
+   1
+  ],
+  "gaia_dr3": {
+   "source_id": "6265051893986160256",
+   "ruwe": "1.0332209",
+   "non_single_star": "0",
+   "radial_velocity": "-87.596565",
+   "radial_velocity_error": "10.512579",
+   "rv_chisq_pvalue": "0.033550706",
+   "rv_renormalised_gof": "2.064702",
+   "rv_nb_transits": "12",
+   "rv_amplitude_robust": "98.81882",
+   "ipd_frac_multi_peak": "0",
+   "phot_variable_flag": "NOT_AVAILABLE"
+  },
+  "flags": []
+ },
+ "HD 161707": {
+  "galah_visits": 1,
+  "galah_rv": [
+   -13.439170837402344
+  ],
+  "galah_ccf_peaks": [
+   1
+  ],
+  "gaia_dr3": {
+   "source_id": "5954127907098284288",
+   "ruwe": "0.99324006",
+   "non_single_star": "0",
+   "radial_velocity": "",
+   "radial_velocity_error": "",
+   "rv_chisq_pvalue": "",
+   "rv_renormalised_gof": "",
+   "rv_nb_transits": "",
+   "rv_amplitude_robust": "",
+   "ipd_frac_multi_peak": "0",
+   "phot_variable_flag": "VARIABLE"
+  },
+  "flags": []
+ },
+ "HD 182178": {
+  "galah_visits": 1,
+  "galah_rv": [
+   -13.919114112854004
+  ],
+  "galah_ccf_peaks": [
+   1
+  ],
+  "gaia_dr3": {
+   "source_id": "4083158441179053184",
+   "ruwe": "0.97961295",
+   "non_single_star": "0",
+   "radial_velocity": "",
+   "radial_velocity_error": "",
+   "rv_chisq_pvalue": "",
+   "rv_renormalised_gof": "",
+   "rv_nb_transits": "",
+   "rv_amplitude_robust": "",
+   "ipd_frac_multi_peak": "0",
+   "phot_variable_flag": "NOT_AVAILABLE"
+  },
+  "flags": []
+ }
+}

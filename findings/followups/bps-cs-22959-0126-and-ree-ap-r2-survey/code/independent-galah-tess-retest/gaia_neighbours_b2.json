@@ -1,0 +1,11 @@
+{
+ "query": "SELECT source_id, ra, dec, phot_g_mean_mag, phot_rp_mean_mag FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 284.70563, -64.762, 0.016666666666666666)) AND phot_g_mean_mag < 16",
+ "sources": [
+  {
+   "source_id": 6438147116190958720,
+   "sep_arcsec": 0.4,
+   "G": 13.26,
+   "RP": 12.88
+  }
+ ]
+}
