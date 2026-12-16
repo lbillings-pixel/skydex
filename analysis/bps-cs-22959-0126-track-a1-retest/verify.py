@@ -245,13 +245,17 @@ def compute(d):
     F["notrep_eu_excess"] = f"{min(exs):.0f}-{max(exs):.0f}"
     pv = json.load(open(d / "parent_values.json", encoding="utf-8"))["galah_eu6645_mA"]
     sid = {t["name"]: str(t["sobject_id"]) for t in B["C1_p90"]["targets"]}
+    lst = json.load(open(d / "parent_values.json", encoding="utf-8"))["reference_sobject_ids_listed"]
+    F["r28_listed"] = lst["180102005101096"]
+    F["hd69_listed"] = lst["171207004601331"]
+    assert [r["sobject_id"] for r in B["C1_p90"]["references"] if r["name"] == r28] == [180102005101096]
     ewc1 = {t["name"]: t["features"]["EuII_6645"]["ew"] for t in B["C1_p90"]["targets"]}
     F["notrep_ew_vs_entry"] = ", ".join(f"{n} {ewc1[n]:.1f} vs {pv[sid[n]]:.1f}" for n in F["notrep_names"])
     # K1: repeat spectra (z of the REE lines the main spectrum passes, all continua)
     reps = [(c, r) for c in CONT for r in B[c]["repeats"] if r.get("z")]
     F["k1_stars"] = sorted({r["target"] for _, r in reps})
     F["k1_n_spectra"] = str(len({r["sobject_id"] for _, r in reps}))
-    F["k1_min_z"] = f"{min(v for c, r in reps for f, v in r['z'].items() if T[r['target']][c]['L'].get(f, {}).get('holds')):.1f}"
+    F["k1_min_z"] = f"{math.floor(10 * min(v for c, r in reps for f, v in r['z'].items() if T[r['target']][c]['L'].get(f, {}).get('holds'))) / 10:.1f}"  # rounded down
     # plot: Nd III 5852 vs Eu II 6645 excess, continuum C1
     F["plot_targets"] = [[round(T[n]["C1_p90"]["L"]["NdIII_5852"]["excess"], 1), round(T[n]["C1_p90"]["L"]["EuII_6645"]["excess"], 1)]
                          for n in names if n != FLAG]
@@ -278,6 +282,8 @@ def compute(d):
         "hddet": f"The control roAp star HD 69013 is detected in {F['tess_hd']} of its sectors",
         "dr3teff": f"GALAH DR3 gives the flagship Teff = {F['flag_dr3_teff']} K",
         "k1": f"whose {F['k1_n_spectra']} other spectra give z >= {F['k1_min_z']}",
+        "sample": ("Renson 28270 is not listed in the entry's results.json (HD 69013 is), so it may lie outside that 104-star sample"
+                   if (not F["r28_listed"] and F["hd69_listed"]) else "IMPOSSIBLE"),
         "beats": f"beats {F['flag_nd_beats']} reference stars in Nd III 5852",
         "eu5": "is the largest of the five stars compared",
         "eutop": f"{F['eu_top_star']} in Track A1 is stronger still ({F['eu_top_excess']} mA)",

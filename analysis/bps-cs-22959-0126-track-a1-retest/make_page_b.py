@@ -156,7 +156,7 @@ TESS (own photometry, 3 x 3 pixel aperture; {PH['unusable']}):
 BPS CS 22959-0126 is an REE-rich chemically peculiar star with an 11.15-min signal within one TESS pixel of it: the
 combination expected of a cool roAp star, as the entry says. The entry ranks it ahead of HD 69013 ("Strongest
 rare-earth spectrum in the 104-star GALAH DR4 sample"), and {PH['agrees']} (one within
-errors); but a catalogued F-type Sr-Eu star in the same survey has stronger Nd III and Pr III lines, so these line
+errors); {PH['sample']}. But a catalogued F-type Sr-Eu star in the same survey has stronger Nd III and Pr III lines, so these line
 strengths do not support the Przybylski-analog label. Abundances, which allow for its lower Teff, could still set it
 apart. Most Track A1 stars are REE-rich chemically peculiar stars, {PH['recorded']}.
 
@@ -187,6 +187,8 @@ flux, before any light curve was computed; B4 corrects the pre-registration's de
 code change). The stage-1 gate passed: HD 69013 reproduced under all three continua, {F['null_any']} null stars. The method
 is not blind (we designed it in #1769), but no target result was seen before it was frozen. RULES_B.json is attached
 with the repository owner's name replaced, so its sha256 differs from the pre-registration commit message.
+Commit hashes quoted inside files of the code history (prereg.md, make_page_b.py) are those of our private working
+branch; the hashes on this page are the public ones.
 
 ## Reproduce
 `python3 {CODE}/verify.py {CODE} findings/followups/{P}/{ID}.md`
