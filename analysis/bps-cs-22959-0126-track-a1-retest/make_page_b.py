@@ -20,6 +20,7 @@ assert F["notrep_names"] == ["TYC 503-1614-1", "HD 161707", "HD 182178"] and F["
 assert F["below_min_names"] == ["TYC 5607-741-1"] and F["tess_unusable"] == [102] and F["neighbours_g16"] == "0"
 assert F["k2_flagged"] == ["TYC 503-1614-1"] and F["k1_stars"] == ["UCAC4 291-051814"]
 ER = F["eu_z_ranges"]
+DR3T = F["flag_dr3_teff"]
 assert F["r28270_stronger"]
 H = F["flag_holds_per_cont"]
 assert H[0] == H[1] == 8
@@ -39,8 +40,10 @@ files = [("verify.py", "Standard-library verifier: recomputes every z, verdict a
          ("tess_b2.json", "TESS: per-sector peak, amplitude, S/N, random-frequency nulls and pixel localisation; HD 69013 control"),
          ("gaia_neighbours_b2.json", "Gaia DR3 sources with G < 16 within 60 arcsec of BPS CS 22959-0126"),
          ("prior_records.json", "Earlier records: GALAH DR3 [La,Ce,Nd,Eu,Sm/Fe] with flags, Gaia DR3/DR4 classes, Renson, Balona 2022"),
+         ("parent_values.json", "The entry's own GALAH Eu II 6645 EWs, read from its results.json"),
+         ("parent_values.py", "Reads them"),
          ("k2_binarity_b.json", "GALAH visits and Gaia DR3 binarity indicators"),
-         ("measure.py", "Line measurement from GALAH DR4 spectra (unchanged from the #1769 pipeline except a guard for targets without a claimed twin)"),
+         ("measure.py", "Line measurement from GALAH DR4 spectra (unchanged from the #1769 pipeline except two guards for targets without a claimed twin)"),
          ("build_sets.py", "Control, ensemble and target selection"),
          ("gate_a3.py", "Stage-1 gate across the three continua"),
          ("combine_b.py", "Combines the three continua into per-star verdicts"),
@@ -61,18 +64,18 @@ hd_snr = F["tess_hd_snr"]
 page = f'''---
 parent: {P}
 id: {ID}
-title: "Independent re-test: BPS CS 22959-0126's REE lines and 11.15-min TESS signal reproduced, but it is not stronger than REE-strong GALAH Ap stars; 9 of 11 stars already on record"
+title: "Independent re-test: BPS CS 22959-0126's REE lines and 11.15-min TESS signal reproduced, but a catalogued Ap star in GALAH has stronger Nd III and Pr III lines; {F['n_prior']} stars already on record"
 kind: follow-up
 author: "@lbillings-pixel with Claude (Anthropic)"
 date: "2026-12-15"
-summary: "Frozen #1769 GALAH test: BPS CS 22959-0126 REE excess robust and its 11.15-min signal is on the star in {F['tess_det']} TESS sectors, but Renson 28270 is stronger in Nd III and Pr III. Track A1: robust {F['n_robust']} of {F['n_measurable']}, not reproduced {F['n_notrep']}; {F['n_prior']} already on record."
+summary: "Frozen #1769 GALAH test: BPS CS 22959-0126 REE excess robust, 11.15-min signal on its TESS pixel in {F['tess_det']} sectors; Renson 28270 has stronger Nd III/Pr III lines (line strengths, not abundances). Track A1: robust {F['n_robust']} of {F['n_measurable']}; {F['n_prior']} already on record."
 evidence:
   - label: "Flagship reproduced"
-    value: "BPS CS 22959-0126: REE excess robust under all three continua (Eu II 6645 z = {F['flag_eu_z_range']}, Nd III 5852 z = {F['flag_nd5852_z_range']}); 11.15-min signal in {F['tess_det']} usable TESS sectors (S/N {F['tess_snr']}), within 1 pixel of the star"
-  - label: "Not exceptional"
-    value: "Its excess exceeds roAp HD 69013's in {F['flag_above_hd69013']} REE features, but Renson 28270 (F5 Sr Eu) is stronger in Nd III 5852 ({F['r28270_nd5852_excess']} vs {F['flag_nd5852_excess']} mA) and in all three Pr features under every continuum"
+    value: "BPS CS 22959-0126: REE excess robust under all three continua (Eu II 6645 z = {F['flag_eu_z_range']}, Nd III 5852 z = {F['flag_nd5852_z_range']}); 11.15-min signal in {F['tess_det']} usable TESS sectors (S/N {F['tess_snr']}), within 1 TESS pixel (21 arcsec) of the star"
+  - label: "Not the strongest Ap star"
+    value: "Its excess exceeds roAp HD 69013's in {F['flag_above_hd69013']} REE features, but Renson 28270 (F5 Sr Eu) is stronger in Nd III 5852 ({F['r28270_nd5852_excess']} vs {F['flag_nd5852_excess']} mA) and in all three Pr features under every continuum. Line strengths, not abundances: the reference stars are {F['refs_hotter']} K hotter in GALAH DR4"
   - label: "Track A1"
-    value: "Of {F['n_measurable']} measurable stars: robust {F['n_robust']}, partial {F['n_partial']}, not reproduced {F['n_notrep']} (TYC 503-1614-1, HD 161707, HD 182178; Eu II 6645 z <= {F['notrep_eu_zmax']})"
+    value: "Of {F['n_measurable']} measurable stars: robust {F['n_robust']}, partial {F['n_partial']}, not reproduced {F['n_notrep']} (TYC 503-1614-1, HD 161707, HD 182178; Eu II 6645 z <= {F['notrep_eu_zmax']}, excess {F['notrep_eu_excess']} mA, below the test's {F['ew90_eu']} mA detection level: not evidence that Eu is absent)"
   - label: "Already on record"
     value: "{F['n_prior']}: {F['prior_dr3']} with [La, Ce, Nd or Eu/Fe] >= +1.0 (flag 0) in GALAH DR3 (2021), HD 161707 a Gaia DR3 CP/roAp-class variable; none for BPS CS 22959-0126 by that rule (DR3 [Sm/Fe] {F['flag_sm']})"
 plot:
@@ -108,21 +111,28 @@ stars. Each star's own GALAH DR4 spectrum is measured with our own line windows 
 stars in (Teff, log g, [Fe/H], v sin i) and a 100-star ensemble spanning +-500 K. A line holds at z >= 5 against
 both ensembles with the excess centred on the line; a star is reproduced if Eu II 6645, Nd III 5852 and a Pr
 feature hold. Every star is measured under three continuum definitions; "robust" = reproduced under all three. The
-pre-registered "extreme" test asks whether a star's Nd III 5852 excess and a Pr excess exceed those of all 4
-REE-strong catalogued Ap stars that pass the same rule (HD 69013, Renson 28270, Renson 14110, HD 161459).
+pre-registered "extreme" test asks whether a star's Nd III 5852 excess and a Pr excess exceed those of a fixed set of 4
+REE-strong catalogued Ap stars in GALAH (HD 69013 = Renson 19140, Renson 28270, Renson 14110, HD 161459 = Renson 45500;
+chosen in #1769, where they passed the same rule).
 
 - **BPS CS 22959-0126 is an REE-rich star with an 11.15-min signal.** All {H[0]} REE features hold under two continua and {H[2]} under the third.
   Our own aperture photometry of TESS FFI cutouts finds the signal at {F['tess_f']} d^-1 in {F['tess_det']} usable 200-s sectors
-  (S/N {F['tess_snr']}, amplitude {F['tess_amp']} ppm in our aperture; {F['tess_null']} random frequencies reach S/N 4), with the strongest pixel within 1 pixel of the star and no
-  other Gaia DR3 source with G < 16 within 60". The control roAp star HD 69013 is detected in {F['tess_hd']} of its sectors (S/N {hd_snr}).
-- **It is not exceptional among GALAH Ap stars.** Its line excess exceeds HD 69013's in {F['flag_above_hd69013']} REE features
-  under every continuum (Pr III 6707 by {F['flag_pr6707_vs_hd69013']} mA; Pr III 7782 is weaker, {F['flag_pr7782_vs_hd69013']} mA). But the cooler Renson 28270 (F5 Sr Eu)
-  is stronger in Nd III 5852 ({F['r28270_nd5852_excess']} vs {F['flag_nd5852_excess']} mA; the 4 reference stars span {F['refs_nd5852_range']} mA under C1) and in all three Pr features, so it fails the extreme test
-  under all three continua. Its Eu II 6645 excess ({F['flag_eu_excess']} mA) is the largest of the five (references at most {F['refs_eu_excess_max']} mA).
+  (S/N {F['tess_snr']}, amplitude {F['tess_amp']} ppm in our aperture; {F['tess_null']} random frequencies reach S/N 4), with the strongest pixel within 1 TESS pixel (21 arcsec) of the star and no
+  other Gaia DR3 source with G < 16 within 60". Our test does not localise below one pixel; the author's pixel maps
+  (`tess-pixel-centroid-and-85d-wd-binary`) localise it more finely. The control roAp star HD 69013 is detected in {F['tess_hd']} of its sectors (S/N {hd_snr}).
+- **One catalogued Ap star has stronger Nd III and Pr III lines.** Its line excess exceeds HD 69013's in {F['flag_above_hd69013']} REE features
+  under every continuum (Pr III 6707 by {F['flag_pr6707_vs_hd69013']} mA; Pr III 7782 is weaker, {F['flag_pr7782_vs_hd69013']} mA), and it beats {F['flag_nd_beats']} reference stars in Nd III 5852.
+  But Renson 28270 (F5 Sr Eu) is stronger in Nd III 5852 ({F['r28270_nd5852_excess']} vs {F['flag_nd5852_excess']} mA; the 4 reference stars span {F['refs_nd5852_range']} mA under C1)
+  and in all three Pr features, so it fails the extreme test under all three continua. Its Eu II 6645 excess ({F['flag_eu_excess']} mA) is the largest of the five (references at most {F['refs_eu_excess_max']} mA).
+  These are line strengths, not abundances. GALAH DR4 gives BPS CS 22959-0126 Teff = {F['flag_teff']} K and the reference stars are {F['refs_hotter']} K hotter
+  (Renson 28270: {F['r28270_teff']} K); Nd III and Pr III lines weaken in cooler stars, so equal line strength in a cooler star means more Nd and Pr.
+  GALAH DR3 gives BPS CS 22959-0126 Teff = {DR3T} K, so the size of this effect is uncertain.
 - **The other Track A1 stars.** Of {F['n_measurable']} measurable stars, {F['n_robust']} are robust, {F['n_partial']} partial
   (GALAH 200515003701040: Eu II 6645 z = {ER['GALAH 200515003701040']}) and {F['n_notrep']} not reproduced, each for lack of an Eu II 6645
-  excess: TYC 503-1614-1 (z = {ER['TYC 503-1614-1']}, although its Nd III and Pr III 7782 lines hold), HD 161707 ({ER['HD 161707']}),
-  HD 182178 ({ER['HD 182178']}). None is extreme. TYC 5607-741-1 has only {BM_N} matched normal stars (rule minimum 15) and is reported separately: partial, {BM_K}.
+  excess over matched normal stars: TYC 503-1614-1 (z = {ER['TYC 503-1614-1']}, although its Nd III and Pr III 7782 lines hold), HD 161707 ({ER['HD 161707']}),
+  HD 182178 ({ER['HD 182178']}). This is not evidence that Eu is absent: their Eu II excesses ({F['notrep_eu_excess']} mA) are below the {F['ew90_eu']} mA
+  that injection tests recover 90% of the time, and our Eu II 6645 EWs agree roughly with the entry's (mA, ours vs entry: {F['notrep_ew_vs_entry']}).
+  HD 161707 and TYC 6808-1379-1 sit at Teff = {F['grid_tmax']} K, the upper edge of the GALAH DR4 grid ({F['grid_n']} spectra share it), so their matched ensembles are not matched in Teff. None is extreme. TYC 5607-741-1 has only {BM_N} matched normal stars (rule minimum 15) and is reported separately: partial, {BM_K}.
 - **"Previously uncatalogued" holds for {F['n_no_prior']}.** {F['n_prior']} stars already have an REE or CP record: {F['prior_dr3']} have
   [La, Ce, Nd or Eu/Fe] >= +1.0 with flag 0 in GALAH DR3 (Buder et al. 2021), and HD 161707 is a Gaia DR3 variable classed
   ACV|CP|MCP|ROAM|ROAP|SXARI. No such record for BPS CS 22959-0126 or GALAH 200515003701040, but GALAH DR3 gives BPS CS 22959-0126 [Sm/Fe] = {F['flag_sm']} (flag 0), outside our pre-registered element list.
@@ -143,18 +153,19 @@ TESS (own photometry, 3 x 3 pixel aperture; S102 has no usable flux in the cutou
 {trows}
 
 ## Inferred
-BPS CS 22959-0126 is an REE-rich chemically peculiar star with an 11.15-min signal on its TESS pixel: the
+BPS CS 22959-0126 is an REE-rich chemically peculiar star with an 11.15-min signal within one TESS pixel of it: the
 combination expected of a cool roAp star, as the entry says. The entry ranks it ahead of HD 69013 ("Strongest
 rare-earth spectrum in the 104-star GALAH DR4 sample"), and our line-by-line comparison agrees for {F['flag_above_hd69013']}
 features; but its Nd III and Pr III lines are not stronger than those of a catalogued F-type Sr-Eu star in the same
-survey, so these spectra do not support the Przybylski-analog label. Its Eu II 6645 line is the strongest of the set.
+survey, so these line strengths do not support the Przybylski-analog label. Abundances, which allow for its lower
+Teff, could still set it apart. Its Eu II 6645 line is the strongest of the set.
 Most Track A1 stars are real REE-rich Ap stars, but {F['n_prior']} were already recorded as such.
 
 ## Prior work
 The stars and the pulsation were reported by @woshuajolk (`{P}`). The author's follow-ups `tess-pixel-centroid-and-85d-wd-binary`
 (pixel Fourier maps in S67, S93, S94 placing the signal on the star) and `tess-13sigma-roemer-timing-and-galex-wd`
 (pulsation timing) are consistent with our TESS result; we did not test the 85-d binary. GALAH DR3 (Buder et al.
-2021) and the Gaia DR3 variability classification (2022) are the earlier records above. `tyc-9263-765-1`
+2021) and the Gaia DR3 variability classification (2022) are the earlier records above. `tyc-9263-765-1-tic-263630223-rapid-pulsator-heavy-elements`
 (@0100001001101111) lists TYC 9268-1267-1 and UCAC4 243-181189 as held candidates. We found the 11.15-min pulsation of
 BPS CS 22959-0126 (TIC 464490800) in no roAp catalogue or survey paper we searched (Balona 2022; VSX; Gaia DR3/DR4
 classes; the source text of TESS roAp survey papers, 2019-2026); no one else has re-tested the entry.

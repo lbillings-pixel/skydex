@@ -6,6 +6,8 @@
    "galah_dr3": {
     "sobject_id": "170910002101261",
     "sep_arcsec": 0.35,
+    "teff": 7067.8,
+    "flag_sp": 0.0,
     "La": {
      "x_fe": null,
      "flag": 32.0
@@ -57,6 +59,8 @@
    "galah_dr3": {
     "sobject_id": "150606004901159",
     "sep_arcsec": 0.147,
+    "teff": 7766.1,
+    "flag_sp": 0.0,
     "La": {
      "x_fe": null,
      "flag": 32.0
@@ -97,6 +101,8 @@
    "galah_dr3": {
     "sobject_id": "160415002101171",
     "sep_arcsec": 0.418,
+    "teff": 7050.97,
+    "flag_sp": 0.0,
     "La": {
      "x_fe": 1.922912,
      "flag": 0.0
@@ -137,6 +143,8 @@
    "galah_dr3": {
     "sobject_id": "170805001601147",
     "sep_arcsec": 0.596,
+    "teff": 7511.85,
+    "flag_sp": 0.0,
     "La": {
      "x_fe": 1.675614,
      "flag": 0.0
@@ -180,6 +188,8 @@
    "galah_dr3": {
     "sobject_id": "180126003201268",
     "sep_arcsec": 0.176,
+    "teff": 7826.32,
+    "flag_sp": 0.0,
     "La": {
      "x_fe": 1.371321,
      "flag": 0.0
@@ -219,6 +229,8 @@
    "galah_dr3": {
     "sobject_id": "150411005101096",
     "sep_arcsec": 0.085,
+    "teff": 7835.6,
+    "flag_sp": 0.0,
     "La": {
      "x_fe": null,
      "flag": 32.0
@@ -259,6 +271,8 @@
    "galah_dr3": {
     "sobject_id": "160524006601005",
     "sep_arcsec": 0.14,
+    "teff": 7351.94,
+    "flag_sp": 0.0,
     "La": {
      "x_fe": 1.390845,
      "flag": 0.0
@@ -299,6 +313,8 @@
    "galah_dr3": {
     "sobject_id": "170508004301096",
     "sep_arcsec": 0.272,
+    "teff": 7925.11,
+    "flag_sp": 0.0,
     "La": {
      "x_fe": null,
      "flag": 32.0
@@ -355,6 +371,8 @@
    "galah_dr3": {
     "sobject_id": "171003001601221",
     "sep_arcsec": 0.14,
+    "teff": 7111.93,
+    "flag_sp": 0.0,
     "La": {
      "x_fe": 1.291463,
      "flag": 0.0

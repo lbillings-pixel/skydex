@@ -51,7 +51,8 @@ for s in stars:
     dr3 = None
     if rows:
         r = min(rows, key=lambda x: num(x.get("_r")) or 99)
-        dr3 = {"sobject_id": r.get("GALAH", "").strip(), "sep_arcsec": num(r.get("_r")),
+        dr3 = {"sobject_id": r.get("GALAH", "").strip(), "sep_arcsec": num(r.get("_r")), "teff": num(r.get("Teff")),
+               "flag_sp": num(r.get("Flagsp")),
                **{e: {"x_fe": num(r.get(f"[{e}/Fe]")), "flag": num(r.get(f"f_[{e}/Fe]"))} for e in ELS}}
     gid = s["gaia_dr3_source_id"]
     c3 = g3.get(gid, {}).get("best_class_name") or None

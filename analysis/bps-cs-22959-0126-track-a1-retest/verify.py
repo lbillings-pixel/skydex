@@ -172,12 +172,42 @@ def compute(d):
     F["prior_rows"] = {n: (", ".join(f"[{e}/Fe] {s['galah_dr3'][e]['x_fe']:+.2f}" for e in s["dr3_rule_hits"]) or "-",
                            "; ".join(s["catalogue_hits"]) or "-") for n, s in pr["stars"].items()}
     g = pr["stars"][FLAG]["galah_dr3"]
+    F["flag_dr3_teff"] = f"{g['teff']:,.0f}"
     F["flag_sm"] = f"{g['Sm']['x_fe']:+.2f}" if g and g["Sm"]["x_fe"] is not None and g["Sm"]["flag"] == 0 else None
     F["flag_holds_per_cont"] = sorted((sum(fl[c]["L"][f]["holds"] for f in REE) for c in CONT), reverse=True)
     F["r28270_stronger"] = all(fl[c]["refs"][r28][f]["excess"] > fl[c]["L"][f]["excess"] for c in CONT
                                for f in ("NdIII_5852",) + PR)
     F["notrep_eu_zmax"] = f"{max(T[n][c]['L']['EuII_6645']['z'] for n in F['notrep_names'] for c in CONT):.1f}"
     F["below_min_detail"] = {n: (summ["targets"][n]["n_narrow_built"], f"{st[n]['k']} of 3") for n in F["below_min_names"]}
+    # assertions behind the page's wording
+    assert F["r28270_stronger"] and F["flag_below_refmax"] and F["flag_holds_per_cont"] == [8, 8, 7]
+    nbeat = [sum(fl[c]["L"]["NdIII_5852"]["excess"] > fl[c]["refs"][r]["NdIII_5852"]["excess"] for r in fl[c]["refs"]) for c in CONT]
+    assert len(set(nbeat)) == 1
+    F["flag_nd_beats"] = f"{nbeat[0]} of {len(fl['C1_p90']['refs'])}"
+    eu_rank = all(fl[c]["L"]["EuII_6645"]["excess"] > max(fl[c]["refs"][r]["EuII_6645"]["excess"] for r in fl[c]["refs"]) for c in CONT)
+    assert eu_rank
+    # stellar parameters (GALAH DR4) and the Teff grid edge
+    par = summ["params"]
+    tf = par[FLAG]["teff"]
+    dts = [par[r]["teff"] - tf for r in par if r.startswith("Renson")]
+    assert min(dts) > 0
+    F["flag_teff"] = f"{tf:,.0f}"
+    F["refs_hotter"] = f"{min(dts):,.0f}-{max(dts):,.0f}"
+    F["r28270_teff"] = f"{par[r28]['teff']:,.0f}"
+    F["grid_edge"] = [n for n in names if par[n]["teff"] >= summ["allspec_teff_max"] - 0.5]
+    F["grid_tmax"] = f"{summ['allspec_teff_max']:,.0f}"
+    F["grid_n"] = f"{summ['allspec_n_at_teff_max']:,}"
+    # the not-reproduced stars: Eu II excess vs the injection detection level, and our EW vs the entry's
+    gate = json.load(open(d / "stage1_b_gate.json", encoding="utf-8"))
+    ew90 = [gate["EW90_mA"][c]["EuII_6645"] for c in CONT]
+    F["ew90_eu"] = f"{min(ew90)}-{max(ew90)}"
+    exs = [T[n][c]["L"]["EuII_6645"]["excess"] for n in F["notrep_names"] for c in CONT]
+    assert max(exs) < min(ew90)
+    F["notrep_eu_excess"] = f"{min(exs):.0f}-{max(exs):.0f}"
+    pv = json.load(open(d / "parent_values.json", encoding="utf-8"))["galah_eu6645_mA"]
+    sid = {t["name"]: str(t["sobject_id"]) for t in B["C1_p90"]["targets"]}
+    ewc1 = {t["name"]: t["features"]["EuII_6645"]["ew"] for t in B["C1_p90"]["targets"]}
+    F["notrep_ew_vs_entry"] = ", ".join(f"{n} {ewc1[n]:.1f} vs {pv[sid[n]]:.1f}" for n in F["notrep_names"])
     # K1: repeat spectra (z of the REE lines the main spectrum passes, all continua)
     reps = [(c, r) for c in CONT for r in B[c]["repeats"] if r.get("z")]
     F["k1_stars"] = sorted({r["target"] for _, r in reps})
@@ -194,6 +224,23 @@ def compute(d):
     return F
 
 
+def phrases(F):
+    """wording that depends on computed results: the page must contain each exactly (a changed count or a reversed
+    comparison makes verify fail)"""
+    H = F["flag_holds_per_cont"]
+    return [f"Of {F['n_measurable']} measurable stars, {F['n_robust']} are robust, {F['n_partial']} partial",
+            f"and {F['n_notrep']} not reproduced",
+            f"All {H[0]} REE features hold under two continua and {H[2]} under the third",
+            "is stronger in Nd III 5852" if F["r28270_stronger"] else "IMPOSSIBLE",
+            "and in all three Pr features" if F["r28270_stronger"] else "IMPOSSIBLE",
+            f"exceeds HD 69013's in {F['flag_above_hd69013']} REE features",
+            f"beats {F['flag_nd_beats']} reference stars in Nd III 5852",
+            "is the largest of the five",
+            f"the reference stars are {F['refs_hotter']} K hotter",
+            f"\"Previously uncatalogued\" holds for {F['n_no_prior']}",
+            "within 1 TESS pixel (21 arcsec) of the star"]
+
+
 def strings(F):
     """every number the page quotes, as it must appear on the page"""
     out = [F[k] for k in ("n_measurable", "n_robust", "n_partial", "n_notrep", "flag_above_hd69013",
@@ -204,6 +251,9 @@ def strings(F):
     for r in F["rows"] + F["refrows"]:
         out.append(" | ".join(r))
     out += [F["k1_n_spectra"], F["k1_min_z"], F["notrep_eu_zmax"], F["n_no_prior"]]
+    out += [F[k] for k in ("flag_nd_beats", "flag_teff", "refs_hotter", "r28270_teff", "grid_tmax", "grid_n", "ew90_eu",
+                           "notrep_eu_excess", "notrep_ew_vs_entry", "flag_dr3_teff")]
+    out += phrases(F)
     for pt in F["plot_targets"] + F["plot_flag"] + F["plot_refs"]:
         out.append(f"[{pt[0]}, {pt[1]}]")
     for r in F["tess_rows"]:

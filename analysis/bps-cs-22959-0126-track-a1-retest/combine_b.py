@@ -1,6 +1,6 @@
 """Run B: combine the three per-continuum stage-2 outputs into per-star verdicts (docs/prereg.md; RULES_B.json).
 
-Usage: python -I combine_b.py <work dir> <sets_b.json> <k2_binarity_b.json> <out results dir>
+Usage: python -I combine_b.py <work dir> <sets_b.json> <k2_binarity_b.json> <out results dir> <allspec.fits>
 Reads stage1_b_<C>.json and stage2_b_<C>.json (C = C1_p90, C2_p80, C3_lin).
 Writes b_<C>.json (each target's per-feature EW, error, narrow and broad ensemble EWs, so verify.py can recompute)
 and b_summary.json (status, label, B1 flag, flagship vs HD 69013 and vs the reference maximum).
@@ -97,6 +97,18 @@ summary["counts"] = {
     "analog_extreme_of_measurable": sum(summary["targets"][n]["label"] == "analog_extreme" for n in meas),
     "mixed_of_measurable": sum(summary["targets"][n]["label"] == "mixed" for n in meas),
     "comparable_of_measurable": sum(summary["targets"][n]["label"] == "comparable_to_strong_REE_Ap" for n in meas)}
+# GALAH DR4 stellar parameters of targets and references (teff, flag_sp) and the catalogue's Teff ceiling
+byname = {e["name"]: e for e in sets["targets"] + sets["pcs"]}
+summary["params"] = {n: {"teff": byname[n]["teff"], "logg": byname[n]["logg"], "flag_sp": byname[n]["flag_sp"]}
+                     for n in list(summary["targets"]) + [r["name"] for r in sets["pcs"]
+                                                          if r["name"].split(" (")[0] in ("Renson 19140", "Renson 28270", "Renson 14110", "Renson 45500")]}
+from astropy.io import fits  # noqa: E402
+import numpy as np  # noqa: E402
+with fits.open(sys.argv[5], memmap=True) as h:
+    te = np.array(h[1].data["teff"], float)
+tmax = float(np.nanmax(te))
+summary["allspec_teff_max"] = tmax
+summary["allspec_n_at_teff_max"] = int(np.sum(te >= tmax - 0.5))
 json.dump(summary, open(out / "b_summary.json", "w", encoding="utf-8"), indent=1)
 for n in names:
     s = summary["targets"][n]
