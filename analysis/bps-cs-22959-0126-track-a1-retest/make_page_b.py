@@ -119,15 +119,15 @@ Eu II 6645, Nd III 5852 and a Pr feature hold; "robust" = reproduced under all t
   Our own photometry of TESS FFI cutouts finds the signal at {F['tess_f']} d^-1 in {F['tess_det']} usable 200-s sectors
   (S/N {F['tess_snr']}, amplitude {F['tess_amp']} ppm in our aperture; {F['tess_null']} random frequencies reach S/N 4), strongest pixel {PH['pix']},
   {PH['nb']}. We do not localise below one pixel; the author's pixel maps
-  (`tess-pixel-centroid-and-85d-wd-binary`) do. The control roAp star HD 69013 is detected in {F['tess_hd']} of its sectors (S/N {hd_snr}).
+  (`tess-pixel-centroid-and-85d-wd-binary`) do. {PH['hddet']} (S/N {hd_snr}).
 - **One catalogued Ap star has stronger Nd III and Pr III lines.** The flagship's excess {PH['hd69']}
-  under every continuum (Pr III 6707 by {F['flag_pr6707_vs_hd69013']} mA; Pr III 7782 weaker, {F['flag_pr7782_vs_hd69013']} mA) and it {PH['beats']}.
+  under every continuum (Pr III 6707 only {PH['within']}; Pr III 7782 weaker, {F['flag_pr7782_vs_hd69013']} mA) and it {PH['beats']}.
   But Renson 28270 (F5 Sr Eu) {PH['r28']} ({F['r28270_nd5852_excess']} vs {F['flag_nd5852_excess']} mA; reference range {F['refs_nd5852_range']} mA under C1)
   {PH['r28pr']}, so it fails the extreme test under all three continua. Its Eu II 6645 excess ({F['flag_eu_excess']} mA)
   {PH['eu5']} (references at most {F['refs_eu_excess_max']} mA); {PH['eutop']}.
   These are line strengths, not abundances: GALAH DR4 gives the flagship Teff = {F['flag_teff']} K and {PH['hotter']}
   (Renson 28270: {F['r28270_teff']} K). Nd III and Pr III lines weaken in cooler stars, so equal lines in a cooler star mean more Nd and Pr.
-  But {PH['flagsp']} and GALAH DR3 gives Teff = {DR3T} K, so the size of this effect is uncertain.
+  But {PH['flagsp']} and {PH['dr3teff']}, so the size of this effect is uncertain.
 - **The other Track A1 stars.** {PH['counts']}
   (GALAH 200515003701040: Eu II 6645 z = {ER['GALAH 200515003701040']}) {PH['notrep']}: {FAIL}; {PH['euonly']}.
   This is not evidence that Eu is absent: their Eu II excesses ({F['notrep_eu_excess']} mA) are below the {F['ew90_eu']} mA that
@@ -155,10 +155,10 @@ TESS (own photometry, 3 x 3 pixel aperture; {PH['unusable']}):
 ## Inferred
 BPS CS 22959-0126 is an REE-rich chemically peculiar star with an 11.15-min signal within one TESS pixel of it: the
 combination expected of a cool roAp star, as the entry says. The entry ranks it ahead of HD 69013 ("Strongest
-rare-earth spectrum in the 104-star GALAH DR4 sample"), and our line-by-line comparison agrees for {F['flag_above_hd69013']}
-features; but a catalogued F-type Sr-Eu star in the same survey has stronger Nd III and Pr III lines, so these line
+rare-earth spectrum in the 104-star GALAH DR4 sample"), and {PH['agrees']} (one within
+errors); but a catalogued F-type Sr-Eu star in the same survey has stronger Nd III and Pr III lines, so these line
 strengths do not support the Przybylski-analog label. Abundances, which allow for its lower Teff, could still set it
-apart. Most Track A1 stars are real REE-rich Ap stars, but {F['n_prior']} were already recorded as such.
+apart. Most Track A1 stars are REE-rich chemically peculiar stars, {PH['recorded']}.
 
 ## Prior work
 The stars and the pulsation were reported by @woshuajolk (`{P}`). The author's follow-ups `tess-pixel-centroid-and-85d-wd-binary`
@@ -171,10 +171,10 @@ classes; the source text of TESS roAp survey papers, 2019-2026); no one else has
 
 ## Left out and not checked
 Abundances, magnetic fields, UVES and APOGEE spectra, Tracks A2 and B, the 85-d binary. Whether the true frequency is
-129.17 d^-1 or its super-Nyquist alias 302.82 d^-1. Gaia sources fainter than G = 16 near the flagship (TESS pixels are
+129.17 d^-1 or its super-Nyquist alias 302.82 d^-1 (the entry's barycentric test favours 129.17 d^-1; we did not repeat it). Gaia sources fainter than G = 16 near the flagship (TESS pixels are
 21 arcsec). SIMBAD reference lists (service unavailable on 2026-12-15), ADS full text and the ESO 111.2558.001 programme
 description (HTTP 403) were not checked, so an earlier mention of the star's peculiarity cannot be excluded. One GALAH visit
-per star except UCAC4 291-051814, whose {F['k1_n_spectra']} other spectra give z >= {F['k1_min_z']} in every REE line it passes.
+per star except UCAC4 291-051814, {PH['k1']} in every REE line it passes.
 {PH['k2']}. GALAH DR3 lists enhanced [Eu/Fe] for TYC 503-1614-1 and HD 182178 (table above) although we find no
 Eu II 6645 excess in their DR4 spectra; we did not investigate why. The TESS data are the FFIs the entry used
 (independent code, not independent data).

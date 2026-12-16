@@ -99,6 +99,13 @@ def compute(d):
     F["flag_above_hd69013"] = f"{len(above)} of {len(REE)}"
     F["flag_above_hd69013_list"] = above
     F["flag_pr6707_vs_hd69013"] = rng(min(diff['PrIII_6707']), max(diff['PrIII_6707']), "+.1f")
+    # is that lead within the EW errors? (flagship and HD 69013 EW errors added in quadrature, smallest over continua)
+    def err67(c, who):
+        rows_ = B[c]["targets"] if who == FLAG else B[c]["references"]
+        return [r for r in rows_ if r["name"] == who][0]["features"]["PrIII_6707"]["err"]
+    e67 = min(math.hypot(err67(c, FLAG), err67(c, hd)) for c in CONT)
+    assert max(diff["PrIII_6707"]) < e67
+    F["pr6707_err"] = f"{e67:.1f}"
     F["flag_pr7782_vs_hd69013"] = f"{min(diff['PrIII_7782']):+.0f} to {max(diff['PrIII_7782']):+.0f}"
     F["flag_eu_excess"] = f"{min(fl[c]['L']['EuII_6645']['excess'] for c in CONT):.0f}-{max(fl[c]['L']['EuII_6645']['excess'] for c in CONT):.0f}"
     F["refs_eu_excess_max"] = f"{max(max(fl[c]['refs'][r]['EuII_6645']['excess'] for r in fl[c]['refs']) for c in CONT):.0f}"
@@ -265,6 +272,12 @@ def compute(d):
         "r28": "is stronger in Nd III 5852",
         "r28pr": "and in all three Pr features",
         "hd69": f"exceeds HD 69013's in {F['flag_above_hd69013']} REE features",
+        "within": f"by {F['flag_pr6707_vs_hd69013']} mA, within the combined EW error of {F['pr6707_err']} mA",
+        "agrees": f"our line-by-line comparison agrees for {F['flag_above_hd69013']} features",
+        "recorded": f"but {F['n_prior']} were already recorded as such",
+        "hddet": f"The control roAp star HD 69013 is detected in {F['tess_hd']} of its sectors",
+        "dr3teff": f"GALAH DR3 gives the flagship Teff = {F['flag_dr3_teff']} K",
+        "k1": f"whose {F['k1_n_spectra']} other spectra give z >= {F['k1_min_z']}",
         "beats": f"beats {F['flag_nd_beats']} reference stars in Nd III 5852",
         "eu5": "is the largest of the five stars compared",
         "eutop": f"{F['eu_top_star']} in Track A1 is stronger still ({F['eu_top_excess']} mA)",
@@ -290,7 +303,7 @@ def compute(d):
         "sum3": f"{F['n_prior']} already on record",
         "ev1": f"Eu II 6645 z = {F['flag_eu_z_range']}, Nd III 5852 z = {F['flag_nd5852_z_range']}",
         "ev2": f"in {F['tess_det']} usable TESS sectors (S/N {F['tess_snr']}), {F['ph']['pix']}",
-        "ev3": f"exceeds roAp HD 69013's in {F['flag_above_hd69013']} REE features",
+        "ev3": f"exceeds roAp HD 69013's in {F['flag_above_hd69013']} REE features (Pr III 6707 within errors)",
         "ev4": f"({F['r28270_nd5852_excess']} vs {F['flag_nd5852_excess']} mA) and in all three Pr features under every continuum",
         "ev5": f"the reference stars are {F['refs_hotter']} K hotter in GALAH DR4",
         "ev6": f"robust {F['n_robust']}, partial {F['n_partial']}, not reproduced {F['n_notrep']}",
