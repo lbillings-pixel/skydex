@@ -21,6 +21,9 @@ assert F["below_min_names"] == ["TYC 5607-741-1"] and F["tess_unusable"] == [102
 assert F["k2_flagged"] == ["TYC 503-1614-1"] and F["k1_stars"] == ["UCAC4 291-051814"]
 ER = F["eu_z_ranges"]
 DR3T = F["flag_dr3_teff"]
+TITLE = (f"Re-test: BPS CS 22959-0126's REE lines and 11.15-min signal reproduced; one GALAH Ap star has stronger "
+         f"Nd/Pr III; {F['n_prior']} on record")
+assert 8 <= len(TITLE) <= 140, len(TITLE)
 assert F["r28270_stronger"]
 H = F["flag_holds_per_cont"]
 assert H[0] == H[1] == 8
@@ -64,7 +67,7 @@ hd_snr = F["tess_hd_snr"]
 page = f'''---
 parent: {P}
 id: {ID}
-title: "Independent re-test: BPS CS 22959-0126's REE lines and 11.15-min TESS signal reproduced, but a catalogued Ap star in GALAH has stronger Nd III and Pr III lines; {F['n_prior']} stars already on record"
+title: "{TITLE}"
 kind: follow-up
 author: "@lbillings-pixel with Claude (Anthropic)"
 date: "2026-12-15"

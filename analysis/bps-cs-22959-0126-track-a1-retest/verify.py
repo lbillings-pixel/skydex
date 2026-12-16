@@ -56,7 +56,7 @@ def compute(d):
             L = {f: line(t["features"][f], lab[f]) for f in REE + ("BaII_5854", "BaII_6497", "OI_7774")
                  if t["features"][f].get("ok")}
             for f in L:  # stored z must match the recomputation
-                assert abs(L[f]["z"] - t["features"][f]["z"]) < 1e-6, (t["name"], c, f)
+                assert abs(L[f]["z"] - t["features"][f]["z"]) < 0.01, (t["name"], c, f)  # ensemble EWs rounded to 0.001 mA
             h = {f: L[f]["holds"] for f in REE if f in L}
             rep = h.get("EuII_6645", False) and h.get("NdIII_5852", False) and any(h.get(p, False) for p in PR)
             assert rep == t["reproduced"], (t["name"], c)

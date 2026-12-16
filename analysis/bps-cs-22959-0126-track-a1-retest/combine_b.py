@@ -25,28 +25,36 @@ S1 = {c: json.load(open(wd / f"stage1_b_{c}.json", encoding="utf-8")) for c in C
 S2 = {c: json.load(open(wd / f"stage2_b_{c}.json", encoding="utf-8")) for c in CONT}
 
 
+KEEP = REE + ("BaII_5854", "BaII_6497", "OI_7774")
+
+
+def slim(f):
+    o = {k: f.get(k) for k in ("ok", "ew", "err", "narrow_med", "z", "z_broad", "centroid", "centroid_ok", "holds")}
+    o["narrow_ews"] = [round(x, 3) for x in f["narrow_ews"]]
+    o["broad_ews"] = [round(x, 3) for x in f["broad_ews"]]
+    return o
+
+
 def excess(feat):
     return feat["ew"] - feat["narrow_med"] if feat.get("ok") else None
 
 
 summary = {"rules": "RULES_B.json + docs/prereg.md (B1-B3)", "continua": CONT, "targets": {}}
 for c in CONT:
-    keep = {"targets": [], "repeats": S2[c]["repeats"], "classification": S2[c]["classification_A2"]}
+    keep = {"targets": [], "repeats": S2[c]["repeats"], "classification": S2[c]["classification_A2"],
+            "note": "REE, Ba II and O I features only; ensemble EWs rounded to 0.001 mA (Skydex 500 KB file limit)"}
     for t in S2[c]["targets"]:
-        keep["targets"].append({k: t[k] for k in ("name", "sobject_id", "teff", "vsini", "lag", "n_narrow", "n_broad",
-                                                  "reproduced", "features")})
+        row = {k: t[k] for k in ("name", "sobject_id", "teff", "vsini", "lag", "n_narrow", "n_broad", "reproduced")}
+        row["features"] = {f: slim(t["features"][f]) for f in KEEP if t["features"][f].get("ok")}
+        keep["targets"].append(row)
     keep["references"] = []  # the fixed 4-star REE-strong reference set (RULES classification_A3); HD 69013 first
     for ref in ("Renson 19140", "Renson 28270", "Renson 14110", "Renson 45500"):
         hd = [p for p in S1[c]["pcs"] if p["name"].startswith(ref)][0]
         keep["references"].append({"name": hd["name"], "sobject_id": hd["sobject_id"], "teff": hd["teff"],
                                    "reproduced": hd["reproduced"],
-                                   "features": {f: {k: hd["features"][f].get(k) for k in
-                                                    ("ok", "ew", "err", "narrow_med", "narrow_ews", "broad_ews",
-                                                     "z", "z_broad", "centroid", "centroid_ok")}
-                                                for f in REE + ("BaII_5854", "BaII_6497", "OI_7774")
-                                                if hd["features"][f].get("ok")}})
+                                   "features": {f: slim(hd["features"][f]) for f in KEEP if hd["features"][f].get("ok")}})
     keep["null"] = {"n": len(S1[c]["null"]), "n_reproduced": sum(1 for x in S1[c]["null"] if x["reproduced"])}
-    json.dump(keep, open(out / f"b_{c}.json", "w", encoding="utf-8"), indent=0)
+    json.dump(keep, open(out / f"b_{c}.json", "w", encoding="utf-8"), separators=(",", ":"))
 
 names = [t["name"] for t in S2[CONT[0]]["targets"]]
 for n in names:
