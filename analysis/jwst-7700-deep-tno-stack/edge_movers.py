@@ -33,7 +33,7 @@ def work(a):
     g, o0, o1 = r.x[0] / 1000, r.x[1:3] / 100, r.x[3:5] / 100; xy, ra, de, bd = path(g, o0, o1); J["dist_two_epochs"] = float(1 / g); out.append(f"{name} {det} distance from epochs {p+1},{q+1}: {1/g:.1f} au, bound {bd}")
     zp = m["zp"]; mag = lambda f: round(zp - 2.5 * math.log10(f), 2) if f > 0 else None
     for k in range(3):
-        z = sn(xy, K[k]); J["epochs"].append(dict(epoch=k + 1, mjd=float(mj[K[k]].mean()), sn=float(z[0]), mag=mag(z[2]), exposures=z[1], ra=float(ra[16*k+8]), dec=float(de[16*k+8]))); out.append(f"   epoch {k+1} S/N {z[0]:.1f} mag {mag(z[2])} exposures {z[1]} ra dec {ra[16*k+8]:.6f} {de[16*k+8]:.6f}" + ("  <- predicted, distance fixed" if k == s else ""))
+        z = sn(xy, K[k]); J["epochs"].append(dict(epoch=k + 1, mjd=float(mj[K[k]].mean()), sn=float(z[0]), mag=mag(z[2]), exposures=z[1], ra=float(ra[K[k]].mean()), dec=float(de[K[k]].mean()))); out.append(f"   epoch {k+1} S/N {z[0]:.1f} mag {mag(z[2])} exposures {z[1]} ra dec {ra[16*k+8]:.6f} {de[16*k+8]:.6f}" + ("  <- predicted, distance fixed" if k == s else ""))
     R = [(sn(path(h, o0, o1)[0], K[s]), 1 / h) for h in np.linspace(g * .85, g * 1.15, 241)]; b = max(R, key=lambda c: c[0][0]); J["free"] = dict(sn=float(b[0][0]), mag=mag(b[0][2]), exposures=b[0][1], dist=float(b[1])); out.append(f"   epoch {s+1}, distance free within 15%: best S/N {b[0][0]:.1f} mag {mag(b[0][2])} exposures {b[0][1]} at {b[1]:.2f} au")
     rng = np.random.default_rng(2); fam = [path(h, o0, o1)[0] for h in np.linspace(g * .85, g * 1.15, 61)]; mx = []
     for _ in range(40):

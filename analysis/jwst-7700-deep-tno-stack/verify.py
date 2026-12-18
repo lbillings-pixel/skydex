@@ -47,7 +47,7 @@ def main():
     for lo in [26 + i / 2 for i in range(9)]:
         s = [r[3] for r in C["rows"] if lo <= r[1] < lo + 0.5]; fr[lo] = sum(s) / len(s)
     k = sorted(fr); m50 = [a + 0.25 + (fr[a] - 0.5) / (fr[a] - fr[b]) * 0.5 for a, b in zip(k, k[1:]) if fr[a] >= 0.5 > fr[b]][-1]
-    need("summary: depth", fm, f"value: '50% of injected objects that stay on one detector recovered at AB {f1(m50)}'\n  dim: '{len(C['rows'])} injected; about {EL['stay']:.0%} of objects on a detector at mid-time stay on it; includes the final cuts'")
+    need("summary: depth", fm, f"value: '50% of injected objects that stay on one detector recovered at AB {f1(m50)}'\n  dim: '{len(C['rows'])} injected; about {EL['stay']:.0%} of objects on a detector at mid-time stay on it; includes the final cuts, not the image check'")
     need("summary: known objects", fm, "value: 'No match in JPL or SkyBoT, or to the published JPB orbits'\n  dim: 'Minor Planet Center not checked; known object JPB16 not recovered'")
     for o in O:
         for e in range(3):
@@ -64,6 +64,9 @@ def main():
             if e["epoch"] != m["missing_epoch"]:
                 need(f"table: {m['name']} epoch {e['epoch']}", body, f"| {m['name']} | {m['detector']} | {e['mjd']:.5f} | {e['ra']:.6f}, {e['dec']:.6f} | {e['mag'] - ap:.2f} | {f1(e['sn'])} ({e['exposures']}) |")
     a, b = E
+    ch = [(r["det"], c) for r in RM for c in r["real"]]; mv = [(d, c) for d, c in ch if c["static_sigma"] <= 100]
+    near = lambda d, c: any(m["detector"] == d and e["epoch"] == c["epoch"] and math.hypot((e["ra"] - c["ra"]) * 0.98, e["dec"] - c["dec"]) * 3600 < 0.2 for m in E for e in m["epochs"])
+    true("raw-exposure search: only the two brighter objects off bright stationary sources", len(mv) == 4 and all(near(d, c) for d, c in mv))
     true("mover 1 third epoch secure, mover 2 weak", a["free"]["sn"] > 5 * a["displaced_max"] and b["free"]["sn"] < 1.5 * b["displaced_max"])
     need("movers", body, f"Mover 1, about {a['free']['dist']:.0f} au: found in epoch {a['missing_epoch']} at S/N {f1(a['free']['sn'])} in {a['free']['exposures']} exposures, with the distance free within 15% (displaced searches reach {f1(a['displaced_max'])}). No match to a known object.",
          f"Mover 2, about {b['free']['dist']:.0f} au: epoch {b['missing_epoch']} is weak evidence (S/N {f1(b['free']['sn'])} in {b['free']['exposures']} exposures, but displaced searches reach {f1(b['displaced_max'])}). It may be JPB33 or JPB40, each detected in a single 2023 epoch: both orbits fit, but so do most random shifts of its position.",
@@ -73,9 +76,12 @@ def main():
          f"The S/N cut was raised from 10 to {R['cut']:.0f} knowing both the null links and the five candidates (amendment A5). None of the five is lost at either cut.",
          f"The held-out test is weak: of {H['n']} injected objects with S/N 12-35, {H['frac_pass']:.0%} pass it, and with epoch 1 left out 5% miss by more than {H['p95'][0]:.2f} arcsec. Candidate {w['id']} has the largest miss, {max(w['held_out']):.3f} arcsec. "
          f"Candidate {lo['id']} lies near the edge of the dither pattern, with {min(lo['exposures'])}-{max(lo['exposures'])} usable exposures per epoch (the others have at least {min(min(o['exposures']) for o in O if o is not lo)}). Candidate {s['id']} passes a faint stationary source in epoch {s['static_sigma'].index(max(s['static_sigma'])) + 1} ({f1(max(s['static_sigma']))} sigma).",
-         f"No known object was recovered. JPB16 (AB 27.28) was expected near this tile,", f"which recovers {rec[0]} of {rec[1]} fakes of that brightness, finds only the two brighter objects. Injection is therefore the only recovery test.",
+         f"No known object was recovered. JPB16 (AB 27.28) was expected near this tile,", f"which recovers {rec[0]} of {rec[1]} fakes of that brightness, finds only the two brighter objects, apart from {len(ch) - len(mv)} residuals on bright stationary sources. Injection is therefore the only recovery test.",
          "**Not checked:** the Minor Planet Center and its Isolated Tracklet File (not reachable from this workflow), SIMBAD, VizieR, GitHub code search, DPS 2026 abstracts; the other three tiles.",
-         "Each is a candidate until it has an independent second observation.", "they were not tied to Gaia, so their absolute accuracy was not measured. Distances (au) are from JWST.", f"the pre-registered limit is 0.3 arcsec. Magnitudes include a measured aperture correction of -{ap:.2f} (PSF fit to a 1.2 arcsec radius).",
+         "Each is a candidate until it has an independent second observation.", "Cuts and claim wording were fixed before any image was opened; later changes are listed below. The orbit fits use JWST's definitive position from the image headers.",
+         "but its radial velocity is unmeasured, so its 2026 position can be off by more than a detector width.", "Checked on 2026-12-18 (UTC): no earlier claim on GO 7700 data found on Skydex (main, open and closed PRs), arXiv, Zenodo, GitHub repositories or the web.",
+         "A7 corrected JWST's position (distances fell by about 2%), the magnitudes and the completeness; no candidate was gained or lost.", "Their third epochs were measured afterwards on the unresampled exposures.",
+         "Blind image check by a separate reviewer: ", "Forced photometry on the single exposures, with separate code, gives S/N", "Five sources move in all three epochs on paths that fit one bound orbit beyond Neptune.", "Committed before any image was opened. Amendments A1-A7 are in attachments/prereg.md.", "they were not tied to Gaia, so their absolute accuracy was not measured. Distances (au) are from JWST.", f"the pre-registered limit is 0.3 arcsec. Magnitudes include a measured aperture correction of -{ap:.2f} (PSF fit to a 1.2 arcsec radius).",
          "stack the (up to 16) exposures of each epoch at 8,736 rates, link three epochs with a five-parameter orbit fit.", "All three epochs come from one telescope, one filter and nearly repeated dithers.",
          "Completeness is lower near bright movers (a faint track close to a much brighter one is dropped), and objects that cross a detector edge can be missed.", "Their three-epoch and two-epoch objects do not fit any of the five candidates.",
          "The text of A1-A4 was written after the first two real links were seen, A5 after all five, A6 after the known-object check, and A7 after an independent review. A1 changed the S/N scale by about 1.2 after a first list of real tracks had been seen. The go/no-go test on the first detector passed narrowly (54% of injected objects recovered; 50% needed).", "The GO 7700 team is the natural owner of any full analysis of this field.")

@@ -19,7 +19,7 @@ def main():
     O = R["objects"]; n = len(O); assert n == 5
     mags = [sum(o["mag"]) / 3 for o in O]; ds = [o["dist"] for o in O]; js = [o["filter_joint"] for o in O]; fs = [o["forced_joint"] for o in O]
     nt = len(R["null3"]); n10 = sum(map(len, R["null3"])); top = max(v for t in R["null3"] for v in t); ncut = sum(v >= R["cut"] for t in R["null3"] for v in t)
-    ul = 1 - 0.05 ** (1 / nt); rec = [sum(r["rec"][i] for r in RM) for i in (0, 1)]; B = R["blind"]; m1, m2 = E
+    ul = 1 - 0.05 ** (1 / nt); rec = [sum(r["rec"][i] for r in RM) for i in (0, 1)]; nres = sum(c["residual"] for r in RM for c in r["real"]); assert sum(not c["residual"] for r in RM for c in r["real"]) == 4; B = R["blind"]; m1, m2 = E
     arc = O[0]["mjd"][2] - O[0]["mjd"][0]; nexp = sum(v["files"] for v in R["per_detector"].values())
     bin_ = {b["lo"]: b["recovered"] / b["n"] for b in C["bins"]}; acc = max(1 - D["p025"], D["p975"] - 1) * 100
     mm = lambda a, k: f"{fmt(min(a), k)}-{fmt(max(a), k)}"
@@ -37,7 +37,7 @@ def main():
             ("Candidates", f"{n}: AB {mm(mags, 1)}, {mm(ds, 0)} au", f"S/N {mm(js, 1)} (matched filter), {mm(fs, 1)} (forced photometry)"),
             ("False-alarm test", f"{ncut} false links in {nt} displaced-epoch trials at the final cut (below {fmt(ul, 2)} per tile at 95%)", f"cut raised from S/N 10 to {fmt(R['cut'], 0)} after the results were seen; at 10 the trials gave {n10}, highest {fmt(top, 1)}"),
             ("Blind image check", f"candidates {B['real'][0]}/{B['real'][1]} pass, injected {B['injected'][0]}/{B['injected'][1]}, blank {B['blank'][0]}/{B['blank'][1]}", "judge did not know which was which"),
-            ("Depth", f"50% of injected objects that stay on one detector recovered at AB {fmt(C['m50'], 1)}", f"{len(C['rows'])} injected; about {EL['stay']:.0%} of objects on a detector at mid-time stay on it; includes the final cuts"),
+            ("Depth", f"50% of injected objects that stay on one detector recovered at AB {fmt(C['m50'], 1)}", f"{len(C['rows'])} injected; about {EL['stay']:.0%} of objects on a detector at mid-time stay on it; includes the final cuts, not the image check"),
             ("Known objects", "No match in JPL or SkyBoT, or to the published JPB orbits", "Minor Planet Center not checked; known object JPB16 not recovered")]
     for a, b, c in rows:
         f += [f"- label: {a}", f"  value: '{b}'", f"  dim: '{c}'"]
@@ -69,7 +69,7 @@ def main():
           "- All three epochs come from one telescope, one filter and nearly repeated dithers. No independent second observation exists. The F322W2 images taken at the same time were not examined.",
           f"- The S/N cut was raised from 10 to {fmt(R['cut'], 0)} knowing both the null links and the five candidates (amendment A5). None of the five is lost at either cut.",
           f"- The held-out test is weak: of {H['n']} injected objects with S/N 12-35, {H['frac_pass']:.0%} pass it, and with epoch 1 left out 5% miss by more than {fmt(H['p95'][0], 2)} arcsec. Candidate {worst['id']} has the largest miss, {fmt(max(worst['held_out']), 3)} arcsec. Candidate {low['id']} lies near the edge of the dither pattern, with {min(low['exposures'])}-{max(low['exposures'])} usable exposures per epoch (the others have at least {min(min(o['exposures']) for o in O if o is not low)}). Candidate {st['id']} passes a faint stationary source in epoch {ke} ({fmt(max(st['static_sigma']), 1)} sigma).",
-          f"- No known object was recovered. JPB16 (AB 27.28) was expected near this tile, but its radial velocity is unmeasured, so its 2026 position can be off by more than a detector width. A search of the unresampled exposures, which recovers {rec[0]} of {rec[1]} fakes of that brightness, finds only the two brighter objects. Injection is therefore the only recovery test.",
+          f"- No known object was recovered. JPB16 (AB 27.28) was expected near this tile, but its radial velocity is unmeasured, so its 2026 position can be off by more than a detector width. A search of the unresampled exposures, which recovers {rec[0]} of {rec[1]} fakes of that brightness, finds only the two brighter objects, apart from {nres} residuals on bright stationary sources. Injection is therefore the only recovery test.",
           "- Completeness is lower near bright movers (a faint track close to a much brighter one is dropped), and objects that cross a detector edge can be missed.",
           "- **Not checked:** the Minor Planet Center and its Isolated Tracklet File (not reachable from this workflow), SIMBAD, VizieR, GitHub code search, DPS 2026 abstracts; the other three tiles.",
           "", "## Pre-registration and amendments", "Committed before any image was opened. Amendments A1-A7 are in attachments/prereg.md. The text of A1-A4 was written after the first two real links were seen, A5 after all five, A6 after the known-object check, and A7 after an independent review. A1 changed the S/N scale by about 1.2 after a first list of real tracks had been seen. The go/no-go test on the first detector passed narrowly (54% of injected objects recovered; 50% needed). A7 corrected JWST's position (distances fell by about 2%), the magnitudes and the completeness; no candidate was gained or lost.",

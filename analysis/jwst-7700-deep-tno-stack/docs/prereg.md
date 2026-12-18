@@ -110,7 +110,8 @@ A6 (corrects A3 and the JPB16 text in "Stage A"; written after the known-object 
 A7 (after the first independent review of the draft page, which found the first two errors):
 - Observer position. The orbit code placed JWST at 1.01 times the Earth-Sun vector. Real-sky links, both per-detector nulls, Null 3, the held-out test and the
   two brighter movers now use the definitive JWST position in the image headers (`jwst_ephem.py`). The injected objects were generated with the
-  old position, so their links keep it. The same five links are accepted.
+  old position, so their links keep it. The same five links are accepted. Null 3 gives 22 links at joint S/N >= 10 instead of the 23 in A5, and
+  still none at 12.
 - Magnitudes. The PSF was normalised within 10 pixels. All quoted magnitudes, the completeness and the JPB16-brightness fakes now include a
   correction measured on isolated stars (`aperture_corr.py`).
 - Completeness now applies the 0.3 arcsec held-out rule, which candidates had to pass but injected objects had not (`heldout_inj.py`),

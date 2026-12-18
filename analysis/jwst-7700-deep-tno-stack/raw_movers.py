@@ -47,10 +47,15 @@ def work(a):
             else:
                 for c in sorted(ch, reverse=True):
                     if not any(o[0] == e+1 and np.hypot((o[3]-c[2])*.98, o[4]-c[3])*3600 < .5 for o in out["real"]): out["real"].append((e+1,) + c)
-    return out
+    s = np.load(f"{proc}/{d}_static.npy"); w = WCS(fits.getheader(f"{cal}/{m['files'][0]}", "SCI"), naxis=2); sg = float(np.sqrt(np.mean(m["var"]))); R = []
+    for c in out["real"]:                                       # stationary source within 6 pixels, in sigma of one exposure; above 100 the chain is a subtraction residual
+        x, y = (int(round(float(v))) + m["pad"] for v in w.all_world2pix(c[3], c[4], 0)); b = s[max(y-6, 0):y+7, max(x-6, 0):x+7]; pk = float(np.nanmax(b)) / sg if b.size and np.isfinite(b).any() else -1.0; R.append(dict(epoch=c[0], exposures=c[1], sn=c[2], ra=c[3], dec=c[4], rate=[c[5], c[6]], static_sigma=pk, residual=pk > 100))
+    out["real"] = R; return out
 if __name__ == "__main__":
     with ProcessPoolExecutor(4) as ex: R = list(ex.map(work, [(sys.argv[1], sys.argv[2], d) for d in DET]))
     json.dump(R, open(sys.argv[3], "w"))
     for r in R:
         print(r["det"], "27.28 mag fakes recovered", r["rec"], "| real chains (epoch, n exp, S/N, ra, dec, rate as/h):", len(r["real"]))
-        for c in sorted(r["real"], key=lambda c: (-c[1], -c[2]))[:7]: print("   ", c[0], c[1], round(c[2], 1), round(c[3], 5), round(c[4], 5), round(c[5], 3), round(c[6], 3))
+        for c in r["real"]:
+            if not c["residual"]: print("    not on a bright stationary source: epoch", c["epoch"], "S/N", round(c["sn"], 1), round(c["ra"], 5), round(c["dec"], 5), "static sigma", round(c["static_sigma"], 1))
+    q = [c for r in R for c in r["real"]]; print("chains", len(q), "on bright stationary sources", sum(c["residual"] for c in q), "weakest of those, sigma", round(min(c["static_sigma"] for c in q if c["residual"])))

@@ -21,7 +21,7 @@ def main():
     for d in DET:
         for b in (1, 2):
             inj = json.load(open(f"{proc}/{d}_inject{b}.json"))
-            L = [r for r in json.load(open(f"{proc}/{d}_inj{b}_links.json")) if r["joint"] >= CUT and r["dmag"] < 0.75 and min(r["sn"]) >= 5 and H[d, f"_inj{b}", tuple(r["idx"])]]
+            L = [r for r in json.load(open(f"{proc}/{d}_inj{b}_links.json")) if r["joint"] >= CUT and r["dmag"] < 0.75 and min(r["sn"]) >= 5 and H.get((d, f"_inj{b}", tuple(r["idx"])), True)]
             used = set()
             for o in inj:
                 P = [mean_pos(o, k) for k in range(3)]; hit = False

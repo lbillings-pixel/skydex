@@ -40,6 +40,9 @@ def work(a):
     proc, d, tag = a; link.use_headers(proc, tag); T = json.load(open(f"{proc}/{d}{tag}_tracks.json")); Ji = np.linalg.inv(np.array(T["J"])); L = [r for r in json.load(open(f"{proc}/{d}{tag}_links.json")) if r["joint"] >= 12 and r["dmag"] < 0.75 and min(r["sn"]) >= 5]
     if not L:
         return []
+    if tag:                                                  # keep links that match an injected object in all epochs (not real tracks or mix-ups)
+        I = np.array([[[np.mean(o[c][16 * k:16 * k + 16]) for c in ("ra", "dec")] for k in range(3)] for o in json.load(open(f"{proc}/{d}{tag.replace('_inj', '_inject')}.json"))])
+        L = [r for r in L if (np.hypot((I[:, :, 0] - r["ra"]) * np.cos(np.radians(r["dec"])), I[:, :, 1] - r["dec"]).max(1) * 3600 < 0.1).any()]
     r = L[0]; te = np.array(r["t"]); oe, o2 = link.Orbit(te, r["tm"], r["ra0"], r["de0"]), link.Orbit(te + 0.02, r["tm"], r["ra0"], r["de0"]); des = [(oe.design(g), o2.design(g)) for g in G]
     return [dict(det=d, tag=tag, idx=r["idx"], joint=r["joint"], miss=misses(r, T, Ji, des, oe)) for r in L]
 
