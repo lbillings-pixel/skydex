@@ -1,6 +1,6 @@
 """Steps 1-2 of the pre-registration for one detector: destripe, align, resample to one grid, PSF, template subtraction.
 
-usage: prep.py <cal_dir> <out_dir> <det> [inject.json]
+usage: prep.py <cal_dir> <out_dir> <det> [inject.json [tag]]
 Writes <out_dir>/<det>[_inj].npz-style .npy files: diff (48,H,W) float32 with NaN where masked, var (48,), meta json.
 With inject.json, moving PSFs are added to the calibrated exposures BEFORE step 1 (PSF taken from a run without injection).
 """
@@ -181,7 +181,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     files = sorted(glob.glob(str(cal / f"*_{det}_cal.fits")))
     ref_hdr = fits.getheader(files[0], "SCI")
-    tag = det + ("_inj" if inj else "")
+    tag = det + ((sys.argv[5] if len(sys.argv) > 5 else "_inj") if inj else "")
     if inj:
         shifts = json.load(open(out / f"{det}_meta.json"))["shifts"]
     else:

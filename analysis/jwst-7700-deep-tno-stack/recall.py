@@ -1,6 +1,6 @@
 """Injection recovery for one detector: single-epoch and linked, against magnitude. Decides the stage A stop rule.
 
-usage: recall.py <proc_dir> <cal_file_for_wcs> <det>
+usage: recall.py <proc_dir> <cal_file_for_wcs> <det> [tag]
 """
 import json
 import sys
@@ -12,7 +12,8 @@ from astropy.wcs import WCS
 
 warnings.filterwarnings("ignore")
 proc, cal, det = sys.argv[1:4]
-inj = json.load(open(f"{proc}/{det}_inject.json")); tr = json.load(open(f"{proc}/{det}_inj_tracks.json")); L = json.load(open(f"{proc}/{det}_inj_links.json"))
+tag = sys.argv[4] if len(sys.argv) > 4 else "_inj"
+inj = json.load(open(f"{proc}/{det}{tag.replace('_inj', '_inject')}.json")); tr = json.load(open(f"{proc}/{det}{tag}_tracks.json")); L = json.load(open(f"{proc}/{det}{tag}_links.json"))
 pad = json.load(open(f"{proc}/{det}_meta.json"))["pad"]; w = WCS(fits.getheader(cal, "SCI"), naxis=2)
 mag = np.array([o["mag"] for o in inj]); n = len(inj)
 single = np.zeros((n, 3), bool); match = np.full((n, 3), -1); sn = np.full((n, 3), np.nan); dm = np.full((n, 3), np.nan); dp = np.full((n, 3), np.nan)
@@ -43,4 +44,4 @@ print("missed brighter than 29:", [(round(mag[i], 2), round(inj[i]["dist"], 1), 
 injm = {(k, int(match[i, k])) for i in range(n) for k in range(3) if match[i, k] >= 0}
 fake = [g for g in good if not any((k, g[k]) in injm for k in range(3))]
 print("accepted links with no injected member:", len(fake))
-json.dump(dict(bins=rows, near285=float(single[near].all(1).mean())), open(f"{proc}/{det}_recall.json", "w"), indent=1)
+json.dump(dict(bins=rows, near285=float(single[near].all(1).mean()), mag=mag.tolist(), dist=[o["dist"] for o in inj], linked=linked.tolist(), single=single.tolist(), fakes=len(fake)), open(f"{proc}/{det}{tag}_recall.json", "w"), indent=1)
