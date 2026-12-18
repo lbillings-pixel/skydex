@@ -1,0 +1,56 @@
+"""Bright movers on raw _cal exposures, all detectors, independent of the resampled search. usage: raw_movers.py <cal_dir> <proc_dir> <out.json>
+Template: the brighter of the same dither in the other two epochs. Sources above 6 sigma in exposures 0, 5, 10, 15 of an epoch are chained on a straight line
+(0.02-0.8 arcsec/h, residual < 0.06 arcsec); at least 3 of the 4 exposures. Also counts fakes: PSFs of 27.28 mag at 200 random places and rates per detector."""
+import json, sys, warnings, numpy as np
+warnings.filterwarnings("ignore")
+from concurrent.futures import ProcessPoolExecutor
+from astropy.io import fits; from astropy.wcs import WCS; from scipy import ndimage as ndi
+SEL = (0, 5, 10, 15); DET = ["nrca1","nrca2","nrca3","nrca4","nrcb1","nrcb2","nrcb3","nrcb4"]
+def work(a):
+    cal, proc, d = a; m = json.load(open(f"{proc}/{d}_meta.json")); ep = np.load(f"{proc}/{d}_epsf.npy").astype(float); rng = np.random.default_rng(11); I, W = {}, {}
+    for e in range(3):
+        for j in SEL:
+            with fits.open(f"{cal}/{m['files'][16*e+j]}", memmap=False) as h:
+                s = h["SCI"].data.astype("f4"); s[(h["DQ"].data & 1) > 0] = np.nan; I[e, j] = s - np.nanmedian(s); W[e, j] = WCS(h["SCI"].header, naxis=2)
+    mj = np.array(m["mjd"]); fl = 10 ** (-.4 * (27.28 - m["zp"])); out = dict(det=d, real=[], rec=[0, 0])
+    for fake in (False, True):
+        for e in range(3):
+            P = {}; t0 = mj[16*e:16*e+16].mean(); F = []
+            if fake:
+                x, y = rng.uniform(30, 2017, (2, 200)); ra, de = W[e, 0].all_pix2world(x, y, 0); sp, an = rng.uniform(.05, .45, 200), rng.uniform(0, 2*np.pi, 200); F = (ra, de, sp*np.cos(an)/.98/3600, sp*np.sin(an)/3600)
+            for j in SEL:
+                o = [(e+1) % 3, (e+2) % 3]; z = I[e, j].copy(); dt = (mj[16*e+j] - t0) * 24
+                if fake:
+                    X, Y = W[e, j].all_world2pix(F[0] + F[2]*dt, F[1] + F[3]*dt, 0)
+                    for u, v in zip(X, Y):
+                        if 12 < u < 2035 and 12 < v < 2035:
+                            x0, y0 = int(round(u)), int(round(v)); g = np.mgrid[-9:10, -9:10]; z[y0-9:y0+10, x0-9:x0+10] += (fl * ndi.map_coordinates(ep, [(g[0]-(v-y0))*4+40, (g[1]-(u-x0))*4+40], order=1)).astype("f4")
+                r = z - np.fmax(I[o[0], j], I[o[1], j]); r -= np.nanmedian(r); g = ndi.gaussian_filter(np.nan_to_num(r), .8); sg = 1.4826*np.median(np.abs(g)); pk = (g == ndi.maximum_filter(g, 5)) & (g > 6*sg)
+                yy, xx = np.nonzero(pk); c = [(g[yy+a, xx+b] if True else 0) for a, b in ((0, 0),)][0]; yi, xi = np.clip(yy, 1, 2046), np.clip(xx, 1, 2046)
+                q = lambda l, c0, r0: np.clip(.5*(l-r0)/np.minimum(l-2*c0+r0, -1e-9), -.5, .5); fx = xx + q(g[yi, xi-1], g[yi, xi], g[yi, xi+1]); fy = yy + q(g[yi-1, xi], g[yi, xi], g[yi+1, xi])
+                ra, de = W[e, j].all_pix2world(fx, fy, 0); P[j] = np.stack([ra*.98*3600, de*3600, c/sg, np.full(len(ra), dt)], 1)
+            ch = []
+            for a, b in ((0, 15), (0, 10), (5, 15)):
+                A, B = P[a], P[b]
+                if not len(A) or not len(B): continue
+                for p in A:
+                    D = B[0, 3] - A[0, 3]; r = np.hypot(B[:, 0]-p[0], B[:, 1]-p[1])
+                    for q2 in B[(r < .8*D) & (r > .02*D)]:
+                        v = (q2[:2]-p[:2])/D; hit = [p, q2]
+                        for k in SEL:
+                            if k in (a, b) or not len(P[k]): continue
+                            c = P[k][np.hypot(P[k][:, 0]-p[0]-v[0]*(P[k][0, 3]-p[3]), P[k][:, 1]-p[1]-v[1]*(P[k][0, 3]-p[3])) < .06]
+                            if len(c): hit.append(c[np.argmax(c[:, 2])])
+                        if len(hit) >= 3: z0 = p[:2] - v*p[3]; ch.append((len(hit), float(np.median([h[2] for h in hit])), float(z0[0]/.98/3600), float(z0[1]/3600), float(v[0]), float(v[1])))
+            if fake:
+                C = np.array([c[2:4] for c in ch]) if ch else np.zeros((0, 2)); out["rec"][1] += 200; out["rec"][0] += int(sum(len(C) and (np.hypot((C[:, 0]-i)*.98, C[:, 1]-k)*3600).min() < .1 for i, k in zip(F[0], F[1])))
+            else:
+                for c in sorted(ch, reverse=True):
+                    if not any(o[0] == e+1 and np.hypot((o[3]-c[2])*.98, o[4]-c[3])*3600 < .5 for o in out["real"]): out["real"].append((e+1,) + c)
+    return out
+if __name__ == "__main__":
+    with ProcessPoolExecutor(4) as ex: R = list(ex.map(work, [(sys.argv[1], sys.argv[2], d) for d in DET]))
+    json.dump(R, open(sys.argv[3], "w"))
+    for r in R:
+        print(r["det"], "27.28 mag fakes recovered", r["rec"], "| real chains (epoch, n exp, S/N, ra, dec, rate as/h):", len(r["real"]))
+        for c in sorted(r["real"], key=lambda c: (-c[1], -c[2]))[:7]: print("   ", c[0], c[1], round(c[2], 1), round(c[3], 5), round(c[4], 5), round(c[5], 3), round(c[6], 3))

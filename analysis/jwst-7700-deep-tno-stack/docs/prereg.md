@@ -97,3 +97,12 @@ A5 (after all real-sky links of the tile had been seen; before the blind visual 
   The value 12 was chosen knowing both the null links and the five real links (joint S/N 14.9 to 28.2); none of the five is lost.
 - The blind visual set accepts stamps with at least 7 of 16 exposures at the track (10 in a first version, which failed because one
   accepted object, on NRCB2, lies near the edge of the dither pattern).
+
+A6 (corrects A3 and the JPB16 text in "Stage A"; written after the known-object check):
+- The programme file's JPB16 position is not exact enough to place it on NRCA2. Orbits published with Eduardo et al.
+  (doi 10.11570/26.0008) leave its radial velocity unmeasured, so its 2026 position lies along a line: a radial velocity of 0.1 of the bound
+  limit moves it about 88 arcsec. A3's "not on the usable area of NRCA2" was an inference from the images, not from its position.
+- `raw_movers.py` (not pre-registered) searches the unresampled exposures of all eight detectors for movers, with fakes of JPB16's
+  published magnitude. JPB16 was not found, so this run has no recovery of a known object; the page must say so.
+- Two brighter movers, each complete in only two epochs because it crosses a detector edge, fall outside the three-epoch rule. They are
+  reported separately and do not count in N.
