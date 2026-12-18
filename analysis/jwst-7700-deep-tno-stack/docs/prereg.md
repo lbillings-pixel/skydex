@@ -1,0 +1,69 @@
+# Pre-registration: faint trans-Neptunian objects in one tile of JWST GO 7700
+
+Written before any 7700 image was opened. Read so far: programme file (9 Dec 2026), MAST listings, FITS headers of
+16 exposures (footprints, times), Eduardo et al. 2026 (arXiv 2609.09044), and a simulation of sky rates. Changes after
+this commit are logged as amendments at the end, with the reason.
+
+## Question
+Are there unreported trans-Neptunian objects (TNOs) in this field below the single-exposure limit?
+
+## Data
+JWST NIRCam F150W2 `_cal` exposures of GO 7700, second visit (002) of observations 1, 3 and 5: one tile, 3 epochs
+(MJD about 61234.1, 61236.3, 61237.9), 16 exposures of 902 s per epoch, 8 short-wave detectors. F322W2 is not searched; it
+may be used afterwards as a check. The other three tiles are out of scope (they need the owner's go-ahead).
+
+## Stage A: data quality and control, detector NRCA2 only
+The programme lists a July 2027 repeat called "lowest_contam"; the cause is not stated. Known object JPB16 (Eduardo et al.;
+F150W2 = 27.28; placed by the programme file at RA 210.959093, Dec -11.595162 on 2026-07-18) should cross this detector.
+
+Stop rule. The run STOPS (reported as "data not usable for this search") if, on NRCA2, either
+- more than 50% of the detector area is masked after template subtraction, or
+- fewer than 50% of injected objects with F150W2 = 28.5 and allowed rates are recovered in all three epochs.
+If JPB16 is inside the footprint at two or more epochs and unmasked but is not recovered by the blind search, the pipeline
+is at fault: fix it or stop; no search results are used before it is recovered. If JPB16 falls outside or in a gap,
+injections alone decide and the page says so.
+
+## Method
+1. Remove row-correlated (1/f) noise and residual sky per amplifier; align exposures on stationary sources.
+2. For each epoch, subtract a template made only from the other two epochs (median). Mask saturated pixels, DQ DO_NOT_USE
+   pixels and bright-source cores where residual noise exceeds 3 times the local expectation.
+3. Matched filter with an empirical PSF; stack along straight lines. Rates: -1.00 to +0.45 arcsec/h in RA*cos(Dec), -0.90 to
+   +0.90 arcsec/h in Dec, step at most 0.025 arcsec/h. This covers nearly all simulated bound orbits beyond 30 au; the
+   loss at the extremes is measured by injection.
+4. Keep single-epoch tracks with S/N >= 5.0, seen in both halves of the epoch at S/N >= 2.5 each and with no single
+   exposure giving more than 40% of the signal.
+5. Link one track per epoch by a five-parameter orbit fit (position, rates, 1/distance; zero radial velocity). Accept if
+   the position residuals are below 0.10 arcsec rms, the single-epoch rates agree within 3 sigma, and the orbit is bound.
+6. Refit all 48 exposures jointly along the orbit; recompute S/N on the CPU in float64.
+
+## Acceptance of a candidate (all required)
+- Joint S/N >= 10 and S/N >= 5 in each of 3 epochs; magnitudes in the three epochs agree within 0.75 mag.
+- Passes a blind visual check by a fresh subagent. Rule: "a point-like source at the track centre in each of three epoch
+  stacks, and not on a diffraction spike, a subtraction residual or a detector artefact". The judge does not see S/N,
+  rates, or which stamps are injected or control stamps.
+- Expected false candidates in the searched area below 0.1, from the controls below.
+
+## Controls
+- Null 1: the same search with the order of the exposures shuffled within each epoch.
+- Null 2: the same search on sign-flipped difference images.
+- Null 3: linking with epoch 2 tracks displaced by 5 to 20 arcsec (many offsets).
+  Thresholds above may only be RAISED if a null gives an expected count of 0.1 or more; they are never lowered.
+- Injection: at least 300 moving PSFs per detector, F150W2 = 26 to 31, orbits drawn at 30 to 100 au, injected into the
+  calibrated exposures before step 1. Completeness is given against magnitude.
+- Held-out test: the orbit from two epochs must predict the third epoch's position within 0.3 arcsec, for each of the
+  three choices.
+
+## Known objects
+Each accepted candidate is compared with JPB16, JPB24 and all numbered and provisional objects (MPC / JPL / SkyBoT) at each
+epoch. If one cannot be checked, the page says "not checked" for that source.
+
+## Claim wording, by outcome
+- Candidates pass: "N candidate trans-Neptunian objects, not matched to any catalogued object we checked, in one tile of
+  public JWST GO 7700 images. 4-day arcs: distances are approximate and the orbits are not secure." Never "discovery" or
+  "confirmed" in the title; each stays a candidate until it has an independent second observation.
+- Only known objects: "independent recovery of JPB16; no new candidate brighter than X (50% completeness)". Null result.
+- Stop rule met: reported to the owner; no page.
+The programme team is named as the owner of the observation; its planned survey is stated on the page.
+
+## Amendments
+(none)
