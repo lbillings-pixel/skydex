@@ -18,11 +18,19 @@ from astropy.wcs import WCS
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_inject import GM, observer, unit  # noqa: E402
+import jwst_ephem  # noqa: E402
 
 warnings.filterwarnings("ignore")
 AS = 206264.806
+OBS = observer                                           # replaced by the header ephemeris for real-sky data (use_headers)
 RMS_MAX, RATE_SIG, RATE_FLOOR = 0.10, 3.0, 0.01          # arcsec, sigma, arcsec/h
 G_GRID = 1 / np.array([25., 30., 35., 40., 45., 50., 60., 80., 120., 300.])
+
+
+def use_headers(proc, tag=""):
+    """Real-sky links use the header ephemeris; injected objects were generated with the old observer model, so their links keep it."""
+    global OBS
+    OBS = observer if "_inj" in tag else jwst_ephem.observer(f"{proc}/jwst_ephem.json")[0]
 
 
 def frame(ra0, de0):
@@ -34,9 +42,9 @@ class Orbit:
 
     def __init__(self, t, tm, ra0, de0):
         self.n, self.e, self.q = frame(ra0, de0)
-        self.Om = observer(tm)
+        self.Om = OBS(tm)
         self.t = np.asarray(t) - tm
-        O = np.array([observer(x) for x in np.atleast_1d(t)]) - self.Om
+        O = np.array([OBS(x) for x in np.atleast_1d(t)]) - self.Om
         self.ox, self.oy, self.oz = O @ self.e, O @ self.q, O @ self.n
 
     def design(self, g):
@@ -48,7 +56,7 @@ class Orbit:
 
 def main():
     proc, cal, det, tag = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
-    off = int(sys.argv[5]) if len(sys.argv) > 5 else None
+    off = int(sys.argv[5]) if len(sys.argv) > 5 else None; use_headers(proc, tag)
     d = json.load(open(f"{proc}/{det}{tag}_tracks.json")); pad = json.load(open(f"{proc}/{det}_meta.json"))["pad"]
     w = WCS(fits.getheader(cal, "SCI"), naxis=2)
     ra0, de0 = map(float, w.all_pix2world(1023.5, 1023.5, 0))

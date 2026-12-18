@@ -1,4 +1,4 @@
-"""Bright movers on raw _cal exposures, all detectors, independent of the resampled search. usage: raw_movers.py <cal_dir> <proc_dir> <out.json>
+"""Bright movers on raw _cal exposures, all detectors, independent of the resampled search. usage: raw_movers.py <cal_dir> <proc_dir> <out.json> <aperture_corr.json>
 Template: the brighter of the same dither in the other two epochs. Sources above 6 sigma in exposures 0, 5, 10, 15 of an epoch are chained on a straight line
 (0.02-0.8 arcsec/h, residual < 0.06 arcsec); at least 3 of the 4 exposures. Also counts fakes: PSFs of 27.28 mag at 200 random places and rates per detector."""
 import json, sys, warnings, numpy as np
@@ -12,7 +12,7 @@ def work(a):
         for j in SEL:
             with fits.open(f"{cal}/{m['files'][16*e+j]}", memmap=False) as h:
                 s = h["SCI"].data.astype("f4"); s[(h["DQ"].data & 1) > 0] = np.nan; I[e, j] = s - np.nanmedian(s); W[e, j] = WCS(h["SCI"].header, naxis=2)
-    mj = np.array(m["mjd"]); fl = 10 ** (-.4 * (27.28 - m["zp"])); out = dict(det=d, real=[], rec=[0, 0])
+    mj = np.array(m["mjd"]); fl = 10 ** (-.4 * (27.28 + json.load(open(sys.argv[4]))["summary"]["median"] - m["zp"])); out = dict(det=d, real=[], rec=[0, 0])
     for fake in (False, True):
         for e in range(3):
             P = {}; t0 = mj[16*e:16*e+16].mean(); F = []

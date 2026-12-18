@@ -14,7 +14,7 @@ from astropy.wcs import WCS
 from scipy.spatial import cKDTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from link import AS, G_GRID, GM, RATE_FLOOR, RMS_MAX, Orbit, frame  # noqa: E402
+from link import AS, G_GRID, GM, RATE_FLOOR, RMS_MAX, Orbit, frame, use_headers  # noqa: E402
 from make_inject import unit  # noqa: E402
 
 warnings.filterwarnings("ignore")
@@ -22,6 +22,7 @@ DET = ["nrca1", "nrca2", "nrca3", "nrca4", "nrcb1", "nrcb2", "nrcb3", "nrcb4"]
 
 
 def load(proc, cald, null):
+    use_headers(proc, null)
     E = [dict(X=[], Y=[], V=[], C=[], sn=[], mag=[], ra=[], dec=[], who=[], t=[]) for _ in range(3)]
     ra0 = de0 = None
     for d in DET:

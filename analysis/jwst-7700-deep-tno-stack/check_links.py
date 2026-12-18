@@ -19,7 +19,7 @@ from scipy import ndimage as ndi
 
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from link import AS, GM, Orbit  # noqa: E402
+from link import AS, GM, Orbit, use_headers  # noqa: E402
 
 warnings.filterwarnings("ignore")
 OS, HALF = 4, 10
@@ -44,7 +44,7 @@ def phot(d, v, x, y, epsf, r=4):
 
 
 def main():
-    proc, cald, det, tag = sys.argv[1:5]; nmax = int(sys.argv[5]) if len(sys.argv) > 5 else 20
+    proc, cald, det, tag = sys.argv[1:5]; nmax = int(sys.argv[5]) if len(sys.argv) > 5 else 20; use_headers(proc, tag)
     meta = json.load(open(f"{proc}/{det}{tag}_meta.json")); pad = meta["pad"]; mjd = np.array(meta["mjd"]); var = np.array(meta["var"]); zp = meta["zp"]
     w = WCS(fits.getheader(f"{cald}/{meta['files'][0]}", "SCI"), naxis=2)
     L = [r for r in json.load(open(f"{proc}/{det}{tag}_links.json")) if r["joint"] >= 10 and r["dmag"] < 0.75 and min(r["sn"]) >= 5][:nmax]
