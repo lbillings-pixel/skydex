@@ -66,4 +66,25 @@ epoch. If one cannot be checked, the page says "not checked" for that source.
 The programme team is named as the owner of the observation; its planned survey is stated on the page.
 
 ## Amendments
-(none)
+Dates and times are those of the commits (git log).
+
+A1 (after a first real-sky search of NRCA2 whose track list, but no linked result, had been seen: the highest single-epoch S/N
+values were 10.8, 13.1 and 13.5 in epochs 1-3). Two changes to the search code:
+- The noise normalisation of the matched filter is measured on stacks at eight moving rates (0.25-0.6 arcsec/h), not at zero rate.
+  At zero rate the template's own noise adds coherently, so S/N was understated by about 1.54/1.28. Effect: more tracks pass S/N 5.
+- Peaks within 45 pixels of a track more than twice as bright (and above S/N 15) are dropped as its side-lobes. Reason: run time
+  on the injected data. Effect: a faint object close to a much brighter mover can be lost; the injection test measures it.
+
+A2. Stage A result on NRCA2: masked area 0.13%; injected objects of F150W2 28.0-29.0 recovered in all three epochs: 36 of 67 (0.537), so
+the stop rule is not met, narrowly. 300 injections on one detector crowd each other (A1, second item), which lowers this number;
+completeness for the page will be measured with at most 75 injections per pass. The stage A value stands as the decision value.
+
+A3. JPB16 is not on the usable area of NRCA2 at any epoch: no source of its brightness moves there, in stacks or in single exposures. As
+written above, the injections alone decide stage A. JPB16 is looked for on the other seven detectors.
+
+A4 (linking details not stated above). A rate floor of 0.01 arcsec/h is added in quadrature to the fitted rate errors, and "within 3
+sigma" means chi-square below 11.83 for the two rate components of each epoch.
+
+Timing of A1-A4: these choices were in the code before any link was made, on injected or real data, but this text was
+written and committed only after the first real-sky links on NRCA2 had been seen (two links pass the S/N and magnitude cuts;
+five displaced-epoch trials gave none).
