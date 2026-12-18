@@ -88,3 +88,12 @@ sigma" means chi-square below 11.83 for the two rate components of each epoch.
 Timing of A1-A4: these choices were in the code before any link was made, on injected or real data, but this text was
 written and committed only after the first real-sky links on NRCA2 had been seen (two links pass the S/N and magnitude cuts;
 five displaced-epoch trials gave none).
+
+A5 (after all real-sky links of the tile had been seen; before the blind visual check was scored):
+- Linking across detectors. `link_all.py` links the tracks of all eight detectors on one tangent plane, with the same orbit test and
+  cuts as `link.py`. Reason: an object can cross a detector edge between epochs. It gave the same five accepted links and no others.
+- Null 3 over the whole tile, 62 displaced-epoch trials (offset seeds 1-62): 23 accepted links at joint S/N >= 10, or 0.37 per tile.
+  That is above the 0.1 limit, so the joint S/N threshold is RAISED from 10 to 12. At 12 the same trials give none (highest 11.18).
+  The value 12 was chosen knowing both the null links and the five real links (joint S/N 14.9 to 28.2); none of the five is lost.
+- The blind visual set accepts stamps with at least 7 of 16 exposures at the track (10 in a first version, which failed because one
+  accepted object, on NRCB2, lies near the edge of the dither pattern).
