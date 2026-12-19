@@ -75,3 +75,8 @@ Dates and times are those of the commits (git log).
 A1 (written after the real-sky links of T1 had been seen). `prep.py`, injection branch only: simulated objects far outside a detector are skipped before the
 distortion solution is called (it does not converge there and stopped the run), and the check on exposure times allows 17 s instead of 9 s, because the
 two camera modules' mid-times differ by up to 11 s in one exposure (0.001 arcsec of motion). The real-sky search is not affected.
+
+A2 (after the T1 links, before any T3 link). Code for the F322W2 measurement, `forced_lw.py`, was written now. The rule (S/N >= 4 and above every displaced copy) is unchanged,
+but the width of the PSF was settled in three steps while the T1 values were visible: the first star sample was dominated by hot pixels, the second by galaxies. The final
+version uses the most compact sources seen in two dithers. Under the second version one more link (T1 no. 5) had S/N 5.1 instead of 4.0. F322W2 magnitudes are not quoted.
+`run_tile.sh` now runs one preparation step at a time (memory).
