@@ -1,0 +1,73 @@
+# Pre-registration: faint trans-Neptunian objects in two more tiles of JWST GO 7700
+
+Written before any image of these two tiles was opened. Read so far: MAST listings, the headers of one exposure per visit and detector
+(pointing, times, filter), and everything about the neighbouring tile T2 (Skydex entry jwst-7700-deep-tno-stack, "run 1": five candidates).
+The method and cuts are run 1's final ones. Run 1 raised its S/N cut after its candidates were known; here the cut is fixed beforehand.
+Changes after this commit are logged as amendments at the end, with the reason.
+
+## Question
+Are there unreported trans-Neptunian objects (TNOs) below the single-exposure limit in these two tiles?
+
+## Data
+JWST NIRCam F150W2 `_cal` exposures of GO 7700, 8 short-wave detectors, 16 exposures of 902 s per epoch, 384 files per tile.
+- T1: visit 001 of observations 1, 3, 5 (first exposures at MJD 61233.809, 61235.834, 61237.641).
+- T3: visit 001 of observations 2, 4, 6 (first exposures at MJD 61234.210, 61236.461, 61238.042).
+The headers show that the three visits of each tile repeat one pointing to about 0.01 arcsec. Each tile overlaps T2 by about 0.1 arcmin2;
+T1 and T3 do not overlap. The fourth tile (two epochs only) is out of scope.
+
+## Method (code in this folder, committed with this text)
+1. Remove 1/f noise and sky per amplifier; align on stationary sources; resample to one grid per detector. The grid is 150 columns wider than
+   in run 1, so that all 16 dithers count near the edges.
+2. For each epoch subtract the median of the other two epochs. Mask DO_NOT_USE pixels, bright cores and noisy residuals.
+3. Matched filter with an empirical PSF; stack along straight lines at 8,736 rates: -1.00 to +0.45 arcsec/h in RA*cos(Dec), -0.90 to +0.90 in Dec.
+4. Keep single-epoch tracks with S/N >= 5, S/N >= 2.5 in both halves, no exposure above 40% of the signal.
+5. Link one track per epoch, over all eight detectors of the tile, by a five-parameter orbit (zero radial velocity; JWST position from the headers):
+   position residual < 0.10 arcsec rms, rates within 3 sigma (chi-square < 11.83 per epoch, rate floor 0.01 arcsec/h), bound orbit.
+6. Forced photometry on the single exposures along the fitted orbit, on whichever detector the source lies, with a PSF trailed over the exposure.
+
+## Acceptance of a candidate (all required)
+- Joint S/N >= 12, S/N >= 5 in each epoch, magnitudes of the three epochs within 0.75 mag.
+- Held-out test: the orbit from any two epochs predicts the third position within 0.3 arcsec.
+- Forced photometry: joint S/N >= 10 and higher than each of 400 displaced copies of the path.
+- Blind visual check by a fresh subagent. Rule: "a point-like source at the track centre in each of the three epoch stacks, and not on a diffraction
+  spike, a subtraction residual or a detector artefact". The judge sees a shuffled set with injected and blank stamps and gets no S/N, rates or tile.
+- Expected false links below 0.1 per tile at the cut, from Null 3.
+Thresholds may only be RAISED, for both tiles together, if a null gives 0.1 or more per tile; they are never lowered.
+
+## Controls
+- Positive control on real data: the same code on T2 must give run 1's five candidates again. It was run before this commit; the result is below.
+- Null 1: exposures shuffled in time within each epoch. Null 2: sign-flipped images. Null 3: epoch 2 displaced by 5-20 arcsec, 62 trials per tile.
+- Injection: two batches of 600 simulated TNOs per tile (30-100 au, AB 26.5-30.7 before the aperture correction), spread over the whole tile including
+  gaps and edges, added to the calibrated exposures before step 1. They use each exposure's own header position, light travel time and two-body
+  motion, so they do not share the linker's approximations. All numerical acceptance rules apply to them. Completeness is given for all of them
+  and for those on a detector in at least 8 exposures of every epoch.
+- Stop rule per tile: if fewer than 50% of injected objects of AB 28.0-29.0 (before the aperture correction) with at least 8 exposures in every epoch are
+  recovered, the tile is reported as not usable for this search.
+
+## Secondary measurements (do not decide acceptance)
+- F322W2 images were taken at the same time on other detectors. For each candidate, forced photometry along the same path, with displaced copies as the
+  chance level. Above the highest displaced copy and S/N >= 4: "also detected in F322W2". Otherwise "not detected in F322W2", with the limit; a
+  non-detection does not reject a candidate, because the colour is unknown.
+- Links that fail only because an object leaves the tile are not looked for.
+
+## Known objects and earlier claims
+Each candidate is compared at its epochs with run 1's seven objects, the JPB objects (Eduardo et al., arXiv 2609.09044), JPL and SkyBoT. The Minor Planet
+Center cannot be reached from this workflow, so the page says "not checked" for it. Earlier claims: Skydex (entries and pull requests), arXiv, Zenodo,
+GitHub, Hugging Face.
+
+## Claim wording, by outcome
+- Candidates pass: "N candidate trans-Neptunian objects, not matched to any catalogued object we checked, in two tiles of public JWST GO 7700 images.
+  4-day arcs: distances are approximate and the orbits are not secure." Never "discovery" or "confirmed". Candidates that match a known object are
+  reported as independent recoveries, not counted in N.
+- None pass: "No candidate trans-Neptunian object brighter than AB X (50% completeness) in two tiles of JWST GO 7700". Null result.
+- A tile that meets the stop rule is named, and the claim covers the other tile only.
+The GO 7700 team is named as the owner of the observation and of the planned survey.
+
+## Result of the positive control on T2 (before this commit)
+The code accepts 7 links on T2: run 1's five candidates (joint S/N 28.2, 26.0, 18.7, 15.9, 14.9) and its two brighter edge movers (97.8, 68.2), which run 1's
+grid had lost in one epoch; no other link passes. While testing on T2, two choices were made: the GPU stack was rewritten for speed (a first version lost
+13% of the tracks above S/N 6 and was dropped), and "both halves of the epoch" was defined as the two halves of the exposures that contain the
+source. Six of the eight T2 detectors were searched before that second change, which does not alter a track seen in all 16 exposures.
+
+## Amendments
+Dates and times are those of the commits (git log).
