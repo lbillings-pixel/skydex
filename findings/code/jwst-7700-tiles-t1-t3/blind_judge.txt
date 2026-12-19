@@ -1,0 +1,55 @@
+01 PASS
+02 PASS
+03 FAIL (no central source in any epoch)
+04 PASS
+05 PASS
+06 PASS
+07 PASS
+08 PASS
+09 PASS
+10 FAIL (no central source in any epoch)
+11 PASS
+12 FAIL (no central source in any epoch)
+13 FAIL (no central source in any epoch)
+14 PASS
+15 FAIL (no central source in any epoch)
+16 FAIL (no central source in any epoch)
+17 FAIL (epoch 3 excess sits in the noisy detector-edge rows, with similar bright edge pixels beside it; not a clean point source)
+18 PASS
+19 FAIL (no central source in any epoch)
+20 PASS
+21 PASS
+22 PASS
+23 PASS
+24 FAIL (no central source in any epoch)
+25 PASS
+26 PASS
+27 PASS
+28 FAIL (only a weak noise-like peak near centre in epoch 1; nothing in epochs 2 and 3)
+29 FAIL (no central source in any epoch)
+30 PASS
+31 PASS
+32 FAIL (no central source in any epoch)
+33 FAIL (no central source in any epoch)
+34 PASS
+35 FAIL (no central source in any epoch)
+36 PASS
+37 PASS
+38 PASS
+39 FAIL (no central source in any epoch)
+40 PASS
+41 FAIL (no central source in any epoch)
+42 FAIL (no central source in any epoch)
+43 PASS
+44 FAIL (no central source in any epoch)
+45 FAIL (no central source in any epoch)
+46 FAIL (no central source in any epoch)
+47 PASS
+48 PASS
+49 FAIL (no central source in any epoch; epoch 2 near detector edge)
+50 PASS
+Remarks: all 50 images were viewed, one look each; no other files opened and no analysis code run.
+Closest call: 17. Epochs 1 and 2 show a compact central source, but epoch 3 is cut off about 2 pixels below centre and cannot be separated from edge artefacts.
+Weaker passes: 27 (epoch 1 faint and slightly elongated) and 31 (epoch 1 noisy, with the excess extended upward).
+05 (epoch 3) and 09 (epoch 3) are near a detector edge, but the central source is clear of it.
+01 and 36 have a bright stationary object near the path in one epoch (01 epoch 2, 36 epoch 1); the central source is compact and also present in the other, cleaner epochs. 37 has a faint stationary smudge close to centre in epoch 3.
