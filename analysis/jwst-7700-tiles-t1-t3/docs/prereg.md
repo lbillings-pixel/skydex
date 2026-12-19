@@ -71,3 +71,7 @@ source. Six of the eight T2 detectors were searched before that second change, w
 
 ## Amendments
 Dates and times are those of the commits (git log).
+
+A1 (written after the real-sky links of T1 had been seen). `prep.py`, injection branch only: simulated objects far outside a detector are skipped before the
+distortion solution is called (it does not converge there and stopped the run), and the check on exposure times allows 17 s instead of 9 s, because the
+two camera modules' mid-times differ by up to 11 s in one exposure (0.001 arcsec of motion). The real-sky search is not affected.

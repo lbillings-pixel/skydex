@@ -65,7 +65,10 @@ def one(args):
         epsf = np.load(epsf_file)
         for o in inj:
             k = int(np.argmin(np.abs(np.array(o["mjd"]) - mjd)))
-            assert abs(o["mjd"][k] - mjd) < 1e-4
+            assert abs(o["mjd"][k] - mjd) < 2e-4               # the two modules' mid-times differ by up to 11 s (0.001 arcsec)
+            lx, ly = w.wcs_world2pix(o["ra"][k], o["dec"][k], 0)
+            if not (-80 < lx < 2127 and -80 < ly < 2127):       # far from this detector: the distortion solution does not converge there
+                continue
             # each exposure lasts 902 s: smear over five sub-times along the local motion
             for t in (-2, -1, 0, 1, 2):
                 dt = t * 180.0 / 3600.0
