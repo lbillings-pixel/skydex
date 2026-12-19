@@ -116,3 +116,8 @@ A7 (after the first independent review of the draft page, which found the first 
   correction measured on isolated stars (`aperture_corr.py`).
 - Completeness now applies the 0.3 arcsec held-out rule, which candidates had to pass but injected objects had not (`heldout_inj.py`),
   and the page states that only objects staying on one detector were injected (`edge_loss.py`).
+
+A8 (after the second final review of the draft page, which found the error). The forced photometry used a stationary PSF, but the sources move by up
+to 2.6 pixels during a 902 s exposure, so magnitudes came out too faint. The PSF is now trailed along each object's motion
+(`check_links.py`, `edge_movers.py`; fakes in `raw_movers.py`), tested on injected objects in `trail_check.py`. Positions, distances, links and
+completeness (which uses true injected magnitudes) do not depend on it.

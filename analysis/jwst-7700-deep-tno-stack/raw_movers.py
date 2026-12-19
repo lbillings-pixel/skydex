@@ -21,10 +21,10 @@ def work(a):
             for j in SEL:
                 o = [(e+1) % 3, (e+2) % 3]; z = I[e, j].copy(); dt = (mj[16*e+j] - t0) * 24
                 if fake:
-                    X, Y = W[e, j].all_world2pix(F[0] + F[2]*dt, F[1] + F[3]*dt, 0)
-                    for u, v in zip(X, Y):
+                    X, Y = W[e, j].all_world2pix(F[0] + F[2]*dt, F[1] + F[3]*dt, 0); X2, Y2 = W[e, j].all_world2pix(F[0] + F[2]*(dt + .25), F[1] + F[3]*(dt + .25), 0)
+                    for u, v, du, dv in zip(X, Y, X2 - X, Y2 - Y):                 # trailed over the 0.25 h exposure
                         if 12 < u < 2035 and 12 < v < 2035:
-                            x0, y0 = int(round(u)), int(round(v)); g = np.mgrid[-9:10, -9:10]; z[y0-9:y0+10, x0-9:x0+10] += (fl * ndi.map_coordinates(ep, [(g[0]-(v-y0))*4+40, (g[1]-(u-x0))*4+40], order=1)).astype("f4")
+                            x0, y0 = int(round(u)), int(round(v)); g = np.mgrid[-9:10, -9:10]; z[y0-9:y0+10, x0-9:x0+10] += (fl * np.mean([ndi.map_coordinates(ep, [(g[0]-(v+q*dv-y0))*4+40, (g[1]-(u+q*du-x0))*4+40], order=1) for q in (-.4, -.2, 0, .2, .4)], axis=0)).astype("f4")
                 r = z - np.fmax(I[o[0], j], I[o[1], j]); r -= np.nanmedian(r); g = ndi.gaussian_filter(np.nan_to_num(r), .8); sg = 1.4826*np.median(np.abs(g)); pk = (g == ndi.maximum_filter(g, 5)) & (g > 6*sg)
                 yy, xx = np.nonzero(pk); c = [(g[yy+a, xx+b] if True else 0) for a, b in ((0, 0),)][0]; yi, xi = np.clip(yy, 1, 2046), np.clip(xx, 1, 2046)
                 q = lambda l, c0, r0: np.clip(.5*(l-r0)/np.minimum(l-2*c0+r0, -1e-9), -.5, .5); fx = xx + q(g[yi, xi-1], g[yi, xi], g[yi, xi+1]); fy = yy + q(g[yi-1, xi], g[yi, xi], g[yi+1, xi])

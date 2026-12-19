@@ -4,7 +4,7 @@ Distance is fitted to the two complete epochs only; the missing epoch is then pr
 usage: edge_movers.py <analysis_dir> <proc_dir> <cal_dir> <out.json>"""
 import sys, json, math, glob, numpy as np, warnings
 warnings.filterwarnings("ignore")
-sys.path.insert(0, sys.argv[1]); import link_all as LA; from link import Orbit, GM, AS; from check_links import phot; from astropy.io import fits; from astropy.wcs import WCS; from scipy.optimize import minimize
+sys.path.insert(0, sys.argv[1]); import link_all as LA; from link import Orbit, GM, AS; from check_links import TEXP, phot; from astropy.io import fits; from astropy.wcs import WCS; from scipy.optimize import minimize
 from concurrent.futures import ProcessPoolExecutor
 proc, cal = sys.argv[2:4]
 def work(a):
@@ -22,11 +22,12 @@ def work(a):
         v = (P[1] - P[0]) / (t[q] - t[p]); z0 = P[0] - v * oe.t[p]; dz, px, py = oa.design(g)
         X, Y = (z0[0] + v[0] * oa.t + px) / dz / AS, (z0[1] + v[1] * oa.t + py) / dz / AS; U = n[:, None] + e[:, None] * X + u[:, None] * Y; U /= np.linalg.norm(U, axis=0)
         ra, de = np.degrees(np.arctan2(U[1], U[0])) % 360, np.degrees(np.arcsin(U[2])); xy = []
-        for w, a, b in zip(Ws, ra, de):
-            l = w.wcs_world2pix(a, b, 0); xy.append(w.all_world2pix(a, b, 0) if max(abs(l[0] - 1023), abs(l[1] - 1023)) < 1200 else l)
+        dr, dd = (np.concatenate([np.gradient(c[16*h:16*h+16], mj[16*h:16*h+16]) for h in range(3)]) * TEXP for c in (ra, de))
+        for w, a, b, da, db in zip(Ws, ra, de, dr, dd):
+            l = w.wcs_world2pix(a, b, 0); xy.append(w.all_world2pix(a, b, 0) if max(abs(l[0] - 1023), abs(l[1] - 1023)) < 1200 else l); xy[-1] = [float(c) for c in xy[-1]] + [float(c1 - c0) for c1, c0 in zip(w.wcs_world2pix(a + da, b + db, 0), l)]
         return np.array(xy, float), ra, de, math.hypot(*v) < math.sqrt(2 * GM * g) * g * AS
     def sn(xy, k, dx=0, dy=0):
-        M = np.array([phot(D[c], var[c], xy[c, 0] + dx, xy[c, 1] + dy, ep) for c in k]); B = max(M[:, 1].sum(), 1e-9); return M[:, 0].sum() / math.sqrt(B), int((M[:, 1] > 0).sum()), M[:, 0].sum() / B
+        M = np.array([phot(D[c], var[c], xy[c, 0] + dx, xy[c, 1] + dy, ep, trail=(float(xy[c, 2]), float(xy[c, 3]))) for c in k]); B = max(M[:, 1].sum(), 1e-9); return M[:, 0].sum() / math.sqrt(B), int((M[:, 1] > 0).sum()), M[:, 0].sum() / B
     K = {k: np.arange(16*k, 16*k+16) for k in range(3)}; G = np.linspace(1 / 120, 1 / 24, 60)
     f = lambda v: -sum(sn(path(v[0] / 1000, (v[1] / 100, v[2] / 100), (v[3] / 100, v[4] / 100))[0], K[k])[0] for k in (p, q))
     g0 = max(G, key=lambda g: -f([g * 1000, 0, 0, 0, 0])); r = minimize(f, [g0 * 1000, 0, 0, 0, 0], method="Nelder-Mead", options=dict(maxfev=260, initial_simplex=np.array([[g0 * 1000, 0, 0, 0, 0]] + [list(np.array([g0 * 1000, 0, 0, 0, 0]) + np.eye(5)[c] * (1.0 if c == 0 else 2.0)) for c in range(5)])))

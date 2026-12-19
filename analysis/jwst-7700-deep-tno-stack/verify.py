@@ -10,7 +10,7 @@ import sys
 
 def main():
     d, page = sys.argv[1:3]; J = lambda f: json.load(open(f"{d}/{f}", encoding="utf-8")); tx = open(page, encoding="utf-8").read(); _, fm, body = tx.split("---\n", 2)
-    R, C, E, D, RM = J("results.json"), J("completeness.json"), J("edge_movers.json"), J("dist_acc.json"), J("raw_movers.json"); H, EL, ap = J("heldout_inj.json"), J("edge_loss.json"), J("aperture_corr.json"); bad = 0
+    R, C, E, D, RM = J("results.json"), J("completeness.json"), J("edge_movers.json"), J("dist_acc.json"), J("raw_movers.json"); TR = J("trail_check.json"); HL = J("heldout_inj.json"); H, EL, ap = HL["summary"], J("edge_loss.json"), J("aperture_corr.json"); bad = 0
     st = sorted(v for _, v in ap["stars"]); md = (st[(len(st) - 1) // 2] + st[len(st) // 2]) / 2; ap = ap["summary"]["median"]
 
     def need(name, where, *texts):
@@ -26,6 +26,8 @@ def main():
     mags = [sum(o["mag"]) / 3 for o in O]; joint = [math.sqrt(sum(s * s for s in o["filter_sn"])) for o in O]; ds = [o["dist"] for o in O]; fs = [o["forced_joint"] for o in O]
     # the acceptance rules, applied again
     true("aperture correction is the median over stars", abs(md - ap) < 1e-9 and abs(R["aperture_corr"] - ap) < 1e-9)
+    ms = [r["miss"] for r in HL["links"] if r["joint"] < 35]; e1 = sorted(m[0] for m in ms); q = 0.95 * (len(e1) - 1); p95 = e1[int(q)] + (q - int(q)) * (e1[min(int(q) + 1, len(e1) - 1)] - e1[int(q)])
+    true("held-out statistics recomputed from the single links", len(ms) == H["n"] and abs(sum(max(m) < 0.3 for m in ms) / len(ms) - H["frac_pass"]) < 1e-9 and abs(p95 - H["p95"][0]) < 1e-3)
     low_tx = tx.lower().replace("unconfirmed", "")
     true("no stronger label on the page", "confirmed" not in low_tx and "discovery" not in low_tx and "discovered" not in low_tx.replace("discovered_date", ""))
     true("joint S/N recomputed from the epochs", all(abs(a - o["filter_joint"]) < 1e-6 for a, o in zip(joint, O)))
@@ -41,7 +43,7 @@ def main():
     true("no null link at the cut", nc == 0 and all(v["shuffle"] == 0 and v["flip"] == 0 for v in R["per_detector"].values()) and len(R["per_detector"]) == 8)
     need("summary: false alarms", fm, f"value: '{nc} false links in {nt} displaced-epoch trials at the final cut (below {ul:.2f} per tile at 95%)'\n  dim: 'cut raised from S/N 10 to {R['cut']:.0f} after the results were seen; at 10 the trials gave {len(al)}, highest {f1(max(al))}'")
     B = R["blind"]
-    need("summary: blind check", fm, f"value: 'candidates {B['real'][0]}/{B['real'][1]} pass, injected {B['injected'][0]}/{B['injected'][1]}, blank {B['blank'][0]}/{B['blank'][1]}'")
+    need("summary: blind check", fm, f"value: 'candidates {B['real'][0]}/{B['real'][1]} pass, injected {B['injected'][0]}/{B['injected'][1]}, blank {B['blank'][0]}/{B['blank'][1]}'\n  dim: 'judge did not know which was which'")
     # completeness from the single injected objects
     fr = {}
     for lo in [26 + i / 2 for i in range(9)]:
@@ -69,7 +71,7 @@ def main():
     true("raw-exposure search: only the two brighter objects off bright stationary sources", len(mv) == 4 and all(near(d, c) for d, c in mv))
     true("mover 1 third epoch secure, mover 2 weak", a["free"]["sn"] > 5 * a["displaced_max"] and b["free"]["sn"] < 1.5 * b["displaced_max"])
     need("movers", body, f"Mover 1, about {a['free']['dist']:.0f} au: found in epoch {a['missing_epoch']} at S/N {f1(a['free']['sn'])} in {a['free']['exposures']} exposures, with the distance free within 15% (displaced searches reach {f1(a['displaced_max'])}). No match to a known object.",
-         f"Mover 2, about {b['free']['dist']:.0f} au: epoch {b['missing_epoch']} is weak evidence (S/N {f1(b['free']['sn'])} in {b['free']['exposures']} exposures, but displaced searches reach {f1(b['displaced_max'])}). It may be JPB33 or JPB40, each detected in a single 2023 epoch: both orbits fit, but so do most random shifts of its position.",
+         f"Mover 2, about {b['free']['dist']:.0f} au: epoch {b['missing_epoch']} is weak evidence (S/N {f1(b['free']['sn'])} in {b['free']['exposures']} exposures, but displaced searches reach {f1(b['displaced_max'])}). It may be JPB33 or JPB40, each detected in a single 2023 epoch: JPB33 fits (chi2 3.5 for 2 degrees of freedom) and JPB40 is marginal (12.0), but most random shifts of its position fit as well.",
          "Both cross a detector edge in one epoch, so they fall outside the pre-registered three-epoch rule and are not counted above.")
     lo = min(O, key=lambda o: min(o["exposures"])); w = max(O, key=lambda o: max(o["held_out"])); s = max(O, key=lambda o: max(o["static_sigma"])); rec = [sum(r["rec"][i] for r in RM) for i in (0, 1)]
     need("caveats", body, f"The arc is {f1(arc)} days. Distance comes mainly from parallax; inclination, eccentricity and period are not given because they are not constrained.", "No independent second observation exists. The F322W2 images taken at the same time were not examined.",
@@ -80,10 +82,10 @@ def main():
          "**Not checked:** the Minor Planet Center and its Isolated Tracklet File (not reachable from this workflow), SIMBAD, VizieR, GitHub code search, DPS 2026 abstracts; the other three tiles.",
          "Each is a candidate until it has an independent second observation.", "Cuts and claim wording were fixed before any image was opened; later changes are listed below. The orbit fits use JWST's definitive position from the image headers.",
          "but its radial velocity is unmeasured, so its 2026 position can be off by more than a detector width.", "Checked on 2026-12-18 (UTC): no earlier claim on GO 7700 data found on Skydex (main, open and closed PRs), arXiv, Zenodo, GitHub repositories or the web.",
-         "A7 corrected JWST's position (distances fell by about 2%), the magnitudes and the completeness; no candidate was gained or lost.", "Their third epochs were measured afterwards on the unresampled exposures.",
-         "Blind image check by a separate reviewer: ", "Forced photometry on the single exposures, with separate code, gives S/N", "Five sources move in all three epochs on paths that fit one bound orbit beyond Neptune.", "Committed before any image was opened. Amendments A1-A7 are in attachments/prereg.md.", "they were not tied to Gaia, so their absolute accuracy was not measured. Distances (au) are from JWST.", f"the pre-registered limit is 0.3 arcsec. Magnitudes include a measured aperture correction of -{ap:.2f} (PSF fit to a 1.2 arcsec radius).",
+         "A7 corrected JWST's position (distances fell by about 2%), the magnitude zero point and the completeness, and A8 the trailing of the sources during each exposure, after two further reviews; no candidate was gained or lost.", "Their third epochs were measured afterwards on the unresampled exposures.",
+         "Blind image check by a separate reviewer: ", "Forced photometry on the single exposures, with separate code, gives S/N", "Five sources move in all three epochs on paths that fit one bound orbit beyond Neptune.", "Committed before any image was opened. Amendments A1-A8 are in attachments/prereg.md.", "they were not tied to Gaia, so their absolute accuracy was not measured. Distances (au) are from JWST.", f"the pre-registered limit is 0.3 arcsec. Magnitudes include a measured aperture correction of -{ap:.2f} (PSF fit to a 1.2 arcsec radius). The PSF is trailed along each object's motion during the 902 s exposures; on {TR['n']} measurements of injected objects the median error is then {TR['trailed']:.2f} mag ({TR['stationary']:.2f} without).",
          "stack the (up to 16) exposures of each epoch at 8,736 rates, link three epochs with a five-parameter orbit fit.", "All three epochs come from one telescope, one filter and nearly repeated dithers.",
-         "Completeness is lower near bright movers (a faint track close to a much brighter one is dropped), and objects that cross a detector edge can be missed.", "Their three-epoch and two-epoch objects do not fit any of the five candidates.",
+         "Completeness is lower near bright movers (a faint track close to a much brighter one is dropped), and objects that cross a detector edge can be missed.", "Their three-epoch and two-epoch objects do not fit any of the five candidates, nor do its single-epoch detections.", "The JPB objects come from program GO 1568 (Eduardo et al., arXiv 2609.09044; Morgan et al., arXiv 2609.09008; orbits doi 10.11570/26.0008).", "Search: subtract a template made from the other two epochs,",
          "The text of A1-A4 was written after the first two real links were seen, A5 after all five, A6 after the known-object check, and A7 after an independent review. A1 changed the S/N scale by about 1.2 after a first list of real tracks had been seen. The go/no-go test on the first detector passed narrowly (54% of injected objects recovered; 50% needed).", "The GO 7700 team is the natural owner of any full analysis of this field.")
     print("FAILED" if bad else "ALL PASS", bad); sys.exit(1 if bad else 0)
 

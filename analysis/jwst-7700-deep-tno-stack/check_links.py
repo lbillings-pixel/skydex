@@ -23,6 +23,8 @@ from link import AS, GM, Orbit, use_headers  # noqa: E402
 
 warnings.filterwarnings("ignore")
 OS, HALF = 4, 10
+TEXP = 901.9 / 86400                                     # exposure time, days; a moving source is trailed over it (amendment A8)
+STEPS = (np.arange(9) - 4) / 9
 
 
 def psf(epsf, dx, dy):
@@ -30,13 +32,13 @@ def psf(epsf, dx, dy):
     return ndi.map_coordinates(epsf, [dy * OS + c, dx * OS + c], order=1)
 
 
-def phot(d, v, x, y, epsf, r=4):
-    """(flux * weight, weight) of a PSF at x, y in image d with pixel variance v; local constant removed."""
+def phot(d, v, x, y, epsf, r=4, trail=(0.0, 0.0)):
+    """(flux * weight, weight) of a PSF at x, y in image d with pixel variance v; local constant removed. trail = motion (pixels) during the exposure."""
     x0, y0 = int(round(x)), int(round(y)); H, W = d.shape
     if not (r < x0 < W - r - 1 and r < y0 < H - r - 1):
         return 0.0, 0.0
     c = np.asarray(d[y0 - r:y0 + r + 1, x0 - r:x0 + r + 1], float); yy, xx = np.mgrid[-r:r + 1, -r:r + 1]
-    P = psf(epsf, xx - (x - x0), yy - (y - y0)); ok = np.isfinite(c)
+    P = psf(epsf, xx - (x - x0), yy - (y - y0)) if trail == (0.0, 0.0) else np.mean([psf(epsf, xx - (x - x0) - s * trail[0], yy - (y - y0) - s * trail[1]) for s in STEPS], axis=0); ok = np.isfinite(c)
     if ok.sum() < 0.7 * ok.size or P[ok].sum() < 0.6 * P.sum():
         return 0.0, 0.0
     p, z = P[ok], c[ok]; pm = p - p.mean(); w = (pm ** 2).sum() / v
@@ -84,12 +86,13 @@ def main():
                 if best is None or c2 < best[0]:
                     best = (c2, g, float(np.hypot(*((a + b * t[h] + np.array([px[h], py[h]])) / dz[h] - PX[h]))), 1 / g)
             held.append(dict(epoch=h + 1, miss_arcsec=best[2], dist=best[3]))
-        M = [phot(diff[k], var[k], x[k], y[k], epsf) for k in range(48)]
+        tr = [np.concatenate([np.gradient(c[16 * j:16 * j + 16], mjd[16 * j:16 * j + 16]) for j in range(3)]) * TEXP for c in (x, y)]; tr = [(float(a), float(b)) for a, b in zip(*tr)]
+        M = [phot(diff[k], var[k], x[k], y[k], epsf, trail=tr[k]) for k in range(48)]
         A, B = np.array(M).T; ep = np.repeat([0, 1, 2], 16)
         rng = np.random.default_rng(5); off = []
         while len(off) < 400:
             s, an = rng.uniform(10, 60), rng.uniform(0, 2 * np.pi); dx, dy = s * np.cos(an), s * np.sin(an)
-            Q = np.array([phot(diff[k], var[k], x[k] + dx, y[k] + dy, epsf) for k in range(0, 48)])
+            Q = np.array([phot(diff[k], var[k], x[k] + dx, y[k] + dy, epsf, trail=tr[k]) for k in range(0, 48)])
             if (Q[:, 1] > 0).sum() >= 24:
                 off.append([Q[:, 0].sum() / np.sqrt(Q[:, 1].sum())] + [Q[ep == j, 0].sum() / np.sqrt(max(Q[ep == j, 1].sum(), 1e-9)) for j in range(3)])
         off = np.array(off); sc = 1.4826 * np.median(np.abs(off - np.median(off, axis=0)), axis=0)
