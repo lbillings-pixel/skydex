@@ -22,6 +22,14 @@ import matplotlib.pyplot as plt  # noqa: E402
 warnings.filterwarnings("ignore"); ks = np.arange(-15, 16)
 
 
+def crop(a, y0, x0, n):
+    """n x n cut-out with NaN outside the array (sources near a detector edge)."""
+    o = np.full((n, n), np.nan); ya, yb, xa, xb = max(y0, 0), min(y0 + n, a.shape[0]), max(x0, 0), min(x0 + n, a.shape[1])
+    if yb > ya and xb > xa:
+        o[ya - y0:yb - y0, xa - x0:xb - x0] = a[ya:yb, xa:xb]
+    return o
+
+
 def stacks(ra, de, mag=None):
     """Three moving stacks and the static sky at the three mid-epoch positions; None if an epoch has under 5 exposures at the centre."""
     mov, sky = [], []; P = {d: C.path(d, ra, de) for d in DET}
@@ -32,16 +40,16 @@ def stacks(ra, de, mag=None):
                 continue
             x, y, tx, ty = P[d]; g = C.G[d]; n = 0; H, W = g["D"].shape[1:]
             for k in range(16 * j, 16 * j + 16):
-                if not (np.isfinite(x[k]) and 20 < x[k] < W - 21 and 20 < y[k] < H - 21):
+                if not (np.isfinite(x[k]) and -5 < x[k] < W + 4 and -5 < y[k] < H + 4):
                     continue
-                y0, x0 = int(y[k]) - 18, int(x[k]) - 18; c = np.array(g["D"][k, y0:y0 + 38, x0:x0 + 38], float)
+                y0, x0 = int(y[k]) - 18, int(x[k]) - 18; c = crop(g["D"][k], y0, x0, 38)
                 if mag:
                     gy, gx = np.mgrid[y0:y0 + 38, x0:x0 + 38]; c = c + 10 ** (-0.4 * (mag[j] - g["m"]["zp"])) * np.mean([C.psf(g["e"], gx - x[k] - s * tx[k], gy - y[k] - s * ty[k]) for s in C.STEPS[::2]], axis=0)
                 ok = np.isfinite(c); yy, xx = np.meshgrid(y[k] + ks - y0, x[k] + ks - x0, indexing="ij"); v = ndi.map_coordinates(np.where(ok, c, 0), [yy, xx], order=1); o = ndi.map_coordinates(ok.astype(float), [yy, xx], order=1) > 0.9
                 im += np.where(o, v, 0); we += o; n += bool(o[15, 15])
             k = 16 * j + 8
             if n > best[0] and np.isfinite(x[k]):
-                s = g["s"][max(int(y[k]) - 15, 0):int(y[k]) + 16, max(int(x[k]) - 15, 0):int(x[k]) + 16]; best = (n, s if s.shape == (31, 31) else None)
+                best = (n, crop(g["s"], int(y[k]) - 15, int(x[k]) - 15, 31))
         if we[15, 15] < 5 or best[1] is None:
             return None
         mov.append(np.where(we > 2, im / np.maximum(we, 1), np.nan)); sky.append(best[1])

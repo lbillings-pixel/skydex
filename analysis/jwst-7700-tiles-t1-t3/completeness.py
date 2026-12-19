@@ -21,12 +21,12 @@ def main():
             for i, r in enumerate(L):
                 if all(math.hypot((r["ra"][k] - P[k][0]) * math.cos(math.radians(P[k][1])), r["dec"][k] - P[k][1]) * 3600 < 0.1 for k in range(3)):
                     hit = r; used.add(i)
-            rows.append([round(o["mag"] - ap, 3), round(o["dist"], 2), min(o["nexp"]), hit is not None])
+            rows.append([round(o["mag"] - ap, 3), round(o["dist"], 2), min(o["nexp"]), hit is not None, o["nexp"][1]])
             if hit and hit["joint"] < 35:
                 q.append(hit["dist"] / o["dist"])
         un += len(L) - len(used)
     res = {}
-    for name, f in (("all", lambda r: True), ("eight_exposures_per_epoch", lambda r: r[2] >= 8)):
+    for name, f in (("all", lambda r: True), ("on_detector_middle_epoch", lambda r: r[4] >= 8), ("eight_exposures_per_epoch", lambda r: r[2] >= 8)):
         tab = []
         for i in range(8):
             lo = 26.5 + i / 2; s = [r[3] for r in rows if lo <= r[0] < lo + 0.5 and f(r)]; tab.append(dict(lo=lo, hi=lo + 0.5, n=len(s), recovered=sum(s)))

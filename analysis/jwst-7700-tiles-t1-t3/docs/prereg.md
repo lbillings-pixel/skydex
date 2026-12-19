@@ -80,3 +80,12 @@ A2 (after the T1 links, before any T3 link). Code for the F322W2 measurement, `f
 but the width of the PSF was settled in three steps while the T1 values were visible: the first star sample was dominated by hot pixels, the second by galaxies. The final
 version uses the most compact sources seen in two dithers. Under the second version one more link (T1 no. 5) had S/N 5.1 instead of 4.0. F322W2 magnitudes are not quoted.
 `run_tile.sh` now runs one preparation step at a time (memory).
+
+A3 (after the links of both tiles had been seen; the nulls and injections of T3 were still running).
+- Grid. The text above says that all 16 dithers count near the edges. That holds for T2, on which the wider grid was tested, but T1 and T3 were dithered in the opposite
+  direction, so the 150 extra columns lie on the side without data. As in run 1, a strip of about 120 columns on one side of each detector is searched only as far as
+  the 24-column margin reaches. Nothing is gained or lost among the links; objects can be missed there. The injected objects were drawn over the columns that were meant to be covered.
+  Completeness is therefore quoted for objects that were on a detector in at least 8 exposures of the middle epoch, and of every epoch, not for all that were drawn.
+- `raw_phot.py` (new, not pre-registered) measures every link on the unresampled exposures, including those near the edges. It decides nothing.
+- `dist_range.py` (new) gives the distance interval of each link. `blind_set.py` now fills pixels outside the detector with blanks, because one link lies at an edge.
+- One T3 link (S/N 24.7, 35 au) fails the held-out rule by 0.302 against 0.300 arcsec. The rule is not relaxed: it is not a candidate here and is reported separately.
