@@ -3,10 +3,19 @@
 usage: make_page.py <results.json> <entry.md> <code_history_line or "">
 """
 import json
+import math
 import sys
 
 SLUG = "jwst-7700-tiles-t1-t3"
 WORD = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
+
+
+def upper(c):
+    """95% upper limit on a Poisson mean when c events are seen."""
+    lo, hi = 0.0, 50.0
+    for _ in range(80):
+        m = (lo + hi) / 2; p = sum(math.exp(-m) * m ** k / math.factorial(k) for k in range(c + 1)); lo, hi = (m, hi) if p > 0.05 else (lo, m)
+    return lo
 
 
 def facts(R):
@@ -14,7 +23,7 @@ def facts(R):
     L = R["links"]; O = [l for l in L if not l["known"]]; T = R["tiles"]; avg = lambda l: sum(l["mag"]) / 3  # noqa: E731
     al = {t: [v for x in T[t]["null3"] for v in x] for t in T}; held = [m for t in T.values() for j, m in t["heldout_injected"] if j >= R["cut"]]
     q = dict(O=O, K=[l for l in L if l["known"]], n=len(O), mags=[avg(l) for l in O], ds=[l["dist"] for l in O], js=[l["joint"] for l in O], fs=[l["forced_joint"] for l in O], nt=sum(len(t["null3"]) for t in T.values()), al=al, all3=[v for a in al.values() for v in a], held=held, held_ok=sum(max(m) < 0.3 for m in held) / len(held))
-    q["ncut"] = sum(v >= R["cut"] for v in q["all3"]); q["ul"] = 1 - 0.05 ** (1 / q["nt"]); q["rej"] = [(t, r) for t in T for r in T[t]["rejected"]]; q["files"] = sum(t["files"] for t in T.values()); q["inj"] = sum(t["injected"] for t in T.values())
+    q["ncut"] = sum(v >= R["cut"] for v in q["all3"]); q["ul"] = upper(q["ncut"]) / q["nt"]; q["rej"] = [(t, r) for t in T for r in T[t]["rejected"]]; q["files"] = sum(t["files"] for t in T.values()); q["inj"] = sum(t["injected"] for t in T.values())
     q["m50"] = {t: [T[t]["completeness"][k]["m50"] for k in ("on_detector_middle_epoch", "eight_exposures_per_epoch")] for t in T}; return q
 
 
@@ -36,7 +45,7 @@ def main():
     for x, y, z in [("Data", f"{F['files']} public F150W2 calibrated exposures; two tiles, three epochs each within {arc:.1f} days (July 2026)", "a third tile is the entry jwst-7700-deep-tno-stack; the fourth was not searched"),
                     ("Candidates", f"{n}: AB {mm(F['mags'], 1)}, {mm(F['ds'], 0)} au", f"S/N {mm(F['js'], 1)} (matched filter), {mm(F['fs'], 1)} (forced photometry)"),
                     ("Known object", f"{jp['id']} is consistent with JPB16: a probable recovery, not counted", f"joint orbit fit chi2 {fit['chi2']:.1f} for {fit['dof']} degrees of freedom; {good} of {len(c16)} random shifts of the position also fit (chi2 up to 10)"),
-                    ("False-alarm test", f"{F['ncut']} false links in {F['nt']} displaced-epoch trials at the cut of S/N {R['cut']:.0f} (below {F['ul']:.2f} per tile at 95%)", f"cut fixed beforehand; highest false link {max(F['all3']):.1f}"),
+                    ("False-alarm test", f"{F['ncut']} false link{'' if F['ncut'] == 1 else 's'} in {F['nt']} displaced-epoch trials at the cut of S/N {R['cut']:.0f}: {F['ncut'] / F['nt']:.3f} per tile (below {F['ul']:.2f} at 95%)", f"cut fixed beforehand; highest false link {max(F['all3']):.2f}, weakest candidate {min(F['js']):.1f}"),
                     ("Blind image check", f"real links {B['real'][0]}/{B['real'][1]} pass, injected {B['injected'][0]}/{B['injected'][1]}, blank {B['blank'][0]}/{B['blank'][1]}", "judge did not know which was which; JPB16 is among the real links"),
                     ("Depth", f"50% of injected objects recovered at AB {F['m50']['T1'][0]:.1f} (T1) and {F['m50']['T3'][0]:.1f} (T3)", f"{F['inj']} injected; counts objects on a detector in the middle epoch; includes the cuts, not the image check")]:
         f += [f"- label: {x}", f"  value: '{y}'", f"  dim: '{z}'"]
@@ -50,7 +59,7 @@ def main():
     e5 = min(O, key=lambda l: min(l["exposures"])); st = max(O, key=lambda l: max(l["static_sigma"])); split = next(l for l in O if len(set(l["detectors"])) > 1)
     f += ["", "## Evidence", f"- Search: subtract a template made from the other two epochs, stack the (up to 16) exposures of each epoch at 8,736 rates, link three epochs with a five-parameter orbit fit. Cuts and claim wording were fixed and committed before any image of these tiles was opened. On the neighbouring tile the same code finds that entry's five candidates and two brighter movers, and nothing else.",
           f"- Forced photometry along the orbits gives S/N {mm(F['fs'], 1)}; the highest of {O[0]['n_offpath']} displaced paths around any candidate reaches {max(l['offpath_max'] for l in O):.1f}. A second measurement on the unresampled exposures (added afterwards) gives {mm([l['raw_sn'] for l in O], 1)}.",
-          f"- Nulls: no link at the cut with the exposures shuffled in time or the images sign-flipped. With epoch 2 displaced ({F['nt']} trials) {len(F['all3'])} links pass S/N 10, the highest {max(F['all3']):.1f}, and {F['ncut']} pass {R['cut']:.0f}. The margin is small; the weakest candidate has {min(F['js']):.1f}.",
+          f"- Nulls: no link at the cut with the exposures shuffled in time or the images sign-flipped. With epoch 2 displaced ({F['nt']} trials) {len(F['all3'])} links pass S/N 10 and {F['ncut']} reaches the cut of {R['cut']:.0f}, at {max(F['all3']):.2f} in T3. These trials stop at the linking step, so the later checks are not applied to them. The pre-registered limit is 0.1 false links per tile; {F['ncut']} in 62 for T3 is below it, so the cut was not changed. The weakest candidate has {min(F['js']):.1f}.",
           f"- Simultaneous F322W2 images show {WORD[len(lw)]} of the {WORD[n]} ({', '.join(lw)}) above S/N 4 and above every displaced copy. {', '.join(nolw)} are not detected there; this was a secondary test and does not reject them.",
           f"- Injection: of objects with at least 8 exposures in every epoch, half are recovered at AB {F['m50']['T1'][1]:.1f} (T1) and {F['m50']['T3'][1]:.1f} (T3). Of {len(F['held'])} linked fakes with S/N 12-35, only {F['held_ok']:.0%} pass the held-out test (an orbit from two epochs must predict the third within 0.3 arcsec); the rest count as not recovered.",
           "", "## Known objects", f"- **{jp['id']} and JPB16.** The published JPB16 orbit and {jp['id']} fit one orbit (chi2 {fit['chi2']:.1f} for {fit['dof']} degrees of freedom, {fit['a']:.1f} au) and the magnitudes agree ({fit['jpb_mag']:.2f} published, {sum(jp['mag']) / 3:.2f} here). But JPB16's radial velocity is unmeasured: {good} of {len(c16)} random shifts of 20-120 arcsec also fit with chi2 up to 10 ({asgood} as well as the real position). JPB40 and JPB33, each seen in one 2023 epoch, fit too. The neighbouring tile's entry reported JPB16 as not recovered there.",
