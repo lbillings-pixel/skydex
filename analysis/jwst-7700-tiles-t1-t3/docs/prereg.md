@@ -89,3 +89,12 @@ A3 (after the links of both tiles had been seen; the nulls and injections of T3 
 - `raw_phot.py` (new, not pre-registered) measures every link on the unresampled exposures, including those near the edges. It decides nothing.
 - `dist_range.py` (new) gives the distance interval of each link. `blind_set.py` now fills pixels outside the detector with blanks, because one link lies at an edge.
 - One T3 link (S/N 24.7, 35 au) fails the held-out rule by 0.302 against 0.300 arcsec. The rule is not relaxed: it is not a candidate here and is reported separately.
+
+A4 (after all nulls and injections, and after an independent review of the draft page).
+- Noise per epoch. In `check_tile.py` and `raw_phot.py` the noise scale of one epoch included displaced paths that had no exposure in that epoch; they entered as zeros and made the
+  scale too small for two epochs (T1-5 epoch 3, T3-1 epoch 3). It now uses displaced paths with at least half the exposures of the real path. Only S/N and errors of single epochs
+  change. The joint S/N, the rules and all accepted links are the same (checked by script).
+- Completeness. The promised figure for all injected objects had been dropped in A3; the page now gives it first, and the other two beside it.
+- Distances on the page are the best fits of `dist_range.py`, not the nodes of the linker's grid (differences below 0.6 au).
+- JPB40 and JPB33 against T3-1: the page now uses the same criterion as for JPB16 (chi2 up to 10), which every random shift meets.
+- Null 3 gave one link at the cut (12.05) in T3's 62 trials. That is below the limit of 0.1 per tile, so the cut stays at 12.

@@ -17,8 +17,8 @@ plt, C = B.plt, B.C
 known = json.load(open(sys.argv[1])); rows = []
 for tile, cal, proc in zip(*[sys.argv[3 + i::3] for i in range(3)]):
     C.setup(proc, cal, "")
-    for i, r in enumerate(x for x in json.load(open(f"{proc}/checks.json")) if x["accepted"]):
-        o = B.Orbit(C.G["obs"], np.array(C.G["nrca1"]["m"]["mjd"]), r["tm"], r["ra0"], r["de0"]); s = B.stacks(*o.radec(r["a"], r["b"], 1 / r["dist"])); rows.append((f"{tile}-{i + 1}", r, s))
+    for i, (r, q) in enumerate(x for x in zip(json.load(open(f"{proc}/checks.json")), json.load(open(f"{proc}/dist.json"))) if x[0]["accepted"]):
+        o = B.Orbit(C.G["obs"], np.array(C.G["nrca1"]["m"]["mjd"]), r["tm"], r["ra0"], r["de0"]); s = B.stacks(*o.radec(r["a"], r["b"], 1 / r["dist"])); rows.append((f"{tile}-{i + 1}", dict(r, best=q["dist"]), s))
 h = (len(rows) + 1) // 2; fig, ax = plt.subplots(h, 9, figsize=(10.4, 1.3 * h + 0.2), gridspec_kw=dict(width_ratios=[1, 1, 1, 1, 0.35, 1, 1, 1, 1]))
 for a in ax.ravel():
     a.set_xticks([]); a.set_yticks([])
@@ -32,7 +32,7 @@ for n, (name, r, s) in enumerate(rows):
             a.set_title(("epoch 1", "epoch 2", "epoch 3", "fixed sky")[k], fontsize=8)
         if k < 3:
             a.text(1, 1, f"S/N {r['forced_sn'][k]:.0f}", color="white", fontsize=6.5, bbox=dict(facecolor="black", edgecolor="none", pad=0.6))
-    ax[q, c].set_ylabel(f"{name}\n{known[name] if name in known else format(r['dist'], '.0f') + ' au'}", fontsize=8)
+    ax[q, c].set_ylabel(f"{name}\n{known[name] if name in known else format(r['best'], '.0f') + ' au'}", fontsize=8)
 for k in range(len(rows), 2 * h):
     for a in ax[k % h, 5:]:
         a.axis("off")

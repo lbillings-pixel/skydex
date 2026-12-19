@@ -14,7 +14,7 @@ from astropy.io import fits
 from astropy.wcs import WCS
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_tile import TEXP, phot  # noqa: E402
+from check_tile import TEXP, epoch_scale, phot  # noqa: E402
 from orbit import DET, Orbit, observer  # noqa: E402
 
 warnings.filterwarnings("ignore"); B = 75                    # half size of the cut-out, pixels
@@ -43,7 +43,7 @@ def work(a):
             x0, y0 = int(round(x)), int(round(y)); I = [cut(g, x0, y0) for g in f]; D = I[0] - 0.5 * (I[1] + I[2]); D -= np.nanmedian(D, axis=1)[:, None]; D -= np.nanmedian(D); v = (1.4826 * np.nanmedian(np.abs(D))) ** 2; where[k] = d
             for n, (dx, dy) in enumerate(off):
                 p = phot(D, v, x - x0 + B + dx, y - y0 + B + dy, e, trail=(x2 - x, y2 - y)); S[n, k] = p[0] / zs, p[1] / zs ** 2
-    sn = np.array([[q[:, 0].sum() / max(q[:, 1].sum(), 1e-9) ** 0.5] + [q[ep == j, 0].sum() / max(q[ep == j, 1].sum(), 1e-9) ** 0.5 for j in range(3)] for q in S]); g = (S[1:, :, 1] > 0).sum(1) >= 0.5 * (S[0, :, 1] > 0).sum(); sc = 1.4826 * np.median(np.abs(sn[1:][g] - np.median(sn[1:][g], 0)), 0); z = sn / sc
+    sn = np.array([[q[:, 0].sum() / max(q[:, 1].sum(), 1e-9) ** 0.5] + [q[ep == j, 0].sum() / max(q[ep == j, 1].sum(), 1e-9) ** 0.5 for j in range(3)] for q in S]); g = (S[1:, :, 1] > 0).sum(1) >= 0.5 * (S[0, :, 1] > 0).sum(); v = sn[1:][g]; s0 = 1.4826 * np.median(np.abs(v[:, 0] - np.median(v[:, 0]))); cnt = np.stack([(S[:, ep == j, 1] > 0).sum(1) for j in range(3)], 1); sc = np.array([s0] + [epoch_scale(v[:, j + 1], cnt[1:][g][:, j], cnt[0, j], s0) for j in range(3)]); z = sn / sc
     fl = [S[0, ep == j, 0].sum() / max(S[0, ep == j, 1].sum(), 1e-9) for j in range(3)]
     return dict(joint=r["joint"], accepted=r["accepted"], sn=float(z[0, 0]), sn_epoch=z[0, 1:].tolist(), displaced_max=float(z[1:][g][:, 0].max()), displaced_max_epoch=z[1:][g][:, 1:].max(0).tolist(), n_displaced=int(g.sum()), exposures=[int((S[0, ep == j, 1] > 0).sum()) for j in range(3)], detectors=[sorted({where[k] for k in range(16 * j, 16 * j + 16) if where[k]}) for j in range(3)],
                 mag_psf=[float(M["nrca1"]["zp"] - 2.5 * np.log10(q)) if q > 0 else None for q in fl], magerr=[float(1.0857 * sc[j + 1] / max(S[0, ep == j, 1].sum(), 1e-9) ** 0.5 / fl[j]) if fl[j] > 0 else None for j in range(3)])

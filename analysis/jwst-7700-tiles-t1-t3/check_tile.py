@@ -77,20 +77,26 @@ def forced(ra, de, dets):
     return A, B
 
 
+def epoch_scale(v, n, n0, joint):
+    """Robust scatter of the displaced S/N values v of one epoch, over the displaced paths with at least half the exposures (n) of the real path (n0); the joint scale if under 20 qualify."""
+    q = v[(n > 0) & (n >= 0.5 * n0)]
+    return 1.4826 * np.median(np.abs(q - np.median(q))) if len(q) >= 20 else joint
+
+
 def work(a):
     r, nd = a; mj = np.array(G["nrca1"]["m"]["mjd"]); o = Orbit(G["obs"], mj, r["tm"], r["ra0"], r["de0"]); ra, de = o.radec(r["a"], r["b"], 1 / r["dist"]); ep = np.repeat([0, 1, 2], 16)
     te = np.array(r["t"]); oe, oe2 = (Orbit(G["obs"], te + s, r["tm"], r["ra0"], r["de0"]) for s in (0, 0.02)); u = np.array([unit(i, j) for i, j in zip(r["ra"], r["dec"])])
     PX = np.stack([u @ oe.e / (u @ oe.n), u @ oe.q / (u @ oe.n)], 1) * AS; tr = [G[d]["T"]["epochs"][k]["tracks"][i] for k, (d, i) in enumerate(r["who"])]; J = [G[d]["Ji"] for d, _ in r["who"]]
     RV = np.array([j @ (q["vx"], q["vy"]) for j, q in zip(J, tr)]) * 24; CI = [np.linalg.inv(j @ np.array(q["cov"]).reshape(4, 4)[2:, 2:] @ j.T + np.eye(2) * RATE_FLOOR ** 2) / 576 for j, q in zip(J, tr)]
     held = held_out(PX, RV, CI, oe, oe2); dets = [d for d in DET if path(d, ra, de) is not None]; A, B = forced(ra, de, dets); sums = lambda A, B: [A.sum() / np.sqrt(max(B.sum(), 1e-9))] + [A[ep == j].sum() / np.sqrt(max(B[ep == j].sum(), 1e-9)) for j in range(3)]
-    rng = np.random.default_rng(5); off = []; tries = 0
+    rng = np.random.default_rng(5); off, cnt = [], []; tries = 0; ne = lambda B: [int((B[ep == j] > 0).sum()) for j in range(3)]
     while len(off) < nd and tries < 5 * nd:
         tries += 1; s, an = rng.uniform(0.3, 1.8) / 3600, rng.uniform(0, 2 * np.pi); a2, b2 = forced(ra + s * np.cos(an) / np.cos(np.radians(r["de0"])), de + s * np.sin(an), dets)
         if (b2 > 0).sum() >= 24:
-            off.append(sums(a2, b2))
+            off.append(sums(a2, b2)); cnt.append(ne(b2))
     if len(off) < 10:
         return dict(joint=r["joint"], accepted=False, reason="too few displaced paths")
-    off = np.array(off); sc = 1.4826 * np.median(np.abs(off - np.median(off, axis=0)), axis=0); sn = np.array(sums(A, B)) / sc; fl = [A[ep == j].sum() / max(B[ep == j].sum(), 1e-9) for j in range(3)]; zp = G[DET[0]]["m"]["zp"]
+    off = np.array(off); cnt = np.array(cnt); s0 = 1.4826 * np.median(np.abs(off[:, 0] - np.median(off[:, 0]))); sc = np.array([s0] + [epoch_scale(off[:, j + 1], cnt[:, j], ne(B)[j], s0) for j in range(3)]); sn = np.array(sums(A, B)) / sc; fl = [A[ep == j].sum() / max(B[ep == j].sum(), 1e-9) for j in range(3)]; zp = G[DET[0]]["m"]["zp"]
     st = []
     for k in (7, 23, 39):
         d = r["who"][k // 16][0]; p = path(d, ra, de); x, y = p[0][k], p[1][k]; c = G[d]["s"][max(int(y) - 4, 0):int(y) + 6, max(int(x) - 4, 0):int(x) + 6] if np.isfinite(x) and np.isfinite(y) else np.zeros((0, 0)); st.append(float(np.nanmax(c) / np.sqrt(G[d]["var"].mean())) if c.size and np.isfinite(c).any() else None)
