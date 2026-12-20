@@ -1,0 +1,54 @@
+# Pre-registration: roAp stars among Renson Ap stars in 200-s TESS data
+
+Written before any light curve of a target was downloaded or read. Seen beforehand: target and sector lists (metadata), and three
+QLP files of TIC 312111544 (a published roAp star, not a target), used by the prior-claim scan to test access.
+
+## Question
+Which magnetic Ap stars of the Renson & Manfroid (2009) catalogue, with 200-s full-frame data (sectors 56+) and no 2-min or 20-s TESS
+data, show rapid pulsation (period 5-24 min)?
+
+## Samples (targets.py)
+- Targets: Renson stars typed Si, Sr, Cr or Eu; no TESS 2-min or 20-s target within 15 arcsec in sectors 1-111; images in sector 56 or later;
+  brightest TIC star within 15 arcsec, within 1.5 mag of the catalogued V. Primary: types with Sr, Cr or Eu ("cool"). Secondary: Si only.
+- Positive control: 46 roAp stars of Holdsworth et al. 2021 (sections 4.1 and 4.3), their QLP 200-s files only.
+
+## Data
+QLP light curves from MAST, SAP_FLUX, QUALITY 0, sectors 56+. Sectors with fewer than 2,000 points left out.
+
+## Search (search.py)
+0.5-d running median removed, 5-sigma clip, amplitude spectrum 10-216 /d per sector, power divided by its local mean. Sectors combined by
+summing normalised power (Gamma(n) under noise). Detection: a peak at 60-216 /d with p < 1e-8 (about 0.1 false detections expected over 735
+stars if the noise is white).
+
+## Gates, in this order, before any target result is interpreted
+1. Positive control: the published frequency (or its alias 432 - F) recovered within 0.1 /d in at least 60% of controls with data whose
+   published TESS amplitude, after 200-s smearing, is above 5 times the measured noise. If lower: fix or stop.
+2. Null: the target light curves with fluxes permuted (2 seeds): at most 1 detection per pass.
+3. Completeness: one sine of 40, 80 and 160 ppm injected per target (frequency uniform 65-240 /d, smearing applied).
+
+## Classification of target detections
+- Rejected, instrumental: the same frequency (within 0.03 /d) detected in 3 or more targets, or in 2 targets within 1 degree, or a peak within
+  0.03 /d of a harmonic of 1/d that is also seen in unrelated stars.
+- Rejected, delta Scuti or combination: the frequency equals a sum, difference or low multiple (up to 6) of stronger peaks at 10-60 /d
+  (within 0.03 /d), or the star has a stronger significant peak at 10-60 /d and the candidate is below 80 /d.
+- Class A: 2 or more sectors, and the peak found again in the summed power of the other sectors after the best sector is left out (p < 1e-3 within
+  0.05 /d).
+- Class B: one sector only, or fails the repeat test. Reported separately, never counted as new roAp stars.
+
+Every class A star is then tested with: own photometry from TESScut pixels, in at least two sectors (repeat at p < 1e-3); where the
+signal peaks on the pixels, against the target and all Gaia sources within 63 arcsec and 5 mag (within 1 pixel of the target and no brighter or
+equally close alternative); the true frequency when an alias above 216 /d is possible (both values stated unless the time stamps decide);
+rotation period and rotational side lobes (reported, not required); Teff and spectral type.
+
+## Prior claims
+Before the target search: compare the target list with Balona 2022's table and the roAp lists in Holdsworth 2021 and 2024 and Rolo 2026, as far as they can be read.
+Full check for every class A star: Skydex with open PRs, SIMBAD bibcodes, VizieR, VSX, arXiv, Zenodo, GitHub.
+
+## Wording, fixed now
+- Class A surviving all tests and not claimed before: "new roAp star candidate" (discovery claim, status candidate). "Confirmed" is not used.
+- Already reported elsewhere: "independent recovery".
+- No class A star: null result, with the measured completeness at 40, 80 and 160 ppm; no page unless the limit on the roAp fraction
+  among cool stars is below the published 5.5%.
+
+## Amendments
+None yet. Later changes are listed here with time and reason.
