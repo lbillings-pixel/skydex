@@ -83,3 +83,6 @@ wording fixed above ("How the Ap class is stated"). Both are restored, and verif
 A9 (after final review r3): the full text of Rolo et al. (2026, arXiv 2604.19255) was fetched and searched (rolo_search.py): none of the seven stars and none of their frequencies; no target
 list. Their sample is the LAMOST Ap stars of Huemmerich et al. 2020 (removed by our selection) and Shi et al. 2020 (not checked against the lead). Page text follows that; details.md lists
 every full text read, gives the source of the 5.9 mmag scatter, and lists A8 and A9.
+A10 (before final review r4): SIMBAD reference lists, retried with simbad_refs.py (control 3C 273 first): the control and the lead TYC 1881-72-1 came back complete (3 papers, none on
+pulsation or variability by title); the other six timed out and the CfA mirror was dropped for 6 h (the CDS server answered 404). make_page.py gains a third SIMBAD mode, "partial", that
+states this in the claim and body; verify.py checks the reference counts in simbad_refs.json. No cut, rule or result changed.

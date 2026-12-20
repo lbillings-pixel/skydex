@@ -94,7 +94,10 @@ for t, ex in PT.items():
 p239 = PT["233273543"]["combined"][0]["p"]; has(body, f"absent from three unused sectors (p = {p239:.2f})", "failed prediction"); ok(p239 > 1e-3, "prediction failed")
 has(body, f"did pass its prediction test (p = {e(PT['358406226']['combined'][0]['p'])})", "passed prediction, not claimed"); ok(PT["358406226"]["combined"][0]["p"] < 1e-3, "that prediction really passed")
 # the whole text, rebuilt from the same tables
-u = re.search(r"^Code and history: (https://github\.com/lbillings-pixel/skydex/tree/[0-9a-f]{40}/\S+)$", body, re.M); h = re.search(r"\(commit ([0-9a-f]{40})\)", body).group(1); sim = "unread" if "SIMBAD's reference lists could not be read" in front else "read"
+u = re.search(r"^Code and history: (https://github\.com/lbillings-pixel/skydex/tree/[0-9a-f]{40}/\S+)$", body, re.M); h = re.search(r"\(commit ([0-9a-f]{40})\)", body).group(1); sim = "unread" if "SIMBAD's reference lists could not be read" in front else "partial" if "SIMBAD's reference lists could be read only for" in front else "read"
+if sim != "unread":
+    SR = J("simbad_refs.json"); ok(SR["control"]["n"] == int(SR["control"]["nbref"]) > 0, "SIMBAD control complete")
+    ok(sum(isinstance(v, dict) and len(v["refs"]) == int(v["nbref"]) for k, v in SR.items() if k != "control") == (1 if sim == "partial" else 7), "SIMBAD lists complete for the stars the page says were read")
 with tempfile.TemporaryDirectory() as d:
     a, b = Path(d) / "e.md", Path(d) / "d.md"; subprocess.run([sys.executable, "-I", "-X", "utf8", str(A / "make_page.py"), str(A), u.group(1) if u else "-", h, sim, str(a), str(b)], check=True, stdout=subprocess.DEVNULL)
     ok(a.read_text("utf8") == page, "whole page equals its rebuild from the tables"); ok(b.read_text("utf8") == det, "details.md equals its rebuild")

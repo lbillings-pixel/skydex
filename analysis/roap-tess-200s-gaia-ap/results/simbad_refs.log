@@ -1,0 +1,12 @@
+control 3C 273 [{'oid': '1940765', 'nbref': '6065'}] 4 s
+control references 6065 expected 6065 9 s
+82682307 TYC 1881-72-1 refs 3 expected 3
+    2018A&A...615A..49C Characterising open clusters in the solar neighbourhood with the Tycho-Gaia Astrometric Solution.
+    2018A&A...620A.172Z 3D mapping of young stars in the solar neighbourhood with Gaia DR2.
+    2022ApJS..259...63S Objective Separation between CP1 and CP2 Based on Feature Extraction with Machine Learning.
+290403072 FAIL HostBlocked('simbad.cfa.harvard.edu: 3 failed attempts; dropped for 6 h')
+363650701 FAIL HostBlocked('simbad.cfa.harvard.edu is blocked (see _state/flags; fetch.py blocks)')
+372047247 FAIL HostBlocked('simbad.cfa.harvard.edu is blocked (see _state/flags; fetch.py blocks)')
+386748723 FAIL HostBlocked('simbad.cfa.harvard.edu is blocked (see _state/flags; fetch.py blocks)')
+440034683 FAIL HostBlocked('simbad.cfa.harvard.edu is blocked (see _state/flags; fetch.py blocks)')
+458559912 FAIL HostBlocked('simbad.cfa.harvard.edu is blocked (see _state/flags; fetch.py blocks)')
