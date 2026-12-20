@@ -1,0 +1,53 @@
+# Pre-registration: roAp stars among Gaia-selected Ap candidates in 200-s TESS data
+
+Written before any light curve of a target was downloaded or read. Seen beforehand: target and sector lists, published spectral types (types.py),
+Gaia photometry and spectra, and all results of our earlier search of Renson Ap stars (Skydex roap-tess-200s-renson), whose pipeline is reused unchanged.
+
+## Question
+Which Gaia-selected Ap star candidates outside the Renson & Manfroid (2009) catalogue, with 200-s full-frame data (sectors 56-111) and no
+2-min or 20-s TESS data, show rapid pulsation?
+
+## Sample (frozen: types.json, 264 stars)
+Gaia DR4 variability class ACV, CP or SXARI; G < 13; not in Renson (10 arcsec), not in the LAMOST DR4 magnetic-star list (5 arcsec); no TESS 2-min or 20-s
+target within 15 arcsec; BP-RP 0.17-0.5; 5200 A depression index more than 10 mmag above the locus of normal stars, from Gaia DR3 XP spectra; Gaia
+temperature below 8800 K or missing. SIMBAD answered for all 264: 17 have a peculiar (Ap/Bp-like) type, 4 Am, 155 an ordinary type, 88 none. None is in our list
+of 892 known roAp and roAp-like stars. The sample is photometric: normal stars scatter by 5.9 mmag in the index, so some targets are not Ap stars.
+
+## Search and gates
+search.py and classify.py as used for the Renson stars, cuts unchanged: a peak at 60-216 /d with summed-power p < 1e-8; repeat without the best sector
+p < 1e-3 (class A); one sector or no repeat is class B, reported but not claimed; the same rejections (instrumental, combinations, below 80 /d with stronger slow
+pulsation).
+1. Positive control: the same code on the same archive recovered 28 of 32 testable known roAp stars on 2026-12-20. Repeated here on 10 of those control
+   stars, downloaded again (the 10 lowest TIC numbers among the testable controls, latest 2 sectors each): at least 6 of 10 recovered within 0.1 /d.
+2. Null: target fluxes permuted, 2 seeds: at most 1 detection per pass.
+3. Completeness: one injected sine of 40, 80 and 160 ppm per target.
+
+## Extra rule for this sample (delta Scuti stars)
+These stars lie in the delta Scuti strip and their Ap class is not secure. A class A peak is claimed only if it is at 100 /d or above, or if the star has no
+significant peak at 10-60 /d. Others are listed as "fast pulsation, probably delta Scuti".
+
+## Tests of every class A star (frozen)
+- Own photometry from TESScut pixels in at least two sectors, repeat at p < 1e-3.
+- Position rule: the combined signal position within 21 arcsec of the target, and no brighter or equally close Gaia source able to make the signal with a
+  variation below 100%. Applied in code, with the outcome listed for every star and frequency before any draft. A star is claimed only if at least one of its
+  frequencies passes.
+- Alias: f and 432 - f are both stated unless the time stamps decide.
+- Rotational side lobes and triplets: reported whatever the result, as exploratory.
+- If a star has sectors not used by the search, its frequencies are predicted in a commit before those data are opened.
+
+## How the Ap class is stated (fixed now)
+- "Ap star": only with a published spectral type showing Si, Sr, Cr, Eu or p (SIMBAD, Skiff, LAMOST or GALAH, read for every class A star).
+- Otherwise "photometric Ap candidate", with its index value, the 5.9 mmag scatter and any published ordinary type stated in the claim itself.
+- A fast peak is not used as evidence for the Ap class.
+
+## Prior claims
+Full check for every class A star: Skydex with open PRs, SIMBAD references, VizieR, VSX, arXiv, Zenodo (including the magnetic-star lists 25099199 and
+24984021), GitHub.
+
+## Wording and outcomes, fixed now
+- Passing everything, with a published peculiar type: "new candidate roAp star". Without one: "rapidly pulsating photometric Ap candidate".
+- Already reported: "independent recovery".
+- Nothing claimed: null result with the measured completeness. No page unless the limit on the roAp fraction is below the published 5.5%.
+- "Confirmed" is not used.
+
+## Amendments
