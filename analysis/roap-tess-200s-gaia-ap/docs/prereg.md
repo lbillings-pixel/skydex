@@ -61,6 +61,7 @@ in good sectors), because the star falls off the light-sensitive part of the det
 based on brightness only: a sector with median flux below 100 e/s is not an observation. Effect: TIC 363650701 has no unsearched data, so its prediction cannot be tested, and it is not
 removed, although A1 read literally would remove it. HD 293920 stays class B and is not claimed. Unaffected: TIC 358406226 passes; TIC 233611254 passes on sector 74; HD 239278 (TIC 233273543)
 fails in three good sectors and is removed.
-A3 (after all detections; exploratory): followup.py lists further peaks, the alias test, the rotation period and side lobes. A first version of the alias test used a window of 0.03 /d, too narrow
-for the shift of the alias by the barycentric time stamps (up to 0.04 /d), and wrongly favoured f; it was replaced (window 0.1 /d) before anything was written from it. The alias counts as decided
-only if the star's value lies in the range of one kind of planted signal and outside the other.
+A3 (after all detections; exploratory): followup.py lists further peaks, the alias test, the rotation period and side lobes. The first version of the alias test used a window of 0.03 /d, narrower than
+the shift of the alias by the barycentric time stamps (up to 0.04 /d); it is now 0.1 /d, which changed the values little. The alias counts as decided only if the star's value lies in the range of one kind
+of planted signal and outside the other. For TIC 82682307 and TIC 363650701 the value favours f by more than any planted signal does; their close extra peaks, which the planted single sines do not have, are the
+likely but untested reason. Both count as undecided, and both frequencies are stated. (The commit message of the first A3 text blames the window alone; that was wrong.)
