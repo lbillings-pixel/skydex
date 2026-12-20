@@ -10,13 +10,13 @@ A, B, H, K = (by[k] for k in ("TIC 149850524", "TIC 190600952", "HD 161755", "HD
 p0, p1 = min(float(c["period_min"]) for c in C), max(float(c["period_min"]) for c in C); c40, c80, c160 = (round(100 * S["completeness"][k]) for k in ("40", "80", "160")); n, nt, nr = S["controls"]
 near = [b for b in NB["170902706"]["freqs"][0]["neighbours"] if b["needed_fraction"] < 0.5 and (b["east_north"][0] ** 2 + b["east_north"][1] ** 2) ** .5 < 10]; nmin = min(b["needed_fraction"] for b in near)
 slow = min((b for b in NB["170902706"]["freqs"][1]["neighbours"] if b["needed_fraction"] < 0.01), key=lambda b: b["sigma"]); sd = (slow["east_north"][0] ** 2 + slow["east_north"][1] ** 2) ** .5
-rows = "\n".join(f"| {c['star']} ({c['other']}) | {c['Tmag']} | {float(c['f']):.2f} | {float(c['period_min']):.1f} | {c['amp_ppm']} | {c['sectors'].replace(' ', ', ')} | {e(c['p_search'])} | {e(c['p_without_best'])} | {c['offset_arcsec']} ± {c['offset_err']} | {float(c['alias_min']):.1f} |" for c in C)
+rows = "\n".join(f"| {c['star']} ({c['other']}) | {c['Tmag']} | {float(c['f']):.2f} | {1440 / float(c["f"]):.1f} | {c['amp_ppm']} | {c['sectors'].replace(' ', ', ')} | {e(c['p_search'])} | {e(c['p_without_best'])} | {c['offset_arcsec']} ± {c['offset_err']} | {1440 / float(c["alias"]):.1f} |" for c in C)
 url = "" if sys.argv[2] == "-" else f"\nCode and history: {sys.argv[2]}"
 t = f"""---
 id: roap-tess-200s-renson
 name: 'Four candidate roAp stars in TESS 200-second images: TIC 149850524, TIC 190600952, HD 161755, HD 102812'
 short_description: 'Four catalogued Ap stars show rapid pulsation, with periods near 10-12 minutes, in TESS full-frame data'
-claim: 'Four catalogued magnetic-type (Ap) stars show rapid pulsation at {min(float(c["f"]) for c in C):.1f}-{max(float(c["f"]) for c in C):.1f} cycles per day (periods {p0:.1f}-{p1:.1f} min) in TESS 200-second data, repeated in two or more sectors, and are new candidate rapidly oscillating Ap (roAp) stars. At this cadence each true period could instead be {min(float(c["alias_min"]) for c in C):.1f}-{max(float(c["alias_min"]) for c in C):.1f} min. We found no earlier report of pulsation at these frequencies. No new spectra were taken. HD 102812 is the weakest case.'
+claim: 'Four catalogued magnetic-type (Ap) stars show rapid pulsation at {min(float(c["f"]) for c in C):.1f}-{max(float(c["f"]) for c in C):.1f} cycles per day (periods {p0:.1f}-{p1:.1f} min) in TESS 200-second data, repeated in two or more sectors, and are new candidate rapidly oscillating Ap (roAp) stars. At this cadence each true period could instead be {min(1440 / float(c["alias"]) for c in C):.1f}-{max(1440 / float(c["alias"]) for c in C):.1f} min. We found no earlier report of pulsation at these frequencies. No new spectra were taken. HD 102812 is the weakest case.'
 claim_type: candidate-detection
 status: candidate
 kind: variable-star
