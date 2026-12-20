@@ -75,3 +75,6 @@ TESScut pixels of four stars, six sectors, downloaded for this). The 21-arcsec a
 A6 (after red team r1): recall.py gives the recall with the repeat test of class A, besides single detections; the page now quotes the repeat-test recall. Text changes after r1: the claim
 states that several stars may be non-roAp fast pulsators and that the lead has a 48-day orbit; the shuffled-data test is said not to test instrumental signals; Zenodo and GitHub name searches
 are called weak; the VSX and Gaia DR3 classes of HD 65240 are quoted literally; the 0.54 /d steps of BD+35 4696 are attributed to its 3.71-day orbit; side-lobe chances are called biased low.
+A7 (after final review r1; text only): the expected count "0.5-6" (first written in A1, with no script behind it) is no longer quoted on the page; Rolo et al. (2026) are credited for their
+search of about 2,700 LAMOST Ap stars in the same 200-s images, which may have included TIC 82682307; the VSX type of HD 65240 is quoted on the page; BD+35 4696: one step of 0.54 /d and a
+candidate orbit; details.md notes the unexplained positive alias-true values and the 132.30/132.28 /d frequency shared by two stars.
