@@ -1,5 +1,5 @@
-"""Target and control lists: Renson Ap stars with 200-s TESS data and no 2-min/20-s data, their TIC numbers and QLP files.
-usage: targets.py <loop/tools> <renson.tsv> <target_list_dir> <holdsworth2021.txt> <out_dir>   (metadata only, no flux)
+"""Target list (controls: controls.py): Renson Ap stars with 200-s TESS data and no 2-min/20-s data, their TIC numbers and QLP files.
+usage: targets.py <loop/tools> <renson.tsv> <target_list_dir> <out_dir>   (metadata only, no flux)
 """
 import json, math, re, sys, urllib.parse
 from pathlib import Path
@@ -7,7 +7,7 @@ import numpy as np
 from scipy.spatial import cKDTree
 sys.path.insert(0, sys.argv[1])
 import fetch  # noqa: E402
-TL, OUT = Path(sys.argv[3]), Path(sys.argv[5]); LAST = 111
+TL, OUT = Path(sys.argv[3]), Path(sys.argv[4]); LAST = 111
 
 
 def hms(s, k):
@@ -89,13 +89,6 @@ for t in out:
     seen.setdefault(t["tic"], t)
 out = list(seen.values())
 print("targets with a TIC star", len(out), "cool", sum(t["cool"] for t in out), "dropped", len(T) - len(out), [t["why"] for t in T if "why" in t][:8])
-txt = Path(sys.argv[4]).read_text("utf8")
-known = []
-for m in re.finditer(r"^\s*4\.([13])\.\d+\s+TIC (\d+)", txt, re.M):
-    if int(m[2]) not in known:
-        known.append(int(m[2]))
-print("controls (Holdsworth 2021 sections 4.1 new, 4.3 known)", len(known))
-
 
 def sectors(stars, tag):
     """Sectors 56+ with full-frame images at the position (TESScut sector service; QLP files may be missing for some)."""
@@ -109,12 +102,10 @@ def sectors(stars, tag):
     return {int(k): [v for v in q if v >= 56] for k, q in d.items()}
 
 
-kx = mast("Mast.Catalogs.Filtered.Tic", {"columns": "ID,ra,dec,Tmag", "filters": [{"paramName": "ID", "values": [str(k) for k in known]}]}, "known_tic.json")
-qk = sectors([(int(r["ID"]), r["ra"], r["dec"]) for r in kx], "known")
 qt = sectors([(t["tic"], t["ra"], t["dec"]) for t in out], "targets")
 for t in out:
     t["sectors"] = qt.get(t["tic"], [])
-json.dump(out, open(OUT / "targets.json", "w"), indent=0); json.dump({str(k): qk.get(k, []) for k in known}, open(OUT / "controls.json", "w"), indent=0)
+json.dump(out, open(OUT / "targets.json", "w"), indent=0)
 N = [len(t["sectors"]) for t in out]
 print("targets with sector 56+ images", sum(v > 0 for v in N), "cool", sum(t["cool"] and len(t["sectors"]) > 0 for t in out), "files", sum(N), "cool files", sum(len(t["sectors"]) for t in out if t["cool"]),
-      "stars with >=2 sectors", sum(v > 1 for v in N), "controls with QLP", sum(bool(v) for v in qk.values()), "files", sum(map(len, qk.values())), "max sector", max(max(v) for v in qt.values()))
+      "stars with >=2 sectors", sum(v > 1 for v in N), "max sector", max(max(v, default=0) for v in qt.values()))

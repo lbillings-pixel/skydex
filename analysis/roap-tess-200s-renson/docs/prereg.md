@@ -51,4 +51,8 @@ Full check for every class A star: Skydex with open PRs, SIMBAD bibcodes, VizieR
   among cool stars is below the published 5.5%.
 
 ## Amendments
-None yet. Later changes are listed here with time and reason.
+A1 (before any target light curve was read): (a) 39 of the 46 controls have a frequency in the tables of Holdsworth et al. 2021; only these can
+be tested. (b) TIC 411247704 (HD 196470) is a known roAp star at 133.40 /d (Holdsworth et al. 2024 list): it stays in the search as a control and is
+not counted as new. It is the only target found in our list of 892 known stars (data/known). Rolo et al. 2026 do not print their target list, so
+the overlap with it is not checked. (c) The sector service returns a code 1751 for 47 stars; only sectors 56-111 are used: 729 stars with images,
+287 of them cool, 2,441 files.

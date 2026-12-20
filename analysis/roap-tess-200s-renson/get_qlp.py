@@ -14,7 +14,7 @@ for i, (t, s) in enumerate(jobs):
             fetch.download(f"https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/qlp/s{s:04d}/{z[:4]}/{z[4:8]}/{z[8:12]}/{z[12:]}/{n}", p)
         except Exception as e:
             bad.append((t, s, repr(e)[:200]))
-            if "403" in repr(e) or len(bad) > 100:
+            if "404" not in repr(e):
                 print("STOP", bad[-1], flush=True); break
     if i % 100 == 0:
         print(i, "of", len(jobs), "failed", len(bad), flush=True)
