@@ -21,7 +21,7 @@ page = f"""---
 id: roap-tess-200s-gaia-ap
 name: 'A candidate roAp star, TYC 1881-72-1, and six rapidly pulsating Ap candidates in TESS 200-second images'
 short_description: 'One Ap star with a regular ladder of fast pulsations, and six Gaia-selected Ap candidates that also pulsate rapidly'
-claim: '{nm(LEAD)} (TIC {LEAD}), a published Ap star, pulsates at {len(L)} frequencies between {L[0]:.1f} and {L[-1]:.1f} cycles per day (periods {1440 / L[-1]:.1f}-{1440 / L[0]:.1f} min) in TESS 200-second data and is a new candidate rapidly oscillating Ap (roAp) star. Six more stars are rapidly pulsating photometric Ap candidates ({min(six):.1f}-{max(six):.1f} per day). Gaia DR4 puts them in its classes of chemically peculiar variables, but none has a published Ap type, and their 5200 A index lies only {min(idx):.0f}-{max(idx):.0f} mmag above normal stars, which scatter by 5.9 mmag. Every signal is in two or more sectors. Several of the six may be fast pulsators of other kinds (delta Scuti stars, close binaries), and {nm(LEAD)} has a {float(sb["period"]):.0f}-day orbit in Gaia DR4, so its companion could be the pulsator. Each frequency f could instead be 432 - f; a test with planted signals favours f {ALS}. We found no earlier report of these pulsations.{unr} No new spectra were taken.'
+claim: '{nm(LEAD)} (TIC {LEAD}), a published Ap star, pulsates at {len(L)} frequencies between {L[0]:.1f} and {L[-1]:.1f} cycles per day (periods {1440 / L[-1]:.1f}-{1440 / L[0]:.1f} min) in TESS 200-second data and is a new candidate rapidly oscillating Ap (roAp) star. Six more stars are rapidly pulsating photometric Ap candidates ({min(six):.1f}-{max(six):.1f} per day). Gaia DR4 puts them in its classes of chemically peculiar variables, but none has a published Ap type ({"; ".join(typed)}; none for the others), and their 5200 A index lies only {min(idx):.0f}-{max(idx):.0f} mmag above normal stars, which scatter by 5.9 mmag (measured in our target selection). Every signal is in two or more sectors. Several of the six may be fast pulsators of other kinds (delta Scuti stars, close binaries), and {nm(LEAD)} has a {float(sb["period"]):.0f}-day orbit in Gaia DR4, so its companion could be the pulsator. Each frequency f could instead be 432 - f; a test with planted signals favours f {ALS}. We found no earlier report of these pulsations.{unr} No new spectra were taken.'
 claim_type: candidate-detection
 status: candidate
 kind: variable-star
@@ -126,6 +126,7 @@ The first version (A3) planted signals 4-30 per day away from the star's frequen
 
 ## Frequencies shared between stars
 {nl.join(f"- {nm(a['tic'])} {a['f']:.2f} and {nm(b['tic'])} {b['f']:.2f} per day (class A in both)." for i, a in enumerate(C) for b in C[i + 1:] if a["tic"] != b["tic"] and abs(a["f"] - b["f"]) < .05) or "None within 0.05 per day."}
+{nm(A2T)} also has further significant peaks close to 132.30 per day (followup.py): {", ".join(f"{p['f']:.3f}" for p in F[str(A2T)]["peaks"] if .01 < abs(p["f"] - 132.30) < .2)}, with amplitudes that change from sector to sector. They may be amplitude or frequency modulation, rotational splitting or instrumental; we did not test which.
 An instrumental signal shared by several light curves could look like this. The sectors of each star are in classes.json; we did not test a stack of all light curves for a common peak.
 
 ## Slow variation and side lobes (exploratory, after the results)
@@ -149,7 +150,7 @@ Other Skydex entries on roAp stars: BPS CS 22959-0126 (@woshuajolk), three stars
 Not checked: {"" if sys.argv[4] == "read" else "SIMBAD reference lists (the service failed), "}the target tables of Rolo 2026, Holdsworth 2021 and 2024, and Paunzen & Prisegen 2022, GALAH directly, ADS, Hugging Face, ExoFOP, TNS.
 
 ## Amendments (full text in prereg.md)
-A1 (predictions) came before any pixel data. A2 (no-starlight rule) came after the prediction test was seen. A3 (follow-up tests) came after all detections. A4 (alias test at the stars' own frequencies), A5 (positions from the star image, error floor from known roAp stars) and A6 (recall with the repeat test) came after review r1. None changed the search cuts or the frozen claim rules.
+A1 (predictions) came before any pixel data. A2 (no-starlight rule) came after the prediction test was seen. A3 (follow-up tests) came after all detections. A4 (alias test at the stars' own frequencies), A5 (positions from the star image, error floor from known roAp stars) and A6 (recall with the repeat test) came after review r1. A7 (text only) came after final review r1. None changed the search cuts or the frozen claim rules.
 
 verify.py does not recompute the pixel photometry, positions, alias test, side lobes or Gaia values from raw data; it checks them against the attached tables.
 """

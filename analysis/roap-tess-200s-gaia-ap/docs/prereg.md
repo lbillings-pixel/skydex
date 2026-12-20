@@ -78,3 +78,5 @@ are called weak; the VSX and Gaia DR3 classes of HD 65240 are quoted literally; 
 A7 (after final review r1; text only): the expected count "0.5-6" (first written in A1, with no script behind it) is no longer quoted on the page; Rolo et al. (2026) are credited for their
 search of about 2,700 LAMOST Ap stars in the same 200-s images, which may have included TIC 82682307; the VSX type of HD 65240 is quoted on the page; BD+35 4696: one step of 0.54 /d and a
 candidate orbit; details.md notes the unexplained positive alias-true values and the 132.30/132.28 /d frequency shared by two stars.
+A8 (after final review r2; text only): the A7 commit also removed from the claim, without logging it, the published ordinary types and "(measured in our target selection)", against the
+wording fixed above ("How the Ap class is stated"). Both are restored, and verify.py now checks them. details.md lists A7 and the further peaks of TIC 363650701 near 132.30 /d (followup.py).
