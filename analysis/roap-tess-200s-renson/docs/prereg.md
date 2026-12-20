@@ -70,3 +70,4 @@ no equally good neighbour) is unchanged.
 A5 (after pixels.py): the HD 196470 control could not be used (the star is at the detector edge in sector 92: 5,932 points, scatter 66%). Replacement controls,
 named before their pixels were read: the known roAp stars TIC 363716787, 434449811 and 294266638, latest sector with a QLP file each; pass if the published frequency is found
 with p < 1e-3 within 0.5 pixel in at least 2 of 3. Added tests: frequency stability between sectors for f and for 432 - f (alias), and rotation from the raw QLP flux.
+A6 (exploratory, added after seeing the power spectra): test for rotational side lobes at f +- 1 and 2 rotation frequencies (sidelobes.py). Reported as exploratory, whatever the result.
