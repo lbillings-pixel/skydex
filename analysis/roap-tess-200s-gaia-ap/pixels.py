@@ -1,18 +1,16 @@
 """Own photometry and localisation from TESScut pixels.
-usage: pixels.py download <loop/tools> <cut_dir> | pixels.py measure <cut_dir> <out.json>
+usage: pixels.py download <stars.json> <loop/tools> <cut_dir> | pixels.py measure <stars.json> <cut_dir> <out.json>
 Star flux: 3x3 pixels around the catalogue position, minus the median of the faintest 40% of pixels, per cadence; then the cleaning of search.py.
 p: exp(-highest normalised power within 0.05 /d of the searched frequency), for the number of sectors as Gamma(n).
 Localisation: at the searched frequency every pixel's high-passed flux is fitted with a sine in phase with the star's own signal; a Gaussian (sigma free) is
 fitted to that map. The offset of its centre from the catalogue position is given in pixels (1 pixel = 21 arcsec) with its scatter measured from 40 equal signals planted on the star at empty frequencies (A4)."""
 import json, math, sys, zipfile
 from pathlib import Path
-STARS = {  # tic: (ra, dec, [frequencies], [sectors])
-    149850524: (135.75333, -0.73692, [143.37, 135.95], [61, 88, 99]),
-    170902706: (267.02758, -18.29122, [126.94, 17.93], [91, 92]),
-    190600952: (133.34413, -36.17897, [121.53, 128.53], [62, 89, 109, 110, 111]),
-    429182005: (177.52771, -28.63272, [130.43], [63, 90, 100, 101]),
-    2047579911: (349.61600, 59.56108, [80.47], [57, 58, 84, 85]),
-    411247704: (309.54088, -17.50178, [133.40], [92])}
+STARS = {}  # tic: (ra, dec, [frequencies], [sectors]), filled from stars.json by load_stars()
+
+
+def load_stars(p):
+    STARS.update({int(k): tuple(v) for k, v in json.load(open(p)).items()})
 
 
 def download(tools, out):
@@ -98,4 +96,5 @@ def measure(cut, outp):
 
 
 if __name__ == "__main__":
-    download(*sys.argv[2:4]) if sys.argv[1] == "download" else measure(*sys.argv[2:4])
+    load_stars(sys.argv[2])
+    download(*sys.argv[3:5]) if sys.argv[1] == "download" else measure(*sys.argv[3:5])

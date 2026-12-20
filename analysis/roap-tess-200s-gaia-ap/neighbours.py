@@ -1,5 +1,5 @@
 """Gaia DR3 sources near each class A star, and the pulsation offset on the sky.
-usage: neighbours.py <loop/tools> <cut_dir> <pixels.json> <out.json>
+usage: neighbours.py <loop/tools> <cut_dir> <pixels.json> <out.json> <stars.json>
 For each neighbour within 63 arcsec: the fractional amplitude it would need to make the signal alone, and its distance from the mean signal position in units of the measured scatter."""
 import csv, io, json, sys, urllib.parse
 import warnings
@@ -10,10 +10,8 @@ from astropy.wcs import WCS
 sys.path.insert(0, sys.argv[1]); sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fetch  # noqa: E402
 import pixels  # noqa: E402
-warnings.filterwarnings("ignore"); P = json.load(open(sys.argv[3])); out = {}
+warnings.filterwarnings("ignore"); P = json.load(open(sys.argv[3])); out = {}; pixels.load_stars(sys.argv[5])
 for t, (ra, de, fs, S) in pixels.STARS.items():
-    if t == 411247704:
-        continue
     q = f"SELECT source_id,ra,dec,phot_g_mean_mag,bp_rp,parallax,pmra,pmdec,ruwe FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',{ra},{de},{63 / 3600}))"
     c = Path(sys.argv[4]).parent / f"gaia_{t}.csv"
     if not c.exists():
