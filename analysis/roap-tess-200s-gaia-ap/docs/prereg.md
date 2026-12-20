@@ -51,3 +51,8 @@ Full check for every class A star: Skydex with open PRs, SIMBAD references, Vizi
 - "Confirmed" is not used.
 
 ## Amendments
+A1 (after the target search, before any pixel data or any unsearched sector was opened): results/prediction.json lists, for five stars, sectors with no QLP file that
+the search did not use. Prediction: each listed frequency is found within 0.05 /d in the combined power of those sectors (own pixel photometry) with p < 1e-3. Every outcome is
+reported. A class A star that fails on all its frequencies is removed. HD 293920 (TIC 248996398) was searched in one sector only (class B); if its frequency is found in
+sector 110, that counts as its second sector and it is treated as class A from then on. This upgrade rule was written after seeing the class B list. Pixel data: the two latest searched
+sectors plus at most three unsearched ones per star, to limit the download. The search found 11 class A stars where 0.5-6 were expected.

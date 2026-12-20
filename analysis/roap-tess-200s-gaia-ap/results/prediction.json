@@ -1,0 +1,52 @@
+{
+"233273543": {
+"frequencies": [
+84.34
+],
+"unsearched_sectors": [
+74,
+75,
+76
+],
+"cls": "A"
+},
+"233611254": {
+"frequencies": [
+104.79
+],
+"unsearched_sectors": [
+56,
+74,
+75
+],
+"cls": "A"
+},
+"248996398": {
+"frequencies": [
+141.31
+],
+"unsearched_sectors": [
+110
+],
+"cls": "B"
+},
+"358406226": {
+"frequencies": [
+132.95
+],
+"unsearched_sectors": [
+74
+],
+"cls": "A"
+},
+"363650701": {
+"frequencies": [
+132.3,
+167.39
+],
+"unsearched_sectors": [
+100
+],
+"cls": "A"
+}
+}
