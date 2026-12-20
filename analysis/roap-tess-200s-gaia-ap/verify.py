@@ -21,6 +21,7 @@ def gam(x, k):
 S = {int(s["tic"]): s for s in rd("stars.csv")}; U = [s for s in S.values() if int(s["sectors_used"])]; N = len(U); I = lambda k, T=U: sum(int(s[k]) for s in T)
 C = [c for c in J("classes.json") if c["cls"] == "A"]; NB, PX, PT, F, PR = J("neighbours.json"), J("pixels.json"), J("prediction_test.json"), J("followup.json"), J("prediction.json"); nm = lambda t: S[t]["name"]
 # search, controls, sensitivity
+ok(not [l for l in front.splitlines() if re.match(r"\s*\w+: '.*'$", l) and "'" in re.match(r"\s*\w+: '(.*)'$", l).group(1).replace("''", "")], "front matter: no unescaped quote inside a single-quoted value (YAML)")
 has(front, f"value: '{N} Gaia-selected Ap candidates outside the Renson catalogue, with no faster TESS data'", "stars searched"); has(front, f"dim: '{I('sectors_used')} QLP light curves; cuts fixed beforehand'", "light curves")
 has(det, f"{len(S)} have a TIC match, {N} a usable light curve. {I('sectors_listed', S.values()) - I('sectors_downloaded', S.values())} of {I('sectors_listed', S.values())} expected light curves", "coverage")
 ok(all(sum(int(s[k]) > 0 for s in U) <= 1 for k in ("null1_fast", "null2_fast")), "gate 2: at most 1 shuffled detection per pass"); has(front, f"shuffled data: {sum(int(s['null1_fast']) > 0 for s in U)} and {sum(int(s['null2_fast']) > 0 for s in U)} detections in {N} stars", "shuffled data")
@@ -94,7 +95,7 @@ for t, ex in PT.items():
 p239 = PT["233273543"]["combined"][0]["p"]; has(body, f"absent from three unused sectors (p = {p239:.2f})", "failed prediction"); ok(p239 > 1e-3, "prediction failed")
 has(body, f"did pass its prediction test (p = {e(PT['358406226']['combined'][0]['p'])})", "passed prediction, not claimed"); ok(PT["358406226"]["combined"][0]["p"] < 1e-3, "that prediction really passed")
 # the whole text, rebuilt from the same tables
-u = re.search(r"^Code and history: (https://github\.com/lbillings-pixel/skydex/tree/[0-9a-f]{40}/\S+)$", body, re.M); h = re.search(r"\(commit ([0-9a-f]{40})\)", body).group(1); sim = "unread" if "SIMBAD's reference lists could not be read" in front else "partial" if "SIMBAD's reference lists could be read only for" in front else "read"
+u = re.search(r"^Code and history: (https://github\.com/lbillings-pixel/skydex/tree/[0-9a-f]{40}/\S+)$", body, re.M); h = re.search(r"\(commit ([0-9a-f]{40})\)", body).group(1); sim = "unread" if "The reference lists in SIMBAD could not be read" in front else "partial" if "The reference lists in SIMBAD could be read only for" in front else "read"
 if sim != "unread":
     SR = J("simbad_refs.json"); ok(SR["control"]["n"] == int(SR["control"]["nbref"]) > 0, "SIMBAD control complete")
     ok(sum(isinstance(v, dict) and len(v["refs"]) == int(v["nbref"]) for k, v in SR.items() if k != "control") == (1 if sim == "partial" else 7), "SIMBAD lists complete for the stars the page says were read")

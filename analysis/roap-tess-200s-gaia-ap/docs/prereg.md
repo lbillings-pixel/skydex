@@ -86,3 +86,6 @@ every full text read, gives the source of the 5.9 mmag scatter, and lists A8 and
 A10 (before final review r4): SIMBAD reference lists, retried with simbad_refs.py (control 3C 273 first): the control and the lead TYC 1881-72-1 came back complete (3 papers, none on
 pulsation or variability by title); the other six timed out and the CfA mirror was dropped for 6 h (the CDS server answered 404). make_page.py gains a third SIMBAD mode, "partial", that
 states this in the claim and body; verify.py checks the reference counts in simbad_refs.json. No cut, rule or result changed.
+A11 (after final review r4; text only): the claim's sentence "SIMBAD's reference lists ..." put an unescaped apostrophe inside the single-quoted YAML claim (also in
+the earlier "could not be read" wording), so the front matter did not parse. Reworded to "The reference lists in SIMBAD ..."; verify.py now fails on any unescaped quote in a
+single-quoted front-matter value. No number, cut or result changed.
