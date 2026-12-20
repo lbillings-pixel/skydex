@@ -1,0 +1,181 @@
+{
+"190600952": {
+"sectors": [
+{
+"sector": 109,
+"n": 11152,
+"ptp_ppm": 1098,
+"freqs": [
+{
+"f": 121.53,
+"f_peak": 121.55,
+"amp_ppm": 63.8,
+"snr": 3.2,
+"p": 0.00040222199468149475,
+"offset_px": [
+-0.11,
+0.42
+],
+"planted_median_px": [
+0.01,
+0.15
+],
+"planted_scatter_px": [
+0.39,
+0.42
+],
+"chance_on_star": 0.805,
+"star_image_offset_px": [
+0.03,
+0.12
+]
+},
+{
+"f": 128.53,
+"f_peak": 128.54,
+"amp_ppm": 194.9,
+"snr": 10.0,
+"p": 1.2162179373136014e-34,
+"offset_px": [
+-0.13,
+0.18
+],
+"planted_median_px": [
+0.03,
+0.21
+],
+"planted_scatter_px": [
+0.12,
+0.11
+],
+"chance_on_star": 0.317,
+"star_image_offset_px": [
+0.03,
+0.12
+]
+}
+]
+},
+{
+"sector": 110,
+"n": 9088,
+"ptp_ppm": 848,
+"freqs": [
+{
+"f": 121.53,
+"f_peak": 121.55,
+"amp_ppm": 91.1,
+"snr": 5.7,
+"p": 1.0136302727384074e-11,
+"offset_px": [
+0.17,
+0.8
+],
+"planted_median_px": [
+0.04,
+-0.04
+],
+"planted_scatter_px": [
+0.2,
+0.31
+],
+"chance_on_star": 0.073,
+"star_image_offset_px": [
+0.05,
+0.04
+]
+},
+{
+"f": 128.53,
+"f_peak": 128.54,
+"amp_ppm": 182.2,
+"snr": 11.3,
+"p": 5.568018108383607e-44,
+"offset_px": [
+0.02,
+-0.17
+],
+"planted_median_px": [
+0.05,
+-0.06
+],
+"planted_scatter_px": [
+0.1,
+0.17
+],
+"chance_on_star": 0.732,
+"star_image_offset_px": [
+0.05,
+0.04
+]
+}
+]
+},
+{
+"sector": 111,
+"n": 4553,
+"ptp_ppm": 835,
+"freqs": [
+{
+"f": 121.53,
+"f_peak": 121.55,
+"amp_ppm": 34.8,
+"snr": 1.6,
+"p": 0.14464210902321495,
+"offset_px": [
+-0.12,
+-0.49
+],
+"planted_median_px": [
+0.21,
+0.04
+],
+"planted_scatter_px": [
+0.44,
+0.87
+],
+"chance_on_star": 0.61,
+"star_image_offset_px": [
+0.01,
+0.0
+]
+},
+{
+"f": 128.53,
+"f_peak": 128.54,
+"amp_ppm": 192.0,
+"snr": 8.3,
+"p": 2.2242584850156717e-24,
+"offset_px": [
+0.05,
+-0.1
+],
+"planted_median_px": [
+-0.01,
+-0.12
+],
+"planted_scatter_px": [
+0.12,
+0.19
+],
+"chance_on_star": 0.951,
+"star_image_offset_px": [
+0.01,
+0.0
+]
+}
+]
+}
+],
+"combined": [
+{
+"f": 121.53,
+"p": 3.8384989907218095e-13
+},
+{
+"f": 128.53,
+"p": 4.0940355690882445e-97
+}
+]
+}
+}
