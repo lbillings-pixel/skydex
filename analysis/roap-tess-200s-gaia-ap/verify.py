@@ -55,6 +55,8 @@ LEAD = 82682307; L = sorted(f for f, p, *_ in claim[LEAD] if p); six = [f for k 
 has(front, f"{nm(LEAD)} (TIC {LEAD}), a published Ap star, pulsates at {len(L)} frequencies between {L[0]:.1f} and {L[-1]:.1f} cycles per day (periods {1440 / L[-1]:.1f}-{1440 / L[0]:.1f} min)", "claim, lead"); ok(re.search("Si|Sr|Cr|Eu|p", S[LEAD]["published_type"]) is not None, "lead has a peculiar type")
 has(front, f"Six more stars are rapidly pulsating photometric Ap candidates ({min(six):.1f}-{max(six):.1f} per day)", "claim, six"); ok(all(not re.search("Si|Sr|Cr|Eu|p", S[k]["published_type"]) for k in OK - {LEAD}), "the six have no peculiar type")
 cl_ = front.split("\nclaim: ")[1].split("\n")[0]; ok(all(f"{nm(k)} {S[k]['published_type']}" in cl_ for k in OK - {LEAD} if S[k]["published_type"]) and "5.9 mmag" in cl_, "prereg: ordinary types and the 5.9 mmag scatter stated in the claim")
+RS = J("rolo_search.json"); ok(set(RS["stars"]) == {str(k) for k in OK} and not any(any(v.values()) for v in RS["stars"].values()) and not any(RS["freqs"].values()), "Rolo full text: none of the seven, no frequency")
+has(body, "Their full text names none of these seven and gives no target list.", "Rolo sentence"); has(body, f"the full texts of {len(RS['full_texts_read'])} roAp papers", "papers read")
 ix = [float(S[k]["index_5200_mmag"]) for k in OK - {LEAD}]; has(front, f"their 5200 A index lies only {min(ix):.0f}-{max(ix):.0f} mmag above normal stars", "index range")
 AL = J("alias2.json"); V = {}
 for k in OK:

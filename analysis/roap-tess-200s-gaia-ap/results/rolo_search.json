@@ -1,0 +1,95 @@
+{
+"chars": 94110,
+"sample_sentence": "We cross-matched the ~2700 stars classified as Ap in the LAMOST spectroscopic survey (data releases (DR) 4-9; H\u00fcmmerich et al. 2020; Shi et al. 2020) with the TESS target list. Among these, 1464 stars were observed with 200-s cadence.",
+"full_texts_read": [
+"2003.14144",
+"2201.03940",
+"2207.12922",
+"2210.02433",
+"2312.01140",
+"2402.18990",
+"2407.16453",
+"2411.01534",
+"2510.19810",
+"2604.19255"
+],
+"stars": {
+"82682307": {
+"82682307": false,
+"TYC 1881-72-1": false,
+"1881-72-1": false
+},
+"363650701": {
+"363650701": false,
+"TYC 9274-1775-1": false,
+"9274-1775": false
+},
+"458559912": {
+"458559912": false,
+"HD 303227": false,
+"303227": false
+},
+"440034683": {
+"440034683": false,
+"TYC 3247-784-1": false,
+"3247-784": false
+},
+"372047247": {
+"372047247": false,
+"BD+35 4696": false,
+"+35 4696": false,
+"+354696": false
+},
+"290403072": {
+"290403072": false,
+"CD-73 1592": false,
+"-73 1592": false,
+"-731592": false
+},
+"386748723": {
+"386748723": false,
+"HD 65240": false,
+"65240": false
+}
+},
+"freqs": {
+"117.4": [],
+"132.3": [],
+"167.3": [],
+"84.9": [],
+"158.7": [],
+"103.6": [],
+"105.4": [],
+"100.8": [],
+"163.5": []
+},
+"n_tic_numbers": 12,
+"tic_numbers": [
+"33601621",
+"46054683",
+"91145541",
+"252881095",
+"273777265",
+"280198016",
+"312111544",
+"318007796",
+"340006157",
+"381942077",
+"381942100",
+"393276640"
+],
+"availability": [
+"i-Object Fiber Spectroscopic Telescope (LAMOST) and observed by TESS in the 200-s Full Frame Images (FFIs) and ii) all TESS 20-s cadence light curves available for known or candidate roAp stars. These two samples have no overlap, i.e. none of the LAMOST stars have been observed with 20-s cadence. We identify",
+"as, since its launch, greatly aided the unbiased search and discovery of new roAp stars (Holdsworth et al. 2021, 2024). However, much of the publicly available TESS data has yet to be explored in the context of roAp stars. To address this we developed a versatile tool capable of analysing large quantities of",
+"of roAp-star searches, and hold significant potential for expand- ing and better understanding the current sample of known roAp stars. These are the available 20-s cadence data collected for known and candidate roAp stars, and the data contained in 200-s cadence TESS Full Frame Images (FFIs). Article number",
+"mogeneous search for high-frequency stellar variability (Cunha et al. 2019; Antoci et al. 2019; Holdsworth et al. 2021, 2024). The 20-s cadence data, available since the first extended mission, increases the frequency range beyond the 360 d\u22121 Nyquist limit to 2160 d\u22121, making it possible to search for higher",
+"res. In contrast, for the 20-s cadence data products, a cosmic ray affects at most a single 20-s exposure. Because 20-s cadence observations are only available for a limited number of targets through approved TESS proposals, our 20-s sample is restricted to a set of 37 stars: 31 confirmed and 6 candidate roA",
+"Quick-Look Pipeline (QLP; Huang et al. 2020a,b) provides processed light curves extracted from TESS FFIs for targets with TESS magnitudes< 13.5 mag, available through the Mikulski Archive for Space Telescopes2 (MAST). Selecting all stars with QLP light curves from Sector 56 on- wards to search for high-freq",
+"litude measured to have SNR>4.5 \u03c3DFT are considered significant. Further details on the optimisation and performance of this approach are provided in Appendix A.1. The goal of this pipeline is to detect the high-frequency pul- sations characteristic of roAp stars. Once new roAp candidates are identified by",
+"from highest to lowest amplitude and saved. The process stops when all peaks with amplitude above the required significance (SNR> 4.5\u03c3DFT, Figure 1, Appendix A.1) are found. Variable stars showing 100% of the significant frequencies above 60 d\u22121 are automatically classified as roAp, while those showing 100",
+". We then fit Equation 3 to the resulting \u03c4(t) measurements using nested sampling, exploring the parameter space under weakly informative priors (see Appendix E). Fig- ure 6 shows the results for TIC 252881095. The posterior is con- sistent with a sinusoidal solution for \u03c4(t) with an orbital period of Porb",
+"onsistent with the theoretical modulation curves computed for a dipole mode (l=1, Kurtz 1992). Whether the mode is distorted is inconclusive from the available observa- tional data. Furthermore, it is clear that the amplitude increases shortly after the observations start, but then begins to slowly de- cay o",
+"the 20-s data, most likely due to pipeline-dependent effects most pronounced for bright targets (Huber et al. 2022). Details of this exercise are in Appendix F. These results highlight the importance of short-cadence obser- vations for reliable characterisation of pulsations in Ap stars. Article number, pa",
+"targets, with an average Gaia G mean magnitude of G=12.6 when compared with G=8.7 for the roAp stars reported in Holdsworth et al. (2021, 2024) (see Appendix F). Furthermore, low-amplitude pulsations that could have been detected in shorter-cadence observations may be lost to noise in the 200-s cadence dat"
+]
+}
