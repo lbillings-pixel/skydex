@@ -59,3 +59,8 @@ the overlap with it is not checked. (c) The sector service returns a code 1751 f
 A2 (after gate 1 on the controls, before the target search): search.py listed at most 8 peaks over 10-216 /d, so a star with many slow pulsations
 could hide a fast one (control TIC 394124612). Now up to 8 peaks are listed separately above and below 60 /d. The detection threshold is unchanged.
 Gate 1 with the first version: 27 of 32 testable controls recovered.
+A3 (after the target search, before any pixel data was downloaded): (a) HD 196470 has only sector 92 and no QLP file, so it was never searched. Its
+pixels (sector 92) are the control of pixels.py instead: pass if 133.40 /d is found with p < 1e-3 within 0.5 pixel of the star.
+(b) TIC 190600952 was searched in sectors 62 and 89 only. Sectors 109-111 are untouched data. Prediction: 121.53 and 128.53 /d (within 0.05 /d) are both
+found in their combined pixel light curves with p < 1e-3. Failure of one is reported; failure of both removes the star.
+(c) Frequencies, sectors, aperture (3x3 pixels) and tests are fixed in pixels.py.
