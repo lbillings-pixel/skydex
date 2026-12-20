@@ -1,0 +1,40 @@
+ 167695608 sectors 18 f 132.38 seen 132.38 expected 134 ppm noise 9.14 testable RECOVERED
+ 237336864 sectors 6 f 195.37 seen 195.37 expected 102 ppm noise 5.15 testable RECOVERED
+ 340006157 sectors 14 f 116.86 seen 116.86 expected 103 ppm noise 2.42 testable missed; peaks [(119.3, 47.1), (121.67, 24.0)]
+ 348717688 sectors 6 f 130.47 seen 130.47 expected 787 ppm noise 4.66 testable RECOVERED
+ 387115314 sectors 8 f 117.18 seen 117.18 expected 305 ppm noise 5.19 testable RECOVERED
+ 466260580 sectors 6 f 115.78 seen 115.78 expected 370 ppm noise 14.97 testable RECOVERED
+  69855370 sectors 2 f 125.48 seen 125.48 expected 137 ppm noise 9.5 testable RECOVERED
+ 139191168 sectors 4 f 104.18 seen 104.18 expected 27 ppm noise 3.63 testable RECOVERED
+ 211404370 sectors 2 f 242.33 seen 189.67 expected 42 ppm noise 6.85 testable RECOVERED
+ 394124612 sectors 6 f 98.87 seen 98.87 expected 105 ppm noise 7.31 testable RECOVERED
+ 136842396 sectors 1 f 136.94 seen 136.94 expected 203 ppm noise 9.1 testable RECOVERED
+ 268751602 sectors 1 f 124.10 seen 124.10 expected 546 ppm noise 12.11 testable RECOVERED
+326185137 no usable data
+279485093 no usable data
+  33601621 sectors 1 f 150.99 seen 150.99 expected 29 ppm noise 5.12 testable RECOVERED
+  96315731 sectors 1 f 165.26 seen 165.26 expected 89 ppm noise 20.11 too faint missed; peaks [(165.11, 117.5)]
+ 119327278 sectors 1 f 210.60 seen 210.60 expected 25 ppm noise 8.22 too faint missed; peaks []
+ 176516923 sectors 1 f 152.08 seen 152.08 expected 17 ppm noise 5.96 too faint RECOVERED
+ 178575480 sectors 1 f 206.95 seen 206.95 expected 32 ppm noise 10.38 too faint missed; peaks []
+ 280198016 sectors 4 f 123.38 seen 123.38 expected 106 ppm noise 2.91 testable missed; peaks [(123.03, 700.1), (123.73, 597.4), (185.24, 57.5), (184.54, 23.9)]
+ 356088697 sectors 4 f 55.86 seen 55.86 expected 47 ppm noise 6.61 testable RECOVERED
+ 434449811 sectors 3 f 194.55 seen 194.55 expected 117 ppm noise 4.5 testable RECOVERED
+ 146715928 sectors 4 f 136.70 seen 136.70 expected 33 ppm noise 4.73 testable missed; peaks [(133.28, 29.5)]
+ 168383678 sectors 3 f 103.34 seen 103.34 expected 64 ppm noise 6.66 testable RECOVERED
+ 310817678 sectors 3 f 104.14 seen 104.14 expected 282 ppm noise 8.57 testable RECOVERED
+ 322732889 sectors 3 f 134.58 seen 134.58 expected 140 ppm noise 6.65 testable missed; peaks [(134.24, 1082.7), (134.92, 874.4), (133.54, 85.6)]
+ 469246567 sectors 3 f 232.77 seen 199.23 expected 149 ppm noise 7.81 testable RECOVERED
+   6118924 sectors 2 f 66.46 seen 66.46 expected 18 ppm noise 3.48 testable RECOVERED
+  49332521 sectors 1 f 167.64 seen 167.64 expected 130 ppm noise 14.42 testable RECOVERED
+ 394272819 sectors 3 f 130.37 seen 130.37 expected 168 ppm noise 5.82 testable RECOVERED
+ 402546736 sectors 2 f 211.00 seen 211.00 expected 257 ppm noise 0.12 testable RECOVERED
+  44827786 sectors 4 f 133.66 seen 133.66 expected 142 ppm noise 9.04 testable RECOVERED
+ 170419024 sectors 1 f 73.45 seen 73.45 expected 75 ppm noise 11.91 testable RECOVERED
+ 294769049 sectors 5 f 195.30 seen 195.30 expected 35 ppm noise 5.36 testable RECOVERED
+ 363716787 sectors 4 f 122.91 seen 122.91 expected 74 ppm noise 9.85 testable RECOVERED
+ 294266638 sectors 3 f 140.73 seen 140.73 expected 114 ppm noise 10.24 testable RECOVERED
+ 170586794 sectors 2 f 152.19 seen 152.19 expected 33 ppm noise 5.8 testable RECOVERED
+ 368866492 sectors 3 f 163.46 seen 163.46 expected 197 ppm noise 5.19 testable RECOVERED
+ 380651050 sectors 2 f 160.55 seen 160.55 expected 43 ppm noise 9.08 too faint missed; peaks [(159.79, 230.8), (162.23, 72.6)]
+controls with data 37, testable 32, recovered 28, fraction 0.88
