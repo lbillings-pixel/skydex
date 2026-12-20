@@ -3,6 +3,7 @@ usage: make_nss.py <dir with nss_*.reply> <candidates.csv> <out.csv>"""
 import csv, sys
 from pathlib import Path
 want = {r["gaia"]: r["tic"] for r in csv.DictReader(open(sys.argv[2], encoding="utf8"))}
+want.update({d: want[o] for d, o in {"3480951185298069504": "3480951181000317952"}.items()})  # HD 102812 has another source_id in DR4 (same position and magnitude)
 K = "solution_type period period_error eccentricity significance".split()
 out = {}
 for p in sorted(Path(sys.argv[1]).glob("*nss_*.reply")):

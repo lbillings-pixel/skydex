@@ -1,4 +1,4 @@
-"""Summed normalised power of the four candidates, and the untouched sectors. usage: make_figure.py <data_dir> <out.webp>"""
+"""Summed normalised power of the three candidates, and the untouched sectors. usage: make_figure.py <data_dir> <out.webp>"""
 import sys
 from pathlib import Path
 import matplotlib
@@ -10,8 +10,8 @@ from astropy.wcs import WCS
 from scipy.stats import gamma
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pixels, search  # noqa: E402
-D = Path(sys.argv[1]); P = [("TIC 149850524", 149850524, None), ("TIC 190600952", 190600952, None), ("TIC 190600952, sectors 109-111\n(not used in the search; own pixel photometry)", 190600952, (109, 110, 111)), ("HD 161755", 170902706, None), ("HD 102812", 429182005, None)]
-fig, ax = plt.subplots(5, 1, figsize=(8, 10), sharex=True)
+D = Path(sys.argv[1]); P = [("TIC 149850524", 149850524, None), ("TIC 190600952", 190600952, None), ("TIC 190600952, sectors 109-111\n(not used in the search; own pixel photometry)", 190600952, (109, 110, 111)), ("HD 102812", 429182005, None)]
+fig, ax = plt.subplots(4, 1, figsize=(8, 8), sharex=True)
 for a, (nm, t, u) in zip(ax, P):
     ra, de, fs, S = pixels.STARS[t]; Z = []
     for s in u or S:
