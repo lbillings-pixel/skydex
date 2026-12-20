@@ -28,7 +28,7 @@ has(front, f"shuffled data: {sum(int(s['null1_fast']) > 0 for s in R)} and {sum(
 co = [round(100 * I(k, R) / N) for k in ("found40", "found80", "found160")]
 has(front, f"{co[0]}%, {co[1]}% and {co[2]}% of injected signals of 40, 80 and 160 ppm detected", "sensitivity")
 rows = [l for l in (A / "gate1.txt").read_text().splitlines() if " sectors " in l]; t = [l for l in rows if " testable " in l]; rec = sum("RECOVERED" in l for l in t); pre = re.search(rf"first version: (\d+) of {len(t)} testable", (A / "prereg.md").read_text("utf8")).group(1)
-has(front, f"{rec} of {len(t)} testable ones recovered", "controls"); has(det, f"{len(rows)} known roAp stars had data. In {len(t)} the pulsation should exceed five times the noise; {rec} were recovered ({pre} before amendment A2)", "controls, details")
+has(front, f"{rec} of {len(t)} testable ones recovered", "controls"); has(det, f"{len(rows)} known roAp stars from Holdsworth et al. 2021 had data. In {len(t)} the pulsation should exceed five times the noise; {rec} were recovered ({pre} before amendment A2)", "controls, details")
 P = {c["f"]: c["p"] for c in pr}; has(front, f"'p = {e(P[121.53])} and {e(P[128.53])}'", "prediction"); has(body, f"Both are there (p = {e(P[121.53])} and {e(P[128.53])}).", "prediction, body")
 # one block per detection: cut, repeat, table rows, position rule
 nu, passes = [], {}
@@ -51,7 +51,7 @@ fails = [f for d in passes.values() for f, g in d.items() if not g]; has(det, f"
 # claim
 K = [c for c in C if c["tic"] != OUT]; D = list(dict.fromkeys(c["star"] for c in K if c["doubt"])); own = [int(s) for c in K for s in c["sectors"].split()]
 has(front, f"Three catalogued magnetic-type (Ap) stars show rapid pulsation at {min(nu):.1f}-{max(nu):.1f} cycles per day (periods {1440 / max(nu):.1f}-{1440 / min(nu):.1f} min) in TESS 200-second data, repeated in two or more sectors, and are new candidate rapidly oscillating Ap (roAp) stars. At this cadence each true period could instead be {1440 / (432 - min(nu)):.1f}-{1440 / (432 - max(nu)):.1f} min.", "claim")
-ok(len({c["star"] for c in K}) == 3 and all(len(c["sectors"].split()) > 1 for c in K), "three stars, two or more sectors each"); has(front, f"The Ap catalogue marks {('no', 'one', 'two', 'three')[len(D)]} ({', '.join(D)}) as doubtful", "doubtful types"); has(front, f"({min(own)}-{max(own)} for the three stars)", "sectors of the three stars")
+ok(len({c["star"] for c in K}) == 3 and all(len(c["sectors"].split()) > 1 for c in K), "three stars, two or more sectors each"); has(front, f"The Renson & Manfroid (2009) Ap catalogue marks {('no', 'one', 'two', 'three')[len(D)]} ({', '.join(D)}) as doubtful", "doubtful types"); has(front, f"({min(own)}-{max(own)} for the three stars)", "sectors of the three stars")
 # triplets and side lobes
 for k, w in (("149850524", "three peaks {:.3f} per day apart match the star's {:.1f}-day slow variation"), ("429182005", "a weaker triplet, spaced {:.3f} per day, matches its {:.2f}-day variation")):
     T = TR[k]; per = al[k]["rotation"]["P_days"]; has(body, w.format(T["spacing"], per), "triplet " + k); ok(abs(T["spacing"] - 1 / per) < .003, "spacing equals slow frequency " + k); ok(abs(T["frot"] - 1 / per) < .0002, "slow frequency " + k)
@@ -68,7 +68,8 @@ has(det, f"poorly constrained orbit of {F('429182005', 'period'):.0f} ± {F('429
 b = min((b for b in nb["190600952"]["freqs"][0]["neighbours"] if b["needed_fraction"] < 1), key=lambda b: b["sigma"]); has(body, f"a star {hy(b):.1f} arcsec away fits the 121.53 signal better than the target does, but not the 128.53 signal", "TIC 190600952 neighbour")
 H = nb[OUT]["freqs"][0]["neighbours"]; has(det, f"{sum(hy(b) < 10 for b in H)} faint Gaia stars within 10 arcsec, {sum(hy(b) < 10 and b['needed_fraction'] < .5 for b in H)} of which", "HD 161755 neighbours")
 has(body, f"the signal lies {TR['position']['radial']} arcsec from the star (error {TR['position']['err_per_axis']} per axis", "TIC 149850524 offset"); ok(abs(math.hypot(*TR["position"]["east_north"]) - TR["position"]["radial"]) < .11, "offset from its components"); ok(all(hy(b) > 10 for b in nb["149850524"]["freqs"][0]["neighbours"]), "no Gaia source within 10 arcsec of TIC 149850524")
-has(det, f"HD 196470, failed (p = {px['411247704']['combined'][0]['p']:.2f})", "failed control"); pc = J("pixel_controls.json"); ok(len(pc) == 3 and all(v["combined"][0]["p"] < 1e-3 for v in pc.values()), "three replacement controls")
+has(det, f"HD 196470, failed (p = {px['411247704']['combined'][0]['p']:.2f})", "failed control"); q = {s["sector"]: round(f["amp_ppm"]) for s in px["190600952"]["sectors"] for f in s["freqs"] if f["f"] == 128.53}; has(det, f"{', '.join(map(str, q.values()))} ppm in our pixel photometry of sectors {', '.join(map(str, q))}.", "strength of 128.53")
+pc = J("pixel_controls.json"); ok(len(pc) == 3 and all(v["combined"][0]["p"] < 1e-3 for v in pc.values()), "three replacement controls")
 # every sentence: rebuild both files from the same tables and compare (only the history link is taken from the page)
 u = re.search(r"^Code and history: (https://github\.com/lbillings-pixel/skydex/tree/[0-9a-f]{40}/\S+)$", body, re.M)
 with tempfile.TemporaryDirectory() as d:
