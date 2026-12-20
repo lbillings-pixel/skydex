@@ -6,6 +6,7 @@ D, O = Path(sys.argv[1]), Path(sys.argv[2]); J = lambda n: json.load(open(D / n)
 T = {t["tic"]: t for t in J("targets.json")}; S = {r["tic"]: r for r in J("s_targets.json")}; nb, al, px = J("neighbours.json"), J("alias.json"), J("pixels.json"); pred = J("prediction.json")["190600952"]["combined"]
 run = [r for r in S.values() if r["n"]]; n_files = len(J("targets_failed.json")); want = sum(len(t["sectors"]) for t in T.values())
 out = dict(stars_listed=len(T), searched=len(run), cool_searched=sum(T[r["tic"]]["cool"] for r in run), two_plus=sum(r["n"] > 1 for r in run), files=want - n_files, files_searched=sum(r["n"] for r in run), files_missing=n_files)
+used = [s[0] for r in run for s in r["sectors"]]; out["sector_range"] = [min(used), max(used)]
 out["null_detections"] = [sum(any(p["f"] >= 60 for p in r["peaks"]) for r in J(f"s_null{k}.json") if r["n"]) for k in (1, 2)]
 out["completeness"] = {}
 for a in (40, 80, 160):

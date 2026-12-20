@@ -6,6 +6,10 @@
  "files": 1765,
  "files_searched": 1751,
  "files_missing": 676,
+ "sector_range": [
+  56,
+  105
+ ],
  "null_detections": [
   0,
   0

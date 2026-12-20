@@ -20,7 +20,7 @@ has(front, f"{N} Ap stars with 200-second light curves and no faster TESS data; 
 has(front, f"shuffled data: {sum(int(s['null1_fast']) > 0 for s in R)} and {sum(int(s['null2_fast']) > 0 for s in R)} detections in {N} stars", "shuffled data")
 has(front, f"{co[0]}%, {co[1]}% and {co[2]}% of injected signals of 40, 80 and 160 ppm recovered", "completeness")
 g = (A / "gate1.txt").read_text(); rows = [l for l in g.splitlines() if " sectors " in l]; t = [l for l in rows if " testable " in l]; rec = [l for l in t if "RECOVERED" in l]
-has(front, f"{len(rec)} of {len(t)} testable ones recovered", "controls"); has(body, f"recovers {len(rec)} of the {len(t)} known roAp stars bright enough to test ({len(rows)} had data)", "controls, body")
+has(front, f"{len(rec)} of {len(t)} testable ones recovered", "controls"); has(body, f"recovers {len(rec)} of the {len(t)} known roAp stars whose pulsation should exceed five times the noise ({len(rows)} had data)", "controls, body"); has(body, f"it recovered {re.search(r'first version: ([0-9]+) of ' + str(len(t)) + ' testable', (A / 'prereg.md').read_text('utf8')).group(1)} before amendment A2", "controls before A2")
 P = {c["f"]: c["p"] for c in pr}; pt = f"p = {e(P[121.53])} and {e(P[128.53])}"; has(front, pt, "prediction"); has(body, f"Both are there: {pt}.", "prediction, body")
 TR = J("triplet.json"); nu, hy = [], lambda b: math.hypot(*b["east_north"])
 for c in C:
@@ -40,6 +40,11 @@ for k, w in (("149850524", "centre {:.3f} per day, spacing {:.3f}"), ("429182005
         n += 1; ok = abs(math.log(v) / math.log(w[0]) - 1) < .06; bad += not ok; print("PASS" if ok else "FAIL", "triplet p", k, i, e(v), e(w[0]))
 for c in C:
     n += 1; ok = abs(float(next(s["Tmag"] for s in S if s["tic"] == c["tic"])) - float(c["Tmag"])) < .0051; bad += not ok; print("PASS" if ok else "FAIL", "Tmag", c["tic"])
+D = list(dict.fromkeys(c["star"] for c in C if c["doubt"])); has(front, f"The Ap catalogue marks {dict(enumerate(('no', 'one', 'two', 'three', 'four')))[len(D)]} ({', '.join(D)}) as doubtful", "doubtful types, in the claim"); has(body, f"mark {' and '.join(D)} as doubtful", "doubtful types, body")
+own = [s for c in C for q in cl if str(q["tic"]) == c["tic"] and abs(q["f"] - float(c["f"])) < 0.02 for s in q["sectors"]]; has(front, f"({min(own)}-{max(own)} for the four stars)", "sectors of the four stars")
+has(body, f"A planned pixel test of it failed (p = {px['411247704']['combined'][0]['p']:.2f})", "HD 196470 control")
+NS = {r["tic"]: r for r in rd("nss.csv")}; has(body, f"accelerated motion (significance {float(NS['190600952']['significance']):.0f})", "TIC 190600952 companion"); has(body, f"astrometric binary ({float(NS['170902706']['period']):.0f} ± {float(NS['170902706']['period_error']):.0f} days)", "HD 161755 orbit")
+has(body, f"velocities also span {float(next(r for r in rd('gaia.csv') if r['source_id'] == '3480951181000317952')['rv_amplitude_robust']):.0f} km/s (peak to peak", "HD 102812 velocities")
 H = nb["170902706"]["freqs"][0]["neighbours"]; has(body, f"{sum(hy(b) < 10 for b in H)} faint Gaia stars lie within 10 arcsec; {sum(hy(b) < 10 and b['needed_fraction'] < .5 for b in H)} of them", "HD 161755 neighbours")
 G = {r["source_id"]: r for r in rd("gaia.csv")}; v = float(G["3480951181000317952"]["vsini_esphs"]); has(body, f"broadening of {v:.0f} km/s, which with a {al['429182005']['rotation']['P_days']:.2f}-day rotation would need a star of {v * al['429182005']['rotation']['P_days'] / 50.6:.0f} solar radii", "HD 102812 radius")
 has(front, f"{files} QLP light curves, sectors 56 and later; {down - files} more had under 2,000 usable points", "files"); has(body, f"{listed - down} of {listed} expected light curves were not available", "missing files")
@@ -47,6 +52,6 @@ has(front, f"{files} QLP light curves, sectors 56 and later; {down - files} more
 import subprocess, tempfile
 u = re.search(r"^Code and history: (https://github\.com/lbillings-pixel/skydex/tree/[0-9a-f]{40}/\S+)$", body, re.M)
 with tempfile.TemporaryDirectory() as d:
-    q = Path(d) / "e.md"; subprocess.run([sys.executable, "-I", "-X", "utf8", str(A / "make_page.py"), str(A), u.group(1) if u else "-", "83438a52d31e13b22af78301c28d39537f9480b8", str(q)], check=True, stdout=subprocess.DEVNULL); new = q.read_text("utf8")
+    q = Path(d) / "e.md"; subprocess.run([sys.executable, "-I", "-X", "utf8", str(A / "make_page.py"), str(A), u.group(1) if u else "-", "56f430d492ef29558ca907ef6117567d61bd735c", str(q)], check=True, stdout=subprocess.DEVNULL); new = q.read_text("utf8")
 n += 1; ok = new == page; bad += not ok; print("PASS" if ok else "FAIL", "whole page equals the page rebuilt from the tables")
 print(f"{n - bad} PASS, {bad} FAIL"); sys.exit(bool(bad))
