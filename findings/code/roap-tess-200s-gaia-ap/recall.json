@@ -1,0 +1,23 @@
+{
+"40": {
+"n": 244,
+"single": 41,
+"repeat": 38,
+"single_pct": 17,
+"repeat_pct": 16
+},
+"80": {
+"n": 244,
+"single": 146,
+"repeat": 120,
+"single_pct": 60,
+"repeat_pct": 49
+},
+"160": {
+"n": 244,
+"single": 218,
+"repeat": 162,
+"single_pct": 89,
+"repeat_pct": 66
+}
+}

@@ -1,0 +1,1530 @@
+{
+"82682307": {
+"sectors": [
+{
+"sector": 71,
+"n": 9369,
+"ptp_ppm": 973,
+"freqs": [
+{
+"f": 117.44,
+"f_peak": 117.44,
+"amp_ppm": 530.7,
+"snr": 26.5,
+"p": 5.337713718168683e-240,
+"offset_px": [
+0.1,
+-0.04
+],
+"planted_median_px": [
+-0.0,
+-0.2
+],
+"planted_scatter_px": [
+0.05,
+0.05
+],
+"chance_on_star": 0.024,
+"star_image_offset_px": [
+0.04,
+-0.06
+]
+},
+{
+"f": 122.24,
+"f_peak": 122.25,
+"amp_ppm": 377.5,
+"snr": 21.7,
+"p": 1.152686505349653e-160,
+"offset_px": [
+-0.03,
+0.06
+],
+"planted_median_px": [
+0.0,
+-0.2
+],
+"planted_scatter_px": [
+0.07,
+0.08
+],
+"chance_on_star": 0.024,
+"star_image_offset_px": [
+0.04,
+-0.06
+]
+},
+{
+"f": 119.88,
+"f_peak": 119.88,
+"amp_ppm": 267.3,
+"snr": 13.8,
+"p": 9.852932262746304e-66,
+"offset_px": [
+0.09,
+-0.22
+],
+"planted_median_px": [
+0.01,
+-0.2
+],
+"planted_scatter_px": [
+0.09,
+0.11
+],
+"chance_on_star": 0.707,
+"star_image_offset_px": [
+0.04,
+-0.06
+]
+},
+{
+"f": 115.08,
+"f_peak": 115.08,
+"amp_ppm": 252.9,
+"snr": 14.0,
+"p": 2.9452680557936434e-67,
+"offset_px": [
+0.14,
+-0.1
+],
+"planted_median_px": [
+0.01,
+-0.19
+],
+"planted_scatter_px": [
+0.1,
+0.12
+],
+"chance_on_star": 0.366,
+"star_image_offset_px": [
+0.04,
+-0.06
+]
+},
+{
+"f": 112.63,
+"f_peak": 112.63,
+"amp_ppm": 84.8,
+"snr": 5.1,
+"p": 1.6509589174587084e-09,
+"offset_px": [
+0.09,
+0.52
+],
+"planted_median_px": [
+0.04,
+-0.13
+],
+"planted_scatter_px": [
+0.24,
+0.5
+],
+"chance_on_star": 0.122,
+"star_image_offset_px": [
+0.04,
+-0.06
+]
+},
+{
+"f": 110.27,
+"f_peak": 110.28,
+"amp_ppm": 59.4,
+"snr": 4.1,
+"p": 1.928022682359572e-06,
+"offset_px": [
+-0.23,
+0.15
+],
+"planted_median_px": [
+0.02,
+-0.09
+],
+"planted_scatter_px": [
+0.31,
+0.63
+],
+"chance_on_star": 0.756,
+"star_image_offset_px": [
+0.04,
+-0.06
+]
+}
+]
+},
+{
+"sector": 72,
+"n": 9045,
+"ptp_ppm": 917,
+"freqs": [
+{
+"f": 117.44,
+"f_peak": 117.43,
+"amp_ppm": 461.2,
+"snr": 23.5,
+"p": 3.631563093263399e-189,
+"offset_px": [
+-0.05,
+-0.05
+],
+"planted_median_px": [
+0.16,
+0.2
+],
+"planted_scatter_px": [
+0.06,
+0.08
+],
+"chance_on_star": 0.024,
+"star_image_offset_px": [
+0.02,
+0.09
+]
+},
+{
+"f": 122.24,
+"f_peak": 122.24,
+"amp_ppm": 305.5,
+"snr": 16.4,
+"p": 4.305334228728927e-92,
+"offset_px": [
+-0.05,
+0.1
+],
+"planted_median_px": [
+0.16,
+0.19
+],
+"planted_scatter_px": [
+0.09,
+0.13
+],
+"chance_on_star": 0.073,
+"star_image_offset_px": [
+0.02,
+0.09
+]
+},
+{
+"f": 119.88,
+"f_peak": 119.88,
+"amp_ppm": 314.1,
+"snr": 15.2,
+"p": 1.0732313917662985e-79,
+"offset_px": [
+-0.08,
+-0.01
+],
+"planted_median_px": [
+0.16,
+0.2
+],
+"planted_scatter_px": [
+0.08,
+0.12
+],
+"chance_on_star": 0.024,
+"star_image_offset_px": [
+0.02,
+0.09
+]
+},
+{
+"f": 115.08,
+"f_peak": 115.08,
+"amp_ppm": 274.2,
+"snr": 14.6,
+"p": 4.673918390390401e-73,
+"offset_px": [
+-0.01,
+-0.03
+],
+"planted_median_px": [
+0.16,
+0.19
+],
+"planted_scatter_px": [
+0.1,
+0.14
+],
+"chance_on_star": 0.049,
+"star_image_offset_px": [
+0.02,
+0.09
+]
+},
+{
+"f": 112.63,
+"f_peak": 112.63,
+"amp_ppm": 93.2,
+"snr": 5.3,
+"p": 2.5688744285702383e-10,
+"offset_px": [
+-0.27,
+0.01
+],
+"planted_median_px": [
+0.17,
+0.15
+],
+"planted_scatter_px": [
+0.26,
+0.34
+],
+"chance_on_star": 0.366,
+"star_image_offset_px": [
+0.02,
+0.09
+]
+},
+{
+"f": 110.27,
+"f_peak": 110.27,
+"amp_ppm": 63.9,
+"snr": 4.1,
+"p": 1.9465768895262112e-06,
+"offset_px": [
+-0.87,
+-0.29
+],
+"planted_median_px": [
+0.17,
+0.15
+],
+"planted_scatter_px": [
+0.35,
+0.42
+],
+"chance_on_star": 0.171,
+"star_image_offset_px": [
+0.02,
+0.09
+]
+}
+]
+}
+],
+"combined": [
+{
+"f": 117.44,
+"p": 0.0
+},
+{
+"f": 122.24,
+"p": 3.993762780493175e-223
+},
+{
+"f": 119.88,
+"p": 3.51618670989445e-142
+},
+{
+"f": 115.08,
+"p": 4.415284489615212e-137
+},
+{
+"f": 112.63,
+"p": 1.836581016848138e-17
+},
+{
+"f": 110.27,
+"p": 1.2331035060693413e-10
+}
+]
+},
+"233273543": {
+"sectors": [
+{
+"sector": 74,
+"n": 11264,
+"ptp_ppm": 643,
+"freqs": [
+{
+"f": 84.34,
+"f_peak": 84.33,
+"amp_ppm": 13.3,
+"snr": 1.4,
+"p": 0.21556963718689548,
+"offset_px": [
+0.06,
+1.09
+],
+"planted_median_px": [
+-0.07,
+0.08
+],
+"planted_scatter_px": [
+0.88,
+0.74
+],
+"chance_on_star": 0.341,
+"star_image_offset_px": [
+-0.01,
+0.05
+]
+}
+]
+},
+{
+"sector": 75,
+"n": 11674,
+"ptp_ppm": 649,
+"freqs": [
+{
+"f": 84.34,
+"f_peak": 84.39,
+"amp_ppm": 15.7,
+"snr": 1.5,
+"p": 0.1713155841575364,
+"offset_px": [
+2.97,
+-3.65
+],
+"planted_median_px": [
+-0.2,
+-0.13
+],
+"planted_scatter_px": [
+0.89,
+0.83
+],
+"chance_on_star": 0.073,
+"star_image_offset_px": [
+0.03,
+0.08
+]
+}
+]
+},
+{
+"sector": 76,
+"n": 11410,
+"ptp_ppm": 710,
+"freqs": [
+{
+"f": 84.34,
+"f_peak": 84.33,
+"amp_ppm": 22.6,
+"snr": 1.9,
+"p": 0.05191742210519835,
+"offset_px": [
+0.26,
+1.05
+],
+"planted_median_px": [
+0.18,
+0.24
+],
+"planted_scatter_px": [
+0.73,
+1.08
+],
+"chance_on_star": 0.659,
+"star_image_offset_px": [
+0.09,
+0.13
+]
+}
+]
+},
+{
+"sector": 83,
+"n": 10457,
+"ptp_ppm": 691,
+"freqs": [
+{
+"f": 84.34,
+"f_peak": 84.35,
+"amp_ppm": 69.2,
+"snr": 6.1,
+"p": 1.5148970025006471e-13,
+"offset_px": [
+-0.18,
+0.49
+],
+"planted_median_px": [
+0.06,
+0.18
+],
+"planted_scatter_px": [
+0.23,
+0.32
+],
+"chance_on_star": 0.439,
+"star_image_offset_px": [
+-0.04,
+0.09
+]
+}
+]
+},
+{
+"sector": 84,
+"n": 10487,
+"ptp_ppm": 733,
+"freqs": [
+{
+"f": 84.34,
+"f_peak": 84.34,
+"amp_ppm": 35.6,
+"snr": 2.7,
+"p": 0.0038960983712223976,
+"offset_px": [
+-0.18,
+-0.54
+],
+"planted_median_px": [
+0.02,
+-0.23
+],
+"planted_scatter_px": [
+0.52,
+0.44
+],
+"chance_on_star": 0.732,
+"star_image_offset_px": [
+-0.05,
+0.07
+]
+}
+]
+}
+],
+"combined": [
+{
+"f": 84.34,
+"p": 4.625377378313113e-11
+}
+]
+},
+"233611254": {
+"sectors": [
+{
+"sector": 56,
+"n": 11766,
+"note": "no starlight: median flux 0.1 e/s"
+},
+{
+"sector": 74,
+"n": 11268,
+"ptp_ppm": 908,
+"freqs": [
+{
+"f": 104.79,
+"f_peak": 104.8,
+"amp_ppm": 70.7,
+"snr": 4.5,
+"p": 1.606595198392277e-07,
+"offset_px": [
+0.69,
+-0.66
+],
+"planted_median_px": [
+-0.02,
+-0.01
+],
+"planted_scatter_px": [
+0.36,
+0.42
+],
+"chance_on_star": 0.024,
+"star_image_offset_px": [
+-0.02,
+-0.06
+]
+}
+]
+},
+{
+"sector": 75,
+"n": 11678,
+"note": "no starlight: median flux 4.1 e/s"
+},
+{
+"sector": 85,
+"n": 10575,
+"ptp_ppm": 913,
+"freqs": [
+{
+"f": 104.79,
+"f_peak": 104.8,
+"amp_ppm": 36.2,
+"snr": 2.2,
+"p": 0.019366659011318354,
+"offset_px": [
+0.0,
+-0.89
+],
+"planted_median_px": [
+0.08,
+0.32
+],
+"planted_scatter_px": [
+0.57,
+0.57
+],
+"chance_on_star": 0.268,
+"star_image_offset_px": [
+0.07,
+0.07
+]
+}
+]
+},
+{
+"sector": 86,
+"n": 10571,
+"ptp_ppm": 912,
+"freqs": [
+{
+"f": 104.79,
+"f_peak": 104.75,
+"amp_ppm": 33.5,
+"snr": 2.1,
+"p": 0.03518268086581301,
+"offset_px": [
+0.39,
+-0.67
+],
+"planted_median_px": [
+-0.12,
+-0.2
+],
+"planted_scatter_px": [
+0.95,
+0.84
+],
+"chance_on_star": 0.756,
+"star_image_offset_px": [
+0.01,
+0.01
+]
+}
+]
+}
+],
+"combined": [
+{
+"f": 104.79,
+"p": 8.276544488998114e-08
+}
+]
+},
+"248996398": {
+"sectors": [
+{
+"sector": 98,
+"n": 18217,
+"ptp_ppm": 778,
+"freqs": [
+{
+"f": 141.31,
+"f_peak": 141.31,
+"amp_ppm": 90.7,
+"snr": 8.6,
+"p": 4.1358936962865315e-26,
+"offset_px": [
+-0.47,
+0.34
+],
+"planted_median_px": [
+-0.04,
+0.17
+],
+"planted_scatter_px": [
+0.21,
+0.21
+],
+"chance_on_star": 0.098,
+"star_image_offset_px": [
+-0.09,
+0.12
+]
+}
+]
+},
+{
+"sector": 110,
+"n": 9114,
+"note": "no starlight: median flux 0.1 e/s"
+}
+],
+"combined": [
+{
+"f": 141.31,
+"p": 4.13589369628653e-26
+}
+]
+},
+"290403072": {
+"sectors": [
+{
+"sector": 103,
+"n": 9820,
+"ptp_ppm": 1083,
+"freqs": [
+{
+"f": 100.88,
+"f_peak": 100.86,
+"amp_ppm": 72.0,
+"snr": 3.6,
+"p": 4.5372189211765815e-05,
+"offset_px": [
+0.3,
+-0.14
+],
+"planted_median_px": [
+-0.09,
+0.14
+],
+"planted_scatter_px": [
+0.37,
+0.58
+],
+"chance_on_star": 0.659,
+"star_image_offset_px": [
+-0.09,
+0.06
+]
+}
+]
+},
+{
+"sector": 104,
+"n": 9991,
+"ptp_ppm": 1145,
+"freqs": [
+{
+"f": 100.88,
+"f_peak": 100.86,
+"amp_ppm": 65.3,
+"snr": 3.2,
+"p": 0.0002617444880492723,
+"offset_px": [
+-0.28,
+0.31
+],
+"planted_median_px": [
+0.18,
+-0.05
+],
+"planted_scatter_px": [
+0.43,
+0.75
+],
+"chance_on_star": 0.61,
+"star_image_offset_px": [
+0.03,
+0.02
+]
+}
+]
+}
+],
+"combined": [
+{
+"f": 100.88,
+"p": 2.2859665889487387e-07
+}
+]
+},
+"305927289": {
+"sectors": [
+{
+"sector": 56,
+"n": 11736,
+"ptp_ppm": 657,
+"freqs": [
+{
+"f": 132.28,
+"f_peak": 132.28,
+"amp_ppm": 33.6,
+"snr": 3.2,
+"p": 0.000410477052449828,
+"offset_px": [
+-0.67,
+-0.21
+],
+"planted_median_px": [
+0.12,
+0.11
+],
+"planted_scatter_px": [
+0.54,
+0.53
+],
+"chance_on_star": 0.22,
+"star_image_offset_px": [
+0.02,
+0.02
+]
+}
+]
+},
+{
+"sector": 83,
+"n": 10445,
+"ptp_ppm": 642,
+"freqs": [
+{
+"f": 132.28,
+"f_peak": 132.28,
+"amp_ppm": 44.0,
+"snr": 3.7,
+"p": 2.2085332232039568e-05,
+"offset_px": [
+-0.43,
+1.71
+],
+"planted_median_px": [
+0.36,
+0.24
+],
+"planted_scatter_px": [
+0.46,
+0.57
+],
+"chance_on_star": 0.049,
+"star_image_offset_px": [
+0.03,
+0.03
+]
+}
+]
+}
+],
+"combined": [
+{
+"f": 132.28,
+"p": 1.76947998106869e-07
+}
+]
+},
+"358406226": {
+"sectors": [
+{
+"sector": 74,
+"n": 11265,
+"ptp_ppm": 807,
+"freqs": [
+{
+"f": 132.95,
+"f_peak": 132.91,
+"amp_ppm": 94.2,
+"snr": 6.9,
+"p": 3.6986028689056537e-17,
+"offset_px": [
+0.06,
+0.01
+],
+"planted_median_px": [
+0.06,
+0.16
+],
+"planted_scatter_px": [
+0.19,
+0.3
+],
+"chance_on_star": 0.878,
+"star_image_offset_px": [
+0.06,
+0.09
+]
+}
+]
+},
+{
+"sector": 80,
+"n": 9221,
+"ptp_ppm": 901,
+"freqs": [
+{
+"f": 132.95,
+"f_peak": 132.95,
+"amp_ppm": 72.9,
+"snr": 4.2,
+"p": 1.2695252627926696e-06,
+"offset_px": [
+1.15,
+0.84
+],
+"planted_median_px": [
+-0.12,
+-0.04
+],
+"planted_scatter_px": [
+0.23,
+0.4
+],
+"chance_on_star": 0.024,
+"star_image_offset_px": [
+-0.03,
+0.0
+]
+}
+]
+},
+{
+"sector": 81,
+"n": 9682,
+"ptp_ppm": 931,
+"freqs": [
+{
+"f": 132.95,
+"f_peak": 132.94,
+"amp_ppm": 109.3,
+"snr": 6.3,
+"p": 2.7711372460174782e-14,
+"offset_px": [
+-0.39,
+0.17
+],
+"planted_median_px": [
+-0.28,
+0.08
+],
+"planted_scatter_px": [
+0.22,
+0.25
+],
+"chance_on_star": 0.927,
+"star_image_offset_px": [
+-0.15,
+0.03
+]
+}
+]
+}
+],
+"combined": [
+{
+"f": 132.95,
+"p": 1.656703156389001e-25
+}
+]
+},
+"363650701": {
+"sectors": [
+{
+"sector": 100,
+"n": 10577,
+"note": "no starlight: median flux 6.2 e/s"
+},
+{
+"sector": 102,
+"n": 10223,
+"ptp_ppm": 1242,
+"freqs": [
+{
+"f": 132.3,
+"f_peak": 132.3,
+"amp_ppm": 808.3,
+"snr": 38.2,
+"p": 0.0,
+"offset_px": [
+-0.19,
+0.29
+],
+"planted_median_px": [
+-0.2,
+0.25
+],
+"planted_scatter_px": [
+0.04,
+0.04
+],
+"chance_on_star": 0.659,
+"star_image_offset_px": [
+-0.1,
+0.2
+]
+},
+{
+"f": 167.39,
+"f_peak": 167.38,
+"amp_ppm": 113.2,
+"snr": 5.4,
+"p": 1.0766981048109574e-10,
+"offset_px": [
+-0.32,
+0.7
+],
+"planted_median_px": [
+-0.18,
+0.23
+],
+"planted_scatter_px": [
+0.34,
+0.3
+],
+"chance_on_star": 0.293,
+"star_image_offset_px": [
+-0.1,
+0.2
+]
+}
+]
+},
+{
+"sector": 103,
+"n": 9656,
+"ptp_ppm": 1302,
+"freqs": [
+{
+"f": 132.3,
+"f_peak": 132.3,
+"amp_ppm": 791.0,
+"snr": 32.2,
+"p": 0.0,
+"offset_px": [
+-0.05,
+0.01
+],
+"planted_median_px": [
+0.0,
+0.1
+],
+"planted_scatter_px": [
+0.05,
+0.03
+],
+"chance_on_star": 0.122,
+"star_image_offset_px": [
+-0.11,
+0.03
+]
+},
+{
+"f": 167.39,
+"f_peak": 167.38,
+"amp_ppm": 111.4,
+"snr": 5.1,
+"p": 1.1113434113340768e-09,
+"offset_px": [
+-0.11,
+0.54
+],
+"planted_median_px": [
+0.02,
+0.1
+],
+"planted_scatter_px": [
+0.46,
+0.25
+],
+"chance_on_star": 0.415,
+"star_image_offset_px": [
+-0.11,
+0.03
+]
+}
+]
+}
+],
+"combined": [
+{
+"f": 132.3,
+"p": 0.0
+},
+{
+"f": 167.39,
+"p": 5.3331209525841844e-18
+}
+]
+},
+"372047247": {
+"sectors": [
+{
+"sector": 56,
+"n": 11762,
+"ptp_ppm": 939,
+"freqs": [
+{
+"f": 103.61,
+"f_peak": 103.64,
+"amp_ppm": 94.9,
+"snr": 5.5,
+"p": 4.376950624047457e-11,
+"offset_px": [
+-0.04,
+0.31
+],
+"planted_median_px": [
+-0.11,
+0.01
+],
+"planted_scatter_px": [
+0.15,
+0.39
+],
+"chance_on_star": 0.537,
+"star_image_offset_px": [
+-0.01,
+0.01
+]
+},
+{
+"f": 105.46,
+"f_peak": 105.46,
+"amp_ppm": 135.6,
+"snr": 8.0,
+"p": 2.2090369706864773e-22,
+"offset_px": [
+-0.15,
+-0.41
+],
+"planted_median_px": [
+-0.08,
+-0.04
+],
+"planted_scatter_px": [
+0.09,
+0.26
+],
+"chance_on_star": 0.073,
+"star_image_offset_px": [
+-0.01,
+0.01
+]
+},
+{
+"f": 106.0,
+"f_peak": 106.0,
+"amp_ppm": 100.7,
+"snr": 6.1,
+"p": 1.4446940665825195e-13,
+"offset_px": [
+-0.08,
+-0.39
+],
+"planted_median_px": [
+-0.11,
+-0.0
+],
+"planted_scatter_px": [
+0.14,
+0.37
+],
+"chance_on_star": 0.317,
+"star_image_offset_px": [
+-0.01,
+0.01
+]
+}
+]
+},
+{
+"sector": 83,
+"n": 10459,
+"ptp_ppm": 868,
+"freqs": [
+{
+"f": 103.61,
+"f_peak": 103.61,
+"amp_ppm": 169.0,
+"snr": 10.2,
+"p": 3.036146778129231e-36,
+"offset_px": [
+-0.13,
+0.05
+],
+"planted_median_px": [
+0.01,
+-0.03
+],
+"planted_scatter_px": [
+0.12,
+0.17
+],
+"chance_on_star": 0.439,
+"star_image_offset_px": [
+0.03,
+-0.03
+]
+},
+{
+"f": 105.46,
+"f_peak": 105.47,
+"amp_ppm": 89.6,
+"snr": 5.6,
+"p": 1.365269266448108e-11,
+"offset_px": [
+0.13,
+-0.03
+],
+"planted_median_px": [
+0.03,
+-0.02
+],
+"planted_scatter_px": [
+0.19,
+0.31
+],
+"chance_on_star": 0.902,
+"star_image_offset_px": [
+0.03,
+-0.03
+]
+},
+{
+"f": 106.0,
+"f_peak": 106.0,
+"amp_ppm": 84.8,
+"snr": 5.3,
+"p": 1.962102769519447e-10,
+"offset_px": [
+0.06,
+0.19
+],
+"planted_median_px": [
+0.03,
+-0.02
+],
+"planted_scatter_px": [
+0.2,
+0.32
+],
+"chance_on_star": 0.756,
+"star_image_offset_px": [
+0.03,
+-0.03
+]
+}
+]
+}
+],
+"combined": [
+{
+"f": 103.61,
+"p": 9.382877393173486e-35
+},
+{
+"f": 105.46,
+"p": 2.4872721099629597e-31
+},
+{
+"f": 106.0,
+"p": 1.5000208986625538e-21
+}
+]
+},
+"386748723": {
+"sectors": [
+{
+"sector": 71,
+"n": 8887,
+"ptp_ppm": 1456,
+"freqs": [
+{
+"f": 163.52,
+"f_peak": 163.52,
+"amp_ppm": 84.0,
+"snr": 5.7,
+"p": 1.0121685672255467e-11,
+"offset_px": [
+-0.02,
+0.19
+],
+"planted_median_px": [
+-0.02,
+0.07
+],
+"planted_scatter_px": [
+0.27,
+0.54
+],
+"chance_on_star": 0.976,
+"star_image_offset_px": [
+0.03,
+0.08
+]
+}
+]
+},
+{
+"sector": 72,
+"n": 9502,
+"ptp_ppm": 1519,
+"freqs": [
+{
+"f": 163.52,
+"f_peak": 163.52,
+"amp_ppm": 101.6,
+"snr": 7.9,
+"p": 6.494658996361873e-22,
+"offset_px": [
+0.47,
+0.13
+],
+"planted_median_px": [
+0.04,
+0.1
+],
+"planted_scatter_px": [
+0.25,
+0.21
+],
+"chance_on_star": 0.22,
+"star_image_offset_px": [
+-0.03,
+0.08
+]
+}
+]
+}
+],
+"combined": [
+{
+"f": 163.52,
+"p": 4.936987735071264e-31
+}
+]
+},
+"440034683": {
+"sectors": [
+{
+"sector": 57,
+"n": 10783,
+"ptp_ppm": 966,
+"freqs": [
+{
+"f": 158.73,
+"f_peak": 158.73,
+"amp_ppm": 154.8,
+"snr": 10.7,
+"p": 5.719001694940274e-40,
+"offset_px": [
+0.19,
+0.06
+],
+"planted_median_px": [
+0.02,
+-0.14
+],
+"planted_scatter_px": [
+0.14,
+0.23
+],
+"chance_on_star": 0.366,
+"star_image_offset_px": [
+-0.07,
+-0.08
+]
+},
+{
+"f": 159.3,
+"f_peak": 159.3,
+"amp_ppm": 86.6,
+"snr": 6.0,
+"p": 6.645230472999873e-13,
+"offset_px": [
+0.34,
+-0.11
+],
+"planted_median_px": [
+0.05,
+-0.13
+],
+"planted_scatter_px": [
+0.25,
+0.46
+],
+"chance_on_star": 0.805,
+"star_image_offset_px": [
+-0.07,
+-0.08
+]
+},
+{
+"f": 156.28,
+"f_peak": 156.28,
+"amp_ppm": 54.9,
+"snr": 3.6,
+"p": 3.308618648436669e-05,
+"offset_px": [
+0.19,
+-0.5
+],
+"planted_median_px": [
+0.04,
+-0.12
+],
+"planted_scatter_px": [
+0.31,
+0.55
+],
+"chance_on_star": 0.829,
+"star_image_offset_px": [
+-0.07,
+-0.08
+]
+}
+]
+},
+{
+"sector": 84,
+"n": 10539,
+"ptp_ppm": 1011,
+"freqs": [
+{
+"f": 158.73,
+"f_peak": 158.73,
+"amp_ppm": 141.9,
+"snr": 8.7,
+"p": 1.3414666996957126e-26,
+"offset_px": [
+-0.23,
+0.3
+],
+"planted_median_px": [
+-0.09,
+-0.12
+],
+"planted_scatter_px": [
+0.26,
+0.19
+],
+"chance_on_star": 0.122,
+"star_image_offset_px": [
+-0.04,
+-0.04
+]
+},
+{
+"f": 159.3,
+"f_peak": 159.3,
+"amp_ppm": 90.4,
+"snr": 5.5,
+"p": 3.380005380571919e-11,
+"offset_px": [
+-0.16,
+0.38
+],
+"planted_median_px": [
+-0.13,
+-0.17
+],
+"planted_scatter_px": [
+0.42,
+0.3
+],
+"chance_on_star": 0.268,
+"star_image_offset_px": [
+-0.04,
+-0.04
+]
+},
+{
+"f": 156.28,
+"f_peak": 156.27,
+"amp_ppm": 62.4,
+"snr": 3.8,
+"p": 9.208468842633362e-06,
+"offset_px": [
+-0.66,
+0.22
+],
+"planted_median_px": [
+-0.14,
+-0.19
+],
+"planted_scatter_px": [
+0.64,
+0.47
+],
+"chance_on_star": 0.512,
+"star_image_offset_px": [
+-0.04,
+-0.04
+]
+}
+]
+}
+],
+"combined": [
+{
+"f": 158.73,
+"p": 1.1579358330843198e-63
+},
+{
+"f": 159.3,
+"p": 1.1938035837823833e-21
+},
+{
+"f": 156.28,
+"p": 1.3405944182975751e-08
+}
+]
+},
+"458559912": {
+"sectors": [
+{
+"sector": 90,
+"n": 11560,
+"ptp_ppm": 1490,
+"freqs": [
+{
+"f": 84.9,
+"f_peak": 84.9,
+"amp_ppm": 229.9,
+"snr": 11.0,
+"p": 2.5697871514520522e-42,
+"offset_px": [
+0.04,
+0.16
+],
+"planted_median_px": [
+0.0,
+0.08
+],
+"planted_scatter_px": [
+0.1,
+0.09
+],
+"chance_on_star": 0.634,
+"star_image_offset_px": [
+0.04,
+0.04
+]
+}
+]
+},
+{
+"sector": 99,
+"n": 8405,
+"ptp_ppm": 1292,
+"freqs": [
+{
+"f": 84.9,
+"f_peak": 84.9,
+"amp_ppm": 130.1,
+"snr": 4.9,
+"p": 5.518501086723538e-09,
+"offset_px": [
+0.37,
+0.12
+],
+"planted_median_px": [
+0.1,
+-0.01
+],
+"planted_scatter_px": [
+0.39,
+0.3
+],
+"chance_on_star": 0.756,
+"star_image_offset_px": [
+0.1,
+-0.03
+]
+}
+]
+}
+],
+"combined": [
+{
+"f": 84.9,
+"p": 1.6419181168569337e-48
+}
+]
+}
+}

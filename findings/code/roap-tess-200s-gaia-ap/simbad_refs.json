@@ -1,0 +1,30 @@
+{
+"control": {
+"n": 6065,
+"nbref": "6065"
+},
+"82682307": {
+"main_id": "TYC 1881-72-1",
+"nbref": "3",
+"refs": [
+[
+"2018A&A...615A..49C",
+"Characterising open clusters in the solar neighbourhood with the Tycho-Gaia Astrometric Solution."
+],
+[
+"2018A&A...620A.172Z",
+"3D mapping of young stars in the solar neighbourhood with Gaia DR2."
+],
+[
+"2022ApJS..259...63S",
+"Objective Separation between CP1 and CP2 Based on Feature Extraction with Machine Learning."
+]
+]
+},
+"290403072": "FAIL",
+"363650701": "FAIL",
+"372047247": "FAIL",
+"386748723": "FAIL",
+"440034683": "FAIL",
+"458559912": "FAIL"
+}
