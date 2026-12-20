@@ -3,7 +3,7 @@ usage: pixels.py download <loop/tools> <cut_dir> | pixels.py measure <cut_dir> <
 Star flux: 3x3 pixels around the catalogue position, minus the median of the faintest 40% of pixels, per cadence; then the cleaning of search.py.
 p: exp(-highest normalised power within 0.05 /d of the searched frequency), for the number of sectors as Gamma(n).
 Localisation: at the searched frequency every pixel's high-passed flux is fitted with a sine in phase with the star's own signal; a Gaussian (sigma free) is
-fitted to that map. The offset of its centre from the catalogue position is given in pixels (1 pixel = 21 arcsec) with bootstrap-free errors from the map noise."""
+fitted to that map. The offset of its centre from the catalogue position is given in pixels (1 pixel = 21 arcsec) with its scatter measured from 40 equal signals planted on the star at empty frequencies (A4)."""
 import json, math, sys, zipfile
 from pathlib import Path
 STARS = {  # tic: (ra, dec, [frequencies], [sectors])
@@ -64,14 +64,27 @@ def measure(cut, outp):
             H = C - median_filter(C, (217, 1, 1), mode="nearest"); e = abs(f / median_filter(f, 217) - 1) < 5 * sd; H, th = H[e], tm[e]
             for fr in fs:
                 k = np.where(abs(search.F - fr) <= 0.05)[0]; k = k[np.argmax(z[k])]; F0 = search.F[k]
-                B = np.c_[np.cos(2 * np.pi * F0 * th), np.sin(2 * np.pi * F0 * th)]; A = np.linalg.lstsq(B, H.reshape(len(th), -1), rcond=None)[0].reshape(2, *H.shape[1:])
-                v = A[:, i - 1:i + 2, j - 1:j + 2].sum((1, 2)); u = v / np.hypot(*v); M = u[0] * A[0] + u[1] * A[1]; N = np.maximum(H.std(0) * np.sqrt(2 / len(th)), 1e-9)
-                Y, X = np.mgrid[:M.shape[0], :M.shape[1]]
-                fit = least_squares(lambda q: ((q[0] * np.exp(-((X - q[1]) ** 2 + (Y - q[2]) ** 2) / 2 / q[3] ** 2) - M) / N).ravel(), [M[i, j], x0, y0, 0.9], bounds=([0, x0 - 5, y0 - 5, 0.5], [np.inf, x0 + 5, y0 + 5, 1.6]))
-                cov = np.linalg.pinv(fit.jac.T @ fit.jac); fm = np.median(C, 0)
+                fm = np.median(C, 0); N = np.maximum(H.std(0) * np.sqrt(2 / len(th)), 1e-9); Y, X = np.mgrid[:fm.shape[0], :fm.shape[1]]
+
+                def locate(F_, extra=None):
+                    B = np.c_[np.cos(2 * np.pi * F_ * th), np.sin(2 * np.pi * F_ * th)]; A = (np.linalg.pinv(B) @ H2).reshape(2, *fm.shape)
+                    if extra is not None:
+                        A = A + extra
+                    v = A[:, i - 1:i + 2, j - 1:j + 2].sum((1, 2)); u = v / np.hypot(*v); M = u[0] * A[0] + u[1] * A[1]
+                    return least_squares(lambda q: ((q[0] * np.exp(-((X - q[1]) ** 2 + (Y - q[2]) ** 2) / 2 / q[3] ** 2) - M) / N).ravel(), [max(M[i, j], N[i, j]), x0, y0, 0.9], bounds=([0, x0 - 5, y0 - 5, 0.5], [np.inf, x0 + 5, y0 + 5, 1.6])).x[1:3] - (x0, y0)
+
+                H2 = H.reshape(len(th), -1); off = locate(F0); star_img = np.maximum(fm - np.median(fm), 0) * (np.hypot(X - x0, Y - y0) < 2.5)
+                amp = math.sqrt(max(float(a[k]) ** 2 - float(m[k]) ** 2, float(m[k]) ** 2)); rng = np.random.default_rng(int(t) + s); sim = []
+                for _ in range(40):  # the same signal planted on the star at empty frequencies: measured position scatter
+                    while True:
+                        Ft = rng.uniform(90, 205)
+                        if all(abs(Ft - v) > 3 for v in fs):
+                            break
+                    ph = rng.uniform(0, 6.283); sim.append(locate(Ft, np.array([math.cos(ph), math.sin(ph)])[:, None, None] * amp * star_img))
+                sim = np.array(sim); rad = np.hypot(*(off - np.median(sim, 0))); chance = float((1 + (np.hypot(*(sim - np.median(sim, 0)).T) >= rad).sum()) / 41)
                 ff = least_squares(lambda q: (q[0] * np.exp(-((X - q[1]) ** 2 + (Y - q[2]) ** 2) / 2 / q[3] ** 2) - fm)[max(i - 2, 0):i + 3, max(j - 2, 0):j + 3].ravel(), [fm[i, j], x0, y0, 0.9], bounds=([0, x0 - 2, y0 - 2, 0.5], [np.inf, x0 + 2, y0 + 2, 1.6]))
-                r["freqs"].append(dict(f=fr, f_peak=round(float(F0), 2), amp_ppm=round(float(a[k] * 1e6), 1), snr=round(float(a[k] / m[k] / 0.886), 1), p=float(math.exp(-z[k])), offset_px=[round(float(fit.x[1] - x0), 2), round(float(fit.x[2] - y0), 2)],
-                                       err_px=[round(float(cov[1, 1] ** .5), 2), round(float(cov[2, 2] ** .5), 2)], star_image_offset_px=[round(float(ff.x[1] - x0), 2), round(float(ff.x[2] - y0), 2)]))
+                r["freqs"].append(dict(f=fr, f_peak=round(float(F0), 2), amp_ppm=round(float(a[k] * 1e6), 1), snr=round(float(a[k] / m[k] / 0.886), 1), p=float(math.exp(-z[k])), offset_px=[round(float(v), 2) for v in off], planted_median_px=[round(float(v), 2) for v in np.median(sim, 0)], planted_scatter_px=[round(float(v), 2) for v in 1.4826 * np.median(abs(sim - np.median(sim, 0)), 0)],
+                                       chance_on_star=round(chance, 3), star_image_offset_px=[round(float(ff.x[1] - x0), 2), round(float(ff.x[2] - y0), 2)]))
             rows.append(r)
         comb = []
         if Z:

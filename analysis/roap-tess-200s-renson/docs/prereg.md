@@ -64,3 +64,9 @@ pixels (sector 92) are the control of pixels.py instead: pass if 133.40 /d is fo
 (b) TIC 190600952 was searched in sectors 62 and 89 only. Sectors 109-111 are untouched data. Prediction: 121.53 and 128.53 /d (within 0.05 /d) are both
 found in their combined pixel light curves with p < 1e-3. Failure of one is reported; failure of both removes the star.
 (c) Frequencies, sectors, aperture (3x3 pixels) and tests are fixed in pixels.py.
+A4 (after seeing the positions for TIC 149850524 only, 0.5-0.8 pixel off with formal errors of 0.1 pixel): formal errors ignore pointing jitter. The position
+scatter is now measured with 40 equal signals planted on the star at empty frequencies, and the offset is compared with that distribution. The rule (within 1 pixel,
+no equally good neighbour) is unchanged.
+A5 (after pixels.py): the HD 196470 control could not be used (the star is at the detector edge in sector 92: 5,932 points, scatter 66%). Replacement controls,
+named before their pixels were read: the known roAp stars TIC 363716787, 434449811 and 294266638, latest sector with a QLP file each; pass if the published frequency is found
+with p < 1e-3 within 0.5 pixel in at least 2 of 3. Added tests: frequency stability between sectors for f and for 432 - f (alias), and rotation from the raw QLP flux.
