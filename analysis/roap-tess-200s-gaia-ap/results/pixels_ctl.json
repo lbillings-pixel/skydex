@@ -1,0 +1,218 @@
+{
+"136842396": {
+"sectors": [
+{
+"sector": 97,
+"n": 19612,
+"ptp_ppm": 671,
+"freqs": [
+{
+"f": 136.94,
+"f_peak": 136.95,
+"amp_ppm": 199.6,
+"snr": 19.7,
+"p": 5.681627236879678e-133,
+"offset_px": [
+0.03,
+-0.03
+],
+"planted_median_px": [
+-0.07,
+-0.09
+],
+"planted_scatter_px": [
+0.11,
+0.13
+],
+"chance_on_star": 0.634,
+"star_image_offset_px": [
+0.0,
+-0.07
+]
+}
+]
+}
+],
+"combined": [
+{
+"f": 136.94,
+"p": 5.681627236879584e-133
+}
+]
+},
+"44827786": {
+"sectors": [
+{
+"sector": 103,
+"n": 9570,
+"ptp_ppm": 800,
+"freqs": [
+{
+"f": 133.66,
+"f_peak": 133.66,
+"amp_ppm": 105.0,
+"snr": 6.3,
+"p": 2.5146346243572925e-14,
+"offset_px": [
+-0.44,
+-0.12
+],
+"planted_median_px": [
+0.15,
+0.16
+],
+"planted_scatter_px": [
+0.46,
+0.25
+],
+"chance_on_star": 0.098,
+"star_image_offset_px": [
+0.0,
+0.11
+]
+}
+]
+},
+{
+"sector": 104,
+"n": 10010,
+"ptp_ppm": 817,
+"freqs": [
+{
+"f": 133.66,
+"f_peak": 133.66,
+"amp_ppm": 90.6,
+"snr": 5.5,
+"p": 6.629850314060142e-11,
+"offset_px": [
+-0.0,
+0.78
+],
+"planted_median_px": [
+-0.42,
+0.23
+],
+"planted_scatter_px": [
+0.32,
+0.36
+],
+"chance_on_star": 0.244,
+"star_image_offset_px": [
+-0.38,
+0.2
+]
+}
+]
+}
+],
+"combined": null
+},
+"49332521": {
+"sectors": [
+{
+"sector": 64,
+"n": 9683,
+"ptp_ppm": 712,
+"freqs": [
+{
+"f": 167.64,
+"f_peak": 167.64,
+"amp_ppm": 118.3,
+"snr": 8.1,
+"p": 4.374700042759515e-23,
+"offset_px": [
+0.55,
+0.24
+],
+"planted_median_px": [
+-0.1,
+0.07
+],
+"planted_scatter_px": [
+0.24,
+0.29
+],
+"chance_on_star": 0.024,
+"star_image_offset_px": [
+-0.02,
+0.01
+]
+}
+]
+}
+],
+"combined": [
+{
+"f": 167.64,
+"p": 4.374700042759524e-23
+}
+]
+},
+"69855370": {
+"sectors": [
+{
+"sector": 92,
+"n": 10351,
+"ptp_ppm": 617,
+"freqs": [
+{
+"f": 125.48,
+"f_peak": 125.49,
+"amp_ppm": 124.3,
+"snr": 9.9,
+"p": 6.9907411694430475e-34,
+"offset_px": [
+0.57,
+0.38
+],
+"planted_median_px": [
+0.21,
+0.13
+],
+"planted_scatter_px": [
+0.18,
+0.26
+],
+"chance_on_star": 0.146,
+"star_image_offset_px": [
+0.12,
+0.07
+]
+}
+]
+},
+{
+"sector": 96,
+"n": 9121,
+"ptp_ppm": 843,
+"freqs": [
+{
+"f": 125.48,
+"f_peak": 125.48,
+"amp_ppm": 152.0,
+"snr": 7.2,
+"p": 3.645056700648842e-18,
+"offset_px": [
+-0.24,
+0.55
+],
+"planted_median_px": [
+-0.1,
+0.2
+],
+"planted_scatter_px": [
+0.15,
+0.22
+],
+"chance_on_star": 0.073,
+"star_image_offset_px": [
+-0.07,
+-0.01
+]
+}
+]
+}
+],
+"combined": null
+}
+}

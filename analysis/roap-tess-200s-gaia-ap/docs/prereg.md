@@ -65,3 +65,13 @@ A3 (after all detections; exploratory): followup.py lists further peaks, the ali
 the shift of the alias by the barycentric time stamps (up to 0.04 /d); it is now 0.1 /d, which changed the values little. The alias counts as decided only if the star's value lies in the range of one kind
 of planted signal and outside the other. For TIC 82682307 and TIC 363650701 the value favours f by more than any planted signal does; their close extra peaks, which the planted single sines do not have, are the
 likely but untested reason. Both count as undecided, and both frequencies are stated. (The commit message of the first A3 text blames the window alone; that was wrong.)
+A4 (after red team r1; exploratory): the A3 alias test was miscalibrated, because its statistic depends on frequency and the planted sets were 4-30 /d away; the reason given in A3 for the
+two undecided stars was wrong. alias2.py removes each star's frequencies per sector and plants the same amplitudes back at the same frequencies or at 432 minus them, 20 sets of each, with
+the A3 decision rule. Result (results/alias2.json): f for all seven; for five the two planted ranges overlap, so the verdict is called weak. Both periods stay in the table.
+A5 (after red team r1): the frozen offsets were measured from the median of planted signals, which differs from the star-image centroid by a few arcsec, and their errors were too small.
+pos2.py measures from the star-image centroid and adds a per-axis error floor that gives reduced chi-square 1 for known roAp stars (gate 1 controls with the largest expected amplitude:
+TESScut pixels of four stars, six sectors, downloaded for this). The 21-arcsec and rival rules were re-applied with that floor, with 3 arcsec and with twice the floor
+(results/pos2.json). Every claimed frequency passes all three; no outcome changes. The claim still follows the frozen rules.
+A6 (after red team r1): recall.py gives the recall with the repeat test of class A, besides single detections; the page now quotes the repeat-test recall. Text changes after r1: the claim
+states that several stars may be non-roAp fast pulsators and that the lead has a 48-day orbit; the shuffled-data test is said not to test instrumental signals; Zenodo and GitHub name searches
+are called weak; the VSX and Gaia DR3 classes of HD 65240 are quoted literally; the 0.54 /d steps of BD+35 4696 are attributed to its 3.71-day orbit; side-lobe chances are called biased low.

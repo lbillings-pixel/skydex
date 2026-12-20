@@ -24,7 +24,12 @@ C = [c for c in J("classes.json") if c["cls"] == "A"]; NB, PX, PT, F, PR = J("ne
 has(front, f"value: '{N} Gaia-selected Ap candidates outside the Renson catalogue, with no faster TESS data'", "stars searched"); has(front, f"dim: '{I('sectors_used')} QLP light curves; cuts fixed beforehand'", "light curves")
 has(det, f"{len(S)} have a TIC match, {N} a usable light curve. {I('sectors_listed', S.values()) - I('sectors_downloaded', S.values())} of {I('sectors_listed', S.values())} expected light curves", "coverage")
 ok(all(sum(int(s[k]) > 0 for s in U) <= 1 for k in ("null1_fast", "null2_fast")), "gate 2: at most 1 shuffled detection per pass"); has(front, f"shuffled data: {sum(int(s['null1_fast']) > 0 for s in U)} and {sum(int(s['null2_fast']) > 0 for s in U)} detections in {N} stars", "shuffled data")
-pc = [round(100 * I(k) / N) for k in ("found40", "found80", "found160")]; has(front, f"'{pc[0]}%, {pc[1]}% and {pc[2]}% of injected signals of 40, 80 and 160 ppm detected'", "sensitivity")
+rc = {}
+for a, k in (("40", "found40"), ("80", "found80"), ("160", "found160")):
+    R = [r for r in J(f"s_inj{a}.json") if r["n"]]; fo = lambda r: r["truth"][0] if r["truth"][0] < 216 else 432 - r["truth"][0]; h = [next((q for q in r["peaks"] if abs(q["f"] - fo(r)) <= .05), None) for r in R]
+    rc[a] = (len(R), sum(q is not None for q in h), sum(q is not None and r["n"] >= 2 and q["p_without_best"] is not None and q["p_without_best"] < 1e-3 for r, q in zip(R, h))); ok(rc[a][0] == N and rc[a][1] == I(k), f"injections {a} ppm agree with stars.csv")
+has(front, f"value: '{', '.join(str(round(100 * rc[a][2] / rc[a][0])) + '%' for a in ('40', '80', '160'))} of injected signals of 40, 80 and 160 ppm passed the repeat test'", "sensitivity, repeat")
+has(front, f"dim: 'detected at least once: {', '.join(str(round(100 * rc[a][1] / rc[a][0])) + '%' for a in ('40', '80', '160'))}'", "sensitivity, single")
 g = [l for l in (A / "gate1.txt").read_text().splitlines() if " sectors " in l]; t = [l for l in g if " testable " in l]; rec = sum("RECOVERED" in l for l in t)
 has(front, f"'{rec} of {len(t)} testable known roAp stars recovered ({len(g)} tried)'", "controls"); ok(rec >= 6, "gate 1 needed 6 of 10")
 # frozen rules, recomputed here from classes, pixels and neighbours
@@ -50,9 +55,25 @@ LEAD = 82682307; L = sorted(f for f, p, *_ in claim[LEAD] if p); six = [f for k 
 has(front, f"{nm(LEAD)} (TIC {LEAD}), a published Ap star, pulsates at {len(L)} frequencies between {L[0]:.1f} and {L[-1]:.1f} cycles per day (periods {1440 / L[-1]:.1f}-{1440 / L[0]:.1f} min)", "claim, lead"); ok(re.search("Si|Sr|Cr|Eu|p", S[LEAD]["published_type"]) is not None, "lead has a peculiar type")
 has(front, f"Six more stars are rapidly pulsating photometric Ap candidates ({min(six):.1f}-{max(six):.1f} per day)", "claim, six"); ok(all(not re.search("Si|Sr|Cr|Eu|p", S[k]["published_type"]) for k in OK - {LEAD}), "the six have no peculiar type")
 ix = [float(S[k]["index_5200_mmag"]) for k in OK - {LEAD}]; has(front, f"their 5200 A index lies only {min(ix):.0f}-{max(ix):.0f} mmag above normal stars", "index range")
-und = [k for k in OK if F[str(k)]["alias"]["verdict"] != "f"]; has(front, f"that is open for {len(und)} of the 7 stars", "alias count"); ok(all(F[str(k)]["alias"]["verdict"] in ("f", "432-f", "undecided") for k in OK), "alias verdicts")
+AL = J("alias2.json"); V = {}
 for k in OK:
-    a = F[str(k)]["alias"]; x, (p1, _, p2), (q1, _, q2) = a["dlnL"], a["planted_f"], a["planted_alias"]; v = "f" if p1 <= x <= p2 and not q1 <= x <= q2 else "432-f" if q1 <= x <= q2 and not p1 <= x <= p2 else "undecided"; ok(v == a["verdict"], "alias rule " + str(k))
+    a = AL[str(k)]; x, p1, p2, q1, q2 = a["dlnL"], min(a["planted_f"]), max(a["planted_f"]), min(a["planted_alias"]), max(a["planted_alias"]); V[k] = "f" if p1 <= x <= p2 and not q1 <= x <= q2 else "432-f" if q1 <= x <= q2 and not p1 <= x <= p2 else "undecided"
+    ok(V[k] == a["verdict"] and len(a["planted_f"]) == len(a["planted_alias"]) == 20, "alias rule, 20 sets " + str(k))
+wk = [k for k in OK if V[k] == "f" and min(AL[str(k)]["planted_f"]) <= max(AL[str(k)]["planted_alias"])]
+has(front, "a test with planted signals favours f " + ("for all seven" if all(v == "f" for v in V.values()) else f"for {sum(v == 'f' for v in V.values())} of the 7 stars") + (f", weakly for {len(wk)}." if wk else "."), "alias claim")
+ok(abs(2 / 3.710 - (sorted(f for f, p, *_ in claim[372047247] if p)[2] - sorted(f for f, p, *_ in claim[372047247] if p)[1])) < .01, "BD+35 4696 step equals twice the orbital frequency")
+# positions from the star image (A5): floor solved again from the control points, every claimed frequency passes with each floor
+P2 = J("pos2.json"); cp = P2["controls"]["points"]; chi = lambda s: sum((x * x + y * y) / (e * e + s * s) for x, y, e, _ in cp); lo, hi = 0.0, 60.0
+for _ in range(60):
+    mid = (lo + hi) / 2; lo, hi = (mid, hi) if chi(mid) > 2 * len(cp) else (lo, mid)
+ok(abs(hi - P2["controls"]["floor_arcsec"]) < .01 and len(cp) == P2["controls"]["n_points"], "position floor from controls", str(hi))
+for k in OK:
+    for f, p, *_ in claim[k]:
+        if p:
+            r = next(x for x in P2["stars"] if x["tic"] == k and abs(x["f"] - f) < .005)
+            for nmf, fl in r["floors"].items():
+                w = [1 / (e * e + fl["floor"] ** 2) for _, _, e, _ in r["per_sector"]]; m = [sum(wi * s[i] for wi, s in zip(w, r["per_sector"])) / sum(w) for i in (0, 1)]
+                ok(abs(math.hypot(*m) - fl["offset_arcsec"]) < .15 and fl["within_21arcsec"] and fl["no_rival"] and math.hypot(*m) <= 21, f"A5 position {k} {f} {nmf}")
 # table rows
 for k in OK:
     m = max((c for c in C if c["tic"] == k and any(abs(c["f"] - f) < .005 and p for f, p, *_ in claim[k])), key=lambda c: c["amp_ppm"]); ps = "below 1e-300" if m["p"] == 0 else e(m["p"])
@@ -62,7 +83,8 @@ for k in OK:
 lad = sorted(next(p["f"] for p in F[str(LEAD)]["peaks"] if abs(p["f"] - c["f"]) < .02) for c in C if c["tic"] == LEAD); st = [b - a for a, b in zip(lad, lad[1:])]
 has(body, f"steps of {', '.join(f'{x:.2f}' for x in st)} per day", "ladder"); ok(all(st[i] < st[i + 1] for i in range(0, len(st) - 1, 2)) and all(st[i] > st[i + 1] for i in range(1, len(st) - 1, 2)), "steps alternate")
 sb = next(r for r in rd("nss.csv") if r["tic"] == str(LEAD) and r["solution_type"] == "SB1"); has(body, f"Gaia DR4 gives a {float(sb['period']):.1f}-day orbit (significance {float(sb['significance']):.1f})", "lead binary")
-q = next(x for x in NB[str(LEAD)]["freqs"] if abs(x["f"] - 117.44) < .005); has(body, f"Its main signal lies {round(math.hypot(*q['mean_offset_arcsec']), 1)} arcsec from the star (error {q['err_arcsec']})", "lead offset")
+mf = max((c for c in C if c["tic"] == LEAD and any(abs(c["f"] - f) < .005 and p for f, p, *_ in claim[LEAD])), key=lambda c: c["amp_ppm"])["f"]; q = next(x for x in P2["stars"] if x["tic"] == LEAD and abs(x["f"] - mf) < .005)["floors"]["fit"]
+has(body, f"Its main signal lies {q['offset_arcsec']} arcsec from the star's image (error {q['err_arcsec']} per axis)", "lead offset")
 for t, ex in PT.items():
     if not ex["combined"]:
         ok(all("no starlight" in s.get("note", "") for s in ex["sectors"]), "no starlight " + t)
