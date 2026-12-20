@@ -61,16 +61,17 @@ def star(job):
     if not Z:
         return dict(tic=tic, n=0)
     Z, A, M = map(np.array, (Z, A, M)); n = len(Z); S = Z.sum(0); hi = F >= LO; peaks = []
-    S2 = S.copy()
-    for _ in range(8):
-        i = int(np.argmax(S2)); p = float(gamma.sf(S2[i], n))
-        if p > P_CUT:
-            break
-        j = abs(F - F[i]) <= TOL; per = [float(math.exp(-Z[k][j].max())) for k in range(n)]
-        best = int(np.argmin(per)); rest = [k for k in range(n) if k != best]
-        rep = float(gamma.sf(Z[rest].sum(0)[j].max(), n - 1)) if rest else None
-        peaks.append(dict(f=round(float(F[i]), 3), p=p, amp_ppm=round(float(np.sqrt((A[:, i] ** 2).mean()) * 1e6), 1), per_sector_p=per, p_without_best=rep))
-        S2[abs(F - F[i]) < 0.5] = 0
+    for band in (hi, ~hi):  # the fast band has its own list, so slow pulsation cannot crowd it out (A2)
+        S2 = np.where(band, S, 0)
+        for _ in range(8):
+            i = int(np.argmax(S2)); p = float(gamma.sf(S2[i], n))
+            if p > P_CUT:
+                break
+            j = abs(F - F[i]) <= TOL; per = [float(math.exp(-Z[k][j].max())) for k in range(n)]
+            best = int(np.argmin(per)); rest = [k for k in range(n) if k != best]
+            rep = float(gamma.sf(Z[rest].sum(0)[j].max(), n - 1)) if rest else None
+            peaks.append(dict(f=round(float(F[i]), 3), p=p, amp_ppm=round(float(np.sqrt((A[:, i] ** 2).mean()) * 1e6), 1), per_sector_p=per, p_without_best=rep))
+            S2[abs(F - F[i]) < 0.5] = 0
     top = float(S[hi].max()); ip = int(np.argmax(np.where(hi, S, 0)))
     return dict(tic=tic, n=n, sectors=used, peaks=peaks, top_f=round(float(F[ip]), 3), top_p=float(gamma.sf(top, n)),
                 noise_ppm=round(float(np.sqrt(1 / (1 / np.median(M[:, hi], axis=1) ** 2).sum()) * 1e6), 2), truth=truth)

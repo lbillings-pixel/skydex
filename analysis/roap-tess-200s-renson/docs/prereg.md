@@ -56,3 +56,6 @@ be tested. (b) TIC 411247704 (HD 196470) is a known roAp star at 133.40 /d (Hold
 not counted as new. It is the only target found in our list of 892 known stars (data/known). Rolo et al. 2026 do not print their target list, so
 the overlap with it is not checked. (c) The sector service returns a code 1751 for 47 stars; only sectors 56-111 are used: 729 stars with images,
 287 of them cool, 2,441 files.
+A2 (after gate 1 on the controls, before the target search): search.py listed at most 8 peaks over 10-216 /d, so a star with many slow pulsations
+could hide a fast one (control TIC 394124612). Now up to 8 peaks are listed separately above and below 60 /d. The detection threshold is unchanged.
+Gate 1 with the first version: 27 of 32 testable controls recovered.
