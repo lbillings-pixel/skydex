@@ -56,3 +56,8 @@ the search did not use. Prediction: each listed frequency is found within 0.05 /
 reported. A class A star that fails on all its frequencies is removed. HD 293920 (TIC 248996398) was searched in one sector only (class B); if its frequency is found in
 sector 110, that counts as its second sector and it is treated as class A from then on. This upgrade rule was written after seeing the class B list. Pixel data: the two latest searched
 sectors plus at most three unsearched ones per star, to limit the download. The search found 11 class A stars where 0.5-6 were expected.
+A2 (after the prediction test of A1 was run and seen): four of the nine unsearched sectors contain no starlight (median flux of the star's 3x3 pixels below 10 e/s, against 13,000-27,000 e/s
+in good sectors), because the star falls off the light-sensitive part of the detector: TIC 233611254 sectors 56 and 75, HD 293920 sector 110, TIC 363650701 sector 100. New rule for every star,
+based on brightness only: a sector with median flux below 100 e/s is not an observation. Effect: TIC 363650701 has no unsearched data, so its prediction cannot be tested, and it is not
+removed, although A1 read literally would remove it. HD 293920 stays class B and is not claimed. Unaffected: TIC 358406226 passes; TIC 233611254 passes on sector 74; HD 239278 (TIC 233273543)
+fails in three good sectors and is removed.

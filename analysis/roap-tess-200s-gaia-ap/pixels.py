@@ -56,7 +56,10 @@ def measure(cut, outp):
             if len(tm) < 2000:
                 rows.append(dict(sector=s, n=len(tm), note="too few points")); continue
             med = np.median(C, 0); b = med <= np.quantile(med, 0.4); C = C - np.median(C[:, b], 1)[:, None, None]
-            i, j = round(y0), round(x0); f = C[:, i - 1:i + 2, j - 1:j + 2].sum((1, 2)); ok = f > 0.5 * np.median(f); tm, C, f = tm[ok], C[ok], f[ok]
+            i, j = round(y0), round(x0); f = C[:, i - 1:i + 2, j - 1:j + 2].sum((1, 2))
+            if np.median(f) < 100:  # off the light-sensitive area: no starlight in the pixels (A2)
+                rows.append(dict(sector=s, n=len(tm), note=f'no starlight: median flux {np.median(f):.1f} e/s')); continue
+            ok = f > 0.5 * np.median(f); tm, C, f = tm[ok], C[ok], f[ok]
             c = search.clean(tm, f)
             tt, y, sd = c; z, a, m = search.norm_power(tt, y); Z.append(z); r = dict(sector=s, n=len(tt), ptp_ppm=round(sd * 1e6), freqs=[])
             H = C - median_filter(C, (217, 1, 1), mode="nearest"); e = abs(f / median_filter(f, 217) - 1) < 5 * sd; H, th = H[e], tm[e]
