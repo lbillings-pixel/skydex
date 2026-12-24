@@ -1,0 +1,88 @@
+# Pre-registration: luminous M33 stars that changed or vanished between Hubble (2017-18) and Webb (December 2026)
+
+Written before any calibrated mosaic or star catalogue of program 9622 was opened. Seen so far: file lists, headers (sizes, dates, readout), column names, footprints, and the number of
+Hubble stars per tile and magnitude.
+
+**Not blind to everything.** Two earlier runs by the same loop used the first tile of the same program (observation 007), and their results are known to the author:
+- `m33-vanished-stars-hst-jwst`: 638 bright stars (F814W < 19.0 or F160W < 16.5) tested in F150W for a fade of 2.5 mag or more. None vanished; 9 were foreground stars that had moved.
+  These moved by about 0.16 to 0.42 arcsec. The source finder missed two of them, a pair with common motion (PHATTER rows 30606 and 30607), which were found by eye.
+- `m33-dust-enshrouded-luminous-stars`: 1416 sources compared at 4.3 micron between program 2130 (2023-24) and December 2026. None changed by 2 mag or more. An exploratory rerun left 17 sources that
+  changed by 1-2 mag; they were not examined.
+
+New here: the second tile (observation 009), fainter stars, changes smaller than 2.5 mag, brightening, and three bands instead of one. For vanished stars, observation 007 is a
+repeat: every count and limit is given separately for stars tested for the first time (observation 009, and fainter stars in 007) and for those tested before. The repeat is not presented as new.
+
+## Question
+Which luminous stars of M33 faded, brightened or disappeared in about nine years, by more than the usual variation of giant stars, and does dust explain the change?
+
+## Data
+- Before: PHATTER photometry (Williams et al. 2021; GO 14610, 2017-18), six bands, Vega magnitudes.
+- After: calibrated mosaics (`_i2d`, science layer) of program 9622 in F090W, F150W, F212N, F360M, F430M (NIRCam) and F770W, F1000W, F2100W (MIRI); observations 007 and 009, 16-21 December 2026.
+  Exposure dates are read from the headers.
+- The F150W and F090W exposures have one readout group, so the brightest stars have saturated cores.
+
+## Samples, fixed now
+M33 modulus 24.67.
+- **H (Hubble-selected):** PHATTER stars with F160W < 18.0 or F814W < 19.5; the selecting band has S/N > 20, |sharpness| < 0.2 and crowding < 0.5 mag; F160W has S/N > 10; valid F150W pixels
+  at the position and in the background ring.
+- **G (supergiants), a part of H:** F160W < 15.7 or F814W < 18.0 (M_H < -9.0 or M_I < -6.7), above nearly all AGB stars.
+- **W (Webb-selected):** sources of the pipeline's F150W catalogue brighter than 18.0 (Vega, on the Hubble F160W scale), at any position covered by PHATTER in F160W.
+
+## Measurement
+1. Tie each mosaic to the PHATTER positions with stars (a shift and linear terms per 60 arcsec cell; target: median residual below 0.03 arcsec).
+2. Forced aperture photometry at each Hubble position: radius 0.10 arcsec, local background = median of the ring 0.3-0.5 arcsec, in F150W, F212N and F090W.
+3. Prediction from Hubble: F150W and F212N from F160W with a running median in F110W-F160W; F090W from F814W with a running median in F814W-F160W; separately for each tile. Fitted on stars
+   with residuals inside +-0.5 mag only.
+4. D150, D212, D090 = measured minus predicted magnitude. Positive means fainter in 2026.
+5. **Saturation:** a star with missing pixels within 0.06 arcsec of its centre, but data in the ring, is "present, saturated" in that band, never "vanished". Its change is then judged from the other two bands.
+
+## Classes
+- **V (vanished):** D150 >= 2.5, D212 >= 2.0 where F212N is usable, and the star is not "moved".
+- **Moved (not a change):** the same fade, but a Webb source within 5 arcsec has the predicted F150W and F212N brightness to within 0.6 mag and no PHATTER star of like brightness at its own place
+  (0.10 arcsec). Because a source finder can miss bright stars, the finder runs on the mosaics with blanked cores filled, and every V star is also looked at in a 12 arcsec field, in both images, before it counts.
+- **F (strong fade):** D150 >= 1.5 and D212 >= 0.8, not V.
+- **B (strong brightening):** D150 <= -1.5 and D212 <= -0.8; or a W source without any PHATTER star within 0.10 arcsec that predicts it to within 1.5 mag.
+- **S (supergiant change):** star of sample G with |D150| >= 0.6 and |D090| >= 0.8, same sign. If F150W is saturated: |D212| >= 0.6 and |D090| >= 0.8, same sign.
+
+AGB stars (Miras, dusty carbon stars) can reach classes F and B by normal pulsation. A star of class F or B with F160W > 15.7 in both epochs and a red colour (F110W-F160W > 0.7) is labelled "probable AGB variable"
+and is only counted. It is never a headline.
+
+## Gates before unblinding
+The list of real stars in classes V, F, B and S is not looked at until all gates are passed and committed. Until then only the central part (|D| < 0.5) of the real residuals is looked at.
+
+1. **Planted changes, in the field's own mess.** For each of at least 1000 sample stars (all of G, the rest at random over magnitude), a model star is added to the real mosaics at a position
+   displaced by 1-3 arcsec, so with the same crowding and background. Its brightness is the Hubble prediction plus (a) normal variation drawn from the measured central residuals, (b) the
+   planted change, and (c) saturation: pixels above the level at which real stars lose their cores are blanked. The point-spread function comes from isolated stars of the same mosaic.
+   Planted changes: 0, +1.0, +2.0, +3.0, erased, -1.0, -2.0 mag, the same in all bands; and a dusty fade (A_V = 10, so more in F090W than in F212N). The code that measures and classifies is the one used on the real stars.
+   - Erased stars are called V: at least 70%.
+   - +2.0 is called F, and -2.0 is called B: at least 70% each.
+   - +1.0 and -1.0 in sample G are called S: at least 70% each.
+   - 0 planted: at most 0.5% in any class.
+2. **Known variables (real positive control).** Published Mira or large-amplitude variables of M33 in the field must show a larger |D150| than other stars of the same F160W and colour
+   (rank test, p < 0.001). If no table can be obtained this is "not done", and the planted stars are the only positive control.
+3. **Known movers (real control).** The nine stars that had moved in the earlier run must all come out as "moved" and none as V, including the pair the earlier finder missed.
+4. **Same star, both tiles.** Stars covered by both observations (a few days apart) must agree: scatter of the D150 difference below 0.1 mag, and none differs by more than 0.6 mag.
+
+If a gate fails, the rule or the measurement is changed before unblinding and recorded as an amendment, once per gate; if it fails again, that class is dropped.
+
+## Tests for each star in a class (kill tests)
+1. Hubble was right: S/N > 10 in at least two bands, and a point source in the Hubble image itself.
+2. Not a blend: all Webb sources within 0.20 arcsec together are not consistent with the Hubble flux.
+3. Not motion: the "moved" test above, and Gaia DR4 positions carried to December 2026 for every Gaia star within 12 arcsec. No Gaia motion available is reported as such.
+4. Not an artefact: seen in every band that can show it, away from detector gaps, diffraction spikes and mosaic edges.
+5. A fresh subagent judges unlabelled, shuffled cut-out pairs (candidates, constant stars, planted changes) under a written rule.
+6. Known variable? UKIRT, Mira, Cepheid and luminous-blue-variable lists, Gaia DR4, SIMBAD, VSX, TNS, Skydex.
+7. A third date where one exists: Webb programs 2128, 2130, 3322, 3436, 6555; earlier Hubble images; Gaia and ZTF light curves for stars bright enough.
+8. Dust: F360M, F430M and MIRI fluxes at the position, against stars of the same Hubble colour and brightness.
+
+## Claim wording, by outcome
+- Class V survivors: "candidate vanished star". Never "failed supernova" without further data.
+- Class S, F, B survivors that are not known variables: "N luminous stars in M33 that faded/brightened by at least X mag between 2017-18 and December 2026 (two dates)", with "candidate" and the cause left open
+  unless a light curve or dust emission settles it. With a known variable: "known variable, new amplitude".
+- None: "None of N luminous stars changed by more than X", with the completeness from gate 1 and the 95% upper limit per star and year. Null result.
+
+## Value check
+Straight after unblinding and the kill tests, and before any review round, the operator gets a plain statement of what was found and whether it is worth a page.
+
+## Amendments
+(none yet)
