@@ -3,7 +3,7 @@ id: roman-1400-xmm-lss-tnos
 name: '{n_new} candidate distant Solar System objects in Roman images of the XMM-LSS field'
 batch_count: {n_new}
 short_description: '{n_new} candidate distant Solar System objects at {dmin}-{dmax} au in Roman images of December 2026; no orbits'
-claim: '{n_new} candidate distant Solar System objects in Roman survey images of the XMM-LSS field from 23-25 December 2026 (program 1400). None matches a known object in the sources we checked, but the services of the Minor Planet Center were not checked. Each was followed over {arc0}-{arc1} days, in {three_word} cases in only 3 epochs and otherwise in 4 to 6. Distances from Roman are {dmin}-{dmax} au, mostly 30-50 au, typically known to about {hw} per cent if the motion is that of a bound object; there are no orbits and no orbit classes. Typical brightness AB {mmed}, the median over up to four filters. In exposures not used for the search, {hn_seen} of the {hn_n} that could be tested were found at least once where predicted{hn_tag}; the {three_word} with only 3 epochs were not. Only {rev_new} of the {n_new}, chosen mostly at random, were checked by eye.'
+claim: '{n_new} candidate distant Solar System objects in Roman survey images of the XMM-LSS field from 23-25 December 2026 (program 1400). None matches a known object in the sources we checked, but the services of the Minor Planet Center were not checked. Each was followed over {arc0}-{arc1} days, in {three_word} cases in only 3 epochs and otherwise in 4 to 6. Distances from Roman are {dmin}-{dmax} au, mostly 30-50 au, typically known to about {hw} per cent if the motion is that of a bound object; there are no orbits and no orbit classes. Typical brightness AB {mmed}, the median over up to four filters. In exposures not used for the search, {hn_seen} of the {hn_n} that could be tested were found at least once where predicted{hn_tag}; the {three_word} with only 3 epochs were not. Only {rev_new} of the {n_new}, chosen mostly at random, were checked in the images, by an AI reviewer.'
 claim_type: candidate-detection
 status: candidate
 kind: Solar System moving-object candidate
@@ -35,7 +35,7 @@ summary_rows:
 - label: Unused exposures{hn_tag}
   value: '{hs_seen} of {hs_n} found at least once where predicted; brighter than AB 26: {hs_bseen} of {hs_b}'
   dim: 'AB 26 and fainter: {hs_fseen} of {hs_f}; with 3 or 4 epochs: {hw_seen} of {hw_n}; {hf_seen} detections at {hf_n} false places'
-- label: Checked by eye
+- label: Checked in the images (AI reviewer)
   value: '{rev_real} of the {rule_s} accepted: all judged to be moving'
   dim: '{rev_new} of them among the {n_new}; judged blind among {rev_dec} decoys; a first round was void'
 credit:
@@ -102,7 +102,7 @@ Other known objects could not test the search. {near_none} are near the field bu
 
 {n_faint} of the {n_new} new candidates are AB 26 or fainter, where the test is weaker. In the search field {h_every} of the {hs_n} were found in every exposure that covered them; {h_hit} of {h_cov} exposures held a match.
 
-Objects with few epochs did worse: {hw_seen} of {hw_n} with 3 or 4 epochs were found, against {hg_seen} of {hg_n} with 5 or 6. Not found: {h_missed}. {id3} have only 3 epochs and are the least certain of the list. {n_weak} of the {n_new} have 3 or 4 epochs.
+Objects with few epochs did worse: {hw_seen} of {hw_n} with 3 or 4 epochs were found, against {hg_seen} of {hg_n} with 5 or 6. Not found: {h_missed}. The plan removes objects brighter than AB 25.5 that are covered at least twice and not found. None was, but {nm_id} (AB {nm_mag}, 0 of {nm_n}) escapes by less than 0.01 mag; in all {nm_n} exposures a source of AB {nm_lo}-{nm_hi} lies within 0.1 arcsec of its predicted place, too bright to count as a match (perhaps the object blended with a faint galaxy). {id3} have only 3 epochs and are the least certain of the list. {n_weak} of the {n_new} have 3 or 4 epochs.
 
 {h_note} A reviewer had run the same test shortly before it, so its outcome was already known (prereg.md).
 
@@ -112,7 +112,7 @@ Objects with few epochs did worse: {hw_seen} of {hw_n} with 3 or 4 epochs were f
 
 **Planted distant objects.** Near ones do worse than the rates in the table at the top: at 10-15 au {p_near} per cent of those brighter than 26.5 and covered twice in 4 or more epochs were accepted. The condition that no allowed distance is below 8 au was not applied to them.
 
-**Detector and colour.** No two of the {nd_acc} detections of accepted objects lie within 3 pixels of each other on the same detector, none has a warning flag, and none lies where the same pixels held a catalogued source brighter than AB 18 in the hour before. No colour (F087 against each other filter) is more than 4 sigma from the median, allowing 0.15 mag for rotation.
+**Detector and colour.** The {nd_acc} detections of accepted objects never repeat a detector place, carry no warning flag, and never follow a source brighter than AB 18 on the same pixels within the hour. No colour is more than 4 sigma from the median, allowing 0.15 mag for rotation.
 
 **Images.** A fresh AI reviewer who did not know which pictures were real judged {rev_real} accepted objects and {rev_dec} different decoys: it judged all {rev_real} to be moving and no decoy. This was the second round; the first is void because its decoys could be recognised (image_review.md). The other {rev_rest} accepted objects of the search field were not looked at.
 
