@@ -24,3 +24,9 @@ same image. That gives the decoys away, so round 1 does not count as a pass.
 panels 1, 2, 3 and 4 are those of a real case, laid over a blank place (12) or a stationary point source of similar brightness (12). So panel 3 and panel 4 are different places
 in one image for every case, and in the stationary cases the source is at the centre of panel 1 and panel 4 only. Expected verdicts: blank EMPTY, stationary STATIONARY.
 Pass mark unchanged. The reviewer is not told of round 1. The decoys come from 6 of the image sets.
+
+## Round 2, result: pass
+36 of 36 real cases MOVING; no decoy MOVING (stationary: 12 STATIONARY; blank: 10 EMPTY, 2 UNCLEAR). One stationary decoy was drawn twice (cases 23 and 40),
+so there are 23 independent decoys. The reviewer's least certain verdict on a real case is 12 (a faint blob about 3 pixels from the centre of panel 4). The reviewer noted that
+stationary cases share a pattern (nothing in panel 3, panel 2 displaced): that is what a fixed source looks like along a moving path, and is what the rule tests.
+The check covers 36 of the 171 accepted objects of the search set.
