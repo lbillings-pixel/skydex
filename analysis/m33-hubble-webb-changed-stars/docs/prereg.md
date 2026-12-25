@@ -163,4 +163,9 @@ The failure is to be stated on the page. Class S stays exploratory. The owner al
 **A12, one sentence added to a caveat, before publication, AFTER unblinding.** Asked for by the owner after the review of the A11 edits. No cut, claim, number or class was changed.
 - The caveat on the plan's rule for "probable AGB variables" did not say what A4 says about stars like this one in class V: that they "are treated the same way". Without it a reader would think that the star fell through a gap in the rule. The page now quotes A4 and says that it spells out only what to call them.
 
+**A13, the point "Not only in K" rewritten, before publication, AFTER unblinding.** Asked for by the owner after the review of the A11 and A12 edits. No claim, cut, class, summary row or lead number was changed.
+- The new text replaces the one that A11 describes. The corrected lower values, and the words that leave open which value is right, are no longer on the page; the corrected values are only in the details file. The page now says that the Spitzer comparison alone does not prove a fade.
+- Reason: the page gave only medians, but single sources scatter widely. Within 1 arcmin, 10 of 56 sources at 3.6 micron and 8 of 33 at 4.5 micron look fainter with Webb by at least as much as this star (`star10632/spitzer_level.py`).
+- A11 speaks of "two changes to the caveats". One of the two, the change on the Spitzer values, was in the section Measured.
+
 **Known limits.** Planted stars test the Webb side only; errors in the Hubble catalogue are met by the kill tests, not by the gates.

@@ -31,6 +31,13 @@
     "leaves": 0.788531
    }
   },
+  "at_least_as_much_within_60": 10,
+  "within_300": {
+   "sources": 620,
+   "offset": 0.57629,
+   "scatter": 0.619084,
+   "leaves": 1.271091
+  },
   "neighbours_share": 0.033944,
   "like_the_star": {
    "sources": 36,
@@ -70,6 +77,13 @@
     "scatter": 0.740212,
     "leaves": 0.450774
    }
+  },
+  "at_least_as_much_within_60": 8,
+  "within_300": {
+   "sources": 405,
+   "offset": 0.310122,
+   "scatter": 0.537333,
+   "leaves": 0.695158
   },
   "neighbours_share": 0.040209,
   "like_the_star": {
