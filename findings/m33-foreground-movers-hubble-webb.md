@@ -1,7 +1,7 @@
 ---
 id: m33-foreground-movers-hubble-webb
 name: 'A T dwarf candidate of our own Galaxy moving in front of M33'
-short_description: '112 mas per year between Hubble and Webb, with methane colours; type roughly T0-T6 from colours, no spectrum'
+short_description: 'A T dwarf candidate in front of M33 moved 1.04 arcsec between Hubble and Webb; roughly T0-T6 from colours, no spectrum'
 claim: 'A faint star of our own Galaxy that moves in front of the galaxy M33 is a T dwarf candidate, that is, probably a brown dwarf. Between Hubble images of August 2017 and Webb images of December 2026 it moved 1.04 arcsec (112 mas per year), and a Webb image of January 2024 shows it on the way. Between 3.6 and 4.3 micron its colours show the dip expected from methane: they match model atmospheres of 1100-1200 K with vertical mixing or about 1400 K without, and none of 1800 K or hotter. Its type, roughly T0-T6, rests on colours alone; there is no spectrum and no measured distance. The same search found five slower stars with the colours of late M or early L dwarfs.'
 claim_type: archival candidate
 status: candidate

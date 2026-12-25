@@ -20,7 +20,7 @@ sm = lambda label, value, dim="": f"- label: {label}\n  value: {q(value)}" + (f"
 front = f"""---
 id: {ID}
 name: 'A T dwarf candidate of our own Galaxy moving in front of M33'
-short_description: '{mu:.0f} mas per year between Hubble and Webb, with methane colours; type roughly {TR} from colours, no spectrum'
+short_description: 'A T dwarf candidate in front of M33 moved {shift:.2f} arcsec between Hubble and Webb; roughly {TR} from colours, no spectrum'
 claim: {q(claim)}
 claim_type: archival candidate
 status: candidate
