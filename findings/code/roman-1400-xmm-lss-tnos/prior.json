@@ -1,0 +1,9 @@
+{
+ "date": "2026-12-25",
+ "sources": "[Skydex and its open PRs, JPL Small-Body Identification, SkyBoT, arXiv, Zenodo, GitHub, web search]",
+ "result": "No candidate matches a known or published object in these sources; the services of the Minor Planet Center (MPChecker, Isolated Tracklet File) were not checked",
+ "text": "## Prior work\nOnly one moving object from this Roman program had been published before: J022540.9-044643, seen on one night by @obergnick (24 December 2026). We follow it through all six epochs. XMM35B, XMM38A and XMM40D are discoveries of @OortCloudd from Rubin and DECam images, and are also in the survey list of @gioelecerati as GCT0191, GCT0209 and GCT0427. Linking Roman catalogues between visits is not new: see roman-1020-kbo-candidates (@rokkeds) and roman-1086-tno-candidates-cross-visit (@skaftisveins).\n\nNot checked: the services of the Minor Planet Center (MPChecker and the Isolated Tracklet File of unlinked detections), which could hold some of the brighter candidates, and other published Skydex objects with too few data for an orbit.",
+ "commit_plan": "0b493f1df198d1a7c8a8485786afe943b2ba6207",
+ "commit_open": "7efea6146276733d3031ac25206f5beb95c5aa78",
+ "code_line": "Code and history: https://github.com/lbillings-pixel/skydex/tree/3f640cbe46b36dcea740cf3a33d8f48a8319760f/analysis/roman-1400-xmm-lss-tnos"
+}

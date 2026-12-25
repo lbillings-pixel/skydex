@@ -1,0 +1,56 @@
+{
+ "F106 of pass 72, search": {
+  "objects": 22,
+  "seen": 16,
+  "bright": 8,
+  "bright_seen": 7
+ },
+ "F106 of pass 72, development": {
+  "objects": 26,
+  "seen": 22,
+  "bright": 14,
+  "bright_seen": 13
+ },
+ "F106 of pass 72, both sets": {
+  "objects": 48,
+  "seen": 38,
+  "bright": 22,
+  "bright_seen": 20
+ },
+ "pass 73, search": {
+  "objects": 28,
+  "seen": 24,
+  "bright": 13,
+  "bright_seen": 12
+ },
+ "pass 73, development": {
+  "objects": 40,
+  "seen": 39,
+  "bright": 22,
+  "bright_seen": 22
+ },
+ "pass 73, both sets": {
+  "objects": 68,
+  "seen": 63,
+  "bright": 35,
+  "bright_seen": 34
+ },
+ "all, search": {
+  "objects": 32,
+  "seen": 28,
+  "bright": 15,
+  "bright_seen": 15
+ },
+ "all, development": {
+  "objects": 43,
+  "seen": 41,
+  "bright": 24,
+  "bright_seen": 24
+ },
+ "all, both sets": {
+  "objects": 75,
+  "seen": 69,
+  "bright": 39,
+  "bright_seen": 39
+ }
+}

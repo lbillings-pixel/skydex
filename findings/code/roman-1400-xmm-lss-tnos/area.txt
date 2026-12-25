@@ -1,0 +1,4 @@
+any epochs >= 3 epochs: development 1.94, search 7.56 sq deg, ratio 3.89
+any epochs >= 4 epochs: development 1.71, search 7.39 sq deg, ratio 4.31
+without F106 >= 3 epochs: development 1.94, search 7.56 sq deg, ratio 3.89
+without F106 >= 4 epochs: development 1.55, search 6.51 sq deg, ratio 4.19

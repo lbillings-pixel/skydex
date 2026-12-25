@@ -1,0 +1,8 @@
+Planted slow asteroids, search field, five strips (plant.py, 1,500 each): number with detections in 3 or more epochs
+with 6+ detections in 3+ epochs available: 903
+with 6+ detections in 3+ epochs available: 1393
+with 6+ detections in 3+ epochs available: 1436
+with 6+ detections in 3+ epochs available: 1437
+with 6+ detections in 3+ epochs available: 1405
+Development set: 5,469 with detections in 3 or more epochs (amendment A2)
+Search field, AB 26-27.5: 1709 of 4,000 planted (plant.py with these magnitudes, after the review) had detections in 3 or more epochs

@@ -1,0 +1,31 @@
+name,source,ra_deg,dec_deg,mjd_utc,place_3sigma_arcsec,n_obs,arc_days,deg_from_field_centre,searched_exposures,searched_epochs,unsearched_exposures,arcsec_to_nearest_searched_edge
+2008 SP266,"JPL Horizons, observer Roman",37.92274,-5.21116,61398.2,0.1,344,7056,2.29,0,0,0,2073
+2013 TJ229,"JPL Horizons, observer Roman",37.65432,-5.48799,61398.2,3.582,29,3707,2.1,0,0,0,1012
+2015 TP362,"JPL Horizons, observer Roman",36.41444,-3.93329,61398.2,2.264,61,2568,1.19,16,6,2,7
+2015 TQ454,"JPL Horizons, observer Roman",33.75732,-3.92616,61398.2,201.979,7,796,2.1,0,0,0,697
+2017 RZ137,"JPL Horizons, observer Roman",36.83715,-3.26019,61398.2,15.522,11,1513,1.98,10,6,0,25
+2017 SN403,"JPL Horizons, observer Roman",65.2687,2.90884,61398.2,645982.39,5,33,30.59,0,0,0,
+2025 VG39,"JPL Horizons, observer Roman",36.07616,-3.87253,61398.2,,23,38,1.07,14,6,3,0
+2025 VJ39,"JPL Horizons, observer Roman",38.06477,-5.54166,61398.2,,12,38,2.5,0,0,0,2456
+2025 WX46,"JPL Horizons, observer Roman",37.40003,-4.27979,61398.2,,11,49,1.84,0,0,1,192
+XMM35B,published on Skydex,34.82296,-4.22995,61398.2,0.15,,,1.03,16,6,0,0
+XMM38A,published on Skydex,34.29938,-5.60398,61398.2,0.15,,,1.54,16,6,0,14
+XMM40D,published on Skydex,34.63509,-4.89816,61398.2,0.3,,,1.01,14,6,0,1
+XMM41C,published on Skydex,33.71933,-5.35986,61398.2,0.3,,,1.99,0,0,0,923
+GCT0219,published on Skydex,37.62567,-6.89548,61398.2,10.95,,,2.84,0,0,0,1730
+J022540.9-044643,published on Skydex,36.41215,-4.77669,61398.2,6.0,,,0.76,16,6,3,3
+X011,published on Skydex,47.31412,7.01598,61398.2,190.48,,,16.62,0,0,0,
+W004,published on Skydex,56.01442,9.34031,61398.2,209.76,,,24.76,0,0,0,
+W005,published on Skydex,59.12231,-14.44786,61398.2,7125.06,,,25.02,0,0,0,
+W006,published on Skydex,56.08046,-2.54201,61398.2,1670.99,,,20.52,0,0,0,
+X003,published on Skydex,44.88057,0.47462,61398.2,642.59,,,10.65,0,0,0,
+X004,published on Skydex,55.1408,8.16203,61398.2,1565.86,,,23.39,0,0,0,
+X008,published on Skydex,50.12277,-1.37224,61398.2,1198.75,,,14.86,0,0,0,
+Z003,published on Skydex,58.7977,-8.36159,61398.2,4358.3,,,23.25,0,0,0,
+Y002,published on Skydex,54.49451,1.57857,61398.2,133.56,,,19.89,0,0,0,
+Y004,published on Skydex,47.71209,-5.62307,61398.2,138.2,,,12.04,0,0,0,
+GCT0052,published on Skydex,33.17442,-4.20959,61398.2,47.91,,,2.55,0,0,0,2872
+GCT0418,published on Skydex,38.53886,-3.13315,61398.2,225.95,,,3.35,0,0,0,4042
+H15S001,published on Skydex,48.45889,-4.63279,61398.2,13.74,,,12.77,0,0,0,
+H476281,published on Skydex,62.05186,0.61143,61398.2,0.93,,,26.93,0,0,0,
+HSC-SXDS-26917,published on Skydex; angular motion since 2015 only,,,,,,,17.8,0,0,0,

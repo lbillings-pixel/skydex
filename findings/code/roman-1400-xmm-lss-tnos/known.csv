@@ -1,0 +1,7 @@
+name,id,mjd_utc,predicted_ra_deg,predicted_dec_deg,our_ra_deg,our_dec_deg,offset_arcsec,orbit_distance_au,n_obs,arc_of_observations_days,source
+XMM38A,R1400-K001,61398.25325,34.298837,-5.603771,34.298872,-5.603738,0.2,37.2,,,"published orbit on Skydex, own propagation"
+XMM40D,R1400-K002,61398.17742,34.635295,-4.898211,34.635347,-4.898176,0.2,40.4,,,"published orbit on Skydex, own propagation"
+XMM35B,R1400-K003,61398.07708,34.824252,-4.230417,34.824345,-4.230354,0.4,34.5,,,"published orbit on Skydex, own propagation"
+2025 VG39,R1400-K004,61398.32507,36.074711,-3.871901,36.065628,-3.875971,35.8,39.2,23,38,"JPL small-body identification; distance from JPL Horizons, observer Roman"
+2015 TP362,R1400-K006,61398.13352,36.415081,-3.933354,36.415046,-3.933308,0.2,40.3,61,2568,"JPL small-body identification; distance from JPL Horizons, observer Roman"
+2017 RZ137,R1400-K007,61398.36896,36.835278,-3.259614,36.835369,-3.259481,0.6,38.3,11,1513,"JPL small-body identification; distance from JPL Horizons, observer Roman"
