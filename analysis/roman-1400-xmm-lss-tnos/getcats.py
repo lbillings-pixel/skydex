@@ -20,7 +20,7 @@ inv, out = json.load(open(sys.argv[2])), Path(sys.argv[3])
 out.mkdir(parents=True, exist_ok=True)
 # development strip (RA >= 36.60, with a margin) first, then by time
 want = sorted((r["ra"] < 36.50, r["exposure_start_time"], r["fileSetName"]) for r in inv
-              if r["program"] == 1400 and r["pass"] in (61, 62, 72) and r["detector"])
+              if r["program"] == 1400 and r["pass"] in (61, 62, 72, 73) and r["detector"])
 print(len(want), "catalogues wanted", flush=True)
 missing, t0, done, row = [], time.time(), 0, 0
 MAX_ROW, MAX_ALL = 3, 20

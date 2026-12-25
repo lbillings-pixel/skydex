@@ -95,7 +95,7 @@ def make(tools, planf, cache, out, key):
                     if 0 <= iy + a_ < d.shape[0] and 0 <= ix + b_ < d.shape[1]: c[a_ + H, b_ + H] = d[iy + a_, ix + b_]
             np.save(cache / f"{n}_{q}.npy", c)
         im.unlink(); print(f, d.shape, flush=True)
-    o = np.random.default_rng(77).permutation(len(P)); K = {}
+    o = np.random.default_rng(len(Path(planf).name)).permutation(len(P)); K = {}
     for num, n in enumerate(o, 1):
         fig, ax = plt.subplots(1, 4, figsize=(12, 3.3))
         for q in range(4):

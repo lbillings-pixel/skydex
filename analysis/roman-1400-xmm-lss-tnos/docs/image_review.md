@@ -15,3 +15,12 @@ yes / no / unclear, and is it a point, extended, or an artefact (spike, streak, 
 - UNCLEAR: anything else, or an artefact at the centre.
 **Pass**: at least 90 per cent of the real cases are MOVING, and no decoy is. A real case judged STATIONARY, or an artefact, is looked at again by a second fresh reviewer at larger size
 and leaves the headline if confirmed. EMPTY or UNCLEAR real cases fainter than S/N 7 in the panels are reported, not removed.
+
+## Round 1 is void (25 December, after its verdicts, before round 2 was built)
+All 36 real cases were judged MOVING and no decoy was, but the reviewer pointed out that in every decoy panels 3 and 4 were the same picture: a fixed sky place in the
+same image. That gives the decoys away, so round 1 does not count as a pass.
+
+**Round 2** (`cutouts2.py`, a new fresh reviewer, same rule, same 36 real cases, new numbering). Decoys now follow the path of a real object: the steps between
+panels 1, 2, 3 and 4 are those of a real case, laid over a blank place (12) or a stationary point source of similar brightness (12). So panel 3 and panel 4 are different places
+in one image for every case, and in the stationary cases the source is at the centre of panel 1 and panel 4 only. Expected verdicts: blank EMPTY, stationary STATIONARY.
+Pass mark unchanged. The reviewer is not told of round 1. The decoys come from 8 of the image sets.
