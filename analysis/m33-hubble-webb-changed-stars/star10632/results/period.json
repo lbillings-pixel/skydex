@@ -55,6 +55,10 @@
   "Webb Jan 2024": 0.42,
   "Webb Dec 2026": 0.56
  },
+ "h_aug2017_expected": [
+  15.1,
+  15.5
+ ],
  "next_maximum_if_cycle_goes_on": {
   "K": [
    "2027-01-18",

@@ -24,6 +24,10 @@ q = fit(out["all"]["period"], B)[2]; out["k_full_swing_all"] = round(2 * float(q
 f = max((sum(fit(P, bb)[2]["K"]), P) for P in np.arange(700, 1101, 5.) for bb in (B, {"K": B["K"]})); out["faintest_k_any_fit_700_1100"] = round(float(f[0]), 2)
 u = [r for r in N if r["source"] == "UHS DR3"][0]; c, ph, q = fit(out["all"]["period"], B); out["k_nov2018_predicted"] = round(float(q["K"][0] - q["K"][1] * np.cos(2 * np.pi * (float(u["mjd"]) / out["all"]["period"] - ph))), 2); out["k_nov2018_seen"] = float(u["mag"])
 c, ph, q = fit(out["all"]["period"], B); P = out["all"]["period"]; out["phase_all"] = {n: round((t / P - ph) % 1, 2) for n, t in (("Hubble Aug 2017", 57974.7), ("Webb Aug 2022", 59809.8), ("Webb Jan 2024", 60326.1), ("Webb Dec 2026", 61395.3))}
+# Hubble, 2017-08-09: H expected from the two UKIRT H points (which fix mean and swing) for every allowed period of the joint fit
+hh = a([(r["mjd"], r["mag"]) for r in csv.DictReader(open(sys.argv[1])) if r["band"] == "H"]); e = []
+for P in np.arange(out["all"]["low"], out["all"]["high"] + 1, 5.): ph = fit(P, B)[1]; f = lambda t: -np.cos(2 * np.pi * (t / P - ph)); z = (hh[1, 1] - hh[0, 1]) / (f(hh[1, 0]) - f(hh[0, 0])); e.append(hh[0, 1] + z * (f(57974.7) - f(hh[0, 0])))
+out["h_aug2017_expected"] = [round(float(min(e)), 2), round(float(max(e)), 2)]
 # if the old cycle still ran: the first maximum after the last Webb date, for every allowed period of each fit
 import datetime as dt  # noqa: E402
 nx = {}
