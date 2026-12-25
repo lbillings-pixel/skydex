@@ -151,3 +151,12 @@ catalogues of about 1,728) and a further epoch, pass 73 F129, has begun to arriv
   for colour. The same is done at 8 false places per object, 60 arcsec away around it. Only objects whose predicted places are inside at least 2 held-out exposures count.
 - **Expectation:** at least 80 per cent of the accepted objects brighter than AB 26 succeed. If fewer do, the headline count is not claimed until the
   cause is known. An object covered by at least 2 held-out exposures, brighter than AB 25.5 and seen in none, is listed as "not confirmed" and leaves the headline.
+
+---
+# Deviation log, written after the search set was opened
+
+- **F106 of pass 72.** A3 links the F106 catalogues listed at MAST when the main download ended (1,399). The downloader's own limit of 25 failed
+  files (all "not found" at MAST although listed) stopped it, without a further retry, so 1,256 were linked. This was noticed when the
+  results came out. The remaining 143 are not added; they join the held-out set. No cut was changed.
+- **First result, frozen cuts:** search set 171 accepted, 14 provisional; development set 51 accepted, 9 provisional (one more than before: F106 was more complete).
+  One accepted object fails kill test 4 (leave one epoch out, 4.2 sigma) and leaves the headline count.
