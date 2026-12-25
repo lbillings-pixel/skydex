@@ -123,3 +123,15 @@ closed: its catalogues were about half downloaded and had not been merged, filte
    search set alone.
 
 The expected count for the search set (A1) now scales from 51 accepted, not 59.
+
+---
+# Correction to A1 and rule for the catalogued controls (still before the search set is opened)
+
+- A1 says that the longest chain in the 26 controls had 5 detections. That is wrong: seven controls hold chains of 6 (eight chains), all in exactly 2
+  epochs; the longest chain in 3 or more epochs had 5. No control chain passes the A1 or A2 rule, so no cut changes.
+- Catalogued bodies beyond 5 au (`known.py`: JPL small-body identification from Roman's own position, 23-25 December, six times) were looked up
+  before opening: 2013 TJ229, 2015 TP362, 2015 TQ454, 2017 RZ137, 2025 VG39, 2025 WX46. They and J022540.9-044643 are the positive controls.
+- A chain is identified with a catalogued body if it lies within 30 arcsec of the predicted place at the same time and its rate agrees within 0.1 arcsec/h
+  on each axis. An offset beyond 30 arcsec with an agreeing rate is reported as "possible, not identified". Each control outside the footprint of
+  3 epochs, or missed, is listed with the reason.
+- The packet states how many accepted objects have only 3 epochs. "0 of 5,469 planted asteroids" is the result of this test, not a guarantee.
