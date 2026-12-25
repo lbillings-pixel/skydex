@@ -172,7 +172,7 @@ fluxes.csv, straight lines between bands, 0.86 Mpc, in solar luminosities. The 2
 A fresh agent judged 14 shuffled pairs of pictures (dates in random order) under a rule written first: this star, 8 constant neighbours, 5 planted changes. Round 1 failed its control: our planted 2.15 mag fades looked like damaged pixels. In round 2 all 3 were called fainter, all 8 constant stars the same, and this star fainter, point-like, neighbours alike. Files: judge_r1_*, judge_r2_*, judge_scores.txt.
 
 ## 7. Amendments to the plan
-A1-A3 before the search results were seen: saturation, badly aligned places, gates as met. After: A4 (A3 was too favourable; "vanished" not to be used for red stars that are still visible), A5 (Webb-selected half; tests of this star), A6 (the owner's decision), A7 (tests for this page, all chosen after seeing the star), A8, A9 and A10 (changes after the reviews of this page), A11 (two changes to the caveats after the last review, before publication).
+A1-A3 before the search results were seen: saturation, badly aligned places, gates as met. After: A4 (A3 was too favourable; "vanished" not to be used for red stars that are still visible), A5 (Webb-selected half; tests of this star), A6 (the owner's decision), A7 (tests for this page, all chosen after seeing the star), A8, A9 and A10 (changes after the reviews of this page), A11 (two changes to the caveats after the last review, before publication), A12 (one sentence about A4 added to a caveat, before publication).
 
 ## 8. The planned tests of a changed star
 1. Hubble was right: signal-to-noise above 10 in all four bands used (F475W 19.7, F160W 1489); a point source in the F160W image.
