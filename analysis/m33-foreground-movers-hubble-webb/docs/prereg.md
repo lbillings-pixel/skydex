@@ -99,8 +99,10 @@ Dates and times are those of the commits (git log).
   All gates were run again with the final rule and pass (results/gates_final.txt). First result: results/gate_4_first.txt. unblind.py was written and committed before it was run.
 
 ## Changes after unblinding
-Asked for by the independent red team of 2026-12-25. None was used to select or drop a star; the list of nine stars and their verdicts are the same.
+The first three were asked for by the independent red team of 2026-12-25; the others were made before it. None was used to select or drop a star; the list of nine stars and their verdicts are the same.
 - **Type ranges.** The range of types was "chi-squared minimum + 4". For the T star the minimum itself is 9.1 for 4 degrees of freedom, so that range (T0-T4) was too narrow. The errors are now scaled to the misfit, by the same rule for all nine
   stars: minimum + 4 max(1, minimum / degrees of freedom). For the T star this gives L1-T6. The L types that fit are ruled out by the methane colours, a judgement made after the result; the page says "roughly T0-T6".
 - **Model temperature.** The page first quoted only the better of the two ATMO 2020 sets (with vertical mixing, 1100-1200 K). It now quotes the equilibrium set too (about 1400 K).
 - **Recall of gate 3.** The page now also gives the first version of the L and T dwarf test (see A2).
+- **Measurements not in the plan.** The F405N magnitude of the T star, the new F814W measurement at its true place, the comparison with model atmospheres, the false pairs split by the S/N of the Hubble magnitude, and the recall with larger
+  Hubble position errors were all added after unblinding.
