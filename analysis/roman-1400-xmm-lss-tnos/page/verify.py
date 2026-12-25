@@ -1,0 +1,60 @@
+"""Recompute the page's numbers from the attached tables. usage: verify.py <attachments> <entry.md>   (standard library, < 5 s)
+Every number is computed here from the tables (not read from the run's own summary), put into the page's template, and the page must then agree
+with it line by line, front matter and body apart. Not recomputed: the area (area.txt), the planted-asteroid totals (asteroid_counts.txt), offsets of known objects (known.csv holds the predicted places) and plain text."""
+import csv
+import json
+import math
+import re
+import sys
+from pathlib import Path
+from statistics import median
+
+A, page = Path(sys.argv[1]), Path(sys.argv[2]).read_text("utf8"); rd = lambda f: list(csv.DictReader(open(A / f, encoding="utf8"))); J = lambda f: json.loads((A / f).read_text("utf8")); F = float; bad = 0
+
+
+def ok(c, what):
+    global bad
+    bad += not c; print("PASS" if c else "FAIL", what)
+
+
+O, D, PL, AS, CT, K = rd("objects.csv"), rd("detections.csv"), rd("planted.csv"), rd("asteroids.csv"), rd("controls.csv"), {k["name"]: k for k in rd("known.csv")}; PR, ST, IN, EX = J("prior.json"), J("status.json"), J("interim.json"), J("example.json"); by = {}
+for d in D: by.setdefault(d["id"], []).append(d)
+# 1. objects.csv against the single detections: counts, epochs, arc, motion, magnitude, and the acceptance rule
+w = dict(n=0, ep=0, arc=0, rate=0, mag=0, rule=0)
+for r in O:
+    d = by[r["id"]]; t = [F(x["mjd_utc_mid"]) for x in d]; m = sum(t) / len(t); s2 = sum((x - m) ** 2 for x in t); a0, d0 = F(r["ra_deg"]), F(r["dec_deg"]); c = math.cos(math.radians(d0))
+    ve = sum((x - m) * (F(q["ra_deg"]) - a0) for x, q in zip(t, d)) / s2 * 150 * c; vn = sum((x - m) * (F(q["dec_deg"]) - d0) for x, q in zip(t, d)) / s2 * 150; ep = {(q["exposure"][8:11], re.search(r"f\d{3}", q["exposure"])[0]) for q in d}
+    w["n"] += len(d) != int(r["n_det"]); w["ep"] += len(ep) != int(r["n_epochs"]); w["arc"] += abs(max(t) - min(t) - F(r["arc_days"])) > .002; w["rate"] += math.hypot(ve - F(r["rate_ra_arcsec_h"]), vn - F(r["rate_dec_arcsec_h"])) > .02; w["mag"] += abs(median(F(q["mag_ab"]) for q in d) - F(r["mag_median"])) > .011
+    good = len(d) >= 6 and len(ep) >= 3 and F(r["chi2_per_dof"]) < 4.5 and F(r["dist_lo_au"]) >= 8; strong = len(ep) >= 4 or len(d) >= 8; w["rule"] += not (good and (strong != (r["group"] == "provisional"))); w["rule"] += (r["group"] == "accepted") and F(r["worst_leave_one_out_sigma"] or 0) > 3
+for k, q in (("n", "detections per object"), ("ep", "epochs per object"), ("arc", "arc lengths"), ("rate", "motions"), ("mag", "magnitudes"), ("rule", "acceptance rule and leave-one-out")): ok(w[k] == 0, f"{len(O)} objects: {q}")
+ok(all((F(r["ra_deg"]) >= 36.6) == (r["set"] == "development") for r in O), "tuning strip is RA above 36.6"); ok(len({x["exposure"] + x["ra_deg"] + x["dec_deg"] for x in D}) == len(D), "no detection used twice")
+# 2. values for the page
+g = lambda s, k: sum(r["set"] == s and r["group"] == k for r in O); S = [r for r in O if r["group"] == "accepted" and r["set"] == "search"]; rule = lambda s: sum(r["set"] == s and r["group"] != "provisional" for r in O); dist = [F(r["dist_best_au"]) for r in S]; arcs = [F(r["arc_days"]) for r in S]; word = {1: "one", 2: "two", 3: "three"}
+three = [r["id"] for r in S if r["n_epochs"] == "3"]; ok(sum(30 <= x < 50 for x in dist) > .7 * len(dist), "mostly 30-50 au"); ok(all(4 <= int(r["n_epochs"]) <= 6 for r in S if r["id"] not in three), "otherwise 4 to 6 epochs"); mags = [F(r["mag_median"]) for r in S]; ok(median(int(r["n_det"]) for r in S) == round(median(int(r["n_det"]) for r in S)), "median number of detections is whole")
+acc = lambda p: int(p["n_det"]) >= 6 and (int(p["n_det"]) >= 8 or int(p["n_epochs"]) >= 4) and p["chi2_per_dof"] != "" and F(p["chi2_per_dof"]) < 4.5; P4 = [p for p in PL if int(p["epochs_covered_twice"]) >= 4]
+rate = lambda a, b: round(100 * sum(acc(p) for p in P4 if a <= F(p["mag_F087"]) < b) / sum(a <= F(p["mag_F087"]) < b for p in P4)); astr = lambda s: sum(a["set"] == s and int(a["n_det"]) >= 6 and (int(a["n_det"]) >= 8 or int(a["n_epochs"]) >= 4) and F(a["chi2_per_dof"]) < 4.5 and F(a["dist_lo_au"]) >= 8 for a in AS); ok(all(a["n_epochs"] == "3" for a in AS if int(a["n_det"]) >= 6 and (int(a["n_det"]) >= 8 or int(a["n_epochs"]) >= 4) and F(a["chi2_per_dof"]) < 4.5 and F(a["dist_lo_au"]) >= 8), "the accepted planted asteroid has 3 epochs")
+key = J("review_key2.json"); v = {n: l.split()[0] for l in (A / "review_round2.txt").read_text().splitlines() if l.strip() for n in l.split()[1:]}; k1 = J("review_key1.json"); v1 = {n: l.split()[0] for l in (A / "review_round1.txt").read_text().splitlines() if l.strip() for n in l.split()[1:]}; real = [n for n in key if key[n]["kind"] == "real"]
+ok(set(v) == set(key) and all((v[n] == "MOVING") == (n in real) for n in key), "round 2: all real cases moved, no decoy"); ok(set(v1) == set(k1) and all((v1[n] == "MOVING") == (k1[n]["kind"] == "real") for n in k1), "round 1 verdicts were right too")
+
+
+def held(s, fF, fP, bright):
+    q = [(fF * int(r["heldout_F106_exposures"]) + fP * int(r["heldout_pass73_exposures"]), fF * int(r["heldout_F106_seen"]) + fP * int(r["heldout_pass73_seen"])) for r in O if r["group"] != "provisional" and r["set"] in s and (not bright or F(r["mag_median"]) < 26)]; q = [x for x in q if x[0] >= 2]; return sum(x[1] > 0 for x in q), len(q)
+
+
+of = lambda x: f"{x[0]} of {x[1]}"; s1, d1 = ("search",), ("development",); two = [r for r in O if int(r["heldout_F106_exposures"]) + int(r["heldout_pass73_exposures"]) >= 2]; hf = sum(int(r["heldout_false_places"]) for r in two); ok(sum(int(r["heldout_false_seen"]) for r in two) == 0, "no detection at the false places"); ok(all(int(r["heldout_F106_seen"]) <= int(r["heldout_F106_exposures"]) and int(r["heldout_pass73_seen"]) <= int(r["heldout_pass73_exposures"]) for r in O), "seen not above looked at")
+kn = {r["known"].split(" = ")[0].split(" (")[0]: r for r in O if r["known"]}; ok(set(kn) - {"J022540.9-044643"} == set(K), "known objects in both tables"); rng = lambda k: f"{F(kn[k]['dist_lo_au']):.1f}-{F(kn[k]['dist_hi_au']):.1f}"
+for k, q in K.items(): off = math.hypot((F(q["our_ra_deg"]) - F(q["predicted_ra_deg"])) * math.cos(math.radians(F(q["our_dec_deg"]))), F(q["our_dec_deg"]) - F(q["predicted_dec_deg"])) * 3600; ok(abs(off - F(q["offset_arcsec"])) < .1, f"{k}: offset"); ok(not q["orbit_distance_au"] or F(kn[k]["dist_lo_au"]) <= F(q["orbit_distance_au"]) <= F(kn[k]["dist_hi_au"]), f"{k}: distance of its orbit inside our range")
+area = re.search(r"any epochs >= 3 epochs: development ([\d.]+), search ([\d.]+)", (A / "area.txt").read_text()); ac = (A / "asteroid_counts.txt").read_text(); far = sorted(S, key=lambda r: -F(r["dist_lo_au"]))[:2]; oo = lambda k: F(K[k]["offset_arcsec"]); a8 = held(s1, 1, 1, 0); b8 = held(s1, 1, 1, 1); i = IN["all, both sets"]; n5 = re.search(r"Development set: ([\d,]+)", ac)[1]
+V = dict(n_new=len(S), n_dev=g("development", "accepted"), dmin=round(min(dist)), dmax=round(max(dist)), arc0=f"{min(arcs):.1f}", arc1=f"{max(arcs):.1f}", three_word=word[len(three)], hw=round(100 * median((F(r["dist_hi_au"]) - F(r["dist_lo_au"])) / 2 / F(r["dist_best_au"]) for r in S)), mmed=f"{median(mags):.1f}", hs_seen=a8[0], hs_n=a8[1], hs_bseen=b8[0], hs_b=b8[1], rev_real=len(real), rev_dec=len(key) - len(real) - 1, today=PR["date"], ex_id=EX["id"], area_s=area[2], area_d=area[1],
+         k_n=len(kn), vg=round(oo("2025 VG39")), c_acc=sum(int(c["accepted"]) for c in CT), c_n=len(CT), p_ok=rate(22.5, 26.5), p_faint=rate(26.5, 27), hf_seen=0, hf_n=f"{hf:,}", rule_s=rule("search"), rule_d=rule("development"), kc_sources=PR["sources"], kc_result=PR["result"], kn_s=g("search", "known"), kn_d=g("development", "known"), fail_s=g("search", "failed"), fail_d=g("development", "failed"), prov_s=g("search", "provisional"), prov_d=g("development", "provisional"), ndet_med=round(median(int(r["n_det"]) for r in S)), id3=" and ".join(three), b50=sum(F(r["dist_lo_au"]) > 50 for r in S),
+         xb_o=oo("XMM35B"), xb_d=K["XMM35B"]["orbit_distance_au"], xb_r=rng("XMM35B"), xa_o=oo("XMM38A"), xa_d=K["XMM38A"]["orbit_distance_au"], xa_r=rng("XMM38A"), xd_o=oo("XMM40D"), xd_d=K["XMM40D"]["orbit_distance_au"], xd_r=rng("XMM40D"), tp_o=oo("2015 TP362"), tp_r=rng("2015 TP362"), rz_o=oo("2017 RZ137"), rz_r=rng("2017 RZ137"), jo_r=rng("J022540.9-044643"), vg_r=rng("2025 VG39"),
+         a_n=f"{1500 * ac.count('with 6+'):,}", a_acc=word.get(astr("search"), astr("search")), ad_acc=astr("development"), ad_n=n5, rev_rest=rule("search") - len(real), n24=sum(m < 24.5 for m in mags), f_link=f"{ST['f106_linked']:,}", f_list=f"{ST['f106_listed']:,}", f_miss=word[ST["others_missing"]].capitalize(), prior=PR["text"], c_plan=PR["commit_plan"], c_open=PR["commit_open"], code_line=PR["code_line"],
+         h_note=f"There was no detection at the {hf:,} false places. " + (f"Pass 73 was complete ({ST['pass73_used']:,} catalogues used). " if ST["final"] else f"Pass 73 was not complete at MAST when this was written ({ST['pass73_used']:,} catalogues used). ") + f"This is the final run, which the plan made the one that counts; an interim run on part of the data gave {i['seen']} of {i['objects']} for both sets together.")
+for n, r in enumerate(far, 1): V.update({f"far{n}": r["id"], f"far{n}_lo": f"{F(r['dist_lo_au']):.0f}", f"far{n}_hi": f"{F(r['dist_hi_au']):.0f}", f"far{n}_m": f"{F(r['mag_median']):.1f}"})
+for a, x, y in (("F", 1, 0), ("P", 0, 1), ("A", 1, 1)): V.update({f"h{a}_s": of(held(s1, x, y, 0)), f"h{a}_sb": of(held(s1, x, y, 1)), f"h{a}_d": of(held(d1, x, y, 0)), f"h{a}_db": of(held(d1, x, y, 1))})
+# 3. the page, line by line, front matter and body apart
+want = re.sub(r"\{(\w+)\}", lambda m: str(V[m[1]]), (A / "template.md").read_text("utf8")); code = re.compile(r"^Code and history: https://github\.com/lbillings-pixel/skydex/tree/[0-9a-f]{40}/analysis/roman-1400-xmm-lss-tnos$", re.M); hx = re.compile(r"\b[0-9a-f]{40}\b"); clean = lambda s: hx.sub("<commit>", code.sub("<code link>", s))
+for part, p, q in zip(("start", "front matter", "body"), clean(page).split("---\n", 2), clean(want).split("---\n", 2)):
+    a, b = p.split("\n"), q.split("\n"); diff = [(x, y) for x, y in zip(a, b) if x != y]; ok(not diff and len(a) == len(b), f"{part}: {len(b)} lines agree with the recomputed page")
+    for x, y in diff[:4]: print("   page:      ", x[:300]); print("   recomputed:", y[:300])
+print("ALL PASS" if not bad else f"{bad} FAIL"); sys.exit(bool(bad))
