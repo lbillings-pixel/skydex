@@ -1,0 +1,61 @@
+Note added after the red team: this table takes one mean Hubble date, 2017.9, for every star. The infrared date of T star 11342512 is 2017.63, so its 'predicted place' here is about 10 mas off and the agreement within 1.3 mas is a coincidence; the line with the true date is in astrom_T.txt and on the page.
+
+T 11342512 F150W 22.56, M33 comparison stars 606
+   2023-08-17 F210M jw02130-o014 no data here
+   2023-08-17 F430M jw02130-o014 no data here
+   2024-01-27 F430M jw02130-o020 2024.072 stars 256 | source at the predicted place: off by (0.8, -0.0) mas, star-to-star scatter (4.0, 5.2); S/N 163, mag - F150W -0.01 (M33 stars 1.79); part of the way covered 0.68 +- 0.00, expected 0.68
+   2024-01-27 F210M jw02130-o020 2024.072 stars 446 | source at the predicted place: off by (0.2, -1.3) mas, star-to-star scatter (1.7, 1.6); S/N 204, mag - F150W -0.33 (M33 stars 0.05); part of the way covered 0.68 +- 0.00, expected 0.68
+
+T 8659986 F150W 23.25, M33 comparison stars 870
+   2023-08-17 F210M jw02130-o014 2023.624 stars 580 | source at the predicted place: off by (33.5, 14.8) mas, star-to-star scatter (2.3, 2.2); S/N 71, mag - F150W -0.07 (M33 stars 0.23); part of the way covered 0.97 +- 0.02, expected 0.63
+   2023-08-17 F430M jw02130-o014 2023.624 stars 200 | source at the predicted place: off by (nan, nan) mas, star-to-star scatter (6.8, 5.6); S/N 21, mag - F150W 1.58 (M33 stars 1.90); part of the way covered nan +- 0.06, expected 0.63
+   2024-01-17 F150W jw03436-o001 2024.043 stars 626 | source at the predicted place: off by (28.0, 13.8) mas, star-to-star scatter (1.9, 2.5); S/N 73, mag - F150W -0.20 (M33 stars -0.14); part of the way covered 0.97 +- 0.02, expected 0.68
+   2024-01-17 F335M jw03436-o001 2024.043 stars 203 | source at the predicted place: off by (nan, nan) mas, star-to-star scatter (5.2, 6.5); S/N 30, mag - F150W 0.99 (M33 stars 1.26); part of the way covered nan +- 0.05, expected 0.68
+   2024-01-27 F430M jw02130-o020 2024.072 stars 101 | source at the predicted place: off by (nan, nan) mas, star-to-star scatter (11.4, 10.4); S/N 19, mag - F150W 1.60 (M33 stars 1.97); part of the way covered nan +- 0.10, expected 0.68
+   2024-01-27 F210M jw02130-o020 2024.072 stars 280 | source at the predicted place: off by (39.4, 20.0) mas, star-to-star scatter (24.9, 8.4); S/N 67, mag - F150W -0.17 (M33 stars 0.49); part of the way covered 1.09 +- 0.17, expected 0.68
+
+L 5425503 F150W 22.01, M33 comparison stars 879
+   2022-08-18 F090W jw02128-o001 2022.629 stars 683 | source at the predicted place: off by (-20.0, 31.5) mas, star-to-star scatter (4.2, 3.8); S/N 40, mag - F150W 1.19 (M33 stars 0.71); part of the way covered 0.97 +- 0.05, expected 0.52
+   2022-08-18 F335M jw02128-o001 2022.629 stars 291 | source at the predicted place: off by (-24.1, 34.7) mas, star-to-star scatter (6.1, 5.7); S/N 48, mag - F150W 0.80 (M33 stars 1.12); part of the way covered 1.03 +- 0.07, expected 0.52
+   2022-08-18 F200W jw02128-o001 2022.629 stars 661 | source at the predicted place: off by (-22.8, 32.7) mas, star-to-star scatter (5.0, 3.3); S/N 146, mag - F150W -0.21 (M33 stars 0.02); part of the way covered 1.01 +- 0.05, expected 0.52
+   2022-08-18 F444W jw02128-o001 2022.629 stars 280 | source at the predicted place: off by (-23.6, 32.3) mas, star-to-star scatter (6.2, 6.5); S/N 49, mag - F150W 1.54 (M33 stars 1.86); part of the way covered 1.01 +- 0.08, expected 0.52
+   2024-01-17 F150W jw03436-o001 2024.043 stars 663 | source at the predicted place: off by (-14.4, 23.3) mas, star-to-star scatter (3.7, 2.5); S/N 162, mag - F150W -0.21 (M33 stars -0.09); part of the way covered 1.01 +- 0.04, expected 0.68
+   2024-01-17 F335M jw03436-o001 2024.043 stars 299 | source at the predicted place: off by (-16.1, 21.1) mas, star-to-star scatter (7.5, 2.7); S/N 60, mag - F150W 0.85 (M33 stars 1.15); part of the way covered 1.00 +- 0.07, expected 0.68
+
+L 5436555 F150W 22.45, M33 comparison stars 762
+   2023-08-17 F210M jw02130-o014 no data here
+   2023-08-17 F430M jw02130-o014 no data here
+   2024-01-17 F150W jw03436-o001 2024.043 stars 589 | source at the predicted place: off by (-2.7, -4.1) mas, star-to-star scatter (3.1, 2.6); S/N 123, mag - F150W -0.19 (M33 stars -0.18); part of the way covered 0.72 +- 0.03, expected 0.68
+   2024-01-17 F335M jw03436-o001 2024.043 stars 266 | source at the predicted place: off by (0.9, -8.6) mas, star-to-star scatter (4.8, 4.0); S/N 78, mag - F150W 0.38 (M33 stars 1.19); part of the way covered 0.71 +- 0.04, expected 0.68
+   2024-01-25 F200W jw03322-o005 2024.065 stars 529 | source at the predicted place: off by (-2.7, -4.2) mas, star-to-star scatter (2.9, 2.4); S/N 149, mag - F150W -0.16 (M33 stars 0.02); part of the way covered 0.72 +- 0.03, expected 0.68
+   2024-01-25 F356W jw03322-o005 2024.065 stars 257 | source at the predicted place: off by (-0.3, -8.1) mas, star-to-star scatter (4.3, 3.8); S/N 77, mag - F150W 0.34 (M33 stars 1.31); part of the way covered 0.72 +- 0.04, expected 0.68
+   2024-01-25 F300M jw03322-o005 2024.066 stars 258 | source at the predicted place: off by (5.0, -13.4) mas, star-to-star scatter (4.8, 4.2); S/N 52, mag - F150W 0.51 (M33 stars 0.93); part of the way covered 0.71 +- 0.04, expected 0.68
+   2024-01-25 F150W2 jw03322-o005 2024.066 stars 536 | source at the predicted place: off by (-3.5, -3.7) mas, star-to-star scatter (2.8, 2.1); S/N 154, mag - F150W -0.44 (M33 stars -0.24); part of the way covered 0.73 +- 0.02, expected 0.68
+   2024-01-25 F090W jw03322-o005 2024.066 stars 542 | source at the predicted place: off by (nan, nan) mas, star-to-star scatter (3.0, 2.2); S/N 49, mag - F150W 1.12 (M33 stars 0.49); part of the way covered nan +- 0.03, expected 0.68
+   2024-01-25 F460M jw03322-o005 2024.066 stars 231 | source at the predicted place: off by (1.3, -6.9) mas, star-to-star scatter (5.8, 5.1); S/N 47, mag - F150W 1.15 (M33 stars 2.21); part of the way covered 0.70 +- 0.05, expected 0.68
+
+L 11695128 F150W 23.07, M33 comparison stars 725
+   2023-08-17 F210M jw02130-o014 2023.624 stars 527 | source at the predicted place: off by (5.4, -2.6) mas, star-to-star scatter (2.7, 4.0); S/N 125, mag - F150W -0.16 (M33 stars 0.24); part of the way covered 0.60 +- 0.04, expected 0.63
+   2023-08-17 F430M jw02130-o014 2023.624 stars 214 | source at the predicted place: off by (nan, nan) mas, star-to-star scatter (5.0, 7.9); S/N 80, mag - F150W 0.79 (M33 stars 1.93); part of the way covered nan +- 0.09, expected 0.63
+   2023-12-20 F200W jw03322-o007 2023.968 stars 225 | source at the predicted place: off by (nan, nan) mas, star-to-star scatter (2.4, 2.3); S/N nan, mag - F150W nan (M33 stars 0.12); part of the way covered nan +- 0.03, expected 0.67
+   2023-12-20 F090W jw03322-o007 2023.968 stars 221 | source at the predicted place: off by (nan, nan) mas, star-to-star scatter (2.3, 2.7); S/N nan, mag - F150W nan (M33 stars 0.28); part of the way covered nan +- 0.03, expected 0.67
+
+L 9107806 F150W 24.35, M33 comparison stars 1245
+   2022-08-18 F090W jw02128-o001 no data here
+   2022-08-18 F335M jw02128-o001 no data here
+   2022-08-18 F200W jw02128-o001 no data here
+   2022-08-18 F444W jw02128-o001 no data here
+   2024-01-17 F150W jw03436-o001 2024.043 stars 741 | source at the predicted place: off by (2.9, -7.0) mas, star-to-star scatter (5.8, 3.5); S/N 20, mag - F150W -0.05 (M33 stars -0.13); part of the way covered 0.73 +- 0.04, expected 0.68
+   2024-01-17 F335M jw03436-o001 2024.043 stars 116 | source at the predicted place: off by (nan, nan) mas, star-to-star scatter (23.6, 17.5); S/N 19, mag - F150W 0.42 (M33 stars 1.26); part of the way covered nan +- 0.17, expected 0.68
+   2024-01-25 F200W jw03322-o005 2024.065 stars 728 | source at the predicted place: off by (2.0, -7.3) mas, star-to-star scatter (5.2, 3.9); S/N 24, mag - F150W -0.04 (M33 stars 0.13); part of the way covered 0.73 +- 0.04, expected 0.68
+   2024-01-25 F356W jw03322-o005 2024.065 stars 132 | source at the predicted place: off by (nan, nan) mas, star-to-star scatter (14.4, 17.4); S/N 23, mag - F150W 0.38 (M33 stars 1.39); part of the way covered nan +- 0.13, expected 0.68
+   2024-01-25 F300M jw03322-o005 2024.066 stars 137 | source at the predicted place: off by (nan, nan) mas, star-to-star scatter (14.7, 14.0); S/N 12, mag - F150W 0.68 (M33 stars 1.00); part of the way covered nan +- 0.12, expected 0.68
+   2024-01-25 F150W2 jw03322-o005 2024.066 stars 768 | source at the predicted place: off by (2.7, -7.0) mas, star-to-star scatter (6.1, 4.2); S/N 27, mag - F150W -0.37 (M33 stars -0.16); part of the way covered 0.73 +- 0.04, expected 0.68
+   2024-01-25 F090W jw03322-o005 2024.066 stars 810 | source at the predicted place: off by (-13.0, -26.4) mas, star-to-star scatter (6.6, 5.9); S/N 1, mag - F150W 3.16 (M33 stars 0.32); part of the way covered 0.71 +- 0.05, expected 0.68
+   2024-01-25 F460M jw03322-o005 2024.066 stars 112 | source at the predicted place: off by (nan, nan) mas, star-to-star scatter (21.7, 24.5); S/N 16, mag - F150W 1.24 (M33 stars 2.29); part of the way covered nan +- 0.19, expected 0.68
+
+L 10127915 F150W 20.32, M33 comparison stars 54
+
+L 10279744 F150W 22.86, M33 comparison stars 454
+
+L 10137561 F150W 23.85, M33 comparison stars 691

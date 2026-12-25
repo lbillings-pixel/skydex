@@ -1,0 +1,22 @@
+still    02 11020248 STILL   high    | judge (+0.00, +0.00) true (+0.00, +0.00) apart 0.00
+still    04 11368248 STILL   high    | judge (+0.00, +0.00) true (+0.00, +0.00) apart 0.00
+still    08 11371319 STILL   medium  | judge (+0.01, +0.00) true (+0.00, +0.00) apart 0.01
+still    12 10710024 STILL   high    | judge (+0.00, +0.00) true (+0.00, +0.00) apart 0.00
+still    18 9442436  STILL   high    | judge (+0.00, +0.00) true (+0.00, +0.00) apart 0.00
+still    21 10467406 STILL   high    | judge (+0.00, +0.00) true (+0.00, +0.00) apart 0.00
+planted  03 7518166  MOVED   high    | judge (-0.28, +0.04) true (-0.29, +0.03) apart 0.02
+planted  10 7259153  MOVED   high    | judge (+0.22, +0.19) true (+0.22, +0.19) apart 0.00
+planted  14 12027399 MOVED   medium  | judge (+0.08, +0.03) true (+0.07, +0.02) apart 0.01
+planted  15 7266316  MOVED   medium  | judge (+0.17, +0.12) true (+0.16, +0.12) apart 0.01
+planted  19 7268927  MOVED   medium  | judge (+0.05, -0.06) true (+0.05, -0.06) apart 0.00
+planted  20 11347557 MOVED   medium  | judge (+0.00, +0.06) true (-0.00, +0.07) apart 0.01
+star     01 9107806  MOVED   low    L | judge (+0.10, -0.06) true (+0.10, -0.06) apart 0.00
+star     05 5436555  MOVED   low    L | judge (-0.09, -0.05) true (-0.09, -0.05) apart 0.00
+star     06 8659986  UNCLEAR low    T | judge (+0.10, +0.04) true (+0.10, +0.04) apart 0.00
+star     07 10137561 UNCLEAR medium L | 
+star     09 10127915 MOVED   high   L | judge (+0.22, -0.06) true (+0.22, -0.06) apart 0.00
+star     11 5425503  STILL   medium L | judge (-0.04, +0.07) true (-0.05, +0.07) apart 0.01
+star     13 10279744 MOVED   high   L | judge (-0.09, +0.01) true (-0.09, +0.01) apart 0.00
+star     16 11695128 MOVED   medium L | judge (-0.05, -0.04) true (-0.06, -0.05) apart 0.01
+star     17 11342512 MOVED   medium T | judge (+0.98, -0.30) true (+0.99, -0.30) apart 0.01
+still stars STILL 6 of 6; planted movers MOVED 6 of 6: test valid

@@ -1,0 +1,47 @@
+control: Gaia movers (expected: K and M dwarfs, standards start at M4)
+  G mover F160W 18.81: best M4.0 chi2 105.8/5, range M4.0-M4.0
+  G mover F160W 17.43: best M4.0 chi2 3.5/5, range M4.0-M4.0
+  G mover F160W 17.03: best M4.0 chi2 2.2/5, range M4.0-M4.0
+  G mover F160W 16.22: best M4.0 chi2 42.6/5, range M4.0-M4.0
+  G mover F160W 16.79: best M4.0 chi2 5.4/5, range M4.0-M4.0
+  G mover F160W 17.23: best M4.0 chi2 74.8/5, range M4.0-M4.0
+  G mover F160W 16.48: best M4.0 chi2 5.1/5, range M4.0-M4.0
+  G mover F160W 16.70: best M4.0 chi2 0.8/5, range M4.0-M4.0
+  G mover F160W 16.58: best M4.0 chi2 2.5/5, range M4.0-M4.0
+  G mover F160W 17.49: best M4.0 chi2 0.4/5, range M4.0-M4.0
+  G mover F160W 16.66: best M4.0 chi2 8.3/5, range M4.0-M4.0
+  G mover F160W 16.91: best M4.0 chi2 21.0/5, range M4.0-M4.0
+  G mover F160W 17.28: best M4.0 chi2 17.1/5, range M4.0-M4.0
+  G mover F160W 16.79: best M7.0 chi2 1.3/5, range M4.0-M7.0
+  G mover F160W 20.45: best M4.0 chi2 513.0/5, range M4.0-M4.0
+  G mover F160W 17.34: best M4.0 chi2 10.7/5, range M4.0-M4.0
+  G mover F160W 16.22: best M4.0 chi2 40.5/5, range M4.0-M4.0
+  G mover F160W 17.03: best M4.0 chi2 7.4/5, range M4.0-M4.0
+  G mover F160W 16.71: best M4.0 chi2 0.9/5, range M4.0-M5.0
+  G mover F160W 17.60: best M4.0 chi2 10.1/5, range M4.0-M4.0
+  G mover F160W 16.09: best M4.0 chi2 10.0/5, range M4.0-M4.0
+  G mover F160W 16.87: best M4.0 chi2 1.0/5, range M4.0-M5.0
+  G mover F160W 17.23: best M4.0 chi2 3.0/5, range M4.0-M4.0
+  G mover F160W 17.33: best M4.0 chi2 36.5/5, range M4.0-M4.0
+  G mover F160W 16.48: best M4.0 chi2 43.8/5, range M4.0-M4.0
+  G mover F160W 16.84: best M4.0 chi2 0.8/5, range M4.0-M4.0
+  G mover F160W 17.14: best M4.0 chi2 17.3/5, range M4.0-M4.0
+  G mover F160W 16.59: best M4.0 chi2 15.1/5, range M4.0-M4.0
+  G mover F160W 16.57: best M6.0 chi2 0.6/5, range M4.0-M7.0
+  G mover F160W 16.64: best M4.0 chi2 61.3/5, range M4.0-M4.0
+  G mover F160W 16.54: best M6.0 chi2 22.3/5, range M4.0-M6.0
+L 10127915  {'F814W': np.float64(22.08), 'F110W': np.float64(19.52), 'F160W': np.float64(18.54), 'F090W': np.float64(21.54), 'F150W': np.float64(19.9), 'F212N': np.float64(19.56)} | best L0.0 chi2 0.4 for 5, range L0.0 to L2.0, median L0.5 | errors scaled to the misfit: L0.0 to L2.0 | F360M-F430M minus M33 stars 0.06 +- 0.08
+T 11342512  {'F814W': np.float64(nan), 'F110W': np.float64(21.21), 'F160W': np.float64(20.51), 'F090W': np.float64(23.45), 'F150W': np.float64(22.13), 'F212N': np.float64(21.53)} | best T3.0 chi2 9.1 for 4, range T0.0 to T4.0, median T3.0 | errors scaled to the misfit: L1.0 to T6.0 | F360M-F430M minus M33 stars 1.01 +- 0.09
+    lowest chi2 per type: M4 105 M5 104 M6 66 M7 50 M8 27 M9 20 L0 20 L1 16 L2 22 L3 47 L4 42 L5 16 L6 76 L7 95 L8 71 L9 37 T0 10 T1 18 T2 23 T3 9 T4 12 T5 20 T6 18 T7 37 T8 43
+    without F110W: best T3.0 chi2 4.4 for 3, range T0.0 to T6.0, scaled L1.0 to T6.0
+    without F160W: best T3.0 chi2 5.4 for 3, range T0.0 to T4.0, scaled T0.0 to T4.0
+    without F090W: best T4.0 chi2 4.1 for 3, range T4.0 to T8.0, scaled T0.0 to T8.0
+    without F150W: best L5.0 chi2 2.3 for 3, range M9.0 to T3.0, scaled M9.0 to T3.0
+    without F212N: best T3.0 chi2 7.3 for 3, range T0.0 to T4.0, scaled M9.0 to T5.0
+L 5425503 DROPPED (blend) {'F814W': np.float64(24.01), 'F110W': np.float64(21.65), 'F160W': np.float64(20.61), 'F090W': np.float64(22.88), 'F150W': np.float64(21.61), 'F212N': np.float64(21.33)} | best M9.0 chi2 28.1 for 5, range M9.0 to L1.0, median L0.0 | errors scaled to the misfit: M8.0 to T1.0 | F360M-F430M minus M33 stars 0.04 +- 0.12
+L 5436555  {'F814W': np.float64(24.47), 'F110W': np.float64(21.75), 'F160W': np.float64(20.82), 'F090W': np.float64(23.54), 'F150W': np.float64(22.04), 'F212N': np.float64(21.79)} | best L1.0 chi2 6.6 for 5, range M9.0 to L5.0, median L1.0 | errors scaled to the misfit: M9.0 to T1.0 | F360M-F430M minus M33 stars 0.06 +- 0.10
+L 10279744  {'F814W': np.float64(24.48), 'F110W': np.float64(22.01), 'F160W': np.float64(21.16), 'F090W': np.float64(23.77), 'F150W': np.float64(22.43), 'F212N': np.float64(22.1)} | best M9.0 chi2 2.4 for 5, range M9.0 to T0.0, median L0.0 | errors scaled to the misfit: M9.0 to T0.0 | F360M-F430M minus M33 stars 0.31 +- 0.09
+L 11695128  {'F814W': np.float64(24.68), 'F110W': np.float64(22.25), 'F160W': np.float64(21.29), 'F090W': np.float64(23.46), 'F150W': np.float64(22.64), 'F212N': np.float64(22.38)} | best M8.0 chi2 26.0 for 5, range M8.0 to M9.0, median M9.0 | errors scaled to the misfit: M8.0 to T0.0 | F360M-F430M minus M33 stars -0.07 +- 0.13
+T 8659986 DROPPED (blend) {'F814W': np.float64(nan), 'F110W': np.float64(22.69), 'F160W': np.float64(21.74), 'F090W': np.float64(23.31), 'F150W': np.float64(22.83), 'F212N': np.float64(22.69)} | best M6.0 chi2 18.9 for 4, range M4.0 to M6.0, median M4.0 | errors scaled to the misfit: M4.0 to M8.0 | F360M-F430M minus M33 stars -0.12 +- 0.30
+L 10137561  {'F814W': np.float64(25.89), 'F110W': np.float64(22.96), 'F160W': np.float64(22.03), 'F090W': np.float64(nan), 'F150W': np.float64(23.43), 'F212N': np.float64(22.64)} | best L9.0 chi2 3.4 for 4, range L2.0 to T1.0, median L4.5 | errors scaled to the misfit: L2.0 to T1.0 | F360M-F430M minus M33 stars 0.39 +- 0.20
+L 9107806  {'F814W': np.float64(25.65), 'F110W': np.float64(23.15), 'F160W': np.float64(22.35), 'F090W': np.float64(nan), 'F150W': np.float64(23.95), 'F212N': np.float64(23.63)} | best M8.0 chi2 5.8 for 4, range M8.0 to T0.0, median M9.0 | errors scaled to the misfit: M8.0 to T0.0 | F360M-F430M minus M33 stars 0.02 +- 0.41

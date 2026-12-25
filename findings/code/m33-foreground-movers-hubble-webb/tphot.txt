@@ -1,0 +1,6 @@
+(1) F360M-F430M of the T star 0.47, M33 stars nearby -0.52 +- 0.08 (n 129), difference 0.99 +- 0.09; S/N 45 57
+(1) F360M-F405N of the T star 1.23, M33 stars nearby -0.26 +- 0.06 (n 129), difference 1.49 +- 0.07; S/N 45 165
+(1) F405N-F430M of the T star -0.76, M33 stars nearby -0.26 +- 0.06 (n 129), difference -0.50 +- 0.07; S/N 165 57
+(2) star image from 21 stars; light of the model at 25 mag within 3 pixels 0.979; scatter of the stars' zero point 0.12 mag
+    F814W date 2018.134, star 57 mas from its infrared place; neighbours fitted 25; flux 0.715 +- 0.204 (fit) or 0.401 (scatter of 47 empty places), S/N 1.8; F814W 25.36, at least 24.55 (2 sigma); catalogue 25.89
+    F814W-F110W 4.15, at least 3.34 (catalogue 4.67); T2-T8 standards: 3.25 or more, L0-T1: 2.45-3.70

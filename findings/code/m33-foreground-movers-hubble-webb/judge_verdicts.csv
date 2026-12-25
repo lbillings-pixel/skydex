@@ -1,0 +1,22 @@
+picture,verdict,x,y,f814w_source,confidence,remark
+01,MOVED,0.10,-0.06,no,low,"Very faint in B, C and D; near noise level"
+02,STILL,0.00,0.00,yes,high,Same place in all panels
+03,MOVED,-0.28,0.04,yes,high,"Bright; old place empty except faint source at (-0.07, +0.04)"
+04,STILL,0.00,0.00,yes,high,Same place in all panels
+05,MOVED,-0.09,-0.05,yes,low,"Second faint source at (0.00, -0.12); blend possible"
+06,UNCLEAR,0.10,0.04,faint,low,"B source also off centre, merged with brighter neighbour; A faint there"
+07,UNCLEAR,,,faint,medium,Broad glow in B and C; no point source in D
+08,STILL,0.01,0.00,yes,medium,Faint in D but central
+09,MOVED,0.22,-0.06,yes,high,Bright; old place empty in D
+10,MOVED,0.22,0.19,yes,high,Old place empty; new place empty in A and B
+11,STILL,-0.04,0.07,yes,medium,"Off centre equally in A, B and D; no motion"
+12,STILL,0.00,0.00,yes,high,"Bright, central; B core slightly distorted"
+13,MOVED,-0.09,0.01,faint,high,Neighbours agree; clear small shift
+14,MOVED,0.08,0.03,yes,medium,"Faint; A central, D clearly off centre"
+15,MOVED,0.17,0.12,yes,medium,Webb striping strong; centre empty in D
+16,MOVED,-0.05,-0.04,faint,medium,Small shift; neighbours agree; A crowded at centre
+17,MOVED,0.98,-0.30,no,medium,New source absent in A and B; centre empty in D
+18,STILL,0.00,0.00,yes,high,"Faint, central in A and D"
+19,MOVED,0.05,-0.06,yes,medium,Small shift; faint in B; neighbours agree
+20,MOVED,0.00,0.06,yes,medium,Small shift; neighbours agree
+21,STILL,0.00,0.00,yes,high,"Bright, central in all panels"
