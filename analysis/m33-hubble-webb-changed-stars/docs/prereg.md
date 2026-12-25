@@ -160,4 +160,7 @@ The failure is to be stated on the page. Class S stays exploratory. The owner al
   offset near the star and of sources like it (exploratory, one choice of limits). The small share of the neighbours speaks for the higher values; the sources like it show the offset too, so the page leaves open which value is right.
 - At 4.5 micron the comparison uses 12 visits; the page gave only the 14 at 3.6 micron. The details file gave the raw difference there as 1.00 mag, rounded twice; it is 1.01.
 
+**A12, one sentence added to a caveat, before publication, AFTER unblinding.** Asked for by the owner after the review of the A11 edits. No cut, claim, number or class was changed.
+- The caveat on the plan's rule for "probable AGB variables" did not say what A4 says about stars like this one in class V: that they "are treated the same way". Without it a reader would think that the star fell through a gap in the rule. The page now quotes A4 and says that it spells out only what to call them.
+
 **Known limits.** Planted stars test the Webb side only; errors in the Hubble catalogue are met by the kill tests, not by the gates.
