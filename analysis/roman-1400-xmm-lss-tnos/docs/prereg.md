@@ -171,3 +171,32 @@ catalogues of about 1,728) and a further epoch, pass 73 F129, has begun to arriv
 - **Held-out test.** The reviewer ran the frozen `heldout.py` on the catalogues present at that time (1,133 of pass 73): 85 of 98 in the search field, 45 of 48 brighter than AB 26. So its outcome was known before
   the final run. The rule for the final run is unchanged: it is made when the packet is written, with every pass 73 catalogue that MAST then has, and it counts whatever it gives.
   "Found" means a matching detection in at least one covering exposure; A3 did not say this in so many words.
+
+---
+# Amendment A4: images of the unused exposures (written after the held-out result, before any of these images was fetched)
+
+Prompted by results already seen: in the final held-out run, 6 of 16 search-field objects with 3 or 4 epochs were not found, against 7 of 82 with 5 or 6 epochs.
+That split was chosen after the misses were seen. The catalogues cannot tell a real object at the detection limit from a wrong link or a wrong
+path. The images can. The acceptance rule and the final held-out run stay as they are.
+
+- **Objects** (`forced.py plan`, from catalogues only; `forced_plan.json` holds every place, exposure and flux used below). Asked about: R1400-S107, S120, S121, S125, S129.
+  Compared: missed objects with 5 or 6 epochs, S070, S073, S081, S094, S104; and the five faintest objects that were found, S050, S076, S156, S088, S116.
+  Not S091 (2 arcsec from an AB 17.9 star), S077 and S078 (at a brighter source).
+- **Exposures.** Those of the final held-out run. The flux is measured with the PSF at the predicted place, although a catalogue source may be missing. Used: exposures in which no
+  fixed source (seen in 2 or more searched exposures) lies closer to the path than a clearance set by its brightness and size. If one does, but not within 0.1 arcsec or 35 per cent of
+  the clearance, an F129 exposure is used after subtracting the flux at the same sky place in up to two pass 72 F129 images, taken when the object was elsewhere. Fewer than 2 usable exposures: undecided.
+  So S070 is undecided from the start (1 usable); S125 has 2, S120 3 and S129 3. 47 images, about 10 GB.
+- **Places tried.** The path for every distance the frozen fit still allows, 0.03 arcsec apart, times offsets within 2.5 sigma of the prediction and alignment error, the same in all exposures of an object. The
+  highest combined signal-to-noise ratio counts, provided that the signal without its strongest exposure is still 1.5 sigma or more.
+- **False rate.** The same search, with the same number of places tried, at up to 4,000 blank places near the object, as clear of fixed sources as its own path (with a neighbour if templates are
+  used). The threshold is the value that 0.2 per cent of them exceed.
+- **Expected flux.** Catalogue fluxes near the limit run bright. The flux is therefore fitted to the searched exposures with the non-detections included: for these objects it is 0.65 to 0.85 of the catalogue
+  median. Its one-sided 95 per cent lower limit is the LOWEST FLUX. Sources of that flux, with 0.15 mag of scatter for rotation and colour, are added to the blank places, and the share above the threshold is the recovery.
+- **Verdicts, fixed now.**
+  PRESENT: above the threshold, and 0.4 to 2.5 times the fitted flux.
+  ABSENT: not above the threshold, and recovery at the lowest flux 95 per cent or more.
+  UNDECIDED: everything else.
+- **Validity.** At least 4 of the 5 found objects must come out PRESENT. Otherwise the test is void and all ten are undecided.
+- **Consequences.** An ABSENT object among the ten leaves the 164 and is listed with the reason. PRESENT and UNDECIDED objects stay; undecided ones are marked. The page gives all three counts. PRESENT is support for the object, not a
+  new detection count: the held-out numbers do not change. A found object that comes out ABSENT is reported and kept, because the catalogue has it at the predicted place.
+- **Order.** The code was tried on invented images only (8 objects put in, 7 left out: no wrong verdict). First run on the real images without looking at the objects' own places (PSF, flux scale, thresholds, recovery); a fault found there is mended and logged; then one run on the objects' places.
