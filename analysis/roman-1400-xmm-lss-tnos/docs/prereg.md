@@ -135,3 +135,19 @@ The expected count for the search set (A1) now scales from 51 accepted, not 59.
   on each axis. An offset beyond 30 arcsec with an agreeing rate is reported as "possible, not identified". Each control outside the footprint of
   3 epochs, or missed, is listed with the reason.
 - The packet states how many accepted objects have only 3 epochs. "0 of 5,469 planted asteroids" is the result of this test, not a guarantee.
+
+---
+# Amendment A3: which exposures are linked, and a held-out epoch (still before the search set is opened)
+
+Seen so far of the new data: MAST's file list only (`reinv.py`, 25 December 16:2x UTC). Pass 72 F106 is still incomplete there (949 detector
+catalogues of about 1,728) and a further epoch, pass 73 F129, has begun to arrive (exposures from 25 December 12:07 UTC). No catalogue of pass 73 was read.
+
+- **Linked:** passes 61, 62 and 72 as in the pre-registration, with the F106 catalogues listed at MAST when the main download ends. Files
+  refused or missing at MAST after a retry are listed in the packet. F106 catalogues arriving later are not added to the linking.
+- **Held out:** pass 73, and F106 of pass 72 that arrives later. They are used only to test objects already accepted, never to find, rescue or
+  promote one, nor to change a cut. If they have not arrived when the packet is written, the packet says so.
+- **Test:** each accepted object's place in a held-out exposure is predicted from its frozen fit (all distances still allowed). Success: a detection
+  passing the A1 detection cuts within 4 sigma of the predicted path (prediction and position error combined), flux consistent within 0.75 mag allowing
+  for colour. The same is done at 8 false places per object, 60 arcsec away around it. Only objects whose predicted places are inside at least 2 held-out exposures count.
+- **Expectation:** at least 80 per cent of the accepted objects brighter than AB 26 succeed. If fewer do, the headline count is not claimed until the
+  cause is known. An object covered by at least 2 held-out exposures, brighter than AB 25.5 and seen in none, is listed as "not confirmed" and leaves the headline.
