@@ -73,7 +73,7 @@ Roman images the same field again and again: a point is seen 2-3 times within mi
 | **New candidates** | **{n_new}** | **{n_dev}** |
 | Provisional (weaker, not counted) | {prov_s} | {prov_d} |
 
-The rule: at least 6 detections in at least 3 epochs, a good fit, no allowed distance below 8 au, and either 4 epochs or 8 detections. Half of the {n_new} have {ndet_med} or more detections. For {o10} of them the distance is uncertain by more than 10 per cent, for {o20} by more than 20. {id3} have only 3 epochs. {b50} lie beyond 50 au over their whole allowed range; the two farthest are {far1} ({far1_lo}-{far1_hi} au, AB {far1_m}) and {far2} ({far2_lo}-{far2_hi} au, AB {far2_m}).
+The rule: at least 6 detections in at least 3 epochs, a good fit, no allowed distance below 8 au, and either 4 epochs or 8 detections. Half of the {n_new} have {ndet_med} or more detections. For {o10} of them the distance is uncertain by more than 10 per cent, for {o20} by more than 20. {b50} lie beyond 50 au over their whole allowed range; the two farthest are {far1} ({far1_lo}-{far1_hi} au, AB {far1_m}) and {far2} ({far2_lo}-{far2_hi} au, AB {far2_m}).
 
 ## Tests
 **Known objects.** Three were in JPL's catalogue, four on Skydex. Every distance from an orbit lies inside the range we fitted.
@@ -90,7 +90,7 @@ The rule: at least 6 detections in at least 3 epochs, a good fit, no allowed dis
 
 2025 VG39 moves almost exactly like one of our objects but lies {vg} arcsec from it. Our limit, set beforehand, was 30 arcsec. Its published orbit rests on {vg_nobs} observations over {vg_arc} days, so they are probably the same; we do not count it as new.
 
-Other known objects could not test the search. {near_none} are near the field but on none of the images searched; {near_73} is only on pass 73, which was not searched. The objects that others found here in images of 2013-2016 ({gone}) have since moved {gone_min} degrees or more away. SkyBoT also places the Centaur 2017 SN403 in the field, and we see nothing there. Its orbit rests on {sn_nobs} observations over {sn_arc} days: seen from Roman, JPL puts it {sn_sep} degrees away with a 3-sigma error of {sn_err} degrees, so its true place is unknown.
+Other known objects could not test the search. {near_none} are near the field but on none of the images searched; {near_73} is only on pass 73, which was not searched. {n_gone} objects that others found here in images of 2013-2016 have since moved {gone_min} degrees or more away (all in nearby.csv). SkyBoT also places the Centaur 2017 SN403 in the field, and we see nothing there. Its orbit rests on {sn_nobs} observations over {sn_arc} days: seen from Roman, JPL puts it {sn_sep} degrees away with a 3-sigma error of {sn_err} degrees, so its true place is unknown.
 
 **Unused exposures.** We predicted where each accepted object should be in exposures that the search never used, and looked there and at 8 false places around it. Objects count if 2 or more such exposures cover them, and are found if at least one of these holds a matching detection within the predicted error.
 
@@ -102,7 +102,7 @@ Other known objects could not test the search. {near_none} are near the field bu
 
 {n_faint} of the {n_new} new candidates are AB 26 or fainter, where the test is weaker. In the search field {h_every} of the {hs_n} were found in every exposure that covered them; {h_hit} of {h_cov} exposures held a match.
 
-Objects with few epochs did worse: {hw_seen} of {hw_n} with 3 or 4 epochs were found, against {hg_seen} of {hg_n} with 5 or 6. Not found: {h_missed}. {id3}, the {three_word} with only 3 epochs, are among them, so they are the least certain of the list. {n_weak} of the {n_new} have 3 or 4 epochs.
+Objects with few epochs did worse: {hw_seen} of {hw_n} with 3 or 4 epochs were found, against {hg_seen} of {hg_n} with 5 or 6. Not found: {h_missed}. {id3} have only 3 epochs and are the least certain of the list. {n_weak} of the {n_new} have 3 or 4 epochs.
 
 {h_note} A reviewer had run the same test shortly before it, so its outcome was already known (prereg.md).
 
@@ -110,11 +110,11 @@ Objects with few epochs did worse: {hw_seen} of {hw_n} with 3 or 4 epochs were f
 
 **Asteroids.** Near their turning points asteroids can look as slow as distant objects. We planted {a_n} slow ones of F087 magnitude 22.5-26 in the search field. {a_n3} of them had detections in 3 or more epochs, and {a_acc} was accepted, with detections in 3 epochs only. In the tuning strip, {ad_acc} of {ad_n} with detections in 3 or more epochs were accepted. Because {n_faint} of our candidates are fainter, the review of this page led to a later test with 4,000 more at 26-27.5: {af_acc} of the {af_n3} with detections in 3 or more epochs were accepted. This is the result of a test with invented orbits, not a guarantee.
 
-**Planted distant objects.** Of those covered at least twice in 4 or more epochs, {p_ok} per cent were accepted at F087 magnitudes of 22.5-26.5 and {p_faint} per cent at 26.5-27; of all planted ones, whatever their coverage, {pa_ok} and {pa_faint} per cent. Near objects do worse: at 10-15 au {p_near} per cent of those brighter than 26.5 and covered as above. The condition that no allowed distance is below 8 au was not applied to them.
+**Planted distant objects.** Near ones do worse than the rates in the table at the top: at 10-15 au {p_near} per cent of those brighter than 26.5 and covered twice in 4 or more epochs were accepted. The condition that no allowed distance is below 8 au was not applied to them.
 
 **Detector and colour.** No two of the {nd_acc} detections of accepted objects lie within 3 pixels of each other on the same detector, none has a warning flag, and none lies where the same pixels held a catalogued source brighter than AB 18 in the hour before. No colour (F087 against each other filter) is more than 4 sigma from the median, allowing 0.15 mag for rotation.
 
-**Images.** A fresh AI reviewer who did not know which pictures were real judged {rev_real} accepted objects and {rev_dec} different decoys: it judged all {rev_real} to be moving and no decoy. This was the second round. In the first, all decoys could be recognised by two identical panels, so we declared it void although its verdicts were right. The other {rev_rest} accepted objects of the search field were not looked at.
+**Images.** A fresh AI reviewer who did not know which pictures were real judged {rev_real} accepted objects and {rev_dec} different decoys: it judged all {rev_real} to be moving and no decoy. This was the second round; the first is void because its decoys could be recognised (image_review.md). The other {rev_rest} accepted objects of the search field were not looked at.
 
 ## Caveats
 - **Candidates only.** {arc0}-{arc1} days fix the distance roughly and the orbit hardly at all. Some may be known objects whose published data are too few to predict a place.
