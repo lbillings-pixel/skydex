@@ -1,0 +1,44 @@
+(1) null sample, shifts 0.06-0.30, by F160W magnitude (rows [16, 19, 20, 21, 22.5] ) and F160W S/N (columns [10, 20, 40, 80] )
+ stars
+ [[    0     0     6 25359]
+ [    0    10   170 57093]
+ [    3    81   709 27005]
+ [   21   310  6158  8316]] 
+ false pairs
+ [[ 0  0  0  2]
+ [ 0  0  0 12]
+ [ 0  1  0  7]
+ [ 2  3  1  1]] 
+ L and T stars
+ [[  0   0   0 751]
+ [  1   0   2  19]
+ [  1   4   3   9]
+ [  5  12  42  14]]
+ expected false pairs of L and T with this split: 0.72 (one more in every box: 1.43); boxes with L/T stars but no null star: 1 stars
+ chance of 2 or more false pairs if 0.26 are expected: 0.028; with the split: 0.161
+   L 10127915 F160W 18.54 S/N 458: lower than 68% of the sample stars this bright
+   L 5425503 F160W 20.61 S/N 16: lower than 100% of the sample stars this bright
+   L 5436555 F160W 20.82 S/N 121: lower than 72% of the sample stars this bright
+   L 10279744 F160W 21.16 S/N 122: lower than 20% of the sample stars this bright
+   L 11695128 F160W 21.29 S/N 97: lower than 54% of the sample stars this bright
+   L 10137561 F160W 22.03 S/N 19: lower than 100% of the sample stars this bright
+   L 9107806 F160W 22.35 S/N 42: lower than 93% of the sample stars this bright
+   T 11342512 F160W 20.51 S/N 202: lower than 5% of the sample stars this bright
+   T 8659986 F160W 21.74 S/N 12: lower than 100% of the sample stars this bright
+(2) position error (mas per axis, 1.48 MAD) of M33 stars, Hubble minus Webb F150W, and share beyond 25 mas (of those within 45 mas)
+   F160W 18-21, F814W S/N >= 50: n 285162, 2.0 2.0 mas, beyond 25 mas 0.003
+   F160W 18-21, 15-50: n 1584, 6.7 8.4 mas, beyond 25 mas 0.142
+   F160W 18-21, 5-15: n 69, 7.1 10.7 mas, beyond 25 mas 0.188
+   F160W 18-21, < 5: n 37, 3.1 6.3 mas, beyond 25 mas 0.054
+   F160W 21-22.5, F814W S/N >= 50: n 285912, 2.9 2.5 mas, beyond 25 mas 0.004
+   F160W 21-22.5, 15-50: n 15175, 5.5 5.0 mas, beyond 25 mas 0.045
+   F160W 21-22.5, 5-15: n 257, 10.6 8.9 mas, beyond 25 mas 0.292
+   F160W 21-22.5, < 5: n 60, 8.0 9.6 mas, beyond 25 mas 0.067
+(3) T star, line from the PHATTER place 2017.626 to F150W 2026.960: Webb F210M 2024.072 lies off by (-8.0 +- 2.8, 1.8 +- 2.5) mas
+(3) T star, line from the PHATTER place 2017.626 to F150W 2026.960: Webb F430M 2024.072 lies off by (-7.5 +- 4.6, 3.1 +- 5.5) mas
+(3) T star, line from the F160W centroid 2017.626 to F150W 2026.960: Webb F210M 2024.072 lies off by (-7.9 +- 4.0, 0.5 +- 4.3) mas
+(3) T star, line from the F160W centroid 2017.626 to F150W 2026.960: Webb F430M 2024.072 lies off by (-7.4 +- 5.4, 1.8 +- 6.5) mas
+(4) recall of gate 3 (A2) with an extra Hubble position error of 0, 10 and 20 mas per axis
+    0 mas: GATE 3 (A2) L F160W 18-21, d 0.06-0.30: 10077 planted, found 0.925; L F160W 21-22.5, d 0.06-0.30: 11342 planted, found 0.867; GATE 3 (A2) T F160W 18-21, d 0.06-0.30: 9997 planted, found 0.907; T F160W 21-22.5, d 0.06-0.30: 11566 planted, found 0.839
+   10 mas: GATE 3 (A2) L F160W 18-21, d 0.06-0.30: 10077 planted, found 0.900; L F160W 21-22.5, d 0.06-0.30: 11342 planted, found 0.846; GATE 3 (A2) T F160W 18-21, d 0.06-0.30: 9997 planted, found 0.882; T F160W 21-22.5, d 0.06-0.30: 11566 planted, found 0.818
+   20 mas: GATE 3 (A2) L F160W 18-21, d 0.06-0.30: 10077 planted, found 0.878; L F160W 21-22.5, d 0.06-0.30: 11342 planted, found 0.825; GATE 3 (A2) T F160W 18-21, d 0.06-0.30: 9997 planted, found 0.859; T F160W 21-22.5, d 0.06-0.30: 11566 planted, found 0.799
