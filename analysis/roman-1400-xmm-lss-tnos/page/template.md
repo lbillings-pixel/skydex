@@ -104,7 +104,7 @@ Other known objects could not test the search. {near_none} are near the field bu
 
 Objects with few epochs did worse: {hw_seen} of {hw_n} with 3 or 4 epochs were found, against {hg_seen} of {hg_n} with 5 or 6. Not found: {h_missed}. {id3}, the {three_word} with only 3 epochs, are among them, so they are the least certain of the list. {n_weak} of the {n_new} have 3 or 4 epochs.
 
-{h_note}
+{h_note} A reviewer had run the same test shortly before it, so its outcome was already known (prereg.md).
 
 **False links.** {c_n} searches with the epochs shifted against each other, or the sky mirrored, gave {c_acc} accepted objects.
 

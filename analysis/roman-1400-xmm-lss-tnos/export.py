@@ -67,9 +67,9 @@ def held_count(sel, F, P, groups=("accepted", "known", "failed")):
 
 
 N["heldout"] = {f"{p}, {s or 'both sets'}": held_count(s, F, P) for p, F, P in (("F106 of pass 72", 1, 0), ("pass 73", 0, 1), ("all", 1, 1)) for s in ("search", "development", None)}
-q = [h for h in json.load(open(held)) if len(h["exposures"]) >= 2]; for h in H.values():
+for h in H.values():
     if len(h["exposures"]) >= 2 and h["mag"] < 25.5 and not any(e["hit"] for e in h["exposures"]): raise SystemExit(f"A3: not confirmed, must leave the headline: {h['ra']} {h['dec']}")
-N["heldout_new"] = held_count("search", 1, 1, ("accepted",)); N["heldout_false"] = dict(places=sum(len(h["false"]) for h in q), seen=sum(sum(h["false"]) for h in q))
+q = [h for h in json.load(open(held)) if len(h["exposures"]) >= 2]; N["heldout_new"] = held_count("search", 1, 1, ("accepted",)); N["heldout_false"] = dict(places=sum(len(h["false"]) for h in q), seen=sum(sum(h["false"]) for h in q))
 pl = [json.load(open(f)) for f in sorted(glob.glob(str(data / "ps" / "plant*.json")))]; N["planted"] = {}
 for lo, hi in ((22.5, 24), (24, 25), (25, 26), (26, 26.5), (26.5, 27), (27, 28)):
     z = [(r >= 6 and (r >= 8 or k >= 4) and c < 4.5) for p in pl for m, e, r, k, c in zip(p["mag"], p["cover"], p["rec"], p["nep"], p["chi2dof"]) if lo <= m < hi and sum(v >= 2 for v in e) >= 4]; N["planted"][f"{lo}-{hi}"] = [sum(z), len(z)]
