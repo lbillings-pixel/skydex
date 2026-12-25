@@ -13,7 +13,8 @@ import mos
 
 RA0, DE0 = 23.45, 30.6
 R_NEAR, NMIN, KMED = 12.0, 15, 40           # local frame: radius (arcsec), least and most number of stars
-DMIN, DMAX, NSIG = 0.045, 1.5, 5.0          # rule 1
+DMIN, DMAX, NSIG = 0.060, 1.5, 5.0          # rule 1 (DMIN 0.045 before amendment A3)
+RANGE = {"T": 1.5, "L": 0.30}                # largest separation kept per type (gate 4, amendment A3)
 TOL, STILL_R, STILL_M = 0.40, 0.040, 0.75   # rules 2 and 3
 KNOWN_R, KNOWN_M = 0.060, 1.0               # rule 4
 SAME_R, SN_SAME = 0.020, 7.0                # rule 5

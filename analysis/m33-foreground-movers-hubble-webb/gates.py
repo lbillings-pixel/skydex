@@ -18,7 +18,7 @@ import types_ as T
 
 warnings.filterwarnings("ignore"); np.set_printoptions(linewidth=200, suppress=True, precision=3)
 T_HST, T_JWST = 2017.9, 2026.95
-MB = np.arange(16.0, 22.51, 0.5); DB = np.array([0.045, 0.06, 0.10, 0.20, 0.30, 0.50, 0.70, 1.0, 1.5])
+MB = np.arange(16.0, 22.51, 0.5); DB = np.array([0.06, 0.10, 0.20, 0.30, 0.50, 0.70, 1.0, 1.5])
 
 
 def load(data, src, cache):
@@ -90,9 +90,9 @@ def dwarfs(H, Ws, a, rng=12):
     at which stars as faint as that dwarf in F090W, or else in F212N, have a partner there (rule 5). Zero points of the Webb apertures from the Gaia movers (M dwarfs) that the rule finds."""
     with contextlib.redirect_stdout(io.StringIO()): got = controls(H, Ws, a)
     r = np.random.default_rng(rng); D = H.D; C = [e for e in json.load(open(a["colours"]))["dwarfs"] if None not in [e[b] for b in ("F814W", "F090W", "F110W", "F150W", "F160W", "F212N")]]; num = lambda t: "MLT".index(t[0]) * 10 + float(t[1:]); v = lambda E, x, y: np.array([e[x] - e[y] for e in E])
-    M = [e for e in C if num(e["type"]) < 9]; o = np.argsort(v(M, "F814W", "F110W")); fit = np.polyfit(v(M, "F814W", "F110W"), v(M, "F090W", "F150W"), 1); h150 = np.median(v(M, "F150W", "F160W")); res = []
+    M = [e for e in C if num(e["type"]) < 9]; o = np.argsort(v(M, "F814W", "F110W")); fit = np.polyfit(v(M, "F814W", "F110W"), v(M, "F090W", "F150W"), 1); h150 = np.median(v(M, "F150W", "F160W")); res = []; zero = {}
     for W in Ws:
-        S = sigmas(H, W)["R"]; s = W.S["f150w"]; g = got[W.tile]; c = H.col["F814W-F110W"][g[:, 0]]; z150 = np.median(s["mag"][g[:, 1]] - D["f160w_vega"][g[:, 0]] - h150); p2 = s["to_f090w"][g[:, 1]]; u = (p2 >= 0) & (c > 0.9) & (c < 2.3); z = W.S["f090w"]["mag"][p2[u]] - s["mag"][g[u, 1]] - np.polyval(fit, c[u]); z090 = np.median(z) + z150; p3 = s["to_f212n"][g[:, 1]]; u3 = (p3 >= 0) & (c > 0.9) & (c < 2.3); fit3 = np.polyfit(v(M, "F814W", "F110W"), v(M, "F212N", "F150W"), 1); z212 = np.median(W.S["f212n"]["mag"][p3[u3]] - s["mag"][g[u3, 1]] - np.polyval(fit3, c[u3])) + z150
+        S = sigmas(H, W)["R"]; s = W.S["f150w"]; g = got[W.tile]; c = H.col["F814W-F110W"][g[:, 0]]; z150 = np.median(s["mag"][g[:, 1]] - D["f160w_vega"][g[:, 0]] - h150); p2 = s["to_f090w"][g[:, 1]]; u = (p2 >= 0) & (c > 0.9) & (c < 2.3); z = W.S["f090w"]["mag"][p2[u]] - s["mag"][g[u, 1]] - np.polyval(fit, c[u]); z090 = np.median(z) + z150; p3 = s["to_f212n"][g[:, 1]]; u3 = (p3 >= 0) & (c > 0.9) & (c < 2.3); fit3 = np.polyfit(v(M, "F814W", "F110W"), v(M, "F212N", "F150W"), 1); z212 = np.median(W.S["f212n"]["mag"][p3[u3]] - s["mag"][g[u3, 1]] - np.polyval(fit3, c[u3])) + z150; zero[W.tile] = (z150, z090, z212)
         print(W.tile, "aperture zero points from", len(g), "Gaia movers: F150W %.2f, F090W %.2f (from %d), F212N %.2f (from %d)" % (z150, z090, u.sum(), z212, u3.sum()))
         k = np.nonzero((H.R | H.B) & W.ok & np.isfinite(W.pred["f090w"]) & (W.pred["f090w"] > 19))[0]; q, w = s["tree"].query(H.xy[k], distance_upper_bound=0.045); k, w = k[np.isfinite(q)], w[np.isfinite(q)]; p2 = s["to_f090w"][w]; sn = np.where(p2 >= 0, W.S["f090w"]["sn"][p2], 0); good = (sn >= V.SN_SAME) & (s["d_f090w"][w] < V.SAME_R); E = np.arange(19, 28.01, .5); n = np.histogram(W.pred["f090w"][k], E)[0]; p5 = np.histogram(W.pred["f090w"][k][good], E)[0] / np.maximum(n, 1); use = n > 50; p5 = np.interp(np.arange(len(p5)), np.nonzero(use)[0], p5[use], right=0)
         k = np.nonzero(H.R & W.ok & np.isfinite(W.pred["f150w"]))[0]; q, w = s["tree"].query(H.xy[k], distance_upper_bound=0.045); w = w[np.isfinite(q)]; p3 = s["to_f212n"][w]; b = (p3 >= 0) & (s["mag"][w] < 21.5); gc = np.median(W.S["f212n"]["mag"][p3[b]] - s["mag"][w[b]]); x3 = s["mag"][w] + gc; good = (p3 >= 0) & (s["d_f212n"][w] < V.SAME_R); n = np.histogram(x3, E)[0]; q3 = np.histogram(x3[good], E)[0] / np.maximum(n, 1); use = n > 50; q3 = np.interp(np.arange(len(q3)), np.nonzero(use)[0], q3[use], right=0)
@@ -105,6 +105,7 @@ def dwarfs(H, Ws, a, rng=12):
         m, d, h = (np.concatenate([x[i] for x in res if x[0] == ty]) for i in (1, 2, 3)); E = [0.05, 0.06, 0.1, 0.2, 0.3, 0.5, 0.7, 1.0]; print("type", ty, "found by F160W and shift", E)
         for a0 in np.arange(18, 22.5, .5): s = (m >= a0) & (m < a0 + .5); print("   %.1f %5d " % (a0, s.sum()), np.array([h[s & (d >= x) & (d < y)].mean() for x, y in zip(E[:-1], E[1:])]).round(2))
         for n, lo, hi in (("GATE 3 (A2)", 18, 21), ("           ", 21, 22.5)): s = (m >= lo) & (m < hi) & (d >= .06) & (d < .3); print(n, ty, "F160W %g-%g, d 0.06-0.30:" % (lo, hi), s.sum(), "planted, found %.3f" % h[s].mean())
+    return zero
 
 
 def nulls(H, Ws, a):
@@ -123,8 +124,11 @@ def nulls(H, Ws, a):
                     sh[t] += np.histogram(P["d"][g], DB)[0] / 8
         print("sample", smp, "null stars by magnitude", n0.astype(int), "\n  false pairs of the null sample by magnitude (rows) and separation", DB); print(np.c_[edges[:-1], A])
         with np.errstate(all="ignore"): rate = np.nan_to_num(A / n0[:, None])
+        cum = {}
         for t in nt:
-            fa = nt[t][:, None] * rate; print("  type", t, "stars", nt[t].astype(int), "\n    expected false (a) blends by separation", fa.sum(0).round(2), "(b) chance", sh[t].round(2)); print("    GATE 4", t, "sum up to each separation", dict(zip(DB[1:].tolist(), np.cumsum(fa.sum(0) + sh[t]).round(2).tolist()))); print("    (a) by magnitude", fa.sum(1).round(2)); tot[t] = (fa, sh[t])
+            fa = nt[t][:, None] * rate; print("  type", t, "stars", nt[t].astype(int), "\n    expected false (a) blends by separation", fa.sum(0).round(2), "(b) chance", sh[t].round(2)); print("    GATE 4", t, "sum up to each separation", dict(zip(DB[1:].tolist(), np.cumsum(fa.sum(0) + sh[t]).round(2).tolist()))); print("    (a) by magnitude", fa.sum(1).round(2)); tot[t] = (fa, sh[t]); cum[t] = np.cumsum(fa.sum(0) + sh[t])
+        if smp == "R":
+            print("    GATE 4 L and T together: T to", DB[-1], "and L cut back to each separation:", {float(x): round(float(cum["T"][-1] + cum["L"][i]), 2) for i, x in enumerate(DB[1:])})
     return tot
 
 
