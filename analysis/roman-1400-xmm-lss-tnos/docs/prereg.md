@@ -100,3 +100,26 @@ set (about 4 times the area) that is at most about 0.5 false objects expected (9
   explained before anything is claimed.
 
 **Not yet done:** image checks, catalogued objects, pixel-level planting. The development objects are reported with the search-set objects but marked, since the cuts were chosen on them.
+
+---
+# Amendment A2: asteroids, short arcs, development objects (still before the search set is opened)
+
+Reason: an outside audit of the plan raised three points after A1 had been committed. Each was checked before being adopted. The search set was still
+closed: its catalogues were about half downloaded and had not been merged, filtered or linked.
+
+1. **Asteroids as negative controls** (`plant.py ... asteroid`, `freedist.py`, `accept.py`). Main-belt, Hilda and Trojan orbits slower than 6.5 arcsec/h
+   were planted in the development set: 5,469 had detections in 3 or more epochs, in 8 sets. **The A1 rule failed this test:** it accepted 54 of
+   them before any distance test. All had 6 or 7 detections in exactly 3 epochs, most with an unrelated detection in the chain. New rule:
+   - every chain is refitted with the distance free from 0.5 to 300 au (radial motion and the Sun's gravity included);
+   - **accepted**: the A1 rule, and the whole free-distance range (chi-square within 9 of the best, scaled) at 8 au or more, and
+     **at least 8 detections or at least 4 epochs**;
+   - **provisional**: passes all but the last condition; listed apart, never counted in the headline.
+   No planted asteroid is accepted under it (0 of 5,469); 31 are provisional. The rule was chosen on the first set (1,118) and held on the seven later ones (4,351).
+   Planted distant objects still accepted with 4 or more epochs covered: 399 of 405 at AB 24-25, 177 of 187 at AB 26-26.5.
+   Development set: 51 accepted, 8 provisional; no accepted or provisional chain allows a distance below 8 au.
+2. **Short arcs (2 epochs) are not listed at all.** Of 638 planted asteroids linked in 2 epochs, 636 allow a distance below 6 au: such arcs cannot tell an
+   asteroid from a distant object. This replaces the "short arc" list of the pre-registration.
+3. **Development-set objects (RA >= 36.60) are reported in their own table**, with the statement that the cuts were tuned on them. The headline count is the
+   search set alone.
+
+The expected count for the search set (A1) now scales from 51 accepted, not 59.
