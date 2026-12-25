@@ -12,5 +12,8 @@
   1.94,
   2.04
  ],
- "fainter_2022": 0.52
+ "fainter_2022": 0.52,
+ "k_2026_own_f150w_scaled": 17.85,
+ "k_2026_own_f150w_f212n_scaled": 17.79,
+ "f212n_below_f200w_neighbours": 0.064
 }

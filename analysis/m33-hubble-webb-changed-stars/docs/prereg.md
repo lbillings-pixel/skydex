@@ -146,4 +146,11 @@ The failure is to be stated on the page. Class S stays exploratory. The owner al
 - Six Spitzer visits at 4.5 micron with a single exposure were left out of the period fits from the start without saying so. They are now listed and tested.
 - The 2MASS measurement of December 1997 is dated and mentioned.
 
+**A10, changes after the second final review (verdict REJECT for two sentences), all AFTER unblinding.** No cut was changed and no claim was changed.
+- The neighbours of the star read fainter in the December 2026 images than in the earlier images in the same filters (0.17 mag in F150W, 0.25 mag in F090W). The changes in the table were always taken against the neighbours. Two other numbers were not: the level below October 2003 (was 2.3-2.8 mag, now 2.1-2.6) and the light output (loss and ratio change by less than 1%). Both now use the scale of the earlier images. The K values do not change.
+- The change between August 2022 and January 2024 at 3.4 micron is given as "less than 0.1 mag": 0.03 as measured, 0.06 against the neighbours.
+- "The star's own spectrum" (A7, A8) means its fluxes in Webb's filters. There is no spectrum of this star, and the page now says "fluxes".
+- The gap to the faintest Spitzer visit is also given at 4.5 micron. The offset between the telescopes is now recomputed from a table of the field sources (`star10632/spitzer_field.py`).
+- Distances to the neighbours are measured from the star itself, not from its catalogue place (0.05 arcsec apart).
+
 **Known limits.** Planted stars test the Webb side only; errors in the Hubble catalogue are met by the kill tests, not by the gates.
