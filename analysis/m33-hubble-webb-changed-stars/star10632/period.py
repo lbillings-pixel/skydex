@@ -36,4 +36,9 @@ for name, bands in (("K", {"K": B["K"]}), ("Spitzer", {b: B[b] for b in ("3.6", 
     for P in np.arange(out[name]["low"], out[name]["high"] + 1, 5.): ph = fit(P, bands)[1]; v.append(61395.3 + (1 - (61395.3 / P - ph) % 1) * P)
     nx[name] = [(dt.date(1858, 11, 17) + dt.timedelta(z)).isoformat() for z in (min(v), max(v))]
 out["next_maximum_if_cycle_goes_on"] = nx; print(nx)
+# how well each data set fixes the phase at the last Webb date, and the K swing the K data alone allow (added after the red team's first review)
+g = {}
+for name, bands in (("K", {"K": B["K"]}), ("Spitzer", {b: B[b] for b in ("3.6", "4.5")}), ("all", B)):
+    v = np.sort([(61395.3 / P - fit(P, bands)[1]) % 1 for P in np.arange(out[name]["low"], out[name]["high"] + 1, 1.)]); g[name] = round(float(np.diff(np.r_[v, v[0] + 1]).max()), 2)
+out["largest_phase_gap_dec2026"] = g; s = [2 * float(fit(P, {"K": B["K"]})[2]["K"][1]) for P in np.arange(out["K"]["low"], out["K"]["high"] + 1, 1.)]; out["k_full_swing_K_alone"] = [round(min(s), 2), round(max(s), 2)]; print(g, out["k_full_swing_K_alone"])
 json.dump(out, open(sys.argv[4], "w"), indent=1); print({a: b for a, b in out.items() if not isinstance(b, dict) or a == "phase_all"})

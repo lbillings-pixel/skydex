@@ -1,0 +1,21 @@
+{
+ "neowise_detections": 128,
+ "seasons": 17,
+ "first": 2014.1,
+ "last": 2024.6,
+ "season_offset_arcsec": [
+  1.6,
+  5.7
+ ],
+ "w1": 12.93,
+ "w1_mJy": 2.08,
+ "ztf_detections": 97,
+ "ztf_filters": [
+  "zg",
+  "zi",
+  "zr"
+ ],
+ "ztf_offset_from_star": 1.55,
+ "ztf_offset_from_gaia_neighbour": 1.88,
+ "gaia_neighbour_offset": 1.3
+}

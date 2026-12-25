@@ -131,4 +131,12 @@ The failure is to be stated on the page. Class S stays exploratory. The owner al
 - Image judge (kill test 5): `docs/judge_rule.md`. Round 1 failed its positive control because the planted fades were badly made; round 2 passed.
 - The catalogue of light curves of Hartman et al. (2006) could not be reached, so it does not serve as a check of the period.
 
+**A8, changes after the first review of the page (red team, verdict REJECT for the wording), all AFTER unblinding.** No cut was changed and no star was added or removed.
+- K in December 2026 is now a range from two conversions: the star's own spectrum (17.85-17.95) and field stars as red as it (17.53). The second was known before but only in the details file. A test of why they differ (`star10632/redstars.py`, by UKIRT variability) did not settle it, so the wider range is quoted and the lead number fell from 1.9-2.0 to 1.6-2.0 mag.
+- The page now says that a drop of 2.15 mag at 1.5 micron may be normal for this star (three J points span as much) and that the level reached is what is unusual.
+- Light output: the light seen at 7.6-20.8 micron is compared with the loss at 1.5-7.6 micron. The earlier wording left more room for cool dust than the fluxes allow.
+- The page states that two gates failed as written (gate 4, and gate 1 for class S), the plan's drop rule, the owner's waiver and the changes of A1-A3. Before, it named one.
+- NEOWISE (not in the plan) and ZTF (planned in kill test 7) were looked at: neither separates the star from its neighbours, so they are not used (`star10632/lowres.py`).
+- The comparison of long-wave fluxes with stars of like Hubble colour (kill test 8) was not made for this star.
+
 **Known limits.** Planted stars test the Webb side only; errors in the Hubble catalogue are met by the kill tests, not by the gates.

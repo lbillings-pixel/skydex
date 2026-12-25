@@ -28,11 +28,11 @@ for j, (im, t, hi) in enumerate(((hub, "Hubble 1.6 µm, August 2017", np.percent
     A = F.add_subplot(T[0, j]); lo = np.median(im); A.imshow(np.arcsinh((im - lo) / (hi - lo) * 8), origin="lower", cmap="gray", vmin=0, vmax=np.arcsinh(8)); A.set_title(t, fontsize=11); A.set_xticks([]); A.set_yticks([])
     for p, r in (((60, 60), None),): A.plot([72, 82], [60, 60], color="#ffb000", lw=2); A.plot([60, 60], [72, 82], color="#ffb000", lw=2)
     if j == 0: A.plot([8, 33], [8, 8], color="w", lw=2); A.text(20.5, 12, '0.5"', color="w", ha="center", fontsize=10)
-A = F.add_subplot(T[1, :]); D = [(yr(float(r["mjd"])), float(r["mag"]), r["source"]) for r in csv.DictReader(open(R / "nearinfrared.csv")) if r["band"] == "K"]; C = json.load(open(R / "kconv.json"))
+A = F.add_subplot(T[1, :]); D = [(yr(float(r["mjd"])), float(r["mag"]), r["source"]) for r in csv.DictReader(open(R / "nearinfrared.csv")) if r["band"] == "K"]; C = json.load(open(R / "kconv.json")); red = json.load(open(R / "kred.json"))["A"]["k_2026"]
 A.axhspan(min(v[1] for v in D), max(v[1] for v in D), color="#4477aa", alpha=.13, lw=0); A.text(2011, 15.2, "range of the 13 earlier measurements", ha="center", va="center", fontsize=10, color="#335577")
 A.plot([v[0] for v in D], [v[1] for v in D], "o", color="#335577", ms=6); A.text(2004.9, 14.08, "UKIRT 2003-07", fontsize=10, color="#335577", ha="center"); A.text(2018.88, 14.95, "UKIRT\nNov 2018", fontsize=10, color="#335577", ha="center", va="bottom")
-lo, hi = min([C["k_2026_own_spectrum"], *C["k_2026_field_stars"]]), max([C["k_2026_own_spectrum"], *C["k_2026_field_stars"]]); x2, x6 = yr(59809.8), yr(61395.3)
-A.plot([x2, x6], [C["k_2022_own_spectrum"], (lo + hi) / 2], "D", color="#cc3311", ms=8); A.text(x2 - .3, C["k_2022_own_spectrum"], "Webb Aug 2022", ha="right", va="center", fontsize=10, color="#cc3311"); A.text(x6 - .3, (lo + hi) / 2, "Webb Dec 2026", ha="right", va="center", fontsize=10, color="#cc3311")
+lo, hi = red, max([C["k_2026_own_spectrum"], *C["k_2026_field_stars"]]); x2, x6 = yr(59809.8), yr(61395.3)
+A.plot([x2], [C["k_2022_own_spectrum"]], "D", color="#cc3311", ms=8); A.plot([x6, x6], [lo, hi], "-", color="#cc3311", lw=7, solid_capstyle="butt"); A.text(x2 - .3, C["k_2022_own_spectrum"], "Webb Aug 2022", ha="right", va="center", fontsize=10, color="#cc3311"); A.text(x6 - .3, (lo + hi) / 2, "Webb Dec 2026 (range of two conversions)", ha="right", va="center", fontsize=10, color="#cc3311")
 A.set_ylim(18.4, 13.8); A.set_xlim(2003, 2027.8); A.set_xticks(range(2004, 2028, 4)); A.set_ylabel("K magnitude (2.2 µm)", fontsize=11); A.grid(alpha=.25); A.spines[["top", "right"]].set_visible(False)
 F.savefig("fig.tmp.png", dpi=125); im = Image.open("fig.tmp.png").convert("RGB")
 for q in (88, 80, 70, 60):
