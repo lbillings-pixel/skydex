@@ -25,7 +25,7 @@ summary_rows:
   value: '{n_new} in {area_s} sq deg'
   dim: '{n_dev} more in the strip where the search was tuned, listed apart'
 - label: Known objects
-  value: 'all {k_n} known objects inside the images were found'
+  value: 'all {k_n} known objects inside the images searched were found'
   dim: '2025 VG39 only probably: {vg} arcsec from its uncertain prediction'
 - label: False links
   value: '{c_acc} in {c_n} searches of scrambled data'
