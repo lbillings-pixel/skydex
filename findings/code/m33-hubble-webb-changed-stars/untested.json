@@ -1,0 +1,11 @@
+{
+ "with_data": 12392,
+ "tested": 10817,
+ "untested": 1575,
+ "entries_not_tested": {
+  "o009": 654,
+  "o007": 1062
+ },
+ "of_these_tested_in_the_other_field": 126,
+ "not_tested_in_both_fields": 15
+}

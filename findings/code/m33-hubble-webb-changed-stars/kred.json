@@ -1,0 +1,39 @@
+{
+ "star_f212n": 20.204,
+ "star_colour": 1.254,
+ "A": {
+  "stars": 35,
+  "zero_point": -2.67,
+  "scatter": 0.5,
+  "k_2026": 17.53,
+  "fainter": 1.62
+ },
+ "B": {
+  "stars": 66,
+  "zero_point": -2.46,
+  "scatter": 0.55,
+  "k_2026": 17.75,
+  "fainter": 1.83
+ },
+ "least variable": {
+  "stars": 20,
+  "zero_point": -2.34,
+  "scatter": 0.21,
+  "k_2026": 17.86,
+  "fainter": 1.95
+ },
+ "most variable": {
+  "stars": 16,
+  "zero_point": -2.71,
+  "scatter": 0.76,
+  "k_2026": 17.49,
+  "fainter": 1.58
+ },
+ "least variable in A": {
+  "stars": 4,
+  "zero_point": -3.01,
+  "scatter": 0.58,
+  "k_2026": 17.2,
+  "fainter": 1.29
+ }
+}

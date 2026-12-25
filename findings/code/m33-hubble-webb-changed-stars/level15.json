@@ -1,0 +1,28 @@
+{
+ "night": 52918.416,
+ "straight_line_uJy": [
+  102,
+  107
+ ],
+ "line_too_faint_at_H_mag": {
+  "UKIRT MJD 53388, 2MASS zero points": 0.4,
+  "UKIRT MJD 53388, MKO zero points": 0.44,
+  "UKIRT MJD 53957, 2MASS zero points": 0.15,
+  "UKIRT MJD 53957, MKO zero points": 0.2,
+  "2MASS 1997-12-05": 0.31
+ },
+ "range_uJy": [
+  102,
+  160
+ ],
+ "dec2026_below_mag": [
+  2.09,
+  2.58
+ ],
+ "tmass": {
+  "date": "1997-12-05",
+  "J": 16.246,
+  "H": 15.061,
+  "K": 14.463
+ }
+}

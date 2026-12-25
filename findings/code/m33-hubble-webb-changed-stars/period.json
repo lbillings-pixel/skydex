@@ -1,0 +1,114 @@
+{
+ "K": {
+  "points": 12,
+  "period": 815.0,
+  "chi2": 31.7,
+  "dof": 8,
+  "low": 762.0,
+  "high": 919.0,
+  "one_interval": true
+ },
+ "K without its faintest point": {
+  "points": 11,
+  "period": 826.0,
+  "chi2": 2.8,
+  "dof": 7,
+  "low": 769.0,
+  "high": 921.0,
+  "one_interval": true
+ },
+ "Spitzer": {
+  "points": 26,
+  "period": 947.0,
+  "chi2": 15.9,
+  "dof": 20,
+  "low": 926.0,
+  "high": 964.0,
+  "one_interval": true
+ },
+ "all": {
+  "points": 38,
+  "period": 935.0,
+  "chi2": 67.9,
+  "dof": 30,
+  "low": 903.0,
+  "high": 959.0,
+  "one_interval": true
+ },
+ "all without the faintest K point": {
+  "points": 37,
+  "period": 934.0,
+  "chi2": 32.0,
+  "dof": 29,
+  "low": 915.0,
+  "high": 955.0,
+  "one_interval": true
+ },
+ "Spitzer, single exposures added, without the outlier": {
+  "points": 31,
+  "period": 947.0,
+  "chi2": 16.2,
+  "dof": 25,
+  "low": 926.0,
+  "high": 964.0,
+  "one_interval": true
+ },
+ "Spitzer, all single exposures added": {
+  "points": 32,
+  "period": 953.0,
+  "chi2": 156.0,
+  "dof": 26,
+  "low": 884.0,
+  "high": 998.0,
+  "one_interval": true
+ },
+ "single_exposure_visits": {
+  "number": 6,
+  "bands": [
+   "4.5"
+  ],
+  "outlier": {
+   "micron": "4.5",
+   "mjd": 55621.86,
+   "mag": 12.447
+  }
+ },
+ "k_full_swing_all": 0.9,
+ "k_range_observed": 1.5,
+ "faintest_k_any_fit_700_1100": 15.94,
+ "k_nov2018_predicted": 15.32,
+ "k_nov2018_seen": 15.306,
+ "phase_all": {
+  "Hubble Aug 2017": 0.91,
+  "Webb Aug 2022": 0.87,
+  "Webb Jan 2024": 0.42,
+  "Webb Dec 2026": 0.56
+ },
+ "h_aug2017_expected": [
+  15.1,
+  15.5
+ ],
+ "next_maximum_if_cycle_goes_on": {
+  "K": [
+   "2027-01-18",
+   "2029-05-11"
+  ],
+  "Spitzer": [
+   "2027-11-18",
+   "2028-08-30"
+  ],
+  "all": [
+   "2027-05-05",
+   "2028-08-09"
+  ]
+ },
+ "largest_phase_gap_dec2026": {
+  "K": 0.02,
+  "Spitzer": 0.7,
+  "all": 0.52
+ },
+ "k_full_swing_K_alone": [
+  0.93,
+  1.65
+ ]
+}

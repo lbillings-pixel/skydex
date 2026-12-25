@@ -1,0 +1,72 @@
+[
+ {
+  "picture": 1,
+  "kind": "constant",
+  "A": "earlier"
+ },
+ {
+  "picture": 2,
+  "kind": "constant",
+  "A": "earlier"
+ },
+ {
+  "picture": 3,
+  "kind": "constant",
+  "A": "later"
+ },
+ {
+  "picture": 4,
+  "kind": "erased",
+  "A": "earlier"
+ },
+ {
+  "picture": 5,
+  "kind": "fade 2.15",
+  "A": "earlier"
+ },
+ {
+  "picture": 6,
+  "kind": "star 10632",
+  "A": "later"
+ },
+ {
+  "picture": 7,
+  "kind": "constant",
+  "A": "earlier"
+ },
+ {
+  "picture": 8,
+  "kind": "constant",
+  "A": "earlier"
+ },
+ {
+  "picture": 9,
+  "kind": "constant",
+  "A": "earlier"
+ },
+ {
+  "picture": 10,
+  "kind": "constant",
+  "A": "earlier"
+ },
+ {
+  "picture": 11,
+  "kind": "fade 2.15",
+  "A": "later"
+ },
+ {
+  "picture": 12,
+  "kind": "fade 2.15",
+  "A": "earlier"
+ },
+ {
+  "picture": 13,
+  "kind": "fade 1.0",
+  "A": "later"
+ },
+ {
+  "picture": 14,
+  "kind": "constant",
+  "A": "later"
+ }
+]
