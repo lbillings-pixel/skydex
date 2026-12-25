@@ -82,9 +82,9 @@ V.update(nm_id=nm[0]["id"], nm_mag=f"{F(nm[0]['mag_median']):.2f}", nm_n=len(nq)
 FC = rd("forced.csv"); tested = [q for q in FC if q["group"] != "found"]; ctrl = [q for q in FC if q["group"] == "found"]; idx = {r["id"]: r for r in O}
 
 
-def verdict(q):
+def verdict(q, t="threshold_snr", rec="recovered_at_lowest_flux"):
     if int(q["exposures_used"]) < 2: return "undecided"
-    s, t, x = F(q["snr"]), F(q["threshold_snr"]), F(q["flux_f087_njy"]) / F(q["fitted_flux_f087_njy"]); return ("present" if .4 <= x <= 2.5 else "undecided") if s > t else "absent" if F(q["recovered_at_lowest_flux"]) >= .95 else "undecided"
+    s, t, x = F(q["snr"]), F(q[t]), F(q["flux_f087_njy"]) / F(q["fitted_flux_f087_njy"]); return ("present" if .4 <= x <= 2.5 else "undecided") if s > t else "absent" if F(q[rec]) >= .95 else "undecided"
 
 
 ok(all(verdict(q) == q["verdict"] for q in FC), "image test: verdicts follow from the rule"); ok(all(idx[q["id"]]["image_test"] == q["verdict"] for q in FC) and sum(r["image_test"] != "" for r in O) == len(FC), "image test: marked in objects.csv"); ok(sum(q["verdict"] == "present" for q in ctrl) >= 4, "image test: valid (4 or more of the control objects present)")
@@ -93,6 +93,8 @@ ok({q["id"] for q in tested} <= set(miss) and not {q["id"] for q in ctrl} & set(
 ids = lambda v: [q["id"] for q in tested if q["verdict"] == v]; rest = [m for m in miss if m not in {q["id"] for q in tested}]; onfix = [m for m in rest if all(q["nearest_source_is_fixed"] == "1" and F(q["nearest_source_arcsec"]) < .1 for q in MS if q["id"] == m)]; single = [q["id"] for q in tested if int(q["exposures_used"]) == 1]; npc = sum(q["verdict"] == "present" for q in ctrl); num = lambda q: [f"{F(q['snr']):.1f}", f"{F(q['threshold_snr']):.1f}", f"{F(q['flux_f087_njy']) / F(q['fitted_flux_f087_njy']):.1f}"] if q["snr"] else ["-"] * 3
 V.update(fp=len(ids("present")), fn=len(tested), fa=len(ids("absent")) or "none", fu=len(ids("undecided")), f5=sum(int(q["n_epochs"]) <= 4 for q in tested), f_un=len(rest), fx_id=" and ".join(onfix), fc_n=len(ctrl), fc_p=f"all {npc}" if npc == len(ctrl) else npc, f_und=" and ".join(ids("undecided")), fu1=" and ".join(single), fu2=" and ".join(m for m in ids("undecided") if m not in single), f_not=", ".join(rest[:-1]) + " and " + rest[-1],
          f_rows="\n".join("| " + " | ".join([q["id"], idx[q["id"]]["n_epochs"], f"{F(idx[q['id']]['mag_median']):.1f}", q["exposures_used"], *num(q), verdict(q)]) + " |" for q in tested))
+could = [q["id"] for q in tested if int(q["exposures_used"]) >= 2 and F(q["recovered_at_lowest_flux"]) >= .95]; cannot = [q["id"] for q in tested if q["id"] not in could]; before = lambda q: verdict(q, "threshold_before_correction", "recovered_before_correction"); flip = [q for q in FC if before(q) != q["verdict"]]; ok(len(flip) == 1 and flip[0]["verdict"] == "present" and before(flip[0]) == "undecided", "image test: the correction changed one verdict, from undecided to present")
+V.update(f_can=len(could), f_cannot=", ".join(cannot[:-1]) + " and " + cannot[-1], fd_id=flip[0]["id"], fd_thr=f"{F(flip[0]['threshold_before_correction']):.2f}", fd_snr=f"{F(flip[0]['snr']):.2f}")
 # 3. the page, line by line, front matter and body apart
 want = re.sub(r"\{(\w+)\}", lambda m: str(V[m[1]]), (A / "template.md").read_text("utf8")); code = re.compile(r"^Code and history: https://github\.com/lbillings-pixel/skydex/tree/[0-9a-f]{40}/analysis/roman-1400-xmm-lss-tnos$", re.M); hx = re.compile(r"\b[0-9a-f]{40}\b"); clean = lambda s: hx.sub("<commit>", code.sub("<code link>", s))
 for part, p, q in zip(("start", "front matter", "body"), clean(page).split("---\n", 2), clean(want).split("---\n", 2)):

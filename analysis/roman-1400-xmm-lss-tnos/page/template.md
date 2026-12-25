@@ -37,7 +37,7 @@ summary_rows:
   dim: 'AB 26 and fainter: {hs_fseen} of {hs_f}; with 3 or 4 epochs: {hw_seen} of {hw_n}; {hf_seen} detections at {hf_n} false places'
 - label: Missed objects measured in the images
   value: '{fp} of {fn} tested are there, {fa} absent, {fu} undecided'
-  dim: 'includes all {f5} tested objects with 3 or 4 epochs; test designed after the misses were known; {f_un} missed objects not tested'
+  dim: 'includes all {f5} tested objects with 3 or 4 epochs; only {f_can} of the {fn} could have come out absent; test designed after the misses were known; {f_un} missed objects not tested'
 - label: Looked at in the images (AI reviewer)
   value: '{rev_real} of the {rule_s} accepted: all judged to be moving'
   dim: '{rev_new} of them among the {n_new}; judged blind among {rev_dec} decoys; a first round was void'
@@ -111,13 +111,13 @@ Objects with few epochs did worse: {hw_seen} of {hw_n} with 3 or 4 epochs were f
 
 {h_note} A reviewer had run the same test shortly before it, so its outcome was already known (prereg.md).
 
-**The missed objects in the images.** A catalogue can miss a faint source that is in the image. After seeing the misses, and before fetching any of these images, we fixed a rule (prereg.md, A4): measure the brightness at the predicted places in the unused images, combine the exposures, and do the same at up to 4,000 blank places per object. "Present" means above the level that 0.2 per cent of the blank places exceed, with 0.4 to 2.5 times the expected flux. "Absent" would have removed the object.
+**The missed objects in the images.** A catalogue can miss a faint source that is in the image. After seeing the misses, and before fetching any of these images, we fixed a rule (prereg.md, A4): measure the brightness at the predicted places in the unused images, combine the exposures, and do the same at up to 4,000 blank places per object. "Present" means above the level that 0.2 per cent of the blank places exceed, with 0.4 to 2.5 times the expected flux. "Absent" means below that level although at least 95 per cent of added sources of the lowest expected flux came out above it; it would have removed the object. Only {f_can} of the {fn} could have come out absent: for {f_cannot} the images are too few or not sensitive enough.
 
 | Object | Epochs | AB | Images | Signal-to-noise | Level needed | Flux / expected | Result |
 |---|---|---|---|---|---|---|---|
 {f_rows}
 
-As a control, the {fc_n} faintest objects that the catalogues did show were measured in the same way: {fc_p} present. {f_und} stay in the list as undecided: {fu1} has only one usable image, and {fu2} lies 5 arcsec from a very bright star. {f_not} were not tested (a bright star or a brighter source at the place). The method was corrected after a trial on stars and blank places, before the objects were measured. The test supports these objects; it does not change the counts above.
+As a control, the {fc_n} faintest objects that the catalogues did show were measured in the same way: {fc_p} present. {f_und} stay in the list as undecided: {fu1} has only one usable image, and {fu2} lies 5 arcsec from a very bright star. {f_not} were not tested (a bright star or a brighter source at the place). The method was corrected after a trial on stars and blank places, before the objects were measured. The correction decided one result: before it the level needed for {fd_id} was {fd_thr}, above its signal-to-noise of {fd_snr}, and it would have been undecided. The test supports these objects; it does not change the counts above.
 
 **False links.** {c_n} searches with the epochs shifted against each other, or the sky mirrored, gave {c_acc} accepted objects.
 
