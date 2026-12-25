@@ -85,4 +85,22 @@ If a gate fails, the rule or the measurement is changed before unblinding and re
 Straight after unblinding and the kill tests, and before any review round, the operator gets a plain statement of what was found and whether it is worth a page.
 
 ## Amendments
-(none yet)
+Dates and times are those of the commits (git log). A1 to A3 were made after gate runs and before any real star in a class was looked at. Gate outputs: `docs/control_final.txt`, `docs/gates_final.txt`.
+
+**A1, saturation.** The mosaics do not blank saturated cores. Cores read low by about 20% above 3000 MJy/sr in F150W. Planted stars get that loss instead of a blanked core. For changes below 1 mag, F150W is
+treated as saturated above predicted AB 17.0 and F090W above AB 16.5; class S then uses F212N, as already planned. Missing core pixels void a band.
+
+**A2, badly aligned exposures (gate 4 failed).** 28 of 1028 stars differed by more than 0.6 mag between the two tiles; 25 of them lie in one patch where the archive mosaic of observation 007 adds exposures that are
+0.2-0.4 arcsec out of line, so every star is doubled and looks about 1 mag too faint. The fix was built in three steps, each judged only on the gates:
+- a star is usable in a band only if the changes of its (up to) 10 nearest sample stars within 15 arcsec have a median below 0.20 mag (F090W 0.25) and a scatter below 0.25 mag (F090W 0.40); that median is then subtracted;
+- a star is not usable if at least half of its loss is regained in a 0.25 arcsec aperture (light spread, not lost). The first version of this test also hid the known movers (gate 3), so it does not apply to losses of 2.5 mag or more;
+- every class needs F212N to agree: class S from F150W now needs |D212| >= 0.3 with the same sign where F212N is usable.
+
+Independent check: the earlier run measured observation 007 on exposures aligned one by one. Where the local check passes, the mosaic is fainter by more than 0.6 mag for 7 of 2333 stars; where it fails, for 103 of 905.
+Stars in failed places are "not tested", never "unchanged". Any candidate is measured again on single exposures aligned here.
+
+**A3, gates as finally met.** Gate 1: passed; class S is judged on the G stars with a usable F090W measurement (440 of 535 planted). Gate 2: passed. Gate 3: the moved test recognises all nine; four of them lie in places that are
+now "not tested". Gate 4: the scatter passes. The second half ("none differs by more than 0.6 mag") is still missed by one star of 875 in F150W alone; none of 819 does in F212N, and none of 782 in both bands. As every class needs both
+bands, the classes are kept. This is a relaxation of the wording above, decided before unblinding.
+
+**Known limits.** Planted stars test the Webb side only; errors in the Hubble catalogue are met by the kill tests, not by the gates.

@@ -1,0 +1,14 @@
+GATE 4 same star, both tiles: 875 stars, scatter (1.48 MAD) 0.059, median 0.002, largest |difference| 0.99, above 0.6: 1
+       F212N, all brightnesses: 819 stars, scatter 0.043, largest 0.59, above 0.6: 0
+       both bands usable in both tiles: 782 stars, above 0.6 in both bands: 0
+GATE 2 known Miras: 1151 in the box, 263 matched within 0.5 arcsec to a red sample star; comparison 1080 stars of like F160W and colour; median |D150| 0.256 against 0.053; rank test p = 1.3e-53
+GATE 3 nine known movers:
+   row 403 (matched row 403) tile o007 sample H True F160W 15.29 class '' D [nan, nan, nan] raw [3.59, 3.43, 3.28] -> MOVED [(0.184, 0.175, 0.059, -0.0, 0.34)]
+   row 845 (matched row 845) tile o007 sample H True F160W 16.54 class '' D [nan, nan, nan] raw [4.69, 4.31, 4.18] -> MOVED [(0.241, -0.031, -0.239, -0.35, -0.32)]
+   row 2331 (matched row 2331) tile o007 sample H True F160W 16.57 class 'V' D [4.35, 4.01, 3.41] raw [4.33, 3.98, 3.61] -> MOVED [(0.227, 0.224, -0.038, -0.17, -0.03)]
+   row 2506 (matched row 2506) tile o007 sample H True F160W 17.14 class '' D [nan, nan, nan] raw [2.61, 2.49, 2.43] -> MOVED [(0.152, 0.11, -0.104, -0.15, -0.12)]
+   row 27553 (matched row 27553) tile o007 sample H True F160W 15.06 class '' D [nan, nan, nan] raw [6.73, 7.5, nan] -> MOVED [(0.409, 0.409, 0.004, -0.06, -0.23)]
+   row 27781 (matched row 27781) tile o007 sample H True F160W 16.64 class 'V' D [4.62, 4.71, 3.87] raw [4.63, 4.67, 3.92] -> MOVED [(0.214, 0.136, -0.166, -0.15, 0.04)]
+   row 30606 (matched row 30606) tile o007 sample H True F160W 15.79 class 'V' D [4.1, 3.77, 3.46] raw [4.24, 3.75, 3.51] -> MOVED [(0.227, -0.147, 0.173, 0.48, 0.41), (0.266, 0.113, -0.241, 0.07, 0.09)]
+   row 30607 (matched row 30607) tile o007 sample H True F160W 15.98 class 'V' D [5.1, 4.97, 4.12] raw [5.2, 4.97, 4.17] -> MOVED [(0.245, 0.114, -0.217, 0.31, 0.18), (0.733, 0.374, -0.631, -0.11, -0.14)]
+   row 31437 (matched row 31437) tile o007 sample H True F160W 16.59 class 'V' D [3.07, nan, nan] raw [3.09, 2.97, 2.96] -> MOVED [(0.179, 0.154, -0.091, -0.25, 0.03)]
