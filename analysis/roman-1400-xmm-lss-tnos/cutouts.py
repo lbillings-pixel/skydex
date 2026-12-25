@@ -38,7 +38,7 @@ def plan(tab, chk, cdir, out):
         for a in RNG.permutation(len(i)):
             for b in RNG.permutation(len(i)):
                 A, B = X[img[i[a]]], X[img[i[b]]]
-                if ep[i[a]] == ep[i[b]] and A["visit"] == B["visit"] and A["det"] == B["det"] and A["exp"] < B["exp"]:
+                if ep[i[a]] == ep[i[b]] and 0 < B["t"] - A["t"] < 1 / 24 and min(xp[i[a]], yp[i[a]], xp[i[b]], yp[i[b]]) > 45 and max(xp[i[a]], yp[i[a]], xp[i[b]], yp[i[b]]) < 4040:
                     o = [c for c in RNG.permutation(len(i)) if ep[i[c]] != ep[i[a]] and 45 < xp[i[c]] < 4040 and 45 < yp[i[c]] < 4040]
                     if o and best is None: best = (a, b, o[0])
         if best is None: print("no pair", r["epochs"], r["n"]); continue

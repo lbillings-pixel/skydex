@@ -3,7 +3,7 @@
 **Sample** (`cutouts.py`, seed 1400): from the accepted objects of the search set, all with a best distance beyond 60 au, all with detections in only
 3 epochs, the one that fails leave-one-epoch-out, and random others up to 36 in total. Full calibrated images are 214 MB each, so not every object is viewed.
 **Decoys**, from the same images: 12 blank places (no catalogued source within 0.8 arcsec in the first image) and 12 stationary faint point sources of similar brightness.
-**Case**: four cut-outs of 4 x 4 arcsec, same grey scale rule. Panels 1 and 2: two exposures of one visit, each centred on the object's catalogued place in that exposure.
+**Case**: four cut-outs of 4 x 4 arcsec, same grey scale rule. Panels 1 and 2: two exposures of one epoch within an hour (any detector), each centred on the object's catalogued place in that exposure.
 Panel 3: an exposure of another epoch, centred on the object's place there. Panel 4: the sky place of panel 1 seen in the exposure of panel 3. Blank and
 stationary cases are built in the same way (centre fixed on the sky). Cases are shuffled and numbered; the key is kept in a file the reviewer is not told about.
 
