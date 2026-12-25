@@ -61,22 +61,23 @@ N["counts"] = {s: dict(Counter(r["group"] for r in rows if r["set"] == s)) for s
 N["accepted_by_rule"] = {s: sum(r["tier"] == "accepted" and r["set"] == s for r in C) for s in ("search", "development")}
 
 
-def held_count(sel, F, P):
-    a = [(r["mag_median"], F * r["heldout_F106_exposures"] + P * r["heldout_pass73_exposures"], F * r["heldout_F106_seen"] + P * r["heldout_pass73_seen"]) for r in rows if r["group"] in ("accepted", "known", "failed") and (sel is None or r["set"] == sel)]
-    a = [q for q in a if q[1] >= 2]; b = [q for q in a if q[0] < 26]; return dict(objects=len(a), seen=sum(q[2] > 0 for q in a), bright=len(b), bright_seen=sum(q[2] > 0 for q in b))
+def held_count(sel, F, P, groups=("accepted", "known", "failed")):
+    a = [(r["mag_median"], F * r["heldout_F106_exposures"] + P * r["heldout_pass73_exposures"], F * r["heldout_F106_seen"] + P * r["heldout_pass73_seen"]) for r in rows if r["group"] in groups and (sel is None or r["set"] == sel)]
+    a = [q for q in a if q[1] >= 2]; b = [q for q in a if q[0] < 26]; return dict(objects=len(a), seen=sum(q[2] > 0 for q in a), bright=len(b), bright_seen=sum(q[2] > 0 for q in b), faint=len(a) - len(b), faint_seen=sum(q[2] > 0 for q in a) - sum(q[2] > 0 for q in b))
 
 
 N["heldout"] = {f"{p}, {s or 'both sets'}": held_count(s, F, P) for p, F, P in (("F106 of pass 72", 1, 0), ("pass 73", 0, 1), ("all", 1, 1)) for s in ("search", "development", None)}
-q = [h for h in json.load(open(held)) if len(h["exposures"]) >= 2]; N["heldout_false"] = dict(places=sum(len(h["false"]) for h in q), seen=sum(sum(h["false"]) for h in q))
+q = [h for h in json.load(open(held)) if len(h["exposures"]) >= 2]; N["heldout_new"] = held_count("search", 1, 1, ("accepted",)); N["heldout_false"] = dict(places=sum(len(h["false"]) for h in q), seen=sum(sum(h["false"]) for h in q))
 pl = [json.load(open(f)) for f in sorted(glob.glob(str(data / "ps" / "plant*.json")))]; N["planted"] = {}
 for lo, hi in ((22.5, 24), (24, 25), (25, 26), (26, 26.5), (26.5, 27), (27, 28)):
     z = [(r >= 6 and (r >= 8 or k >= 4) and c < 4.5) for p in pl for m, e, r, k, c in zip(p["mag"], p["cover"], p["rec"], p["nep"], p["chi2dof"]) if lo <= m < hi and sum(v >= 2 for v in e) >= 4]; N["planted"][f"{lo}-{hi}"] = [sum(z), len(z)]
+    z = [(r >= 6 and (r >= 8 or k >= 4) and c < 4.5) for p in pl for m, r, k, c in zip(p["mag"], p["rec"], p["nep"], p["chi2dof"]) if lo <= m < hi]; N.setdefault("planted_all", {})[f"{lo}-{hi}"] = [sum(z), len(z)]
 ta = lambda fs: Counter(tier(a["n"], a["nep"], a["chi2dof"], a["free"]["lo"]) for f in fs for a in json.load(open(f)) if a["n"] >= 6 and a["nep"] >= 3)
-N["asteroids_search"] = dict(planted=1500 * len(pl), **ta(glob.glob(str(data / "ps" / "ast*.json")))); N["asteroids_development"] = dict(planted_with_3_epochs=5469, **ta(glob.glob(str(data / "dev" / "ast_*.json")) + [str(data / "dev" / "plant_ast.json")]))
+N["asteroids_search"] = dict(planted=1500 * len(pl), planted_with_3_epochs=sum(int(l.rsplit(":", 1)[1]) for l in open(out / "asteroid_counts.txt") if l.startswith("with 6+")), **ta(glob.glob(str(data / "ps" / "ast*.json")))); N["asteroids_development"] = dict(planted_with_3_epochs=5469, **ta(glob.glob(str(data / "dev" / "ast_*.json")) + [str(data / "dev" / "plant_ast.json")]))
 S = [json.load(open(f)) for f in glob.glob(str(data / "all" / "scr*.json"))]; N["controls"] = dict(runs=len(S), accepted=sum(q["n"] >= 6 and len(q["epochs"]) >= 3 and q["chi2"] / q["dof"] < 4.5 for s in S for q in s))
 s = [r for r in rows if r["group"] == "accepted" and r["set"] == "search"]; d = np.array([r["dist_best_au"] for r in s]); m = np.array([r["mag_median"] for r in s])
 N["search_new"] = dict(n=len(s), three_epochs=[r["id"] for r in s if r["n_epochs"] == 3], beyond_50=sum(r["dist_lo_au"] > 50 for r in s), d30_50=int(((d >= 30) & (d < 50)).sum()), below_30=int((d < 30).sum()), mag=[round(float(v), 2) for v in (m.min(), np.median(m), m.max())], arc=[float(min(r["arc_days"] for r in s)), round(float(np.median([r["arc_days"] for r in s])), 2), float(max(r["arc_days"] for r in s))],
-                       farthest=[(r["id"], r["dist_lo_au"], r["dist_hi_au"], r["mag_median"]) for r in sorted(s, key=lambda r: -r["dist_lo_au"])[:2]], ndet=[int(min(r["n_det"] for r in s)), int(np.median([r["n_det"] for r in s])), int(max(r["n_det"] for r in s))], halfwidth=round(float(np.median([(r["dist_hi_au"] - r["dist_lo_au"]) / 2 / r["dist_best_au"] for r in s])), 3))
+                       farthest=[(r["id"], r["dist_lo_au"], r["dist_hi_au"], r["mag_median"]) for r in sorted(s, key=lambda r: -r["dist_lo_au"])[:2]], ndet=[int(min(r["n_det"] for r in s)), int(np.median([r["n_det"] for r in s])), int(max(r["n_det"] for r in s))], faint26=int((m >= 26).sum()), over10=sum((r["dist_hi_au"] - r["dist_lo_au"]) / 2 / r["dist_best_au"] > .1 for r in s), over20=sum((r["dist_hi_au"] - r["dist_lo_au"]) / 2 / r["dist_best_au"] > .2 for r in s), halfwidth=round(float(np.median([(r["dist_hi_au"] - r["dist_lo_au"]) / 2 / r["dist_best_au"] for r in s])), 3))
 def table(name, cols, z):
     with open(out / name, "w", newline="\n") as f:
         w = csv.writer(f, lineterminator="\n"); w.writerow(cols); w.writerows(z)
@@ -93,14 +94,14 @@ hms = lambda h: (lambda v: v[0] + v[1] / 60 + v[2] / 3600)([float(q) for q in h.
 J = {}
 for f in sorted(Path(kdir).glob("known_distant_*.json")):
     for z in json.load(open(f))["data_second_pass"]: J.setdefault(z[0].strip("()"), []).append((float(f.stem.split("_")[2]) - 61397, 15 * hms(z[1]), hms(z[2])))
-kt = []
+kt = []; HZ = json.load(open(data / "ref" / "horizons.json"))  # horizons.py: seen from Roman, every 12 h from MJD 61397.0 UTC
 for r in C:
     n = (r["known"] or "").split(" = ")[0].split(" (")[0]; a = None
-    if n in J: a = CubicSpline([v[0] for v in J[n]], [v[1:] for v in J[n]])(r["tm"]); src, od = "JPL small-body identification", ""
+    if n in J: a = CubicSpline([v[0] for v in J[n]], [v[1:] for v in J[n]])(r["tm"]); src, od = "JPL small-body identification; distance from JPL Horizons, observer Roman", round(float(np.interp(r["tm"], np.arange(len(HZ[n]["rows"])) * .5, [float(v["delta"]) for v in HZ[n]["rows"]])), 1); offs[n]["dist"] = od
     for q in json.load(open(sky)):
         if q["name"] == n and n in GCT: k = q["nearest"]; a = (r["ra"] - k["dE"] / 3600 / np.cos(np.radians(r["dec"])), r["dec"] - k["dN"] / 3600); src, od = "published orbit on Skydex, own propagation", round(q["dist"], 1)
     if a is not None:
-        o_ = float(np.hypot((r["ra"] - a[0]) * np.cos(np.radians(r["dec"])), r["dec"] - a[1]) * 3600); kt.append([n, r["id"], round(61397 + r["tm"], 5), round(float(a[0]), 6), round(float(a[1]), 6), round(r["ra"], 6), round(r["dec"], 6), round(o_, 1), od, src]); offs[n]["offset"] = round(o_, 1)
-table("known.csv", ["name", "id", "mjd_utc", "predicted_ra_deg", "predicted_dec_deg", "our_ra_deg", "our_dec_deg", "offset_arcsec", "orbit_distance_au", "source"], kt)
+        o_ = float(np.hypot((r["ra"] - a[0]) * np.cos(np.radians(r["dec"])), r["dec"] - a[1]) * 3600); kt.append([n, r["id"], round(61397 + r["tm"], 5), round(float(a[0]), 6), round(float(a[1]), 6), round(r["ra"], 6), round(r["dec"], 6), round(o_, 1), od, HZ[n]["n_obs"] if n in HZ else "", HZ[n]["arc_days"] if n in HZ else "", src]); offs[n]["offset"] = round(o_, 1)
+table("known.csv", ["name", "id", "mjd_utc", "predicted_ra_deg", "predicted_dec_deg", "our_ra_deg", "our_dec_deg", "offset_arcsec", "orbit_distance_au", "n_obs", "arc_of_observations_days", "source"], kt); N["known_orbits"] = {k[0]: k[9:11] for k in kt}
 table("controls.csv", ["run", "chains", "longest_in_3_or_more_epochs", "accepted"], [[int(Path(f).stem[3:]), len(z), max([q["n"] for q in z if len(q["epochs"]) >= 3], default=0), sum(q["n"] >= 6 and len(q["epochs"]) >= 3 and q["chi2"] / q["dof"] < 4.5 for q in z)] for f, z in sorted(((f, json.load(open(f))) for f in glob.glob(str(data / "all" / "scr*.json"))), key=lambda v: int(Path(v[0]).stem[3:]))])
 json.dump(N, open(out / "numbers.json", "w"), indent=1); print(len(rows), "objects", len(det), "detections", sum(f.stat().st_size for f in out.iterdir()) / 1e6, "MB")
