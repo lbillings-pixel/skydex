@@ -18,7 +18,8 @@ KEEP = ["label", "x_psf", "y_psf", "ra_psf", "dec_psf", "ra_psf_err", "dec_psf_e
         "nn_distance", "warning_flags", "image_flags", "image_flags2", "psf_flags", "psf_gof", "psf_cfit"]
 inv, out = json.load(open(sys.argv[2])), Path(sys.argv[3])
 out.mkdir(parents=True, exist_ok=True)
-want = sorted((r["pass"], r["exposure_start_time"], r["fileSetName"]) for r in inv
+# development strip (RA >= 36.60, with a margin) first, then by time
+want = sorted((r["ra"] < 36.50, r["exposure_start_time"], r["fileSetName"]) for r in inv
               if r["program"] == 1400 and r["pass"] in (61, 62, 72) and r["detector"])
 print(len(want), "catalogues wanted", flush=True)
 missing, t0, done = [], time.time(), 0

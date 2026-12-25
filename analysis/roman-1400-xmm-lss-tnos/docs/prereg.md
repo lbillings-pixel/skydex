@@ -71,3 +71,32 @@ Earth's position scaled by 1.01; the effect of this approximation is to be state
 ## Left out by design
 Objects faster than 6 arcsec/h (asteroids), slower than 0.2 arcsec/h (beyond about 300 au), and anything too faint for a single
 exposure: images are not stacked in this run.
+
+---
+# Amendment A1: cuts frozen on the development set, before the search set was linked
+
+Commit time: see `git log`. The search set (RA < 36.60) had not been merged, filtered or linked. Its catalogues were only being downloaded.
+
+**What the development set showed** (RA >= 36.60, 1.95 sq deg with two or more exposures in three or more epochs):
+59 chains pass the acceptance rule. Planted objects: 0.99 of 405 recovered at AB 24-25 (gate 0.80), above 0.95 to AB 26.5 (F087), 0.68 at
+26.5-27, about 0 beyond 27. Controls with the
+frozen code: 26 realisations (25 epoch shifts, 1 mirror) gave no accepted chain; the longest had 5 detections. Scaled to the search
+set (about 4 times the area) that is at most about 0.5 false objects expected (95 per cent limit).
+
+**Frozen cuts** (`run_search.py` CUT, `link.py` defaults)
+- Detection: S/N >= 4.5; no detection of another epoch within 0.15 arcsec; `psf_gof` < 2.2 + (S/N / 15)^2; `sharpness` -0.1 to 1.12; `semimajor` < 0.35 arcsec.
+- Position error: catalogue error with 9 mas added in quadrature (measured on the development chains: extra scatter along the motion).
+- Tracklet: 0.2-6 arcsec/h, within 1 h, fluxes consistent within 5 sigma and 15 per cent.
+- Path: distances 8-300 au, bound; a detection is added within 4 sigma of the path for any distance still allowed, if chi-square rises by < 16.
+- **Accepted object: >= 6 detections in >= 3 epochs, chi-square per degree of freedom < 4.5.** Chains with 5 detections in 3 epochs, or in 2 epochs only, are not accepted.
+- Observer: Roman's position from JPL Horizons (-211), replacing the Earth x 1.01 approximation of the pre-registration.
+
+**Changes to the pre-registration, with reasons**
+- Control (a), shuffled epoch times, is replaced by shifting each epoch by its own 150-400 arcsec: this also breaks all real links and keeps the visit
+  pattern. A first version (random mirror flips) left real objects intact when epochs drew the same flip; it was dropped.
+- Control (b), reversed motion, is done as an east-west mirror of the whole sky.
+- The linker first kept only its best distance and lost near, fast objects (recovery 0.5-0.8 inside 40 au). It now follows all allowed distances.
+- The number expected in the search set, scaled by area from the development set, is 59 x (its area / 1.95 sq deg). A count that differs by more than a factor 1.5 is to be
+  explained before anything is claimed.
+
+**Not yet done:** image checks, catalogued objects, pixel-level planting. The development objects are reported with the search-set objects but marked, since the cuts were chosen on them.
