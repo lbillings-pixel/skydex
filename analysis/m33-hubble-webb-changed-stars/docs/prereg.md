@@ -121,4 +121,7 @@ Class B therefore has no candidate. The Hubble catalogue leaves out some bright 
 Tests of star 10632 that were not in the plan, all exploratory: a common pulsation period from UKIRT and Spitzer data of 2003-2011, the UKIRT Hemisphere Survey magnitude of November 2018, and Webb images blurred to Spitzer's resolution.
 The last one shows that the Spitzer 8 micron flux cannot be used for this star (diffuse emission), so the luminosity before the fade is quoted for 1.5-4.4 micron only.
 
+**A6, the owner's decision after the value check (after unblinding).** Asked with the results in view, the owner accepted classes V, F and B although gate 4 failed twice as written (A4), which waives the plan's drop rule for them.
+The failure is to be stated on the page. Class S stays exploratory. The owner also chose a page on star 10632.
+
 **Known limits.** Planted stars test the Webb side only; errors in the Hubble catalogue are met by the kill tests, not by the gates.
