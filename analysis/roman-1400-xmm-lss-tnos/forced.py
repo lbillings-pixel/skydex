@@ -35,6 +35,20 @@ def level(P, fixed):
     return 0 if q > 1 else 1 if q > 0.35 and d > 0.10 else 2
 
 
+def nearby(P, fixed):
+    """the fixed sources within their clearance of the path: lowest distance / clearance, largest clearance"""
+    q = np.hypot(P[:, None, 0] - fixed[None, :, 0], P[:, None, 1] - fixed[None, :, 1]).min(0) / fixed[:, 2]; k = q <= 1; return (float(q[k].min()), float(fixed[k, 2].max())) if k.any() else (1.0, 0.0)
+
+
+def rows_without_psf(path):
+    """sources without a PSF fit (bright, saturated or extended): window centroid and flux of the segment"""
+    import pyarrow.parquet as pq
+    from load import tan
+    t = pq.read_table(path, columns=["ra_psf", "dec_psf", "psf_flux", "psf_flux_err", "ra_centroid_win", "dec_centroid_win", "segment_flux", "semimajor"]); c = {k: t[k].to_numpy(zero_copy_only=False).astype(float) for k in t.column_names}
+    k = ~(np.isfinite(c["ra_psf"]) & np.isfinite(c["dec_psf"]) & (c["psf_flux"] > 0) & (c["psf_flux_err"] > 0)) & np.isfinite(c["ra_centroid_win"] + c["dec_centroid_win"]) & (c["segment_flux"] > 0); x, y = tan(c["ra_centroid_win"][k], c["dec_centroid_win"][k])
+    return np.c_[x, y, c["segment_flux"][k], c["segment_flux"][k] * np.nan, c["semimajor"][k], c["semimajor"][k] * np.nan]
+
+
 def quad(dx, dy):
     return np.stack([np.ones_like(dx), dx, dy, dx * dx, dx * dy, dy * dy], -1)
 
@@ -63,9 +77,9 @@ def plan(a):
         S = []
         for m, (e, p) in enumerate(zip(h.X, h.PX)):
             if far(p.mean(0)[None])[0] > 700: continue
-            c = h.table(str(h.linked / (e["file"] + ".parquet"))); u = np.c_[c["x"], c["y"]] - np.array(e["off_mas"]) / 1000; k = far(u) < 120
+            f = str(h.linked / (e["file"] + ".parquet")); c = h.table(f); W = np.r_[np.c_[c["x"], c["y"], c["psf_flux"], c["psf_flux_err"], c["semimajor"], c["psf_gof"]], rows_without_psf(f)]; W[:, :2] -= np.array(e["off_mas"]) / 1000; u = W[:, :2]; k = far(u) < 120
             for v in i[Z["img"][i] == m]: k &= np.hypot(u[:, 0] - T["x"][v], u[:, 1] - T["y"][v]) > 0.03
-            if k.any(): S.append(np.c_[u[k], c["psf_flux"][k], c["psf_flux_err"][k], c["semimajor"][k], c["psf_gof"][k], np.full(k.sum(), m)])
+            if k.any(): S.append(np.c_[W[k], np.full(k.sum(), m)])
         S = np.concatenate(S); kt = cKDTree(S[:, :2]); lab = np.zeros(len(S), bool); fixed, ref = [], []
         for j in np.argsort(-S[:, 2]):
             if lab[j]: continue
@@ -164,11 +178,16 @@ def stars(t, shape):
 R2 = np.hypot(*np.mgrid[-15:16, -15:16]); RING = (R2 >= 8) & (R2 <= 14)
 
 
+def whole(z):
+    """stars without a dead pixel in the part that is fitted"""
+    S, I = z["star_xyf"], z["star_img"]; k = np.isfinite(I[:, 15 - RP - 1:17 + RP, 15 - RP - 1:17 + RP]).all((1, 2)); return S[k], I[k]
+
+
 def epsf(D, names):
     """PSF on a grid of 1/OS pixel, in units of catalogue flux; and the flux scale of each image"""
     n = (2 * RP + 1) * OS + 1; U, V, W, zp = [], [], [], {}
     for f in names:
-        S, I = D[f]["star_xyf"], D[f]["star_img"]; b = np.array([np.nanmedian(i[RING]) for i in I]); ap = np.array([np.nansum((i - q)[R2 <= 4]) for i, q in zip(I, b)]); q = ap / S[:, 2]; zp[f] = float(np.median(q)); g = abs(q / zp[f] - 1) < 0.08
+        S, I = whole(D[f]); b = np.array([np.nanmedian(i[RING]) for i in I]); ap = np.array([np.nansum((i - q)[R2 <= 4]) for i, q in zip(I, b)]); q = ap / S[:, 2]; zp[f] = float(np.median(q)); g = abs(q / zp[f] - 1) < 0.08
         for (x, y, fl), i, q in zip(S[g], I[g], b[g]):
             yy, xx = np.mgrid[-15:16, -15:16]; u = xx + round(x) - x; v = yy + round(y) - y; k = (abs(u) < RP + 0.6) & (abs(v) < RP + 0.6); U.append(u[k]); V.append(v[k]); W.append(((i - q) / fl / zp[f])[k])
     U, V, W = map(np.concatenate, (U, V, W)); iu, iv = np.rint(U * OS).astype(int) + n // 2, np.rint(V * OS).astype(int) + n // 2; ok = (iu >= 0) & (iu < n) & (iv >= 0) & (iv < n) & np.isfinite(W); key = iv[ok] * n + iu[ok]; o = np.argsort(key, kind="stable"); key, w = key[o], W[ok][o]; s = np.searchsorted(key, np.arange(n * n + 1))
@@ -208,9 +227,11 @@ def at(M, e, x, y):
 
 
 def combine(F, S, B):
-    """F, S: flux and error [exposure, ...]; B: band factor. Combined F087 flux, its S/N, zero where one exposure alone makes the signal"""
+    """F, S: flux and error [exposure, ...]; B: band factor. Combined F087 flux, its S/N, zero where one exposure alone makes the signal or disagrees with the others"""
     B = B.reshape((-1,) + (1,) * (F.ndim - 1)); w = B ** 2 / S ** 2; c = F * B / S ** 2; bad = ~np.isfinite(c); c = np.where(bad, 0, c); w = np.where(bad, 0, w); W, N = w.sum(0), c.sum(0); f = N / np.maximum(W, 1e-12); T = N / np.sqrt(np.maximum(W, 1e-12))
-    k = c.argmax(0)[None]; rest = (N - np.take_along_axis(c, k, 0)[0]) / np.sqrt(np.maximum(W - np.take_along_axis(w, k, 0)[0], 1e-12)); return f, np.where((rest >= 1.5) & ((~bad).sum(0) >= 2), T, 0)
+    k = c.argmax(0)[None]; t = lambda v: np.take_along_axis(v, k, 0)[0]; wr = np.maximum(W - t(w), 1e-12); fr = (N - t(c)) / wr; rest = fr * np.sqrt(wr); wk = np.maximum(t(w), 1e-12)
+    same = abs(t(c) / wk - fr) < 3.5 * np.sqrt(1 / wk + 1 / wr + (0.25 * fr) ** 2)   # a cosmic ray or defect shows in one exposure only
+    return f, np.where((rest >= 1.5) & same & ((~bad).sum(0) >= 2), T, 0)
 
 
 def measure(a):
@@ -220,7 +241,7 @@ def measure(a):
         if not n: continue
         P, z, low = epsf(D, n); zp.update(z); PS[b] = (P, response(P)); q = []
         for f in n:
-            for (x, y, fl), i in zip(D[f]["star_xyf"], D[f]["star_img"]):
+            for (x, y, fl), i in zip(*whole(D[f])):
                 bg = np.nanmedian(i[RING]); g = (i - bg)[15 - RP:16 + RP, 15 - RP:16 + RP] / z[f]; K = kernel(P, 0, 0) * 0; u, v = round(OS * (x - round(x))), round(OS * (y - round(y))); K = kernel(P, u, v); q.append((K * g).sum() / (K ** 2).sum() / fl)
         q = np.array(q); print(b, "images", len(n), "stars", len(q), "fewest samples in a PSF cell", low, "| our flux / catalogue flux of the stars: median %.3f, scatter %.3f" % (np.median(q), 1.4826 * np.median(abs(q - np.median(q)))), "| PSF sum %.2f, peak pixel %.2f" % (P.sum() / OS ** 2, P.max()), flush=True); PS[b] += (float(np.median(q)),)
     for r in R:
@@ -242,7 +263,7 @@ def measure(a):
                 t = np.array([at(M[q["file"]][0], q, x, y) for q in r["templates"]]); v = np.array([at(M[q["file"]][1], q, x, y) for q in r["templates"]]); n = np.isfinite(t).sum(0); f = np.where(n > 0, f - np.nansum(t, 0) / np.maximum(n, 1), np.nan); s = np.sqrt(s ** 2 + np.nansum(np.where(np.isfinite(t), v ** 2, 0), 0) / np.maximum(n, 1) ** 2)
             return f, s
         # blank places: the whole path moved by one offset, as clear of fixed sources as the object's own path is, 2 arcsec or more from it
-        want = [e["level"] for e in u]; blank = []
+        want = [e["level"] for e in u]; own = [nearby(TR[k][keep], fx) for k in range(len(u))]; blank = []; reach = np.array([[-rad, -rad], [-rad, rad], [rad, -rad], [rad, rad]])
         for _ in range(60 * NBLANK):
             if len(blank) >= NBLANK: break
             if 1 in want and rng.uniform() < 0.8: j = rng.integers(len(fx)); k = rng.integers(len(u)); q = fx[j, :2] + rng.normal(0, 1, 2) * fx[j, 2] * 0.7 - TR[k][len(TR[k]) // 2]
@@ -250,6 +271,8 @@ def measure(a):
             if np.hypot(*q) < 2 + np.hypot(*np.ptp(TR[0], 0)) or abs(q).max() > 34: continue
             lv = [level(TR[k][keep] + q, fx) for k in range(len(u))]
             if any(v > w for v, w in zip(lv, want)) or (1 in want and 1 not in lv): continue
+            if any(o[1] and v and (n[0] < 0.8 * o[0] or n[1] > 1.2 * o[1]) for o, v, n in zip(own, lv, (nearby(TR[k][keep] + q, fx) for k in range(len(u))))): continue   # neighbour no worse than the object's own
+            if any(not np.isfinite(flux(e, TR[k][keep][:, None, 0] + q[0] + reach[None, :, 0], TR[k][keep][:, None, 1] + q[1] + reach[None, :, 1])[0]).all() for k, e in enumerate(u)): continue   # off the detector, or a dead pixel
             blank.append(q)
         blank = np.array(blank); FB, SB = (np.array(v) for v in zip(*[flux(e, blank[:, None, 0] + Pt[k][None, :, 0], blank[:, None, 1] + Pt[k][None, :, 1]) for k, e in enumerate(u)])); c0 = Pt.shape[1] // 2
         z = FB[:, :, c0] / SB[:, :, c0]; med = np.nanmedian(z, 1); sc = 1.4826 * np.nanmedian(abs(z - med[:, None]), 1); fix = lambda F, S: ((F - (med.reshape((-1,) + (1,) * (F.ndim - 1))) * S), S * np.maximum(sc, 1).reshape((-1,) + (1,) * (F.ndim - 1)))

@@ -200,3 +200,20 @@ path. The images can. The acceptance rule and the final held-out run stay as the
 - **Consequences.** An ABSENT object among the ten leaves the 164 and is listed with the reason. PRESENT and UNDECIDED objects stay; undecided ones are marked. The page gives all three counts. PRESENT is support for the object, not a
   new detection count: the held-out numbers do not change. A found object that comes out ABSENT is reported and kept, because the catalogue has it at the predicted place.
 - **Order.** The code was tried on invented images only (8 objects put in, 7 left out: no wrong verdict). First run on the real images without looking at the objects' own places (PSF, flux scale, thresholds, recovery); a fault found there is mended and logged; then one run on the objects' places.
+
+---
+# Correction to A4: faults found in the calibration run (before any flux at an object's own place was measured)
+
+The calibration run on the real images uses stars, blank places and invented objects only. It gave the catalogue fluxes of 4,008 stars back to 1 per cent (scatter 3 per cent), and showed these faults, all mended
+in `forced.py` before the objects' own places were read:
+
+- Stars with a dead pixel in the fitted part are left out.
+- Blank places partly off the detector, or on a dead pixel, had counted as places without a signal. They are no longer drawn.
+- The list of fixed sources lacked those without a PSF fit in the catalogue. They are added (19 more). No exposure changed its class; `forced_plan.json` is the new plan, with the same 47 images.
+- Cosmic rays and pixel defects in ONE exposure set the threshold in several fields. New condition, the same for objects, blank places and invented objects: the strongest exposure must agree
+  with the rest combined, within 3.5 sigma and 25 per cent.
+- Blank places for exposures with a template could lie much closer to much brighter sources than the object does. Their neighbours may now be at most 1.2 times as large in clearance and not below 0.8 times as distant, relative
+  to the clearance, as the object's own.
+
+After this the recovery at the lowest flux is 95 per cent or more for every object except S125 (93), S129 (84) and S104 (0.4; a very bright star 5 arcsec away). These three can come out PRESENT or UNDECIDED, not ABSENT; S070 is
+undecided. The verdict rules, the validity rule and the consequences of A4 are unchanged.

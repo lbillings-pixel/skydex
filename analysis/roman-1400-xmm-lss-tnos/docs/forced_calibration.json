@@ -1,0 +1,379 @@
+[
+ {
+  "id": "R1400-S107",
+  "kind": "asked",
+  "mag": 26.493410697477522,
+  "fcat": 91.75626373291028,
+  "fml": 63.900000000000006,
+  "flow": 59.0,
+  "exposures": 3,
+  "used": 3,
+  "with_template": 0,
+  "blank": 4000,
+  "trials": 651,
+  "threshold": 4.67,
+  "noise_scale": [
+   1.0700000524520874,
+   1.0299999713897705,
+   1.0499999523162842
+  ],
+  "blank_median": [
+   -0.03999999910593033,
+   -0.009999999776482582,
+   -0.029999999329447746
+  ],
+  "recovered_lowest": 0.997,
+  "recovered_best": 0.999
+ },
+ {
+  "id": "R1400-S120",
+  "kind": "asked",
+  "mag": 26.46994157794694,
+  "fcat": 93.7612457275392,
+  "fml": 64.2,
+  "flow": 59.300000000000004,
+  "exposures": 4,
+  "used": 3,
+  "with_template": 1,
+  "blank": 3778,
+  "trials": 72,
+  "threshold": 4.11,
+  "noise_scale": [
+   1.05,
+   0.99,
+   1.06
+  ],
+  "blank_median": [
+   -0.01,
+   -0.04,
+   -0.06
+  ],
+  "recovered_lowest": 0.994,
+  "recovered_best": 0.998
+ },
+ {
+  "id": "R1400-S121",
+  "kind": "asked",
+  "mag": 26.603229722400375,
+  "fcat": 82.92932128906246,
+  "fml": 58.6,
+  "flow": 53.800000000000004,
+  "exposures": 3,
+  "used": 3,
+  "with_template": 0,
+  "blank": 4000,
+  "trials": 36,
+  "threshold": 4.12,
+  "noise_scale": [
+   1.0800000429153442,
+   1.100000023841858,
+   1.0700000524520874
+  ],
+  "blank_median": [
+   -0.03999999910593033,
+   -0.03999999910593033,
+   -0.05999999865889549
+  ],
+  "recovered_lowest": 0.995,
+  "recovered_best": 0.998
+ },
+ {
+  "id": "R1400-S125",
+  "kind": "asked",
+  "mag": 26.55109542580892,
+  "fcat": 87.00852966308594,
+  "fml": 62.1,
+  "flow": 56.400000000000006,
+  "exposures": 4,
+  "used": 2,
+  "with_template": 2,
+  "blank": 1848,
+  "trials": 117,
+  "threshold": 3.66,
+  "noise_scale": [
+   1.08,
+   1.1
+  ],
+  "blank_median": [
+   -0.06,
+   -0.03
+  ],
+  "recovered_lowest": 0.934,
+  "recovered_best": 0.968
+ },
+ {
+  "id": "R1400-S129",
+  "kind": "asked",
+  "mag": 26.857189384945237,
+  "fcat": 65.6333007812501,
+  "fml": 48.6,
+  "flow": 42.6,
+  "exposures": 6,
+  "used": 3,
+  "with_template": 0,
+  "blank": 4000,
+  "trials": 425,
+  "threshold": 5.0,
+  "noise_scale": [
+   1.059999942779541,
+   1.090000033378601,
+   1.0800000429153442
+  ],
+  "blank_median": [
+   -0.029999999329447746,
+   -0.05999999865889549,
+   -0.03999999910593033
+  ],
+  "recovered_lowest": 0.843,
+  "recovered_best": 0.941
+ },
+ {
+  "id": "R1400-S070",
+  "kind": "missed",
+  "mag": 26.269277966533455,
+  "fcat": 112.79473114013685,
+  "fml": 76.7,
+  "flow": 70.5,
+  "exposures": 2,
+  "used": 1,
+  "with_template": 1,
+  "verdict": "undecided",
+  "why": "fewer than 2 usable exposures"
+ },
+ {
+  "id": "R1400-S073",
+  "kind": "missed",
+  "mag": 26.235612737048235,
+  "fcat": 116.34692382812497,
+  "fml": 86.80000000000001,
+  "flow": 80.60000000000001,
+  "exposures": 3,
+  "used": 3,
+  "with_template": 0,
+  "blank": 4000,
+  "trials": 18,
+  "threshold": 3.7,
+  "noise_scale": [
+   1.0700000524520874,
+   1.1100000143051147,
+   1.0700000524520874
+  ],
+  "blank_median": [
+   -0.05999999865889549,
+   -0.029999999329447746,
+   -0.05999999865889549
+  ],
+  "recovered_lowest": 1.0,
+  "recovered_best": 1.0
+ },
+ {
+  "id": "R1400-S081",
+  "kind": "missed",
+  "mag": 26.39227188456949,
+  "fcat": 100.71432495117186,
+  "fml": 78.80000000000001,
+  "flow": 72.5,
+  "exposures": 2,
+  "used": 2,
+  "with_template": 0,
+  "blank": 4000,
+  "trials": 18,
+  "threshold": 3.7,
+  "noise_scale": [
+   1.0299999713897705,
+   1.0499999523162842
+  ],
+  "blank_median": [
+   -0.07000000029802322,
+   -0.07999999821186066
+  ],
+  "recovered_lowest": 0.999,
+  "recovered_best": 0.999
+ },
+ {
+  "id": "R1400-S094",
+  "kind": "missed",
+  "mag": 26.431599417171917,
+  "fcat": 97.13153076171875,
+  "fml": 69.0,
+  "flow": 64.2,
+  "exposures": 3,
+  "used": 3,
+  "with_template": 1,
+  "blank": 924,
+  "trials": 36,
+  "threshold": 3.93,
+  "noise_scale": [
+   1.15,
+   1.08,
+   1.06
+  ],
+  "blank_median": [
+   0.07,
+   0.03,
+   -0.19
+  ],
+  "recovered_lowest": 1.0,
+  "recovered_best": 1.0
+ },
+ {
+  "id": "R1400-S104",
+  "kind": "missed",
+  "mag": 26.60892738224159,
+  "fcat": 82.4952697753906,
+  "fml": 61.2,
+  "flow": 55.800000000000004,
+  "exposures": 3,
+  "used": 3,
+  "with_template": 3,
+  "blank": 4000,
+  "trials": 126,
+  "threshold": 18.82,
+  "noise_scale": [
+   1.21,
+   1.22,
+   1.22
+  ],
+  "blank_median": [
+   -0.01,
+   0.07,
+   0.06
+  ],
+  "recovered_lowest": 0.004,
+  "recovered_best": 0.004
+ },
+ {
+  "id": "R1400-S050",
+  "kind": "found",
+  "mag": 26.520653638618896,
+  "fcat": 89.48258972167962,
+  "fml": 68.7,
+  "flow": 63.300000000000004,
+  "exposures": 2,
+  "used": 2,
+  "with_template": 0,
+  "blank": 4000,
+  "trials": 27,
+  "threshold": 3.65,
+  "noise_scale": [
+   1.0499999523162842,
+   1.0800000429153442
+  ],
+  "blank_median": [
+   -0.029999999329447746,
+   -0.07999999821186066
+  ],
+  "recovered_lowest": 0.996,
+  "recovered_best": 0.998
+ },
+ {
+  "id": "R1400-S076",
+  "kind": "found",
+  "mag": 26.480204771612826,
+  "fcat": 92.87911987304675,
+  "fml": 77.5,
+  "flow": 71.8,
+  "exposures": 2,
+  "used": 2,
+  "with_template": 0,
+  "blank": 4000,
+  "trials": 27,
+  "threshold": 3.5,
+  "noise_scale": [
+   1.0499999523162842,
+   1.100000023841858
+  ],
+  "blank_median": [
+   -0.10000000149011612,
+   -0.03999999910593033
+  ],
+  "recovered_lowest": 1.0,
+  "recovered_best": 1.0
+ },
+ {
+  "id": "R1400-S156",
+  "kind": "found",
+  "mag": 26.4726080651352,
+  "fcat": 93.5312576293945,
+  "fml": 69.3,
+  "flow": 63.0,
+  "exposures": 6,
+  "used": 6,
+  "with_template": 0,
+  "blank": 4000,
+  "trials": 65,
+  "threshold": 3.61,
+  "noise_scale": [
+   1.0700000524520874,
+   1.059999942779541,
+   1.0099999904632568,
+   1.100000023841858,
+   1.100000023841858,
+   1.0700000524520874
+  ],
+  "blank_median": [
+   -0.07000000029802322,
+   -0.029999999329447746,
+   -0.07000000029802322,
+   -0.03999999910593033,
+   -0.03999999910593033,
+   -0.05000000074505806
+  ],
+  "recovered_lowest": 0.999,
+  "recovered_best": 0.999
+ },
+ {
+  "id": "R1400-S088",
+  "kind": "found",
+  "mag": 26.44450416991373,
+  "fcat": 95.9838867187499,
+  "fml": 68.8,
+  "flow": 63.0,
+  "exposures": 3,
+  "used": 3,
+  "with_template": 0,
+  "blank": 4000,
+  "trials": 252,
+  "threshold": 5.09,
+  "noise_scale": [
+   1.0499999523162842,
+   1.100000023841858,
+   1.0800000429153442
+  ],
+  "blank_median": [
+   -0.029999999329447746,
+   -0.029999999329447746,
+   -0.07000000029802322
+  ],
+  "recovered_lowest": 0.995,
+  "recovered_best": 0.998
+ },
+ {
+  "id": "R1400-S116",
+  "kind": "found",
+  "mag": 26.438347680772367,
+  "fcat": 96.52969360351553,
+  "fml": 67.4,
+  "flow": 62.0,
+  "exposures": 5,
+  "used": 4,
+  "with_template": 0,
+  "blank": 4000,
+  "trials": 78,
+  "threshold": 5.44,
+  "noise_scale": [
+   1.090000033378601,
+   1.090000033378601,
+   1.0499999523162842,
+   1.059999942779541
+  ],
+  "blank_median": [
+   -0.019999999552965164,
+   -0.07000000029802322,
+   -0.05999999865889549,
+   -0.03999999910593033
+  ],
+  "recovered_lowest": 0.998,
+  "recovered_best": 0.999
+ }
+]
