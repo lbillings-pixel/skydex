@@ -160,3 +160,5 @@ catalogues of about 1,728) and a further epoch, pass 73 F129, has begun to arriv
   results came out. The remaining 143 are not added; they join the held-out set. No cut was changed.
 - **First result, frozen cuts:** search set 171 accepted, 14 provisional; development set 51 accepted, 9 provisional (one more than before: F106 was more complete).
   One accepted object fails kill test 4 (leave one epoch out, 4.2 sigma) and leaves the headline count.
+- **Held-out test, order fixed before the first run (2026-12-25 18:37 UTC):** one interim run now (427 F106 catalogues of pass 72, 664 of pass 73) and one final run when pass 73 is complete at MAST
+  or when the packet is written, whichever is first. The final run is the one that counts under A3; both are reported.

@@ -23,4 +23,4 @@ same image. That gives the decoys away, so round 1 does not count as a pass.
 **Round 2** (`cutouts2.py`, a new fresh reviewer, same rule, same 36 real cases, new numbering). Decoys now follow the path of a real object: the steps between
 panels 1, 2, 3 and 4 are those of a real case, laid over a blank place (12) or a stationary point source of similar brightness (12). So panel 3 and panel 4 are different places
 in one image for every case, and in the stationary cases the source is at the centre of panel 1 and panel 4 only. Expected verdicts: blank EMPTY, stationary STATIONARY.
-Pass mark unchanged. The reviewer is not told of round 1. The decoys come from 8 of the image sets.
+Pass mark unchanged. The reviewer is not told of round 1. The decoys come from 6 of the image sets.
