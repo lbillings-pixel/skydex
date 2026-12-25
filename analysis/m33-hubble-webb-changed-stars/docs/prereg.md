@@ -153,4 +153,11 @@ The failure is to be stated on the page. Class S stays exploratory. The owner al
 - The gap to the faintest Spitzer visit is also given at 4.5 micron. The offset between the telescopes is now recomputed from a table of the field sources (`star10632/spitzer_field.py`).
 - Distances to the neighbours are measured from the star itself, not from its catalogue place (0.05 arcsec apart).
 
+**A11, two changes to the caveats after the third final review (verdict APPROVE), before publication, AFTER unblinding.** Asked for by the owner after the last check before publication. No cut, claim, lead number or class was changed.
+- The plan's rule for "probable AGB variables" ("only counted", "never a headline") is now on the page. It was written for classes F and B. Star 10632 meets both of its limits (F160W 16.27, F110W-F160W 1.00) but fell in class V. A4 says that such stars of class V "are treated the same way" and then
+  speaks only of naming. The page was made anyway. The question put to the owner before A6 did not mention this rule.
+- The lower value at 3.6 micron (1.4 mag) is no floor. The offset between Spitzer and Webb is larger near this star than in the whole field, and the page now says what the local value would leave. `star10632/spitzer_field.py` also measures the light of the neighbours, and `star10632/spitzer_level.py` the
+  offset near the star and of sources like it (exploratory, one choice of limits). The small share of the neighbours speaks for the higher values; the sources like it show the offset too, so the page leaves open which value is right.
+- At 4.5 micron the comparison uses 12 visits; the page gave only the 14 at 3.6 micron. The details file gave the raw difference there as 1.00 mag, rounded twice; it is 1.01.
+
 **Known limits.** Planted stars test the Webb side only; errors in the Hubble catalogue are met by the kill tests, not by the gates.
