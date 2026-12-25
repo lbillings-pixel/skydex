@@ -25,7 +25,7 @@ summary_rows:
   value: '{n_new} in {area_s} sq deg'
   dim: '{n_dev} more in the strip where the search was tuned, listed apart'
 - label: Known objects
-  value: 'all {k_n} known objects inside the images searched were found'
+  value: 'all {k_n} known objects with a usable orbit or place inside the images searched were found'
   dim: '2025 VG39 only probably: {vg} arcsec from its uncertain prediction'
 - label: False links
   value: '{c_acc} in {c_n} searches of scrambled data'
@@ -88,7 +88,7 @@ The rule: at least 6 detections in at least 3 epochs, a good fit, no allowed dis
 | J022540.9-044643 | found | one night only | {jo_r} |
 | 2025 VG39 | {vg} | | {vg_r} |
 
-2025 VG39 moves exactly like one of our objects but lies {vg} arcsec from it. Our limit, set beforehand, was 30 arcsec. Its orbit is poorly known, so they are probably the same; we do not count it as new.
+2025 VG39 moves exactly like one of our objects but lies {vg} arcsec from it. Our limit, set beforehand, was 30 arcsec. Its published orbit rests on 38 days of data, so they are probably the same; we do not count it as new.
 
 **Unused exposures.** We predicted where each accepted object should be in exposures that the search never used, and looked there and at 8 false places around it. Objects count if 2 or more such exposures cover them.
 
