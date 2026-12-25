@@ -111,4 +111,14 @@ bands, the classes are kept. This is a relaxation of the wording above, decided 
 - The "probable AGB variable" label was written for classes F and B only. Red stars fainter than F160W 15.7 in class V are treated the same way: they are called "faded behind dust or by pulsation", not "vanished",
   unless long-wave, mid-infrared and third-date data rule out an AGB star behind new dust.
 
+**A5, Webb-selected half of class B, and tests added AFTER unblinding.** `webbsel.py` was committed (180a88916) before it was run; its output is `docs/webbsel.txt`. No cut was changed. Sorting its 73 unexplained sources
+was done after seeing them, so it is triage, not a planned test:
+- most are saturated cores, foreground stars that moved by 0.1-0.4 arcsec, or stars with a Hubble F814W entry at the place but no Hubble infrared data. The plan's rule "without any PHATTER star that predicts it" counted these gaps as "no star";
+- 17 sources have no Hubble catalogue star at the place in F814W, and one saturated source has none that is bright. All 18 are bright in the Hubble images themselves (`docs/webbsel_images.txt` for the 17): the catalogue omits them. So no new star was found;
+- five red stars are brighter by 1.5 to 2.0 mag; all five meet the plan's "probable AGB variable" label and are only counted.
+Class B therefore has no candidate. The Hubble catalogue leaves out some bright stars, so every count of tested stars refers to catalogue stars.
+
+Tests of star 10632 that were not in the plan, all exploratory: a common pulsation period from UKIRT and Spitzer data of 2003-2011, the UKIRT Hemisphere Survey magnitude of November 2018, and Webb images blurred to Spitzer's resolution.
+The last one shows that the Spitzer 8 micron flux cannot be used for this star (diffuse emission), so the luminosity before the fade is quoted for 1.5-4.4 micron only.
+
 **Known limits.** Planted stars test the Webb side only; errors in the Hubble catalogue are met by the kill tests, not by the gates.
