@@ -1,0 +1,15 @@
+picture | change | point | neighbours | remark
+01 | same | yes | yes | none
+02 | B fainter | yes | no | the few stars closest to the centre (just below-left and just right) are also fainter in B; stars farther out match
+03 | B fainter | yes | no | the two close neighbours (upper left and lower left) are also much fainter in B; stars farther out match; in A the lower-left neighbour is resolved in the normal stretch but merges with the centre in the faint stretch
+04 | A fainter | yes | yes | faint vertical streaks in the background of A
+05 | B fainter | yes | no | faint stars right beside the centre in A are missing in B, and the neighbour to the upper left is slightly fainter in B; stars farther out match
+06 | same | yes | yes | separate fainter star close to the lower right, in both panels
+07 | A fainter | yes | yes | background right around the centre looks darker and emptier in A; the brighter neighbours match
+08 | same | no (blend: fainter star touching it at lower right, in both panels) | yes | the two merge into one elongated blob in the faint stretch
+09 | same | yes | yes | none
+10 | gone in B | yes | no | stars near the centre are also fainter or missing in B; small mottled patch just right of the centre in B that does not look like a star; stars farther out match
+11 | same | yes | yes | none
+12 | same | yes | yes | close fainter neighbour at lower right, resolved in the normal stretch and merged in the faint stretch; top right corner of A looks dark, possibly an image edge
+13 | same | yes | yes | none
+14 | same | yes | yes | none

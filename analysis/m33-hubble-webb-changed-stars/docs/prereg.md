@@ -124,4 +124,11 @@ The last one shows that the Spitzer 8 micron flux cannot be used for this star (
 **A6, the owner's decision after the value check (after unblinding).** Asked with the results in view, the owner accepted classes V, F and B although gate 4 failed twice as written (A4), which waives the plan's drop rule for them.
 The failure is to be stated on the page. Class S stays exploratory. The owner also chose a page on star 10632.
 
+**A7, tests of star 10632 for the page, all AFTER unblinding.** The star was in class V under the fixed cuts (change of 2.5 mag or more in F150W and 2.0 in F212N), but it is still visible in every band, so by A4 it is not called "vanished".
+- Period: fitted per data set as well as together, after an outside check. UKIRT K alone and Spitzer alone prefer different periods, and their allowed ranges do not overlap. The page gives a rough range, and no longer leads with the star's distance below the fitted cycle.
+- K scale: the zero point of ordinary red stars makes a star with so steep a spectrum look too faint by about 0.1 mag. The page uses values that allow for its own spectrum.
+- Lead numbers: the comparison with all 13 earlier K measurements, and the change between two dates in the same Webb filter. Both were chosen after seeing the results.
+- Image judge (kill test 5): `docs/judge_rule.md`. Round 1 failed its positive control because the planted fades were badly made; round 2 passed.
+- The catalogue of light curves of Hartman et al. (2006) could not be reached, so it does not serve as a check of the period.
+
 **Known limits.** Planted stars test the Webb side only; errors in the Hubble catalogue are met by the kill tests, not by the gates.

@@ -14,3 +14,7 @@ The star under test passes if it is judged fainter but still visible at the late
 Round 1 (answers: star10632/results/judge_r1_answers.txt): the star under test was called fainter, point-like, neighbours alike; all 8 constant controls `same`; the fade of 1.0 mag `fainter`; the erased star `gone`.
 All three planted fades of 2.15 mag were noticed as changes but called `gone` with bad pixels: the planting had subtracted a mean star image and left ragged remnants. By the rule above this counts as three missed fades,
 so round 1 says nothing. Round 2: a new judge, new random order, the same rule; fades are planted by dimming the star's own pixels. There is no round 3.
+
+## Round 2 (added afterwards)
+All three planted fades of 2.15 mag and the one of 1.0 mag were called `fainter`, the erased star `gone`, all 8 constant controls `same`. The star under test: fainter at the later date, point-like, neighbours alike. It passes.
+In 4 of the 5 planted pairs the judge also saw nearby stars dimmed; the planting dims everything within 0.3 arcsec. That was not seen for the star under test. Scores: star10632/results/judge_scores.txt.

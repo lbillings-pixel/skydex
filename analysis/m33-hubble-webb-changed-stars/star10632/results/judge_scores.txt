@@ -1,0 +1,12 @@
+== round 1
+constant 8 [('same', 'point yes', 'neighbours yes'), ('same', 'point yes', 'neighbours yes'), ('same', 'point yes', 'neighbours yes'), ('same', 'point no', 'neighbours yes'), ('same', 'point yes', 'neighbours yes'), ('same', 'point yes', 'neighbours yes'), ('same', 'point yes', 'neighbours yes'), ('same', 'point yes', 'neighbours yes')]
+erased 1 [('gone at the later date', 'point yes', 'neighbours yes')]
+fade 1.0 1 [('fainter at the later date', 'point yes', 'neighbours yes')]
+fade 2.15 3 [('gone at the later date', 'point no', 'neighbours yes'), ('gone at the later date', 'point no', 'neighbours yes'), ('gone at the later date', 'point no', 'neighbours yes')]
+star 10632 1 [('fainter at the later date', 'point yes', 'neighbours yes')]
+== round 2
+constant 8 [('same', 'point yes', 'neighbours yes'), ('same', 'point yes', 'neighbours yes'), ('same', 'point no', 'neighbours yes'), ('same', 'point yes', 'neighbours yes'), ('same', 'point yes', 'neighbours yes'), ('same', 'point yes', 'neighbours yes'), ('same', 'point yes', 'neighbours yes'), ('same', 'point yes', 'neighbours yes')]
+erased 1 [('gone at the later date', 'point yes', 'neighbours no')]
+fade 1.0 1 [('fainter at the later date', 'point yes', 'neighbours no')]
+fade 2.15 3 [('fainter at the later date', 'point yes', 'neighbours no'), ('fainter at the later date', 'point yes', 'neighbours no'), ('fainter at the later date', 'point yes', 'neighbours yes')]
+star 10632 1 [('fainter at the later date', 'point yes', 'neighbours yes')]
