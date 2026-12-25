@@ -1,6 +1,8 @@
 """Gates 1-4 of docs/prereg.md. Prints only what may be seen before unblinding: counts, central offsets, the null sample, planted stars, Gaia stars and the known movers.
 Real movers of types L, T and WD are neither printed nor counted. usage: gates.py <run1 data> <src dir> <gaia.csv> <run1 unblind.json> <colours.json> <cache dir> [stage ...]"""
+import contextlib
 import csv
+import io
 import json
 import pickle
 import sys
@@ -83,6 +85,28 @@ def recall(H, Ws, a, rng=11):
     return out
 
 
+def dwarfs(H, Ws, a, rng=12):
+    """Gate 3 for L and T dwarfs (amendment A2): real stars planted as in recall(), but with the brightness a dwarf of the drawn standard spectrum would show against the prediction made for M33's stars, and with the rate
+    at which stars as faint as that dwarf in F090W, or else in F212N, have a partner there (rule 5). Zero points of the Webb apertures from the Gaia movers (M dwarfs) that the rule finds."""
+    with contextlib.redirect_stdout(io.StringIO()): got = controls(H, Ws, a)
+    r = np.random.default_rng(rng); D = H.D; C = [e for e in json.load(open(a["colours"]))["dwarfs"] if None not in [e[b] for b in ("F814W", "F090W", "F110W", "F150W", "F160W", "F212N")]]; num = lambda t: "MLT".index(t[0]) * 10 + float(t[1:]); v = lambda E, x, y: np.array([e[x] - e[y] for e in E])
+    M = [e for e in C if num(e["type"]) < 9]; o = np.argsort(v(M, "F814W", "F110W")); fit = np.polyfit(v(M, "F814W", "F110W"), v(M, "F090W", "F150W"), 1); h150 = np.median(v(M, "F150W", "F160W")); res = []
+    for W in Ws:
+        S = sigmas(H, W)["R"]; s = W.S["f150w"]; g = got[W.tile]; c = H.col["F814W-F110W"][g[:, 0]]; z150 = np.median(s["mag"][g[:, 1]] - D["f160w_vega"][g[:, 0]] - h150); p2 = s["to_f090w"][g[:, 1]]; u = (p2 >= 0) & (c > 0.9) & (c < 2.3); z = W.S["f090w"]["mag"][p2[u]] - s["mag"][g[u, 1]] - np.polyval(fit, c[u]); z090 = np.median(z) + z150; p3 = s["to_f212n"][g[:, 1]]; u3 = (p3 >= 0) & (c > 0.9) & (c < 2.3); fit3 = np.polyfit(v(M, "F814W", "F110W"), v(M, "F212N", "F150W"), 1); z212 = np.median(W.S["f212n"]["mag"][p3[u3]] - s["mag"][g[u3, 1]] - np.polyval(fit3, c[u3])) + z150
+        print(W.tile, "aperture zero points from", len(g), "Gaia movers: F150W %.2f, F090W %.2f (from %d), F212N %.2f (from %d)" % (z150, z090, u.sum(), z212, u3.sum()))
+        k = np.nonzero((H.R | H.B) & W.ok & np.isfinite(W.pred["f090w"]) & (W.pred["f090w"] > 19))[0]; q, w = s["tree"].query(H.xy[k], distance_upper_bound=0.045); k, w = k[np.isfinite(q)], w[np.isfinite(q)]; p2 = s["to_f090w"][w]; sn = np.where(p2 >= 0, W.S["f090w"]["sn"][p2], 0); good = (sn >= V.SN_SAME) & (s["d_f090w"][w] < V.SAME_R); E = np.arange(19, 28.01, .5); n = np.histogram(W.pred["f090w"][k], E)[0]; p5 = np.histogram(W.pred["f090w"][k][good], E)[0] / np.maximum(n, 1); use = n > 50; p5 = np.interp(np.arange(len(p5)), np.nonzero(use)[0], p5[use], right=0)
+        k = np.nonzero(H.R & W.ok & np.isfinite(W.pred["f150w"]))[0]; q, w = s["tree"].query(H.xy[k], distance_upper_bound=0.045); w = w[np.isfinite(q)]; p3 = s["to_f212n"][w]; b = (p3 >= 0) & (s["mag"][w] < 21.5); gc = np.median(W.S["f212n"]["mag"][p3[b]] - s["mag"][w[b]]); x3 = s["mag"][w] + gc; good = (p3 >= 0) & (s["d_f212n"][w] < V.SAME_R); n = np.histogram(x3, E)[0]; q3 = np.histogram(x3[good], E)[0] / np.maximum(n, 1); use = n > 50; q3 = np.interp(np.arange(len(q3)), np.nonzero(use)[0], q3[use], right=0)
+        print("   M33 stars F212N-F150W %.2f; share with an F212N partner by F212N expected from F150W" % gc, dict(zip(E[:-1].tolist(), q3.round(2).tolist()))); print("   share with an F090W partner by predicted F090W", dict(zip(E[:-1].tolist(), p5.round(2).tolist()))); f, t = W.rel["f150w"][0]; m = D["f160w_vega"]; k0 = np.nonzero(H.R & W.ok & np.isfinite(W.pred["f150w"]) & (m >= 18) & (m < 22.5) & (H.col["F110W-F160W"] < 1.45))[0]
+        for ty, X in (("L", [e for e in C if 10 <= num(e["type"]) < 22]), ("T", [e for e in C if num(e["type"]) >= 22])):
+            k = k0[r.permutation(len(k0))[:20000]]; i = r.integers(0, len(X), len(k)); de = v(X, "F150W", "F160W")[i] + z150 - f(v(X, "F110W", "F160W")[i]); m90 = m[k] + v(X, "F090W", "F160W")[i] + z090; m212 = m[k] + v(X, "F212N", "F160W")[i] + z212; at = lambda P, y: P[np.clip(np.searchsorted(E, y, side="right") - 1, 0, len(P) - 1)]; p = at(p5, m90); p = p + (1 - p) * at(q3, m212); d = np.exp(r.uniform(np.log(0.05), np.log(1.0), len(k))); th = r.uniform(0, 2 * np.pi, len(k)); xy = H.xy[k] - np.c_[d * np.cos(th), d * np.sin(th)]
+            q, j = cKDTree(H.xy).query(xy, k=8, distance_upper_bound=0.08); mm = np.r_[m, np.nan][np.minimum(j, H.n)]; mm = np.where(np.isfinite(q) & (j != k[:, None]), mm, 99); lost = (np.nan_to_num(mm, nan=99) < (m[k] + 1)[:, None]).any(1)
+            e = W.pred["f150w"][k] - de; R = V.pairs(W, "f150w", xy, e, k, S(e, D["f160w_crowd"][k])); _, w = s["tree"].query(H.xy[k], distance_upper_bound=0.045); hit = np.zeros(len(k), bool); hit[R["i"]] = R["w"] == w[R["i"]]; hit &= ~lost & (r.random(len(k)) < p); res.append((ty, m[k], d, hit)); print("   type", ty, "standards", len(X), "brightness against the prediction for M33 stars, 16/50/84%", np.percentile(de, (16, 50, 84)).round(2), "F090W and F212N at F160W 20:", np.percentile(m90 - m[k] + 20, (16, 50, 84)).round(1), np.percentile(m212 - m[k] + 20, (16, 50, 84)).round(1))
+    for ty in "LT":
+        m, d, h = (np.concatenate([x[i] for x in res if x[0] == ty]) for i in (1, 2, 3)); E = [0.05, 0.06, 0.1, 0.2, 0.3, 0.5, 0.7, 1.0]; print("type", ty, "found by F160W and shift", E)
+        for a0 in np.arange(18, 22.5, .5): s = (m >= a0) & (m < a0 + .5); print("   %.1f %5d " % (a0, s.sum()), np.array([h[s & (d >= x) & (d < y)].mean() for x, y in zip(E[:-1], E[1:])]).round(2))
+        for n, lo, hi in (("GATE 3 (A2)", 18, 21), ("           ", 21, 22.5)): s = (m >= lo) & (m < hi) & (d >= .06) & (d < .3); print(n, ty, "F160W %g-%g, d 0.06-0.30:" % (lo, hi), s.sum(), "planted, found %.3f" % h[s].mean())
+
+
 def nulls(H, Ws, a):
     """Gate 4: (a) null sample times the number of stars per type box, (b) shifted unmatched stars."""
     L = labels(H); D = H.D; rng = np.random.default_rng(4); path = a["colours"]; tot = {}
@@ -112,7 +136,7 @@ def controls(H, Ws, a):
     known = [r for r in json.load(open(a["known"])) if r["moved"] and not r["sat150"]]; kr = [int(np.argmin(np.hypot(*(H.xy - V.plane([r["ra"]], [r["dec"]])).T))) for r in known]; found = {}
     for W in Ws:
         S = sigmas(H, W); s = W.S["f150w"]; use = ok & W.ok[row] & np.isfinite(W.pred["f150w"][row]) & (W.pred["f150w"][row] > 17.0); k = np.nonzero(use)[0]; r = row[k]; e = W.pred["f150w"][r]; P = V.pairs(W, "f150w", H.xy[r], e, r, S["R"](e, D["f160w_crowd"][r])); got = np.zeros(len(k), bool); got[P["i"]] = True; w = np.full(len(k), -1); w[P["i"]] = P["w"]; q, j = s["tree"].query(H.xy[r], distance_upper_bound=0.045); near = ~got & np.isfinite(q); w[near] = j[near]; h = w >= 0
-        drop = np.full(len(k), -1); m = {x: n for n, x in enumerate(s["fid"])}; drop = np.array([m.get(x, -1) for x in r]); c, n = V.local(s["tr"], s["off"], H.xy[r], drop=drop); d = np.where(h[:, None], s["raw"][w] - H.xy[r] - c, np.nan); OUT.append(np.c_[k, r, e, d, pm[k], got, np.hypot(*pm[k].T)])
+        drop = np.full(len(k), -1); m = {x: n for n, x in enumerate(s["fid"])}; drop = np.array([m.get(x, -1) for x in r]); c, n = V.local(s["tr"], s["off"], H.xy[r], drop=drop); d = np.where(h[:, None], s["raw"][w] - H.xy[r] - c, np.nan); OUT.append(np.c_[k, r, e, d, pm[k], got, np.hypot(*pm[k].T)]); allR[W.tile] = np.array([(int(q["row"]), int(q["w"])) for q in P if np.hypot(*pm[k[q["i"]]]) * (T_JWST - T_HST) / 1000 >= 0.06], int).reshape(-1, 2)
         kk = np.array([x for x in kr if H.R[x] and W.ok[x] and np.isfinite(W.pred["f150w"][x])], int)
         if len(kk):
             e = W.pred["f150w"][kk]; P = V.pairs(W, "f150w", H.xy[kk], e, kk, S["R"](e, D["f160w_crowd"][kk]))
@@ -126,9 +150,10 @@ def controls(H, Ws, a):
     print("GATE 1 recall %d of %d" % (O[mv, 7].sum(), mv.sum()), "missed (row, AB, pm, F160W crowd):", [(int(x[1]), round(float(x[2]), 2), round(float(x[8]), 1), round(float(D["f160w_crowd"][int(x[1])]), 2)) for x in O[mv & (O[:, 7] == 0)]])
     print("GATE 2 known movers", len(known), "meeting the cuts", len(found), "found", sum(v is not None for v in found.values()))
     for x, kn in zip(kr, known): print("  ", kn["row"], round(kn["f160w"], 2), "earlier", [round(v, 3) for v in kn["moved"][0][:3]], "here", found.get(x, "not in the sample or no data"))
+    return allR
 
 
 if __name__ == "__main__":
-    a = dict(zip(("data", "src", "gaia", "known", "colours", "cache"), sys.argv[1:7])); st = sys.argv[7:] or ["frames", "types", "controls", "recall", "nulls"]; H, Ws = load(a["data"], a["src"], a["cache"])
+    a = dict(zip(("data", "src", "gaia", "known", "colours", "cache"), sys.argv[1:7])); st = sys.argv[7:] or ["frames", "types", "controls", "recall", "dwarfs", "nulls"]; H, Ws = load(a["data"], a["src"], a["cache"])
     for s in st:
-        print("=====", s, flush=True); dict(frames=frames, types=lambda H, W, a: alltypes(H), controls=controls, recall=recall, nulls=nulls)[s](H, Ws, a)
+        print("=====", s, flush=True); dict(frames=frames, types=lambda H, W, a: alltypes(H), controls=controls, recall=recall, dwarfs=dwarfs, nulls=nulls)[s](H, Ws, a)
