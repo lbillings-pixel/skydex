@@ -27,7 +27,7 @@ assert "'" not in claim
 page = f"""---
 id: m33-hubble-webb-changed-stars
 name: 'Deep fading of the variable star 2MASS J01335316+3038389 in M33'
-short_description: 'A known red variable in M33 is now {lo:.1f}-{hi:.1f} magnitudes fainter in K than in any of {n} dated measurements from 2003 to 2018'
+short_description: 'A known red variable in M33 is now {lo:.1f}-{hi:.1f} magnitudes fainter in K than in any of {n} dated measurements of 2003-2018'
 claim: '{claim}'
 claim_type: measurement
 status: candidate
