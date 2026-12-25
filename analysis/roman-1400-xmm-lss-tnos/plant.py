@@ -1,6 +1,6 @@
 """Chance of detection from stationary point sources, and planted moving objects.
 usage: plant.py detprob <table.npz> <near.npz> <out.json>
-       plant.py plant <table.npz> <near.npz> <detprob.json> <out.json> <n> <seed> [asteroid]"""
+       plant.py plant <table.npz> <near.npz> <detprob.json> <out.json> <n> <seed> [asteroid [<brightest> <faintest F087 mag>]]"""
 import json
 import sys
 from pathlib import Path
@@ -102,7 +102,7 @@ def main_plant(tab, nearf, dp, out, n, seed, kind="distant"):
         rt = np.linalg.norm(w0, axis=1) / d * ARC / 24; print("asteroids drawn", m, "slower than 6 arcsec/h: %.4f, than 2.5: %.4f" % ((rt < 6).mean(), (rt < 2.5).mean()))
         q = np.where(rt < 6.5)[0][:n]; x, y, u, d, V, r0, n = x[q], y[q], u[q], d[q], V[q], r0[q], len(q); R = np.linalg.norm(r0, axis=1); rh = r0 / R[:, None]
         print("planted", n, "of which beyond 4.5 au", int((d > 4.5).sum()))
-    acc = -GM * rh / R[:, None] ** 2; mag = rng.uniform(22.5, 28 if kind == "distant" else 26, n); amp = np.abs(rng.normal(0, 0.1, n)); ph = rng.uniform(0, 6.3, n); per = rng.uniform(0.15, 0.8, n)
+    acc = -GM * rh / R[:, None] ** 2; mag = rng.uniform(*(map(float, sys.argv[9:11]) if len(sys.argv) > 10 else (22.5, 28 if kind == "distant" else 26)), n); amp = np.abs(rng.normal(0, 0.1, n)); ph = rng.uniform(0, 6.3, n); per = rng.uniform(0.15, 0.8, n)
     new = {k: [] for k in ("x", "y", "t", "ep", "img", "psf_flux", "psf_flux_err", "ra_psf_err", "dec_psf_err", "obj")}; cover = np.zeros((n, 6), int)
     rate = np.zeros(n)
     trees = {k: cKDTree(np.c_[T["x"], T["y"]][T["ep"] != k]) for k in range(6)}

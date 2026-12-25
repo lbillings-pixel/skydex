@@ -162,3 +162,12 @@ catalogues of about 1,728) and a further epoch, pass 73 F129, has begun to arriv
   One accepted object fails kill test 4 (leave one epoch out, 4.2 sigma) and leaves the headline count.
 - **Held-out test, order fixed before the first run (2026-12-25 18:37 UTC):** one interim run now (427 F106 catalogues of pass 72, 664 of pass 73) and one final run when pass 73 is complete at MAST
   or when the packet is written, whichever is first. The final run is the one that counts under A3; both are reported.
+- **Independent red team (25 December, before the final held-out run).** No candidate fell; the text was corrected. Deviations that this log had not yet named:
+  - Kill test 2 asked for images of each accepted object. 36 of the 171 in the search field were viewed (`image_review.md`), because each image is 214 MB.
+  - Kill test 6 asked for a check at the Minor Planet Center on the day. Its services were not queried; this session may not contact them. JPL, SkyBoT and the Skydex entries were checked.
+  - Kill tests 3 (artefacts, persistence) and 5 (colour) were done after opening, without thresholds written beforehand: no two detections of accepted objects within 3 pixels of each
+    other on one detector, no warning flag, no catalogued source brighter than AB 18 at the same pixels in the hour before (`persist.py`), no colour beyond 4 sigma from the median with 0.15 mag allowed for rotation.
+  - Added after the review: 4,000 slow asteroids planted at F087 AB 26-27.5 (`plant.py`, `pooldp.py`), because the planned ones ended at AB 26. No cut was changed.
+- **Held-out test.** The reviewer ran the frozen `heldout.py` on the catalogues present at that time (1,133 of pass 73): 85 of 98 in the search field, 45 of 48 brighter than AB 26. So its outcome was known before
+  the final run. The rule for the final run is unchanged: it is made when the packet is written, with every pass 73 catalogue that MAST then has, and it counts whatever it gives.
+  "Found" means a matching detection in at least one covering exposure; A3 did not say this in so many words.

@@ -3,7 +3,7 @@ id: roman-1400-xmm-lss-tnos
 name: '{n_new} candidate distant Solar System objects in Roman images of the XMM-LSS field'
 batch_count: {n_new}
 short_description: '{n_new} candidate distant Solar System objects at {dmin}-{dmax} au in Roman images of December 2026; no orbits'
-claim: '{n_new} candidate distant Solar System objects, none matched to a known object in the sources we checked, in Roman survey images of the XMM-LSS field from 23-25 December 2026 (program 1400). Each was followed over {arc0}-{arc1} days, in {three_word} cases in only 3 epochs and otherwise in 4 to 6. Distances from Roman are {dmin}-{dmax} au, mostly 30-50 au, typically known to about {hw} per cent if the motion is that of a bound object; there are no orbits and no orbit classes. Typical brightness AB {mmed}. In exposures not used for the search, {hn_seen} of the {hn_n} that could be tested were found where predicted{hn_tag}. Only {rev_new} of the {n_new}, chosen mostly at random, were checked by eye.'
+claim: '{n_new} candidate distant Solar System objects in Roman survey images of the XMM-LSS field from 23-25 December 2026 (program 1400). None matches a known object in the sources we checked, but the services of the Minor Planet Center were not checked. Each was followed over {arc0}-{arc1} days, in {three_word} cases in only 3 epochs and otherwise in 4 to 6. Distances from Roman are {dmin}-{dmax} au, mostly 30-50 au, typically known to about {hw} per cent if the motion is that of a bound object; there are no orbits and no orbit classes. Typical brightness AB {mmed}, the median over up to four filters. In exposures not used for the search, {hn_seen} of the {hn_n} that could be tested were found at least once where predicted{hn_tag}; the {three_word} with only 3 epochs were not. Only {rev_new} of the {n_new}, chosen mostly at random, were checked by eye.'
 claim_type: candidate-detection
 status: candidate
 kind: Solar System moving-object candidate
@@ -22,8 +22,8 @@ identifiers:
 - R1400-S001 to R1400-S{n_new} (own labels, see objects.csv)
 summary_rows:
 - label: Candidates
-  value: '{n_new} in {area_s} sq deg'
-  dim: '{n_dev} more in the strip where the search was tuned, listed apart'
+  value: '{n_new} in {area_s} sq deg (area with 2 or more exposures in at least 3 epochs)'
+  dim: '{n_dev} more in the strip where the search was tuned, listed apart; Minor Planet Center services not checked'
 - label: Known objects
   value: '{k_found} found, a 7th (2025 VG39) probably'
   dim: 'of {k_n} on the images searched whose place is predicted well enough to test; 2025 VG39 is {vg} arcsec off'
@@ -33,8 +33,8 @@ summary_rows:
   value: '{p_ok} per cent accepted at F087 AB 22.5-26.5, {p_faint} per cent at 26.5-27, if covered twice in 4 or more epochs'
   dim: '{pa_ok} and {pa_faint} per cent of all planted; planted in the catalogues, not in the images'
 - label: Unused exposures{hn_tag}
-  value: '{hs_seen} of {hs_n} found where predicted; brighter than AB 26: {hs_bseen} of {hs_b}'
-  dim: 'AB 26 and fainter: {hs_fseen} of {hs_f}; {hf_seen} detections at {hf_n} false places'
+  value: '{hs_seen} of {hs_n} found at least once where predicted; brighter than AB 26: {hs_bseen} of {hs_b}'
+  dim: 'AB 26 and fainter: {hs_fseen} of {hs_f}; with 3 or 4 epochs: {hw_seen} of {hw_n}; {hf_seen} detections at {hf_n} false places'
 - label: Checked by eye
   value: '{rev_real} of the {rule_s} accepted: all judged to be moving'
   dim: '{rev_new} of them among the {n_new}; judged blind among {rev_dec} decoys; a first round was void'
@@ -73,7 +73,7 @@ Roman images the same field again and again: a point is seen 2-3 times within mi
 | **New candidates** | **{n_new}** | **{n_dev}** |
 | Provisional (weaker, not counted) | {prov_s} | {prov_d} |
 
-The rule: at least 6 detections in at least 3 epochs, a good fit, no allowed distance below 8 au, and either 4 epochs or 8 detections. Half of the {n_new} have {ndet_med} or more detections. For {o10} of them the distance is uncertain by more than 10 per cent, for {o20} by more than 20. {id3} have only 3 epochs and are the weakest of the list. {b50} lie beyond 50 au over their whole allowed range; the two farthest are {far1} ({far1_lo}-{far1_hi} au, AB {far1_m}) and {far2} ({far2_lo}-{far2_hi} au, AB {far2_m}).
+The rule: at least 6 detections in at least 3 epochs, a good fit, no allowed distance below 8 au, and either 4 epochs or 8 detections. Half of the {n_new} have {ndet_med} or more detections. For {o10} of them the distance is uncertain by more than 10 per cent, for {o20} by more than 20. {id3} have only 3 epochs. {b50} lie beyond 50 au over their whole allowed range; the two farthest are {far1} ({far1_lo}-{far1_hi} au, AB {far1_m}) and {far2} ({far2_lo}-{far2_hi} au, AB {far2_m}).
 
 ## Tests
 **Known objects.** Three were in JPL's catalogue, four on Skydex. Every distance from an orbit lies inside the range we fitted.
@@ -90,9 +90,9 @@ The rule: at least 6 detections in at least 3 epochs, a good fit, no allowed dis
 
 2025 VG39 moves almost exactly like one of our objects but lies {vg} arcsec from it. Our limit, set beforehand, was 30 arcsec. Its published orbit rests on {vg_nobs} observations over {vg_arc} days, so they are probably the same; we do not count it as new.
 
-Other known objects could not test the search. {near_none} are near the field but on none of the images searched, {near_73} only on pass 73, which was not searched. SkyBoT also places the Centaur 2017 SN403 in the field, and we see nothing there. Its orbit rests on {sn_nobs} observations over {sn_arc} days: seen from Roman, JPL puts it {sn_sep} degrees away with a 3-sigma error of {sn_err} degrees, so its true place is unknown.
+Other known objects could not test the search. {near_none} are near the field but on none of the images searched; {near_73} is only on pass 73, which was not searched. The objects that others found here in images of 2013-2016 ({gone}) have since moved {gone_min} degrees or more away. SkyBoT also places the Centaur 2017 SN403 in the field, and we see nothing there. Its orbit rests on {sn_nobs} observations over {sn_arc} days: seen from Roman, JPL puts it {sn_sep} degrees away with a 3-sigma error of {sn_err} degrees, so its true place is unknown.
 
-**Unused exposures.** We predicted where each accepted object should be in exposures that the search never used, and looked there and at 8 false places around it. Objects count if 2 or more such exposures cover them.
+**Unused exposures.** We predicted where each accepted object should be in exposures that the search never used, and looked there and at 8 false places around it. Objects count if 2 or more such exposures cover them, and are found if at least one of these holds a matching detection within the predicted error.
 
 | Exposures | Search field | Brighter than AB 26 | AB 26 and fainter | Tuning strip | Brighter than AB 26 | AB 26 and fainter |
 |---|---|---|---|---|---|---|
@@ -100,15 +100,19 @@ Other known objects could not test the search. {near_none} are near the field bu
 | F129 of pass 73 | {hP_s} | {hP_sb} | {hP_sf} | {hP_d} | {hP_db} | {hP_df} |
 | Together | {hA_s} | {hA_sb} | {hA_sf} | {hA_d} | {hA_db} | {hA_df} |
 
-{n_faint} of the {n_new} new candidates are AB 26 or fainter, where the test is weaker.
+{n_faint} of the {n_new} new candidates are AB 26 or fainter, where the test is weaker. In the search field {h_every} of the {hs_n} were found in every exposure that covered them; {h_hit} of {h_cov} exposures held a match.
+
+Objects with few epochs did worse: {hw_seen} of {hw_n} with 3 or 4 epochs were found, against {hg_seen} of {hg_n} with 5 or 6. Not found: {h_missed}. {id3}, the {three_word} with only 3 epochs, are among them, so they are the least certain of the list. {n_weak} of the {n_new} have 3 or 4 epochs.
 
 {h_note}
 
 **False links.** {c_n} searches with the epochs shifted against each other, or the sky mirrored, gave {c_acc} accepted objects.
 
-**Asteroids.** Near their turning points asteroids can look as slow as distant objects. We planted {a_n} slow ones in the search field. {a_n3} of them had detections in 3 or more epochs, and {a_acc} was accepted, with detections in 3 epochs only. In the tuning strip, {ad_acc} of {ad_n} with detections in 3 or more epochs were accepted. This is the result of a test with invented orbits, not a guarantee.
+**Asteroids.** Near their turning points asteroids can look as slow as distant objects. We planted {a_n} slow ones of F087 magnitude 22.5-26 in the search field. {a_n3} of them had detections in 3 or more epochs, and {a_acc} was accepted, with detections in 3 epochs only. In the tuning strip, {ad_acc} of {ad_n} with detections in 3 or more epochs were accepted. Because {n_faint} of our candidates are fainter, the review of this page led to a later test with 4,000 more at 26-27.5: {af_acc} of the {af_n3} with detections in 3 or more epochs were accepted. This is the result of a test with invented orbits, not a guarantee.
 
-**Planted distant objects.** Of those covered at least twice in 4 or more epochs, {p_ok} per cent were accepted at F087 magnitudes of 22.5-26.5 and {p_faint} per cent at 26.5-27; of all planted ones, whatever their coverage, {pa_ok} and {pa_faint} per cent. The condition that no allowed distance is below 8 au was not applied to them.
+**Planted distant objects.** Of those covered at least twice in 4 or more epochs, {p_ok} per cent were accepted at F087 magnitudes of 22.5-26.5 and {p_faint} per cent at 26.5-27; of all planted ones, whatever their coverage, {pa_ok} and {pa_faint} per cent. Near objects do worse: at 10-15 au {p_near} per cent of those brighter than 26.5 and covered as above. The condition that no allowed distance is below 8 au was not applied to them.
+
+**Detector and colour.** No two of the {nd_acc} detections of accepted objects lie within 3 pixels of each other on the same detector, none has a warning flag, and none lies where the same pixels held a catalogued source brighter than AB 18 in the hour before. No colour (F087 against each other filter) is more than 4 sigma from the median, allowing 0.15 mag for rotation.
 
 **Images.** A fresh AI reviewer who did not know which pictures were real judged {rev_real} accepted objects and {rev_dec} different decoys: it judged all {rev_real} to be moving and no decoy. This was the second round. In the first, all decoys could be recognised by two identical panels, so we declared it void although its verdicts were right. The other {rev_rest} accepted objects of the search field were not looked at.
 

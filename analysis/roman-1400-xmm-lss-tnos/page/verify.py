@@ -59,6 +59,23 @@ near = lambda i: min(O, key=lambda r: math.hypot(F(r["ra_deg"]) - i[0], F(r["dec
 ok(EX["drawn"] == dict(new=len(S), development=g("development", "accepted"), known=len(kn), halfwidth_per_cent=round(100 * median(half))), "numbers drawn in the figure"); ok(len(kn) == 7, "7 known or possibly known")
 V.update(rev_new=sum(near(key[n]["id"]) in S for n in real), k_found=len(kn) - 1, hn_seen=hn[0], hn_n=hn[1], hn_tag="" if ST["final"] else " (interim)", hs_f=f8[1], hs_fseen=f8[0], pa_ok=rall(22.5, 26.5), pa_faint=rall(26.5, 27), o10=sum(x > .1 for x in half), o20=sum(x > .2 for x in half), n_faint=sum(m >= 26 for m in mags), a_n3=f"{sum(int(x) for x in re.findall(r'^with 6[+].*: (\d+)$', ac, re.M)):,}",
          tp_d=K["2015 TP362"]["orbit_distance_au"], rz_d=K["2017 RZ137"]["orbit_distance_au"], vg_d=K["2025 VG39"]["orbit_distance_au"], vg_nobs=K["2025 VG39"]["n_obs"], vg_arc=K["2025 VG39"]["arc_of_observations_days"], near_none=", ".join(no[:-1]) + " and " + no[-1], near_73=" and ".join(p73), sn_nobs=sn["n_obs"], sn_arc=sn["arc_days"], sn_sep=round(sep(sn)), sn_err=round(F(sn["place_3sigma_arcsec"]) / 3600))
+tt = [(r["id"], int(r["n_epochs"]), int(r["heldout_F106_exposures"]) + int(r["heldout_pass73_exposures"]), int(r["heldout_F106_seen"]) + int(r["heldout_pass73_seen"])) for r in O if r["set"] == "search" and r["group"] != "provisional"]; tt = [x for x in tt if x[2] >= 2]; miss = [x[0] for x in tt if x[3] == 0]; ok(set(three) <= set(miss), "the objects with only 3 epochs were covered and not found")
+ok(not [r["id"] for r in O if r["group"] != "provisional" and F(r["mag_median"]) < 25.49 and int(r["heldout_F106_exposures"]) + int(r["heldout_pass73_exposures"]) >= 2 and int(r["heldout_F106_seen"]) + int(r["heldout_pass73_seen"]) == 0], "no object brighter than AB 25.5 missed in the unused exposures (A3)")
+DA = [d for r in O if r["group"] != "provisional" for d in by[r["id"]]]; pix = {}
+for d in DA: pix.setdefault(d["exposure"].split("_")[2], []).append((F(d["x_pix"]), F(d["y_pix"])))
+ok(all(math.dist(p, q) >= 2.9 for z in pix.values() for i_, p in enumerate(z) for q in z[:i_]), "no detector place used twice"); ok(all(d["warning_flag"] == "0" for d in DA), "no warning flag"); ok(not any(d["source_before_ab"] and F(d["source_before_ab"]) < 18 for d in DA), "no source brighter than AB 18 at the same pixels in the hour before")
+col = {f: [] for f in ("f146", "f129", "f106")}
+for r in O:
+    if r["group"] == "provisional": continue
+    m_ = {}
+    for d in by[r["id"]]: m_.setdefault(re.search(r"f\d{3}", d["exposure"])[0], []).append((F(d["mag_ab"]), F(d["snr"]) ** 2))
+    m_ = {k: (sum(a * b for a, b in z) / sum(b for _, b in z), 1.086 / math.sqrt(sum(b for _, b in z))) for k, z in m_.items()}
+    for f in col:
+        if f in m_ and "f087" in m_: col[f].append((m_["f087"][0] - m_[f][0], math.hypot(m_["f087"][1], m_[f][1], .15)))
+ok(all(abs(c - median(x for x, _ in z)) / s < 4 for z in col.values() for c, s in z), "no colour beyond 4 sigma"); far10 = [n for n, r in NB.items() if "Skydex" in r["source"] and F(r["deg_from_field_centre"]) > 10]; ok(all(abs(sep(r) - F(r["deg_from_field_centre"])) < .02 for r in NB.values() if r["ra_deg"]), "distances from the field centre"); ok(all(3 * F(NB[n]["place_3sigma_arcsec"] or 0) / 3600 < F(NB[n]["deg_from_field_centre"]) - 3 for n in far10), "objects of 2013-2016 far outside for any allowed place")
+nr = [p for p in P4 if F(p["mag_F087"]) < 26.5 and F(p["distance_au"]) < 15]; wk = lambda lo, hi: [x for x in tt if lo <= x[1] <= hi]
+V.update(hw_seen=sum(x[3] > 0 for x in wk(3, 4)), hw_n=len(wk(3, 4)), hg_seen=sum(x[3] > 0 for x in wk(5, 6)), hg_n=len(wk(5, 6)), h_every=sum(x[2] == x[3] for x in tt), h_hit=sum(x[3] for x in tt), h_cov=sum(x[2] for x in tt), h_missed=", ".join(miss), n_weak=sum(int(r["n_epochs"]) <= 4 for r in S), gone=", ".join(far10[:-1]) + " and " + far10[-1], gone_min=int(min(F(NB[n]["deg_from_field_centre"]) for n in far10)),
+         af_acc=astr("search field, AB 26-27.5"), af_n3=f"{int(re.search(r'Search field, AB 26-27.5: ([0-9]+)', ac)[1]):,}", p_near=round(100 * sum(map(acc, nr)) / len(nr)), nd_acc=f"{len(DA):,}")
 # 3. the page, line by line, front matter and body apart
 want = re.sub(r"\{(\w+)\}", lambda m: str(V[m[1]]), (A / "template.md").read_text("utf8")); code = re.compile(r"^Code and history: https://github\.com/lbillings-pixel/skydex/tree/[0-9a-f]{40}/analysis/roman-1400-xmm-lss-tnos$", re.M); hx = re.compile(r"\b[0-9a-f]{40}\b"); clean = lambda s: hx.sub("<commit>", code.sub("<code link>", s))
 for part, p, q in zip(("start", "front matter", "body"), clean(page).split("---\n", 2), clean(want).split("---\n", 2)):

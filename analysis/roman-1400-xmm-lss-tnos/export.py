@@ -14,7 +14,7 @@ from accept import tier  # noqa: E402
 from link import ARC, DE0, RA0  # noqa: E402
 
 tab, chk, sky, kdir, held, data, out = sys.argv[1:8]; data, out = Path(data), Path(out); out.mkdir(parents=True, exist_ok=True)
-Z = np.load(tab); T = {k: Z[k] for k in ("x", "y", "t", "ep", "img", "psf_flux", "psf_flux_err", "ra_psf_err", "dec_psf_err")}; X = json.load(open(tab.replace(".npz", "_exp.json"))); C = json.load(open(chk))
+Z = np.load(tab); T = {k: Z[k] for k in ("x", "y", "t", "ep", "img", "psf_flux", "psf_flux_err", "ra_psf_err", "dec_psf_err", "x_psf", "y_psf", "warning_flags")}; X = json.load(open(tab.replace(".npz", "_exp.json"))); C = json.load(open(chk))
 EP = ["61 F087", "61 F146", "62 F087", "62 F146", "72 F129", "72 F106"]
 GCT = {"XMM35B": "GCT0191", "XMM38A": "GCT0209", "XMM40D": "GCT0427"}
 # published movers: same rule as for catalogued bodies (30 arcsec, 0.1 arcsec/h per axis)
@@ -39,7 +39,7 @@ def group(r):
     return r["tier"]
 
 
-H = {(round(h["ra"], 5), round(h["dec"], 5)): h for h in json.load(open(held))}; C.sort(key=lambda r: r["ra"]); num = Counter(); rows, det = [], []
+H = {(round(h["ra"], 5), round(h["dec"], 5)): h for h in json.load(open(held))}; C.sort(key=lambda r: r["ra"]); num = Counter(); rows, det = [], []; BEF = json.load(open(data / "all" / "persist.json"))["before"]
 for r in C:
     g = group(r); p = {"known": "K", "failed": "F", "accepted": "S" if r["set"] == "search" else "D", "provisional": "P"}[g]; num[p] += 1; r["id"] = f"R1400-{p}{num[p]:03d}"; i = np.array(r["rows"]); i = i[np.argsort(T["t"][i])]
     mag = {}
@@ -52,7 +52,7 @@ for r in C:
                      mag_F087=mag["F087"], mag_F146=mag["F146"], mag_F129=mag["F129"], mag_F106=mag["F106"], mag_median=round(float(np.median(r["mag"])), 2), known=r["known"] or "", heldout_F106_exposures=len(v[0]), heldout_F106_seen=sum(z["hit"] for z in v[0]), heldout_pass73_exposures=len(v[1]), heldout_pass73_seen=sum(z["hit"] for z in v[1]), heldout_false_places=len(h.get("false", [])), heldout_false_seen=sum(h.get("false", []))))
     a, d = sky_of(T["x"][i], T["y"][i])
     for k, q in enumerate(i):
-        det.append(dict(id=r["id"], mjd_utc_mid=round(61397 + float(T["t"][q]), 6), ra_deg=round(float(a[k]), 7), dec_deg=round(float(d[k]), 7), err_mas=round(1000 * float(np.hypot(T["ra_psf_err"][q], T["dec_psf_err"][q]) / np.sqrt(2)), 1), mag_ab=round(float(31.4 - 2.5 * np.log10(T["psf_flux"][q])), 3), snr=round(float(T["psf_flux"][q] / T["psf_flux_err"][q]), 1), exposure=X[T["img"][q]]["file"]))
+        det.append(dict(id=r["id"], mjd_utc_mid=round(61397 + float(T["t"][q]), 6), ra_deg=round(float(a[k]), 7), dec_deg=round(float(d[k]), 7), err_mas=round(1000 * float(np.hypot(T["ra_psf_err"][q], T["dec_psf_err"][q]) / np.sqrt(2)), 1), mag_ab=round(float(31.4 - 2.5 * np.log10(T["psf_flux"][q])), 3), snr=round(float(T["psf_flux"][q] / T["psf_flux_err"][q]), 1), exposure=X[T["img"][q]]["file"], x_pix=round(float(T["x_psf"][q]), 1), y_pix=round(float(T["y_psf"][q]), 1), warning_flag=int(T["warning_flags"][q]), source_before_ab=BEF[str(int(q))] if BEF[str(int(q))] is not None else ""))
 for name, z in (("objects.csv", rows), ("detections.csv", det)):
     with open(out / name, "w", newline="\n") as f:
         w = csv.DictWriter(f, z[0].keys(), lineterminator="\n"); w.writeheader(); w.writerows(z)
@@ -67,7 +67,9 @@ def held_count(sel, F, P, groups=("accepted", "known", "failed")):
 
 
 N["heldout"] = {f"{p}, {s or 'both sets'}": held_count(s, F, P) for p, F, P in (("F106 of pass 72", 1, 0), ("pass 73", 0, 1), ("all", 1, 1)) for s in ("search", "development", None)}
-q = [h for h in json.load(open(held)) if len(h["exposures"]) >= 2]; N["heldout_new"] = held_count("search", 1, 1, ("accepted",)); N["heldout_false"] = dict(places=sum(len(h["false"]) for h in q), seen=sum(sum(h["false"]) for h in q))
+q = [h for h in json.load(open(held)) if len(h["exposures"]) >= 2]; for h in H.values():
+    if len(h["exposures"]) >= 2 and h["mag"] < 25.5 and not any(e["hit"] for e in h["exposures"]): raise SystemExit(f"A3: not confirmed, must leave the headline: {h['ra']} {h['dec']}")
+N["heldout_new"] = held_count("search", 1, 1, ("accepted",)); N["heldout_false"] = dict(places=sum(len(h["false"]) for h in q), seen=sum(sum(h["false"]) for h in q))
 pl = [json.load(open(f)) for f in sorted(glob.glob(str(data / "ps" / "plant*.json")))]; N["planted"] = {}
 for lo, hi in ((22.5, 24), (24, 25), (25, 26), (26, 26.5), (26.5, 27), (27, 28)):
     z = [(r >= 6 and (r >= 8 or k >= 4) and c < 4.5) for p in pl for m, e, r, k, c in zip(p["mag"], p["cover"], p["rec"], p["nep"], p["chi2dof"]) if lo <= m < hi and sum(v >= 2 for v in e) >= 4]; N["planted"][f"{lo}-{hi}"] = [sum(z), len(z)]
@@ -84,7 +86,7 @@ def table(name, cols, z):
 
 
 table("planted.csv", ["mag_F087", "epochs_covered_twice", "n_det", "n_epochs", "chi2_per_dof", "distance_au"], [[round(m, 3), sum(v >= 2 for v in e), r, k, "" if c != c else round(c, 3), round(d, 1)] for p in pl for m, e, r, k, c, d in zip(p["mag"], p["cover"], p["rec"], p["nep"], p["chi2dof"], p["d"])])
-fa = [("search", f) for f in sorted(glob.glob(str(data / "ps" / "ast*.json")))] + [("development", f) for f in sorted(glob.glob(str(data / "dev" / "ast_*.json"))) + [str(data / "dev" / "plant_ast.json")]]
+fa = [("search", f) for f in sorted(glob.glob(str(data / "ps" / "ast*.json")))] + [("search field, AB 26-27.5", str(data / "ps" / "faint_ast.json"))] + [("development", f) for f in sorted(glob.glob(str(data / "dev" / "ast_*.json"))) + [str(data / "dev" / "plant_ast.json")]]
 table("asteroids.csv", ["set", "n_det", "n_epochs", "chi2_per_dof", "true_distance_au", "dist_lo_au", "dist_hi_au"], [[s_, a["n"], a["nep"], round(a["chi2dof"], 3), round(a["true_d"], 2), a["free"]["lo"], a["free"]["hi"]] for s_, f in fa for a in json.load(open(f)) if a["n"] >= 6 and a["nep"] >= 3])
 from scipy.interpolate import CubicSpline  # noqa: E402
 
