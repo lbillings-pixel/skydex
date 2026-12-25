@@ -38,6 +38,10 @@ for b, (im, wc, sc, x0, y0, jy) in M.items():
     ix, iy = np.rint(x + sh[0]).astype(int), np.rint(y + sh[1]).astype(int); S = np.stack([np.array(im[j - hh:j + hh + 1, i - hh:i + hh + 1]) if q else np.full((2 * hh + 1,) * 2, np.nan) for i, j, q in zip(ix, iy, g)]).astype("f4"); P = mos.photometry(S, x + sh[0] - ix, y + sh[1] - iy, sc); mag[b] = 8.90 - 2.5 * np.log10(np.clip(P[:, 0], 1e-9, None) * jy); sn[b] = P[0, 0] / P[0, 2]
 for p, q in (("F360M", "F430M"), ("F360M", "F405N"), ("F405N", "F430M")):
     v = mag[p] - mag[q]; r = v[1:][np.isfinite(v[1:])]; md = np.median(r); sd = 1.4826 * np.median(np.abs(r - md)); er = float(np.hypot(sd, 1.0857 * np.hypot(1 / sn[p], 1 / sn[q]))); print("(1) %s-%s of the T star %.2f, M33 stars nearby %.2f +- %.2f (n %d), difference %.2f +- %.2f; S/N %.0f %.0f" % (p, q, v[0], md, sd, len(r), v[0] - md, er, sn[p], sn[q])); out[p + "-" + q] = dict(star=float(v[0]), field=float(md), sd=float(sd), n=len(r), diff=float(v[0] - md), err=er)
+with open(sys.argv[13], "w", newline="") as fo:
+    q = csv.writer(fo, lineterminator="\n"); q.writerow(["role", "east_arcsec", "north_arcsec", "f150w_ab_aperture", "f360m_ab_aperture", "f405n_ab_aperture", "f430m_ab_aperture"])
+    for i, j in enumerate(np.r_[w, k]):
+        if all(np.isfinite(mag[b][i]) for b in mag): q.writerow(["T star" if i == 0 else "M33 star", *("%.3f" % v for v in s["xy"][j] - p1), "%.3f" % s["mag"][j], *("%.3f" % mag[b][i] for b in ("F360M", "F405N", "F430M"))])
 # ---- (2)
 yr = lambda mjd: 2000 + (mjd - 51544.5) / 365.25; t814 = yr(np.mean([float(r["time_bounds_lower"]) for r in csv.DictReader(open(sys.argv[11])) if r["energy_bandpassName"] == "F814W" and r["proposal_id"] == "14610"])); A = json.load(open(sys.argv[10])); X = A["phatter_floor0"]["x"]; t160 = A["points"][0]["t"]; there = H.xy[T] + np.array(X[2:4]) * (t814 - t160)
 u = "https://archive.stsci.edu/hlsps/phatter/hlsp_phatter_hst_acs-wfc_m33_f814w_v1_drz.fits"; f = O / "T_F814W_wide.npz"
