@@ -139,4 +139,11 @@ The failure is to be stated on the page. Class S stays exploratory. The owner al
 - NEOWISE (not in the plan) and ZTF (planned in kill test 7) were looked at: neither separates the star from its neighbours, so they are not used (`star10632/lowres.py`).
 - The comparison of long-wave fluxes with stars of like Hubble colour (kill test 8) was not made for this star.
 
+**A9, changes after the first final review (verdict REJECT for text and checks), all AFTER unblinding.** No cut was changed.
+- Untested stars are now counted as stars (1,575), not as entries per field (1,716).
+- The estimate for October 2003 at 1.5 micron is a wider range, because the straight line between J and K is too faint wherever H was also measured.
+- New, exploratory: the comparison with the faintest Spitzer visit at 3.6 micron (`star10632/spitzer_level.py`), suggested by the reviewer. It needs no conversion to K. We added the offset between the telescopes, which makes the result smaller.
+- Six Spitzer visits at 4.5 micron with a single exposure were left out of the period fits from the start without saying so. They are now listed and tested.
+- The 2MASS measurement of December 1997 is dated and mentioned.
+
 **Known limits.** Planted stars test the Webb side only; errors in the Hubble catalogue are met by the kill tests, not by the gates.

@@ -44,6 +44,35 @@
   "high": 955.0,
   "one_interval": true
  },
+ "Spitzer, single exposures added, without the outlier": {
+  "points": 31,
+  "period": 947.0,
+  "chi2": 16.2,
+  "dof": 25,
+  "low": 926.0,
+  "high": 964.0,
+  "one_interval": true
+ },
+ "Spitzer, all single exposures added": {
+  "points": 32,
+  "period": 953.0,
+  "chi2": 156.0,
+  "dof": 26,
+  "low": 884.0,
+  "high": 998.0,
+  "one_interval": true
+ },
+ "single_exposure_visits": {
+  "number": 6,
+  "bands": [
+   "4.5"
+  ],
+  "outlier": {
+   "micron": "4.5",
+   "mjd": 55621.86,
+   "mag": 12.447
+  }
+ },
  "k_full_swing_all": 0.9,
  "k_range_observed": 1.5,
  "faintest_k_any_fit_700_1100": 15.94,

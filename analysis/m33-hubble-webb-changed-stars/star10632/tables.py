@@ -18,5 +18,6 @@ S = []
 for (ch, _), v in sorted(V.items()):
     if len(v) >= 2: S.append(({"1": "3.6", "2": "4.5"}[ch], round(sum(r["mjd"] for r in v) / len(v), 2), round(median(r["mag"] for r in v), 3), len(v)))
 save("spitzer.csv", ["micron", "mjd", "mag", "exposures"], S)
+save("spitzer_single.csv", ["micron", "mjd", "mag"], [({"1": "3.6", "2": "4.5"}[ch], round(v[0]["mjd"], 2), round(v[0]["mag"], 3)) for (ch, _), v in sorted(V.items()) if len(v) == 1])  # visits with one exposure: not used in the fits of the page
 L = re.findall(r"^(f\w+) (jw\S+?)_cal\.fits MJD ([\d.]+): .*?(\d+) neighbours, median (\S+), scatter (\S+) \| star 10632 change since Hubble (\S+) mag", open(sys.argv[4]).read(), re.M)
 save("single_exposures.csv", ["filter", "exposure", "mjd", "neighbours", "median_neighbours", "scatter_neighbours", "star_change_since_hubble"], L)

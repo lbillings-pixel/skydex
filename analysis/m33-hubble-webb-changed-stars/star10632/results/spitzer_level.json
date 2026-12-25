@@ -1,0 +1,28 @@
+{
+ "3.6": {
+  "visits": 14,
+  "first": 53013.79,
+  "last": 55644.0,
+  "faintest": 13.953,
+  "faintest_uJy": 737,
+  "dec2026_uJy": 134.4,
+  "fainter_raw": 1.847,
+  "field_stars": 874,
+  "field_offset": 0.48,
+  "field_scatter": 0.53,
+  "fainter_after_offset": 1.367
+ },
+ "4.5": {
+  "visits": 12,
+  "first": 53013.79,
+  "last": 55644.0,
+  "faintest": 13.972,
+  "faintest_uJy": 463,
+  "dec2026_uJy": 183.5,
+  "fainter_raw": 1.005,
+  "field_stars": 564,
+  "field_offset": 0.22,
+  "field_scatter": 0.47,
+  "fainter_after_offset": 0.785
+ }
+}
