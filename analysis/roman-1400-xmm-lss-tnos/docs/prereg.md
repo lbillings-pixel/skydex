@@ -217,3 +217,9 @@ in `forced.py` before the objects' own places were read:
 
 After this the recovery at the lowest flux is 95 per cent or more for every object except S125 (93), S129 (84) and S104 (0.4; a very bright star 5 arcsec away). These three can come out PRESENT or UNDECIDED, not ABSENT; S070 is
 undecided. The verdict rules, the validity rule and the consequences of A4 are unchanged.
+
+---
+# Result of A4
+
+One run on the objects' own places (`forced_final.json`), after the correction above had been committed. Valid: 5 of 5 found objects PRESENT. Of the ten missed objects 8 are PRESENT (S107, S120, S121, S125, S129, S073, S081, S094),
+none is ABSENT, and S070 and S104 are UNDECIDED. The list stays at 164.

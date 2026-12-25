@@ -3,7 +3,7 @@ id: roman-1400-xmm-lss-tnos
 name: '{n_new} candidate distant Solar System objects in Roman images of the XMM-LSS field'
 batch_count: {n_new}
 short_description: '{n_new} candidate distant Solar System objects at {dmin}-{dmax} au in Roman images of December 2026; no orbits'
-claim: '{n_new} candidate distant Solar System objects in Roman survey images of the XMM-LSS field from 23-25 December 2026 (program 1400). None matches a known object in the sources we checked, but the services of the Minor Planet Center were not checked. Each was followed over {arc0}-{arc1} days, in {three_word} cases in only 3 epochs and otherwise in 4 to 6. Distances from Roman are {dmin}-{dmax} au, mostly 30-50 au, typically known to about {hw} per cent if the motion is that of a bound object; there are no orbits and no orbit classes. Typical brightness AB {mmed}, the median over up to four filters. In exposures not used for the search, {hn_seen} of the {hn_n} that could be tested were found at least once where predicted{hn_tag}; the {three_word} with only 3 epochs were not. Only {rev_new} of the {n_new}, chosen mostly at random, were checked in the images, by an AI reviewer.'
+claim: '{n_new} candidate distant Solar System objects in Roman survey images of the XMM-LSS field from 23-25 December 2026 (program 1400). None matches a known object in the sources we checked, but the services of the Minor Planet Center were not checked. Each was followed over {arc0}-{arc1} days, in {three_word} cases in only 3 epochs and otherwise in 4 to 6. Distances from Roman are {dmin}-{dmax} au, mostly 30-50 au, typically known to about {hw} per cent if the motion is that of a bound object; there are no orbits and no orbit classes. Typical brightness AB {mmed}, the median over up to four filters. In the catalogues of exposures not used for the search, {hn_seen} of the {hn_n} that could be tested were found at least once where predicted{hn_tag}. The {three_word} with only 3 epochs were not, but the images of those exposures show a source of the expected brightness there. Only {rev_new} of the {n_new}, chosen mostly at random, were looked at in the images, by an AI reviewer.'
 claim_type: candidate-detection
 status: candidate
 kind: Solar System moving-object candidate
@@ -35,7 +35,10 @@ summary_rows:
 - label: Unused exposures{hn_tag}
   value: '{hs_seen} of {hs_n} found at least once where predicted; brighter than AB 26: {hs_bseen} of {hs_b}'
   dim: 'AB 26 and fainter: {hs_fseen} of {hs_f}; with 3 or 4 epochs: {hw_seen} of {hw_n}; {hf_seen} detections at {hf_n} false places'
-- label: Checked in the images (AI reviewer)
+- label: Missed objects measured in the images
+  value: '{fp} of {fn} tested are there, {fa} absent, {fu} undecided'
+  dim: 'includes all {f5} tested objects with 3 or 4 epochs; test designed after the misses were known; {f_un} missed objects not tested'
+- label: Looked at in the images (AI reviewer)
   value: '{rev_real} of the {rule_s} accepted: all judged to be moving'
   dim: '{rev_new} of them among the {n_new}; judged blind among {rev_dec} decoys; a first round was void'
 credit:
@@ -58,6 +61,8 @@ reproduce:
     label: All objects, with places, motions, distance ranges, magnitudes and tests
   - path: findings/code/roman-1400-xmm-lss-tnos/detections.csv
     label: Every single detection with time, place and brightness
+  - path: findings/code/roman-1400-xmm-lss-tnos/forced.csv
+    label: Brightness of the missed objects measured in the unused images
   - path: findings/code/roman-1400-xmm-lss-tnos/prereg.md
     label: Plan written before the search, with all later changes
 ---
@@ -88,11 +93,11 @@ The rule: at least 6 detections in at least 3 epochs, a good fit, no allowed dis
 | J022540.9-044643 | found | one night only | {jo_r} |
 | 2025 VG39 | {vg} | {vg_d} | {vg_r} |
 
-2025 VG39 moves almost exactly like one of our objects but lies {vg} arcsec from it. Our limit, set beforehand, was 30 arcsec. Its published orbit rests on {vg_nobs} observations over {vg_arc} days, so they are probably the same; we do not count it as new.
+2025 VG39 moves almost exactly like one of our objects but lies {vg} arcsec from it. Our limit was 30 arcsec, but its orbit rests on {vg_nobs} observations over {vg_arc} days, so they are probably the same; we do not count it as new.
 
-Other known objects could not test the search. {near_none} are near the field but on none of the images searched; {near_73} is only on pass 73, which was not searched. {n_gone} objects that others found here in images of 2013-2016 have since moved {gone_min} degrees or more away (all in nearby.csv). SkyBoT also places the Centaur 2017 SN403 in the field, and we see nothing there. Its orbit rests on {sn_nobs} observations over {sn_arc} days: seen from Roman, JPL puts it {sn_sep} degrees away with a 3-sigma error of {sn_err} degrees, so its true place is unknown.
+Other known objects could not test the search. {near_none} are near the field but on none of the images searched; {near_73} is only on pass 73, which was not searched. {n_gone} objects that others found here in images of 2013-2016 have since moved {gone_min} degrees or more away (all in nearby.csv). SkyBoT also places the Centaur 2017 SN403 in the field, where we see nothing, but its orbit rests on {sn_nobs} observations over {sn_arc} days and its true place is unknown (3-sigma error {sn_err} degrees).
 
-**Unused exposures.** We predicted where each accepted object should be in exposures that the search never used, and looked there and at 8 false places around it. Objects count if 2 or more such exposures cover them, and are found if at least one of these holds a matching detection within the predicted error.
+**Unused exposures.** We predicted each accepted object's place in exposures that the search never used, and looked in their catalogues there and at 8 false places around it. Objects count if 2 or more such exposures cover them, and are found if at least one of these holds a matching detection within the predicted error.
 
 | Exposures | Search field | Brighter than AB 26 | AB 26 and fainter | Tuning strip | Brighter than AB 26 | AB 26 and fainter |
 |---|---|---|---|---|---|---|
@@ -102,19 +107,27 @@ Other known objects could not test the search. {near_none} are near the field bu
 
 {n_faint} of the {n_new} new candidates are AB 26 or fainter, where the test is weaker. In the search field {h_every} of the {hs_n} were found in every exposure that covered them; {h_hit} of {h_cov} exposures held a match.
 
-Objects with few epochs did worse: {hw_seen} of {hw_n} with 3 or 4 epochs were found, against {hg_seen} of {hg_n} with 5 or 6. Not found: {h_missed}. The plan removes objects brighter than AB 25.5 that are covered at least twice and not found. None was, but {nm_id} (AB {nm_mag}, 0 of {nm_n}) escapes by less than 0.01 mag; in all {nm_n} exposures a source of AB {nm_lo}-{nm_hi} lies within 0.1 arcsec of its predicted place, too bright to count as a match (perhaps the object blended with a faint galaxy). {id3} have only 3 epochs and are the least certain of the list. {n_weak} of the {n_new} have 3 or 4 epochs.
+Objects with few epochs did worse: {hw_seen} of {hw_n} with 3 or 4 epochs were found, against {hg_seen} of {hg_n} with 5 or 6. Not found: {h_missed}. The plan removes objects brighter than AB 25.5 that are covered at least twice and not found. None was, but {nm_id} (AB {nm_mag}, 0 of {nm_n}) escapes by less than 0.01 mag; in all {nm_n} exposures a source of AB {nm_lo}-{nm_hi} lies within 0.1 arcsec of its predicted place, too bright to count as a match. It keeps to the moving prediction, so it is probably the object blended with a faint galaxy. {fx_id} was predicted on top of a brighter fixed source. {n_weak} of the {n_new} have 3 or 4 epochs, {id3} only 3.
 
 {h_note} A reviewer had run the same test shortly before it, so its outcome was already known (prereg.md).
 
+**The missed objects in the images.** A catalogue can miss a faint source that is in the image. After seeing the misses, and before fetching any of these images, we fixed a rule (prereg.md, A4): measure the brightness at the predicted places in the unused images, combine the exposures, and do the same at up to 4,000 blank places per object. "Present" means above the level that 0.2 per cent of the blank places exceed, with 0.4 to 2.5 times the expected flux. "Absent" would have removed the object.
+
+| Object | Epochs | AB | Images | Signal-to-noise | Level needed | Flux / expected | Result |
+|---|---|---|---|---|---|---|---|
+{f_rows}
+
+As a control, the {fc_n} faintest objects that the catalogues did show were measured in the same way: {fc_p} present. {f_und} stay in the list as undecided: {fu1} has only one usable image, and {fu2} lies 5 arcsec from a very bright star. {f_not} were not tested (a bright star or a brighter source at the place). The method was corrected after a trial on stars and blank places, before the objects were measured. The test supports these objects; it does not change the counts above.
+
 **False links.** {c_n} searches with the epochs shifted against each other, or the sky mirrored, gave {c_acc} accepted objects.
 
-**Asteroids.** Near their turning points asteroids can look as slow as distant objects. We planted {a_n} slow ones of F087 magnitude 22.5-26 in the search field. {a_n3} of them had detections in 3 or more epochs, and {a_acc} was accepted, with detections in 3 epochs only. In the tuning strip, {ad_acc} of {ad_n} with detections in 3 or more epochs were accepted. Because {n_faint} of our candidates are fainter, the review of this page led to a later test with 4,000 more at 26-27.5: {af_acc} of the {af_n3} with detections in 3 or more epochs were accepted. This is the result of a test with invented orbits, not a guarantee.
+**Asteroids.** Asteroids near their turning points can look as slow as distant objects. We planted {a_n} slow ones of F087 magnitude 22.5-26 in the search field. {a_n3} of them had detections in 3 or more epochs, and {a_acc} was accepted, with detections in 3 epochs only. In the tuning strip, {ad_acc} of {ad_n} with detections in 3 or more epochs were accepted. A later test with 4,000 more at 26-27.5, where {n_faint} of our candidates lie, gave {af_acc} of the {af_n3} with detections in 3 or more epochs. Invented orbits are a test, not a guarantee.
 
-**Planted distant objects.** Near ones do worse than the rates in the table at the top: at 10-15 au {p_near} per cent of those brighter than 26.5 and covered twice in 4 or more epochs were accepted. The condition that no allowed distance is below 8 au was not applied to them.
+**Planted distant objects.** Near ones do worse than the rates in the table at the top: at 10-15 au {p_near} per cent of those brighter than 26.5 and covered twice in 4 or more epochs were accepted. The 8 au condition was not applied to them.
 
 **Detector and colour.** The {nd_acc} detections of accepted objects never repeat a detector place, carry no warning flag, and never follow a source brighter than AB 18 on the same pixels within the hour. No colour is more than 4 sigma from the median, allowing 0.15 mag for rotation.
 
-**Images.** A fresh AI reviewer who did not know which pictures were real judged {rev_real} accepted objects and {rev_dec} different decoys: it judged all {rev_real} to be moving and no decoy. This was the second round; the first is void because its decoys could be recognised (image_review.md). The other {rev_rest} accepted objects of the search field were not looked at.
+**Images by eye.** A fresh AI reviewer who did not know which pictures were real judged {rev_real} accepted objects and {rev_dec} different decoys: it judged all {rev_real} to be moving and no decoy. A first round is void: its decoys could be recognised (image_review.md). The other {rev_rest} accepted objects of the search field were not looked at in this way.
 
 ## Caveats
 - **Candidates only.** {arc0}-{arc1} days fix the distance roughly and the orbit hardly at all. Some may be known objects whose published data are too few to predict a place.

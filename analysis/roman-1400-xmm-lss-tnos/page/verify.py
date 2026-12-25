@@ -1,6 +1,6 @@
 """Recompute the page's numbers from the attached tables. usage: verify.py <attachments> <entry.md>   (standard library, < 5 s)
 Every number is computed here from the tables (not read from the run's own summary), put into the page's template, and the page must then agree
-with it line by line, front matter and body apart. Not recomputed: the area (area.txt), the planted-asteroid totals (asteroid_counts.txt), offsets of known objects (known.csv holds the predicted places) places of known objects outside the images (nearby.csv, from JPL Horizons and published orbits), the commit hashes, and plain text."""
+with it line by line, front matter and body apart. Not recomputed: the area (area.txt), the planted-asteroid totals (asteroid_counts.txt), offsets of known objects (known.csv holds the predicted places) places of known objects outside the images (nearby.csv, from JPL Horizons and published orbits), the signal, thresholds and recoveries of the image test (forced.csv; from forced.py and the images), the commit hashes, and plain text."""
 import csv
 import json
 import math
@@ -78,6 +78,21 @@ V.update(hw_seen=sum(x[3] > 0 for x in wk(3, 4)), hw_n=len(wk(3, 4)), hg_seen=su
          af_acc=astr("search field, AB 26-27.5"), af_n3=f"{int(re.search(r'Search field, AB 26-27.5: ([0-9]+)', ac)[1]):,}", p_near=round(100 * sum(map(acc, nr)) / len(nr)), nd_acc=f"{len(DA):,}")
 MS = rd("missed.csv"); ok({q["id"] for q in MS} == set(miss), "missed.csv holds the objects not found"); nm = [r for r in O if r["id"] in miss and F(r["mag_median"]) < 25.6]; ok(len(nm) == 1, "one near miss of the removal rule"); nq = [q for q in MS if q["id"] == nm[0]["id"]]; ok(all(F(q["nearest_source_arcsec"]) < .1 and F(nm[0]["mag_median"]) - F(q["nearest_source_ab"]) > .75 for q in nq), "near miss: a source too bright to match within 0.1 arcsec of every predicted place")
 V.update(nm_id=nm[0]["id"], nm_mag=f"{F(nm[0]['mag_median']):.2f}", nm_n=len(nq), nm_lo=f"{min(F(q['nearest_source_ab']) for q in nq):.1f}", nm_hi=f"{max(F(q['nearest_source_ab']) for q in nq):.1f}")
+# 2b. forced photometry: signal-to-noise and verdicts from the exposures' own values and the rule of amendment A4
+FC = rd("forced.csv"); tested = [q for q in FC if q["group"] != "found"]; ctrl = [q for q in FC if q["group"] == "found"]; idx = {r["id"]: r for r in O}
+
+
+def verdict(q):
+    if int(q["exposures_used"]) < 2: return "undecided"
+    s, t, x = F(q["snr"]), F(q["threshold_snr"]), F(q["flux_f087_njy"]) / F(q["fitted_flux_f087_njy"]); return ("present" if .4 <= x <= 2.5 else "undecided") if s > t else "absent" if F(q["recovered_at_lowest_flux"]) >= .95 else "undecided"
+
+
+ok(all(verdict(q) == q["verdict"] for q in FC), "image test: verdicts follow from the rule"); ok(all(idx[q["id"]]["image_test"] == q["verdict"] for q in FC) and sum(r["image_test"] != "" for r in O) == len(FC), "image test: marked in objects.csv"); ok(sum(q["verdict"] == "present" for q in ctrl) >= 4, "image test: valid (4 or more of the control objects present)")
+ok(all(len(q["exposure_names"].split("; ")) == int(q["exposures_used"]) and abs(F(q["snr"]) - math.sqrt(sum(F(v) ** 2 for v in q["snr_per_exposure"].split("; ")))) < .12 * F(q["snr"]) for q in FC if q["snr"]), "image test: combined signal agrees with the single exposures"); used = {d["exposure"] for d in D}; ok(not used & {n for q in FC for n in q["exposure_names"].split("; ") if n}, "image test: no exposure with a linked detection")
+ok({q["id"] for q in tested} <= set(miss) and not {q["id"] for q in ctrl} & set(miss) and all(q["in_catalogue"].count("1") == 0 for q in tested), "image test: tested objects are missed ones, control objects are not"); ok(set(three) <= {q["id"] for q in tested if q["verdict"] == "present"}, "both objects with 3 epochs present in the images"); ok(all(q["verdict"] == "present" for q in tested if int(q["n_epochs"]) <= 4), "all tested objects with 3 or 4 epochs present")
+ids = lambda v: [q["id"] for q in tested if q["verdict"] == v]; rest = [m for m in miss if m not in {q["id"] for q in tested}]; onfix = [m for m in rest if all(q["nearest_source_is_fixed"] == "1" and F(q["nearest_source_arcsec"]) < .1 for q in MS if q["id"] == m)]; single = [q["id"] for q in tested if int(q["exposures_used"]) == 1]; npc = sum(q["verdict"] == "present" for q in ctrl); num = lambda q: [f"{F(q['snr']):.1f}", f"{F(q['threshold_snr']):.1f}", f"{F(q['flux_f087_njy']) / F(q['fitted_flux_f087_njy']):.1f}"] if q["snr"] else ["-"] * 3
+V.update(fp=len(ids("present")), fn=len(tested), fa=len(ids("absent")) or "none", fu=len(ids("undecided")), f5=sum(int(q["n_epochs"]) <= 4 for q in tested), f_un=len(rest), fx_id=" and ".join(onfix), fc_n=len(ctrl), fc_p=f"all {npc}" if npc == len(ctrl) else npc, f_und=" and ".join(ids("undecided")), fu1=" and ".join(single), fu2=" and ".join(m for m in ids("undecided") if m not in single), f_not=", ".join(rest[:-1]) + " and " + rest[-1],
+         f_rows="\n".join("| " + " | ".join([q["id"], idx[q["id"]]["n_epochs"], f"{F(idx[q['id']]['mag_median']):.1f}", q["exposures_used"], *num(q), verdict(q)]) + " |" for q in tested))
 # 3. the page, line by line, front matter and body apart
 want = re.sub(r"\{(\w+)\}", lambda m: str(V[m[1]]), (A / "template.md").read_text("utf8")); code = re.compile(r"^Code and history: https://github\.com/lbillings-pixel/skydex/tree/[0-9a-f]{40}/analysis/roman-1400-xmm-lss-tnos$", re.M); hx = re.compile(r"\b[0-9a-f]{40}\b"); clean = lambda s: hx.sub("<commit>", code.sub("<code link>", s))
 for part, p, q in zip(("start", "front matter", "body"), clean(page).split("---\n", 2), clean(want).split("---\n", 2)):

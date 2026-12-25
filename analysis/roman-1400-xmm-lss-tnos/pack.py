@@ -12,7 +12,7 @@ n73, n72 = (len(list((D / "held").glob(f"r0140001{p}*.parquet"))) for p in ("073
 if not final: n72, n73 = map(int, re.search(r"one interim run now \((\d+) F106 catalogues of pass 72, (\d+) of pass 73\)", (A / "docs" / "prereg.md").read_text("utf8")).groups())  # what the interim run had, not what has arrived since
 json.dump(dict(f106_listed=len(f), f106_linked=sum(q in X for q in f), others_missing=sum(q not in X for q in o), pass73_used=n73, f106_heldout=n72, final=final, pass73_complete=whole), open(E / "status.json", "w"))
 shutil.copy(D / "export_example.json", E / "example.json"); shutil.copy(D / "img" / "key.json", E / "review_key1.json"); shutil.copy(D / "img" / "key2.json", E / "review_key2.json"); shutil.copy(D / "img" / "round1.txt", E / "review_round1.txt"); shutil.copy(D / "img" / "round2.txt", E / "review_round2.txt")
-for n in ("objects.csv", "detections.csv", "planted.csv", "asteroids.csv", "controls.csv", "known.csv", "nearby.csv", "missed.csv", "area.txt", "asteroid_counts.txt", "status.json", "interim.json", "example.json", "review_key1.json", "review_key2.json", "review_round1.txt", "review_round2.txt"): shutil.copy(E / n, T / n)
+for n in ("objects.csv", "detections.csv", "planted.csv", "asteroids.csv", "controls.csv", "known.csv", "nearby.csv", "missed.csv", "forced.csv", "area.txt", "asteroid_counts.txt", "status.json", "interim.json", "example.json", "review_key1.json", "review_key2.json", "review_round1.txt", "review_round2.txt"): shutil.copy(E / n, T / n)
 for n in ("template.md", "prior.json", "verify.py", "make_page.py"): shutil.copy(A / "page" / n, T / n)
 for n in ("prereg.md", "image_review.md"): shutil.copy(A / "docs" / n, T / n)
 from PIL import Image  # noqa: E402
