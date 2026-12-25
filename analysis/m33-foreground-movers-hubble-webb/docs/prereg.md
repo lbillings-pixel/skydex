@@ -86,3 +86,6 @@ A list of moving M dwarfs alone, or a limit on the density of brown dwarfs that 
 
 ## Amendments
 Dates and times are those of the commits (git log).
+- **A1 (gate 1, its one change; made after gate 1 failed).** Gaia stars that the archive itself marks `unreliable_astrometry` = true are no longer used as truth; stars without a flag stay in. Reason: gate 1 found 36 of 53
+  Gaia movers (68%, needed 80%). In all 17 misses a Webb source of the expected brightness lies 1-16 mas from the Hubble place, in F150W and F090W, while Gaia predicts a shift of 60-130 mas: the stars did not move, Gaia's motion is wrong.
+  The column was chosen before its values were looked at for these stars, but after the misses were understood. The rule for "moved" is not changed. First result: results/gates_1_2_first.txt.

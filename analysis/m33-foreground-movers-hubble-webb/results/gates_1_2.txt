@@ -1,0 +1,30 @@
+===== controls
+Gaia stars with motions, without those flagged unreliable_astrometry (A1) 6966 in sample R 5027 offset Gaia-PHATTER [-4.238  0.298] mas
+Gaia stars tested 4108 with a Webb partner 4102 moved by 0.06 arcsec or more by Gaia 34 found by the rule 29
+time base from the movers' slope 9.16 yr (assumed 9.05)
+GATE 1 all 4102 pipeline minus Gaia, mas/yr: median [-0.05 -0.03] scatter [0.49 0.51]
+GATE 1 moved 29 pipeline minus Gaia, mas/yr: median [-0.05 -0.27] scatter [0.34 0.48]
+GATE 1 not moved 4068 pipeline minus Gaia, mas/yr: median [-0.05 -0.03] scatter [0.49 0.51]
+GATE 1 recall 29 of 34 missed (row, AB, pm, F160W crowd): [(11686585, 19.52, 10.3, 0.41), (7870472, 21.68, 7.0, 0.4), (7518135, 19.54, 13.6, 0.05), (5408935, 19.41, 7.4, 0.16), (4902772, 17.83, 8.9, 0.05)]
+GATE 2 known movers 21 meeting the cuts 17 found 15
+   775 17.61 earlier [0.15, -0.06, -0.138] here (0.152, -0.057, -0.141, 0)
+   2331 16.57 earlier [0.227, 0.224, -0.038] here (0.216, 0.213, -0.04, 0)
+   4813 16.7 earlier [0.156, -0.15, -0.042] here (0.147, -0.137, -0.051, 0)
+   5149 17.77 earlier [0.158, 0.135, -0.081] here (0.18, 0.151, -0.098, 0)
+   5167 16.66 earlier [0.183, 0.178, -0.04] here (0.198, 0.192, -0.048, 0)
+   5814 15.69 earlier [0.208, 0.132, -0.16] here not in the sample or no data
+   5925 15.54 earlier [0.222, 0.198, -0.101] here not in the sample or no data
+   7283 16.58 earlier [0.183, 0.172, 0.06] here (0.171, 0.164, 0.05, 0)
+   12297 16.91 earlier [0.218, -0.047, -0.213] here (0.214, -0.04, -0.21, 0)
+   12514 17.29 earlier [0.217, 0.198, -0.089] here (0.215, 0.194, -0.093, 0)
+   13162 17.68 earlier [4.506, -3.649, 2.645] here None
+   13819 16.79 earlier [0.257, -0.016, -0.256] here (0.244, -0.026, -0.242, 0)
+   16591 17.85 earlier [4.807, 4.434, 1.857] here None
+   18356 17.49 earlier [0.188, 0.186, -0.027] here (0.183, 0.18, -0.033, 0)
+   27781 16.64 earlier [0.214, 0.136, -0.166] here (0.231, 0.153, -0.172, 0)
+   29256 18.26 earlier [0.325, 0.325, -0.022] here (0.301, 0.301, -0.014, 0)
+   29476 17.4 earlier [0.175, 0.075, -0.159] here (0.166, 0.076, -0.148, 0)
+   30262 17.73 earlier [0.248, 0.224, -0.106] here (0.228, 0.206, -0.097, 0)
+   30606 15.79 earlier [0.207, -0.145, 0.147] here not in the sample or no data
+   30607 15.98 earlier [0.269, 0.115, -0.243] here not in the sample or no data
+   31437 16.59 earlier [0.179, 0.154, -0.091] here (0.169, 0.148, -0.081, 0)
