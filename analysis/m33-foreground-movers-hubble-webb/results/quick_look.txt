@@ -1,0 +1,50 @@
+SpeX standards reach 4.3 micron? 0 of 211
+
+o009 Gaia movers (M dwarfs), F360M-F430M minus that of M33 stars nearby: 16/50/84% [0.11 0.15 0.16] n 15
+
+L 5425503 F160W 20.61 mu 9.1: F360M 23.01 (S/N 34) F430M 23.50 (S/N 13), F360M-F430M -0.49, M33 stars nearby -0.53 +- 0.08 (n 60); place in F360M minus F150W [ 1. -2.] F430M [ 8. -7.] mas
+   Webb F150W sources within 0.25 of the OLD place (arcsec, mag fainter than the star should be): [(0.083, -0.35), (0.172, 3.07), (0.222, 2.44)]
+   other Hubble stars within 0.35 (arcsec, F160W minus the star's, F814W minus the star's): [(0.29, 0.5, -1.3)]
+   Webb light within 0.12 arcsec of the old place / expected: 1.38
+
+L 5436555 F160W 20.82 mu 11.4: F360M 22.89 (S/N 48) F430M 23.34 (S/N 22), F360M-F430M -0.45, M33 stars nearby -0.51 +- 0.08 (n 60); place in F360M minus F150W [3. 7.] F430M [ 3. 11.] mas
+   Webb F150W sources within 0.25 of the OLD place (arcsec, mag fainter than the star should be): [(0.103, -0.1), (0.204, 2.52), (0.235, 3.0)]
+   other Hubble stars within 0.35 (arcsec, F160W minus the star's, F814W minus the star's): [(0.31, 3.5, 1.9), (0.29, 2.6, 0.0), (0.14, 1.0, -1.4), (0.25, 3.6, 1.7), (0.29, 3.7, 1.1), (0.08, 1.8, -0.8), (0.2, 2.4, -0.1), (0.23, 2.7, 0.3)]
+   Webb light within 0.12 arcsec of the old place / expected: 1.10
+
+L 9107806 F160W 22.35 mu 13.2: F360M 24.73 (S/N 7) F430M 25.19 (S/N 3), F360M-F430M -0.46, M33 stars nearby -0.47 +- 0.10 (n 60); place in F360M minus F150W [-136.  345.] F430M [132. 139.] mas
+   Webb F150W sources within 0.25 of the OLD place (arcsec, mag fainter than the star should be): [(0.119, 0.31), (0.175, 1.32)]
+   other Hubble stars within 0.35 (arcsec, F160W minus the star's, F814W minus the star's): [(0.34, 1.7, -0.1), (0.3, 3.2, 0.3), (0.11, nan, -0.1), (0.22, 1.9, 0.8), (0.29, 1.4, -1.3), (0.19, 2.0, 0.5), (0.3, 0.5, -1.5), (0.24, 2.6, 0.8)]
+   Webb light within 0.12 arcsec of the old place / expected: 0.75
+
+o007 Gaia movers (M dwarfs), F360M-F430M minus that of M33 stars nearby: 16/50/84% [0.09 0.14 0.18] n 16
+
+L 10127915 F160W 18.54 mu 24.8: F360M 20.66 (S/N 388) F430M 21.11 (S/N 113), F360M-F430M -0.46, M33 stars nearby -0.52 +- 0.08 (n 45); place in F360M minus F150W [ 1. -1.] F430M [2. 1.] mas
+   Webb F150W sources within 0.25 of the OLD place (arcsec, mag fainter than the star should be): [(0.224, 0.01)]
+   other Hubble stars within 0.35 (arcsec, F160W minus the star's, F814W minus the star's): [(0.3, 4.5, 3.5)]
+   Webb light within 0.12 arcsec of the old place / expected: 0.00
+
+L 10279744 F160W 21.16 mu 10.1: F360M 23.32 (S/N 52) F430M 23.51 (S/N 20), F360M-F430M -0.19, M33 stars nearby -0.50 +- 0.07 (n 48); place in F360M minus F150W [-4.  5.] F430M [  1. -24.] mas
+   Webb F150W sources within 0.25 of the OLD place (arcsec, mag fainter than the star should be): [(0.092, -0.03)]
+   other Hubble stars within 0.35 (arcsec, F160W minus the star's, F814W minus the star's): [(0.34, 4.5, 1.5), (0.27, 1.7, -0.6), (0.17, 3.2, 3.0), (0.33, 4.9, 2.0)]
+   Webb light within 0.12 arcsec of the old place / expected: 1.03
+
+L 11695128 F160W 21.29 mu 8.5: F360M 23.40 (S/N 28) F430M 24.00 (S/N 10), F360M-F430M -0.60, M33 stars nearby -0.53 +- 0.06 (n 60); place in F360M minus F150W [-3.  8.] F430M [-435.  118.] mas
+   Webb F150W sources within 0.25 of the OLD place (arcsec, mag fainter than the star should be): [(0.077, 0.02), (0.12, 2.09)]
+   other Hubble stars within 0.35 (arcsec, F160W minus the star's, F814W minus the star's): [(0.32, 3.9, 1.2), (0.14, 3.2, 0.2), (0.25, 4.4, 2.1), (0.11, 2.0, 0.0)]
+   Webb light within 0.12 arcsec of the old place / expected: 0.98
+
+L 10137561 F160W 22.03 mu 7.1: F360M 22.54 (S/N 26) F430M 22.70 (S/N 11), F360M-F430M -0.16, M33 stars nearby -0.55 +- 0.17 (n 56); place in F360M minus F150W [-15.  -4.] F430M [-18.   8.] mas
+   Webb F150W sources within 0.25 of the OLD place (arcsec, mag fainter than the star should be): [(0.065, 0.07), (0.144, 1.01), (0.219, 0.8), (0.249, 0.83)]
+   other Hubble stars within 0.35 (arcsec, F160W minus the star's, F814W minus the star's): [(0.15, 1.5, 0.6), (0.17, 0.5, 0.2), (0.26, 1.1, 0.5), (0.35, 0.8, -1.6), (0.33, 3.3, 1.0), (0.13, 2.6, 0.2)]
+   Webb light within 0.12 arcsec of the old place / expected: 0.94
+
+T 11342512 F160W 20.51 mu 114.6: F360M 23.11 (S/N 45) F430M 22.64 (S/N 57), F360M-F430M 0.47, M33 stars nearby -0.53 +- 0.08 (n 60); place in F360M minus F150W [1. 2.] F430M [1. 4.] mas
+   Webb F150W sources within 0.25 of the OLD place (arcsec, mag fainter than the star should be): [(0.121, 3.46), (0.187, 2.28)]
+   other Hubble stars within 0.35 (arcsec, F160W minus the star's, F814W minus the star's): [(0.34, 3.0, -1.3), (0.28, 4.0, -0.6), (0.33, 4.9, 0.6), (0.28, 2.8, -1.3), (0.23, 3.1, -1.5), (0.11, nan, -1.4), (0.18, 2.1, -1.5), (0.2, 3.2, -0.4)]
+   Webb light within 0.12 arcsec of the old place / expected: 0.00
+
+T 8659986 F160W 21.74 mu 11.9: F360M 24.47 (S/N 14) F430M 25.15 (S/N 4), F360M-F430M -0.68, M33 stars nearby -0.56 +- 0.07 (n 60); place in F360M minus F150W [187. 154.] F430M [179. 153.] mas
+   Webb F150W sources within 0.25 of the OLD place (arcsec, mag fainter than the star should be): [(0.081, 1.65), (0.108, -0.24), (0.234, 2.11)]
+   other Hubble stars within 0.35 (arcsec, F160W minus the star's, F814W minus the star's): [(0.25, 3.9, -0.3), (0.27, 4.2, -0.1), (0.24, 2.4, 0.2), (0.09, nan, -1.2), (0.3, 1.5, 1.3), (0.35, 2.5, 0.2), (0.34, -1.6, -3.8), (0.27, 0.2, -0.7)]
+   Webb light within 0.12 arcsec of the old place / expected: 1.47
