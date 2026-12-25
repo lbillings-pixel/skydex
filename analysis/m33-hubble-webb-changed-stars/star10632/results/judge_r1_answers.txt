@@ -1,0 +1,15 @@
+picture | change | point | neighbours | remark
+01 | same | yes | yes | separate fainter star close to the lower left; the two merge in the faint stretch
+02 | same | yes | yes | none
+03 | same | yes | yes | none
+04 | gone in B | yes | yes | point-like in A; in B a few dark (negative-looking) pixels at the exact centre, no star
+05 | gone in B | no (bad pixels in B; point-like in A) | yes | B has a small, faint, irregular patch with dark pixels at the centre, not star-shaped
+06 | A fainter | yes | yes | still a clean, round star in A; A background noisier and streaky
+07 | same | no (blend: fainter star touching at lower right, in both panels) | yes | none
+08 | same | yes | yes | none
+09 | same | yes | yes | separate fainter star close to the lower right; B background noisier and streaky
+10 | same | yes | yes | separate fainter star close to the right, merging in the faint stretch; upper right corner of A looks dark, possibly missing data
+11 | gone in A | no (bad pixels in A; point-like in B) | yes | A has a small, faint, irregular patch at the centre, not star-shaped
+12 | gone in B | no (bad pixels in B; point-like in A) | yes | B has a small, faint, irregular patch with dark pixels at the centre, not star-shaped
+13 | A fainter | yes | yes | still a clean, round star in A
+14 | same | yes | yes | crowded patch; lower right corner of B looks slightly dark, possibly missing data

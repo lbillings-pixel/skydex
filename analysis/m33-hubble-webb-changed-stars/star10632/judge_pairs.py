@@ -1,5 +1,5 @@
 """Pictures for the blind image judge: star 10632, constant neighbours and planted fades, Webb F150W of January 2024 and December 2026, shuffled, dates in random order (rule: docs/judge_rule.md).
-usage: judge_pairs.py <data dir> <old_hdrs.json> <box.npy> <webb_pairs.csv> <picture dir> <key.json (not shown to the judge)>"""
+usage: judge_pairs.py <data dir> <old_hdrs.json> <box.npy> <webb_pairs.csv> <picture dir> <key.json (not shown to the judge)> <seed: 20261224 round 1 (older planting), 20261225 round 2>"""
 import csv, json, math, sys, warnings
 from pathlib import Path
 import numpy as np
@@ -10,7 +10,7 @@ from astropy.wcs import WCS  # noqa: E402
 from scipy import ndimage  # noqa: E402
 import matplotlib; matplotlib.use("Agg")  # noqa: E402,E702
 import matplotlib.pyplot as plt  # noqa: E402
-warnings.filterwarnings("ignore"); rng = np.random.default_rng(20261224); RA, DE = 23.47147725823144, 30.64412521542006
+warnings.filterwarnings("ignore"); rng = np.random.default_rng(int(sys.argv[7])); RA, DE = 23.47147725823144, 30.64412521542006
 k, h = [(k, h) for k, h in json.load(open(sys.argv[2])).items() if "jw03436-o001" in k and h["filt"] == "F150W"][0]
 i = [j for j in range(0, len(h["hdr"]), 80) if h["hdr"][j:j + 8] == "END     "][0]; s = fits.Header.fromstring(h["hdr"][(i // 2880 + 1) * 2880:]); w0 = WCS(s, naxis=2); sc = math.sqrt(s["PIXAR_A2"])
 x, y = w0.all_world2pix(RA, DE, 0); n = int(12.0 / sc); ox, oy = max(int(x) - n, 0), max(int(y) - n, 0); old = np.load(sys.argv[3]); m = mos.Mosaic(sys.argv[1], "o009", "f150w")
@@ -24,11 +24,14 @@ q = sorted((r for r in R if r["role"] == "neighbour" and max(abs(float(r["east_a
 P = {}
 for r in [star] + list(q):  # centre both images on the star itself (the pointing differs by some 0.01-0.03 arcsec)
     e, d = float(r["east_arcsec"]), float(r["north_arcsec"]); a = cut(old, w0, ox, oy, e, d); b = cut(new, m.wcs, nx, ny, e, d); P[id(r)] = [a, b]
-rr = np.hypot(E, N); bg = lambda c: np.median(c[(rr > .5) & (rr < .9)]); flux = lambda c: ((c - bg(c)) * (rr < .1)).sum()
-psf = np.median([(P[id(r)][1] - bg(P[id(r)][1])) / flux(P[id(r)][1]) for r in q], 0) * np.clip((.6 - rr) / .2, 0, 1)
+rr = np.hypot(E, N); bg = lambda c: np.median(c[(rr > .5) & (rr < .9)])
+taper = np.clip((.45 - rr) / .15, 0, 1)  # planted fade: the star's own pixels are dimmed within 0.3 arcsec (round 1 subtracted a mean star image, which left ragged remnants)
+def dim(c, f):
+    sky = c[:, ::-1] if f == 0 else None; out = bg(c) + (c - bg(c)) * (1 - (1 - f) * taper)
+    return out if f else out + taper * np.roll(np.where(abs(sky - bg(c)) < 3 * 1.4826 * np.median(abs(sky - bg(c))), sky - bg(c), 0), 27, axis=0)
 L = [("star 10632", P[id(star)])]; kinds = ["constant"] * 8 + ["fade 2.15"] * 3 + ["fade 1.0", "erased"]
 for kind, r in zip(kinds, q):
-    a, b = P[id(r)]; f = {"constant": 1, "fade 2.15": 10 ** (-.4 * 2.15), "fade 1.0": 10 ** -.4, "erased": 0}[kind]; L.append((kind, [a, b - (1 - f) * flux(b) * psf]))
+    a, b = P[id(r)]; f = {"constant": 1, "fade 2.15": 10 ** (-.4 * 2.15), "fade 1.0": 10 ** -.4, "erased": 0}[kind]; L.append((kind, [a, b if f == 1 else dim(b, f)]))
 rng.shuffle(L); O = Path(sys.argv[5]); O.mkdir(parents=True, exist_ok=True); key = []
 for j, (kind, (a, b)) in enumerate(L, 1):
     swap = bool(rng.integers(2)); key.append(dict(picture=j, kind=kind, A="later" if swap else "earlier")); two = [b - bg(b), a - bg(a)] if swap else [a - bg(a), b - bg(b)]; top = max(np.percentile(c, 99.8) for c in two)
