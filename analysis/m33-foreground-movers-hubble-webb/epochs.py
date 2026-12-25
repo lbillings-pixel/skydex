@@ -37,6 +37,7 @@ def measure(im, sc, px, py, half=16):
     S[S == 0] = np.nan; fx, fy = px - ix, py - iy; c = mos.centroid(S, sc) - np.c_[fx, fy]; c[np.hypot(*c.T) * sc > 0.10] = np.nan; return c, mos.photometry(S, fx + np.nan_to_num(c[:, 0]), fy + np.nan_to_num(c[:, 1]), sc)
 
 
+print("Note added after the red team: this table takes one mean Hubble date, 2017.9, for every star. The infrared date of T star 11342512 is 2017.63, so its 'predicted place' here is about 10 mas off and the agreement within 1.3 mas is a coincidence; the line with the true date is in astrom_T.txt and on the page.")
 out = {}
 for row in map(int, sys.argv[12].split(",")):
     c = C[row]; W = [w for w in Ws if w.tile == c["tile"]][0]; s = W.S["f150w"]; p0 = H.xy[row]; p1 = p0 + [c["dx"], c["dy"]]; w = int(s["tree"].query(p1)[1]); k = np.array(s["tree"].query_ball_point(p0, BOX * 1.2)); k = k[(k != w) & (np.abs(s["mag"][k] - s["mag"][w]) < 2.0)]

@@ -1,3 +1,4 @@
+Note added after the red team: this table takes one mean Hubble date, 2017.9, for every star. The infrared date of T star 11342512 is 2017.63, so its 'predicted place' here is about 10 mas off and the agreement within 1.3 mas is a coincidence; the line with the true date is in astrom_T.txt and on the page.
 
 T 11342512 F150W 22.56, M33 comparison stars 606
    2023-08-17 F210M jw02130-o014 no data here

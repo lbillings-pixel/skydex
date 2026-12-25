@@ -97,3 +97,10 @@ Dates and times are those of the commits (git log).
   blends. As pre-registered, the outer range is then cut back per type: L is kept to 0.30 arcsec, T to 1.5 arcsec (T has the fewest stars and is the nearest, so the fastest). Expected false pairs of L and T together: 0.26 (limit 0.3).
   White dwarfs fail by a factor of more than a thousand (thousands of chance pairs among a million blue stars) and no change of the rule can mend that: **class dropped**. The count of moving M dwarfs fails too: **dropped**, no number will be given.
   All gates were run again with the final rule and pass (results/gates_final.txt). First result: results/gate_4_first.txt. unblind.py was written and committed before it was run.
+
+## Changes after unblinding
+Asked for by the independent red team of 2026-12-25. None was used to select or drop a star; the list of nine stars and their verdicts are the same.
+- **Type ranges.** The range of types was "chi-squared minimum + 4". For the T star the minimum itself is 9.1 for 4 degrees of freedom, so that range (T0-T4) was too narrow. The errors are now scaled to the misfit, by the same rule for all nine
+  stars: minimum + 4 max(1, minimum / degrees of freedom). For the T star this gives L1-T6. The L types that fit are ruled out by the methane colours, a judgement made after the result; the page says "roughly T0-T6".
+- **Model temperature.** The page first quoted only the better of the two ATMO 2020 sets (with vertical mixing, 1100-1200 K). It now quotes the equilibrium set too (about 1400 K).
+- **Recall of gate 3.** The page now also gives the first version of the L and T dwarf test (see A2).

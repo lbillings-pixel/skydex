@@ -27,13 +27,13 @@ def phot(row, W, w):
 
 
 def fit(m, e):
-    """chi2 per standard with a free offset; best type, and the range of types within chi2 min + 4 (at least the best three)."""
+    """chi2 per standard with a free offset; best type, the range of types within chi2 min + 4 (at least the best three), and (added after the red team) the same range with the errors scaled to the misfit, that is within chi2 min + 4 max(1, chi2 min / dof)."""
     out = np.full(len(M), np.nan); n = np.isfinite(m).sum()
     for i, q in enumerate(M):
         g = np.isfinite(m) & np.isfinite(q)
         if g.sum() < n: continue
         w = 1 / e[g] ** 2; d = m[g] - q[g]; o = (d * w).sum() / w.sum(); out[i] = (w * (d - o) ** 2).sum()
-    o = np.argsort(np.where(np.isfinite(out), out, 1e9)); k = np.unique(np.r_[o[:3], np.nonzero(out < out[o[0]] + 4)[0]]); return num[o[0]], out[o[0]], n - 1, num[k].min(), num[k].max(), float(np.median(num[k]))
+    o = np.argsort(np.where(np.isfinite(out), out, 1e9)); k = np.unique(np.r_[o[:3], np.nonzero(out < out[o[0]] + 4)[0]]); s = np.nonzero(out < out[o[0]] + 4 * max(1, out[o[0]] / (n - 1)))[0]; s = np.unique(np.r_[k, s]); return num[o[0]], out[o[0]], n - 1, num[k].min(), num[k].max(), float(np.median(num[k])), num[s].min(), num[s].max(), out
 
 
 print("control: Gaia movers (expected: K and M dwarfs, standards start at M4)"); R = []
@@ -45,6 +45,13 @@ Q = {c["row"]: c for c in json.load(open(sys.argv[8]))}
 for c in sorted(json.load(open(sys.argv[7])), key=lambda c: c["f160w_vega"]):
     W = [w for w in Ws if w.tile == c["tile"]][0]; w = int(W.S["f150w"]["tree"].query(H.xy[c["row"]] + [c["dx"], c["dy"]])[1]); m, e = phot(c["row"], W, w)
     if c["type"] == "T": m[0] = np.nan
-    f = fit(m, e); q = Q[c["row"]]["lw"]; res[c["row"]] = dict(best=name(f[0]), chi2=f[1], dof=int(f[2]), lo=name(f[3]), hi=name(f[4]), med=name(f[5]), mags=dict(zip(B, [None if not np.isfinite(x) else round(float(x), 3) for x in m])), methane=q["colour"] - q["field"])
-    print(c["type"], c["row"], "DROPPED (blend)" if c["row"] in DROPPED else "", dict(zip(B, m.round(2))), "| best %s chi2 %.1f for %d, range %s to %s, median %s" % (name(f[0]), f[1], f[2], name(f[3]), name(f[4]), name(f[5])), "| F360M-F430M minus M33 stars %.2f +- %.2f" % (q["colour"] - q["field"], np.hypot(q["field_sd"], 1.0857 * np.hypot(1 / q["sn360"], 1 / q["sn430"]))))
+    f = fit(m, e); q = Q[c["row"]]["lw"]; res[c["row"]] = dict(best=name(f[0]), chi2=f[1], dof=int(f[2]), lo=name(f[3]), hi=name(f[4]), med=name(f[5]), lo_scaled=name(f[6]), hi_scaled=name(f[7]), mags=dict(zip(B, [None if not np.isfinite(x) else round(float(x), 3) for x in m])), methane=q["colour"] - q["field"])
+    print(c["type"], c["row"], "DROPPED (blend)" if c["row"] in DROPPED else "", dict(zip(B, m.round(2))), "| best %s chi2 %.1f for %d, range %s to %s, median %s" % (name(f[0]), f[1], f[2], name(f[3]), name(f[4]), name(f[5])), "| errors scaled to the misfit: %s to %s" % (name(f[6]), name(f[7])), "| F360M-F430M minus M33 stars %.2f +- %.2f" % (q["colour"] - q["field"], np.hypot(q["field_sd"], 1.0857 * np.hypot(1 / q["sn360"], 1 / q["sn430"]))))
+    if c["type"] == "T" and c["row"] not in DROPPED:
+        by = {}
+        for v, x in zip(num, f[8]):
+            if np.isfinite(x): by[name(np.floor(v))] = min(by.get(name(np.floor(v)), 1e9), x)
+        print("    lowest chi2 per type:", " ".join("%s %.0f" % (k.replace(".0", ""), v) for k, v in sorted(by.items(), key=lambda q: ("MLT".index(q[0][0]), q[0]))))
+        for i, b in enumerate(B):
+            if np.isfinite(m[i]): u = m.copy(); u[i] = np.nan; g = fit(u, e); print("    without %s: best %s chi2 %.1f for %d, range %s to %s, scaled %s to %s" % (b, name(g[0]), g[1], g[2], name(g[3]), name(g[4]), name(g[6]), name(g[7])))
 json.dump(res, open(sys.argv[9], "w"), indent=1)
