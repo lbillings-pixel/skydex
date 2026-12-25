@@ -1,0 +1,32 @@
+== 02128 16 mosaics
+   jw02128-o001_t001_miri_f2100w_i2d.fits 2022-08-18 F2100W None outline contains: [5436555, 11695128, 9107806, 11342512, 8659986]
+   jw02128-o001_t001_miri_f560w_i2d.fits 2022-08-18 F560W None outline contains: [5436555, 11695128, 9107806, 11342512, 8659986]
+   jw02128-o001_t001_nircam_clear-f090w_i2d.fits 2022-08-18 F090W CLEAR outline contains: [5425503, 9107806]
+   jw02128-o001_t001_nircam_clear-f200w_i2d.fits 2022-08-18 F200W CLEAR outline contains: [5425503, 9107806]
+   jw02128-o001_t001_nircam_clear-f335m_i2d.fits 2022-08-18 F335M CLEAR outline contains: [5425503, 9107806]
+   jw02128-o001_t001_nircam_clear-f444w_i2d.fits 2022-08-18 F444W CLEAR outline contains: [5425503, 9107806]
+== 02130 24 mosaics
+   jw02130-o003_t002_miri_f1000w_i2d.fits 2023-08-09 F1000W None outline contains: [11695128, 11342512, 8659986]
+   jw02130-o003_t002_miri_f2100w_i2d.fits 2023-08-09 F2100W None outline contains: [11695128, 11342512, 8659986]
+   jw02130-o014_t008_nircam_clear-f210m_i2d.fits 2023-08-17 F210M CLEAR outline contains: [5436555, 11695128, 11342512, 8659986]
+   jw02130-o014_t008_nircam_clear-f430m_i2d.fits 2023-08-17 F430M CLEAR outline contains: [5436555, 11695128, 11342512, 8659986]
+   jw02130-o020_t008_nircam_clear-f210m_i2d.fits 2024-01-27 F210M CLEAR outline contains: [11342512, 8659986]
+   jw02130-o020_t008_nircam_clear-f430m_i2d.fits 2024-01-27 F430M CLEAR outline contains: [11342512, 8659986]
+== 03322 24 mosaics
+   jw03322-o005_t003_nircam_clear-f090w_i2d.fits 2024-01-25 F090W CLEAR outline contains: [5436555, 9107806]
+   jw03322-o005_t003_nircam_clear-f200w_i2d.fits 2024-01-25 F200W CLEAR outline contains: [5436555, 9107806]
+   jw03322-o005_t003_nircam_clear-f300m_i2d.fits 2024-01-25 F300M CLEAR outline contains: [5436555, 9107806]
+   jw03322-o005_t003_nircam_clear-f356w_i2d.fits 2024-01-25 F356W CLEAR outline contains: [5436555, 9107806]
+   jw03322-o005_t003_nircam_clear-f460m_i2d.fits 2024-01-25 F460M CLEAR outline contains: [5436555, 9107806]
+   jw03322-o005_t003_nircam_f150w2-f162m_i2d.fits 2024-01-25 F150W2 F162M outline contains: [5436555, 9107806]
+   jw03322-o007_t004_nircam_clear-f090w_i2d.fits 2023-12-20 F090W CLEAR outline contains: [11695128]
+   jw03322-o007_t004_nircam_clear-f200w_i2d.fits 2023-12-20 F200W CLEAR outline contains: [11695128]
+== 03436 11 mosaics
+   jw03436-c1001_t000_miri_f770w_i2d.fits 2024-01-17 F770W None outline contains: [5425503, 5436555]
+   jw03436-c1001_t000_nircam_clear-f335m_i2d.fits 2024-01-17 F335M CLEAR outline contains: [5425503, 5436555, 9107806, 8659986]
+   jw03436-o001_t001_miri_f770w_i2d.fits 2024-01-17 F770W None outline contains: [5425503, 5436555]
+   jw03436-o001_t001_nircam_clear-f150w_i2d.fits 2024-01-17 F150W CLEAR outline contains: [5425503, 5436555, 9107806, 8659986]
+   jw03436-o001_t001_nircam_clear-f335m_i2d.fits 2024-01-17 F335M CLEAR outline contains: [5425503, 5436555, 9107806, 8659986]
+== 06555 9 mosaics
+== 03383 88 mosaics
+== 09512 5 mosaics
