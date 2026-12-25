@@ -103,4 +103,12 @@ Stars in failed places are "not tested", never "unchanged". Any candidate is mea
 now "not tested". Gate 4: the scatter passes. The second half ("none differs by more than 0.6 mag") is still missed by one star of 875 in F150W alone; none of 819 does in F212N, and none of 782 in both bands. As every class needs both
 bands, the classes are kept. This is a relaxation of the wording above, decided before unblinding.
 
+**A4, correction of A3, made AFTER unblinding.** No cut is changed here. A3 presented the gates too favourably. The plan says that a gate which fails a second time costs the class; that rule was not applied:
+- Gate 4 failed twice as written: after the A2 fix, 1 star of 875 still differs by more than 0.6 mag in F150W (the plan: none).
+- Gate 1, class S: before A2 it passed on all planted G stars (83.4% for +1.0 mag, 70.5% for -1.0 mag, 634 stars). After A2 it is below the 70% mark on all of them (67.1% and 68.8% of
+  535). It passes only on the 440 with a usable F090W measurement (81.6% and 83.6%), a denominator chosen after seeing this.
+- So **class S is exploratory**. Any limit from it is quoted only for the 438 stars testable for S. Whether to accept classes V, F and B despite gate 4 is put to the owner with the value check.
+- The "probable AGB variable" label was written for classes F and B only. Red stars fainter than F160W 15.7 in class V are treated the same way: they are called "faded behind dust or by pulsation", not "vanished",
+  unless long-wave, mid-infrared and third-date data rule out an AGB star behind new dust.
+
 **Known limits.** Planted stars test the Webb side only; errors in the Hubble catalogue are met by the kill tests, not by the gates.
