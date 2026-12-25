@@ -1,0 +1,16 @@
+{
+ "k_2026_zero_point_only": 18.04,
+ "k_2026_field_stars": [
+  17.93,
+  17.95
+ ],
+ "k_2026_own_spectrum": 17.85,
+ "k_2022_own_spectrum": 16.43,
+ "faintest_earlier_k": 15.913,
+ "earlier_k_measurements": 13,
+ "fainter_2026": [
+  1.94,
+  2.04
+ ],
+ "fainter_2022": 0.52
+}

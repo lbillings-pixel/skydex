@@ -1,0 +1,7 @@
+F090W 59810 to F090W 61395 (o009): 554 comparison stars, median +0.25, scatter 0.14, largest 3.98; star (forced) +1.79 mag fainter than its neighbours predict, rank 3 of 586
+F200W 59810 to F212N 61395 (o009): 43 comparison stars, median +0.06, scatter 0.11, largest 0.41; star +1.26 mag fainter than its neighbours predict, rank 4 of 651
+F335M 59810 to F360M 61395 (o009): 96 comparison stars, median +0.20, scatter 0.05, largest 0.27; star +0.87 mag fainter than its neighbours predict, rank 1 of 242
+F444W 59810 to F430M 61395 (o009): 54 comparison stars, median -0.02, scatter 0.07, largest 0.26; star +0.98 mag fainter than its neighbours predict, rank 1 of 137
+F770W 60326 to F770W 61391 (o007): 8 comparison stars, median -0.02, scatter 0.07, largest 0.08; star +0.58 mag fainter than its neighbours predict, rank 1 of 20
+F150W 60326 to F150W 61395 (o009): 95 comparison stars, median +0.17, scatter 0.09, largest 0.27; star +2.15 mag fainter than its neighbours predict, rank 1 of 1073
+F335M 60326 to F360M 61395 (o009): 108 comparison stars, median +0.17, scatter 0.05, largest 0.37; star +0.93 mag fainter than its neighbours predict, rank 1 of 270
