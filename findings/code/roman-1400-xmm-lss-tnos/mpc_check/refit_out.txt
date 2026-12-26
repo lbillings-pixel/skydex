@@ -1,0 +1,28 @@
+CONTROL: made-up tracklets (4 points in 20 min, 0.4 arcsec errors) at real tracklet dates
+   2015 TP362 60566.3 chi2/dof 0.93 (tracklet part 1.3) ACCEPTED
+   2015 TP362 60616.3 chi2/dof 0.94 (tracklet part 0.4) ACCEPTED
+   2015 TP362 60951.4 chi2/dof 1.09 (tracklet part 1.4) ACCEPTED
+   2015 TP362 60968.3 chi2/dof 1.10 (tracklet part 4.8) ACCEPTED
+   2017 RZ137 60566.3 chi2/dof 0.82 (tracklet part 2.6) ACCEPTED
+   2017 RZ137 60616.3 chi2/dof 0.71 (tracklet part 0.5) ACCEPTED
+   2017 RZ137 60951.4 chi2/dof 0.90 (tracklet part 1.0) ACCEPTED
+   2017 RZ137 60968.3 chi2/dof 0.75 (tracklet part 1.3) ACCEPTED
+   2025 VG39 60566.3 chi2/dof 1.25 (tracklet part 1.7) ACCEPTED
+   2025 VG39 60616.3 chi2/dof 1.24 (tracklet part 1.4) ACCEPTED
+   2025 VG39 60951.4 chi2/dof 1.43 (tracklet part 2.3) ACCEPTED
+   2025 VG39 60968.3 chi2/dof 1.63 (tracklet part 2.5) ACCEPTED
+REAL HITS
+63 hits; accepted (<2): 0
+   4.02 bright15 R1400-S053 24.985 C160QH5 V00 60951.41 span 24 min rate 20.7 arcsec/h tracklet chi2 37
+   4.75 bright15 R1400-S009 23.9575 C160MA5 V00 60951.41 span 24 min rate 20.1 arcsec/h tracklet chi2 49
+   4.78 bright15 R1400-S053 24.985 C160KF5 V00 60951.41 span 16 min rate 30.6 arcsec/h tracklet chi2 39
+   5.09 other149 R1400-S042 26.346 CC8HY62 G96 60615.28 span 15 min rate 31.3 arcsec/h tracklet chi2 49
+   5.11 other149 R1400-S037 26.211 C160MJ5 V00 60951.41 span 24 min rate 29.0 arcsec/h tracklet chi2 131
+   5.20 other149 R1400-S086 26.301 CC8J172 G96 60615.3 span 22 min rate 30.0 arcsec/h tracklet chi2 115
+   5.44 bright15 R1400-S053 24.985 C160MA5 V00 60951.41 span 24 min rate 20.1 arcsec/h tracklet chi2 35
+   5.50 other149 R1400-S023 25.16 CC8RRN2 G96 60616.3 span 22 min rate 33.9 arcsec/h tracklet chi2 161
+   5.60 bright15 R1400-S053 24.985 C175435 V00 60968.3 span 16 min rate 35.7 arcsec/h tracklet chi2 59
+   5.67 other149 R1400-S149 26.073 CC8J172 G96 60615.3 span 22 min rate 30.0 arcsec/h tracklet chi2 111
+   6.02 other149 R1400-S082 25.4745 CC8RRN2 G96 60616.3 span 22 min rate 33.9 arcsec/h tracklet chi2 156
+   6.65 other149 R1400-S066 26.17 CC8J162 G96 60615.3 span 22 min rate 32.7 arcsec/h tracklet chi2 140
+  slowest tracklet among the hits: 19.2 arcsec/h

@@ -1,0 +1,4 @@
+{'mag_median': '26.458', 'dist_lo_au': '38.49', 'dist_best_au': '43.17', 'dist_hi_au': '49.14', 'n_epochs': '5', 'arc_days': '1.679'}
+3 points
+joint fit chi2/dof 3.83, tracklet part 25.4 for 6 numbers
+allowed speed 1.40 to 1.72 arcsec/h; tracklet 6.0

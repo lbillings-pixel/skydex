@@ -1,0 +1,13 @@
+GATE CONTROL, made-up tracklets; passed/total over dates 2024-09 to 2026-12, 5 noise draws each
+   2015 TP362 span 0.01 d: 50/50 worst chi2 (np.float64(5.7), 61380.2) limit 13.8 failing dates []
+   2015 TP362 span 0.04 d: 50/50 worst chi2 (np.float64(7.3), 61380.2) limit 18.5 failing dates []
+   2015 TP362 span 1.00 d: 50/50 worst chi2 (np.float64(6.5), 60700.2) limit 18.5 failing dates []
+   2015 TP362 span 2.00 d: 49/50 worst chi2 (np.float64(23.4), 60350.2) limit 18.5 failing dates [60350.2]
+   2017 RZ137 span 0.01 d: 50/50 worst chi2 (np.float64(1.5), 61380.2) limit 13.8 failing dates []
+   2017 RZ137 span 0.04 d: 50/50 worst chi2 (np.float64(8.1), 60566.3) limit 18.5 failing dates []
+   2017 RZ137 span 1.00 d: 50/50 worst chi2 (np.float64(9.7), 61380.2) limit 18.5 failing dates []
+   2017 RZ137 span 2.00 d: 44/50 worst chi2 (np.float64(30.0), 61250.4) limit 18.5 failing dates [60350.2, 60700.2, 61050.2, 61250.4]
+   2025 VG39 span 0.01 d: 45/50 worst chi2 (np.float64(528.8), 61380.2) limit 13.8 failing dates [61380.2]
+   2025 VG39 span 0.04 d: 45/50 worst chi2 (np.float64(552.1), 61380.2) limit 18.5 failing dates [61380.2]
+   2025 VG39 span 1.00 d: 45/50 worst chi2 (np.float64(574.1), 61380.2) limit 18.5 failing dates [61380.2]
+   2025 VG39 span 2.00 d: 43/50 worst chi2 (np.float64(672.5), 61380.2) limit 18.5 failing dates [61050.2, 61380.2]

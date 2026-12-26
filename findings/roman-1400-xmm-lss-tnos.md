@@ -3,7 +3,7 @@ id: roman-1400-xmm-lss-tnos
 name: '164 candidate distant Solar System objects in Roman images of the XMM-LSS field'
 batch_count: 164
 short_description: '164 candidate distant Solar System objects at 16-102 au in Roman images of December 2026; no orbits'
-claim: '164 candidate distant Solar System objects in Roman survey images of the XMM-LSS field from 23-25 December 2026 (program 1400). None matches a known object in the sources we checked, but the services of the Minor Planet Center were not checked. Each was followed over 0.8-2.4 days, in two cases in only 3 epochs and otherwise in 4 to 6. Distances from Roman are 16-102 au, mostly 30-50 au, typically known to about 5 per cent if the motion is that of a bound object; there are no orbits and no orbit classes. Typical brightness AB 26.1, the median over up to four filters. In the catalogues of exposures not used for the search, 82 of the 95 that could be tested were found at least once where predicted. The two with only 3 epochs were not, but the images of those exposures show a source of the expected brightness there. Only 35 of the 164, chosen mostly at random, were looked at in the images, by an AI reviewer.'
+claim: '164 candidate distant Solar System objects in Roman survey images of the XMM-LSS field from 23-25 December 2026 (program 1400). None matches a known object in the sources we checked, among them the orbits in the public files of the Minor Planet Center of 26 December 2026. Its file of isolated tracklets shows no match since January 2024 either, but almost all of those are too bright to tell; older ones were not tested. Each was followed over 0.8-2.4 days, in two cases in only 3 epochs and otherwise in 4 to 6. Distances from Roman are 16-102 au, mostly 30-50 au, typically known to about 5 per cent if the motion is that of a bound object; there are no orbits and no orbit classes. Typical brightness AB 26.1, the median over up to four filters. In the catalogues of exposures not used for the search, 82 of the 95 that could be tested were found at least once where predicted. The two with only 3 epochs were not, but the images of those exposures show a source of the expected brightness there. Only 35 of the 164, chosen mostly at random, were looked at in the images, by an AI reviewer.'
 claim_type: candidate-detection
 status: candidate
 kind: Solar System moving-object candidate
@@ -23,7 +23,7 @@ identifiers:
 summary_rows:
 - label: Candidates
   value: '164 in 7.56 sq deg (area with 2 or more exposures in at least 3 epochs)'
-  dim: '50 more in the strip where the search was tuned, listed apart; Minor Planet Center services not checked'
+  dim: '50 more in the strip where the search was tuned, listed apart'
 - label: Known objects
   value: '6 found, a 7th (2025 VG39) probably'
   dim: 'of 7 on the images searched whose place is predicted well enough to test; 2025 VG39 is 36 arcsec off'
@@ -50,8 +50,8 @@ data:
   release: 'MAST public detector catalogues, pipeline 1.2.0, as of 2026-12-25'
 known_check:
   date: '2026-12-25'
-  sources: [Skydex and its open PRs, JPL Small-Body Identification, SkyBoT, arXiv, Zenodo, GitHub, web search]
-  result: 'No candidate matches a known or published object in these sources; the services of the Minor Planet Center (MPChecker, Isolated Tracklet File) were not checked'
+  sources: [Skydex and its open PRs, JPL Small-Body Identification, SkyBoT, arXiv, Zenodo, GitHub, web search, Minor Planet Center orbit files and Isolated Tracklet File (26 December)]
+  result: 'No candidate matches a known or published object in these sources. Of the Isolated Tracklet File only tracklets since January 2024 were compared, and almost all of those are too bright to tell'
 reproduce:
   command: python3 findings/code/roman-1400-xmm-lss-tnos/verify.py findings/code/roman-1400-xmm-lss-tnos findings/roman-1400-xmm-lss-tnos.md
   files:
@@ -148,7 +148,7 @@ As a control, the 5 faintest objects that the catalogues did show were measured 
 ## Prior work
 Only one moving object from this Roman program had been published before: J022540.9-044643, seen on one night by @obergnick (24 December 2026). We follow it through all six epochs. XMM35B, XMM38A and XMM40D are discoveries of @OortCloudd from Rubin and DECam images, and are also in the survey list of @gioelecerati as GCT0191, GCT0209 and GCT0427. Linking Roman catalogues between visits is not new: see roman-1020-kbo-candidates (@rokkeds) and roman-1086-tno-candidates-cross-visit (@skaftisveins).
 
-Not checked: the services of the Minor Planet Center (MPChecker and the Isolated Tracklet File of unlinked detections), which could hold some of the brighter candidates, and other published Skydex objects with too few data for an orbit.
+No candidate matches an orbit in the Minor Planet Center's public files of 26 December 2026, compared offline (mpc_check/README.md). Its isolated tracklets since January 2024 show no match either, but almost all of them are too bright to tell; older ones, many of them fainter, were not tested, and MPChecker itself was not used. Not checked: other published Skydex objects with too few data for an orbit.
 
 ## What would settle it
 Roman images of the field weeks later, or deep images from a large telescope for the 6 candidates brighter than AB 24.5. Nothing was sent to the Minor Planet Center.

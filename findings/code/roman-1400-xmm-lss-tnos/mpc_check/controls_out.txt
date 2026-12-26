@@ -1,0 +1,37 @@
+Distant.txt objects 10389
+2015 TP362 rows 1
+  epoch 61200.0 offset from Roman detections (arcsec) mean [0.79 0.33] spread [0.016 0.005] distance [40.3]
+  samples 3237 chi2 24.1/23 dist 40.6 +- 0.3
+  dt   -15 d: predicted minus true place    -0.9    -0.6 arcsec; 1-sigma ellipse 1.2 x 0.2; chi2 (2) 0.5
+  dt   -30 d: predicted minus true place    -3.4    -2.1 arcsec; 1-sigma ellipse 4.0 x 0.6; chi2 (2) 1.0
+  dt   -60 d: predicted minus true place   -12.5    -8.6 arcsec; 1-sigma ellipse 13.3 x 2.7; chi2 (2) 1.3
+  dt  -120 d: predicted minus true place   -28.4   -31.5 arcsec; 1-sigma ellipse 34.6 x 12.0; chi2 (2) 1.5
+  dt  -240 d: predicted minus true place    52.1   -53.7 arcsec; 1-sigma ellipse 64.7 x 28.1; chi2 (2) 1.6
+  dt  -365 d: predicted minus true place   161.6   -27.2 arcsec; 1-sigma ellipse 131.5 x 8.4; chi2 (2) 1.6
+  dt  -500 d: predicted minus true place    96.1  -101.3 arcsec; 1-sigma ellipse 121.4 x 83.4; chi2 (2) 1.7
+  dt  -730 d: predicted minus true place   415.4   -79.5 arcsec; 1-sigma ellipse 325.4 x 26.8; chi2 (2) 1.7
+  dt -1000 d: predicted minus true place   589.0  -198.8 arcsec; 1-sigma ellipse 494.9 x 79.4; chi2 (2) 1.7
+2017 RZ137 rows 1
+  epoch 61200.0 offset from Roman detections (arcsec) mean [0.91 0.26] spread [0.012 0.009] distance [38.3]
+  samples 2470 chi2 10.8/11 dist 38.0 +- 0.3
+  dt   -15 d: predicted minus true place     1.3     1.0 arcsec; 1-sigma ellipse 1.3 x 0.3; chi2 (2) 1.0
+  dt   -30 d: predicted minus true place     3.8     3.1 arcsec; 1-sigma ellipse 4.2 x 1.1; chi2 (2) 1.4
+  dt   -60 d: predicted minus true place    10.6    10.4 arcsec; 1-sigma ellipse 14.1 x 4.5; chi2 (2) 1.5
+  dt  -120 d: predicted minus true place    12.0    29.8 arcsec; 1-sigma ellipse 37.7 x 17.5; chi2 (2) 1.4
+  dt  -240 d: predicted minus true place   -69.9    38.6 arcsec; 1-sigma ellipse 69.2 x 19.5; chi2 (2) 1.3
+  dt  -365 d: predicted minus true place  -141.7    27.8 arcsec; 1-sigma ellipse 141.6 x 35.9; chi2 (2) 1.4
+  dt  -500 d: predicted minus true place  -147.6    55.4 arcsec; 1-sigma ellipse 140.5 x 21.5; chi2 (2) 1.5
+  dt  -730 d: predicted minus true place  -256.2    66.5 arcsec; 1-sigma ellipse 368.8 x 111.1; chi2 (2) 1.4
+  dt -1000 d: predicted minus true place  -313.0   100.4 arcsec; 1-sigma ellipse 534.6 x 121.8; chi2 (2) 1.5
+2025 VG39 rows 1
+  epoch 61200.0 offset from Roman detections (arcsec) mean [33.81 15.16] spread [0.055 0.068] distance [39.2]
+  samples 2760 chi2 36.9/25 dist 39.6 +- 0.3
+  dt   -15 d: predicted minus true place    -2.9     0.3 arcsec; 1-sigma ellipse 1.5 x 0.3; chi2 (2) 4.7
+  dt   -30 d: predicted minus true place    -8.0    -0.8 arcsec; 1-sigma ellipse 4.7 x 1.2; chi2 (2) 7.7
+  dt   -60 d: predicted minus true place   -22.6    -7.7 arcsec; 1-sigma ellipse 15.6 x 4.9; chi2 (2) 3.8
+  dt  -120 d: predicted minus true place   -40.6   -31.6 arcsec; 1-sigma ellipse 39.2 x 19.6; chi2 (2) 1.7
+  dt  -240 d: predicted minus true place    73.4   -35.6 arcsec; 1-sigma ellipse 77.7 x 12.4; chi2 (2) 1.4
+  dt  -365 d: predicted minus true place   195.4    24.1 arcsec; 1-sigma ellipse 147.6 x 58.2; chi2 (2) 2.2
+  dt  -500 d: predicted minus true place   135.2   -14.2 arcsec; 1-sigma ellipse 170.7 x 9.6; chi2 (2) 20.4
+  dt  -730 d: predicted minus true place   418.9    76.1 arcsec; 1-sigma ellipse 333.3 x 206.7; chi2 (2) 1.7
+  dt -1000 d: predicted minus true place   546.7    66.5 arcsec; 1-sigma ellipse 450.5 x 279.6; chi2 (2) 1.6

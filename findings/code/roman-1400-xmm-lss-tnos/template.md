@@ -3,7 +3,7 @@ id: roman-1400-xmm-lss-tnos
 name: '{n_new} candidate distant Solar System objects in Roman images of the XMM-LSS field'
 batch_count: {n_new}
 short_description: '{n_new} candidate distant Solar System objects at {dmin}-{dmax} au in Roman images of December 2026; no orbits'
-claim: '{n_new} candidate distant Solar System objects in Roman survey images of the XMM-LSS field from 23-25 December 2026 (program 1400). None matches a known object in the sources we checked, but the services of the Minor Planet Center were not checked. Each was followed over {arc0}-{arc1} days, in {three_word} cases in only 3 epochs and otherwise in 4 to 6. Distances from Roman are {dmin}-{dmax} au, mostly 30-50 au, typically known to about {hw} per cent if the motion is that of a bound object; there are no orbits and no orbit classes. Typical brightness AB {mmed}, the median over up to four filters. In the catalogues of exposures not used for the search, {hn_seen} of the {hn_n} that could be tested were found at least once where predicted{hn_tag}. The {three_word} with only 3 epochs were not, but the images of those exposures show a source of the expected brightness there. Only {rev_new} of the {n_new}, chosen mostly at random, were looked at in the images, by an AI reviewer.'
+claim: '{n_new} candidate distant Solar System objects in Roman survey images of the XMM-LSS field from 23-25 December 2026 (program 1400). None matches a known object in the sources we checked, among them the orbits in the public files of the Minor Planet Center of 26 December 2026. Its file of isolated tracklets shows no match since January 2024 either, but almost all of those are too bright to tell; older ones were not tested. Each was followed over {arc0}-{arc1} days, in {three_word} cases in only 3 epochs and otherwise in 4 to 6. Distances from Roman are {dmin}-{dmax} au, mostly 30-50 au, typically known to about {hw} per cent if the motion is that of a bound object; there are no orbits and no orbit classes. Typical brightness AB {mmed}, the median over up to four filters. In the catalogues of exposures not used for the search, {hn_seen} of the {hn_n} that could be tested were found at least once where predicted{hn_tag}. The {three_word} with only 3 epochs were not, but the images of those exposures show a source of the expected brightness there. Only {rev_new} of the {n_new}, chosen mostly at random, were looked at in the images, by an AI reviewer.'
 claim_type: candidate-detection
 status: candidate
 kind: Solar System moving-object candidate
@@ -23,7 +23,7 @@ identifiers:
 summary_rows:
 - label: Candidates
   value: '{n_new} in {area_s} sq deg (area with 2 or more exposures in at least 3 epochs)'
-  dim: '{n_dev} more in the strip where the search was tuned, listed apart; Minor Planet Center services not checked'
+  dim: '{n_dev} more in the strip where the search was tuned, listed apart'
 - label: Known objects
   value: '{k_found} found, a 7th (2025 VG39) probably'
   dim: 'of {k_n} on the images searched whose place is predicted well enough to test; 2025 VG39 is {vg} arcsec off'

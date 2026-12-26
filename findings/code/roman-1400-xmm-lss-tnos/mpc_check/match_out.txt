@@ -1,0 +1,86 @@
+Counter({'other149': 149, 'strip50': 50, 'bright15': 15, 'known': 7})
+== A orbits
+Distant.txt orbits 10389 in 3.6 deg of the field centre 17
+   possible other149 R1400-S114 mag 26.2985 | 2025 VG39 off 876.7 drift 9.39 arcsec, dist 39.2 vs 40.03, H 7.8 arc/obs 38 days 23 epoch 61200
+   possible known R1400-K004 mag 23.669 | 2025 VG39 off 37.1 drift 0.28 arcsec, dist 39.2 vs 39.62, H 7.8 arc/obs 38 days 23 epoch 61200
+   possible other149 R1400-S130 mag 26.324 | 2025 VG39 off 271.2 drift 5.73 arcsec, dist 39.2 vs 37.69, H 7.8 arc/obs 38 days 23 epoch 61200
+   possible other149 R1400-S142 mag 26.231 | 2025 VG39 off 830.6 drift 2.18 arcsec, dist 39.2 vs 40.44, H 7.8 arc/obs 38 days 23 epoch 61200
+   MATCH    known R1400-K006 mag 22.507 | 2015 TP362 off 0.9 drift 0.05 arcsec, dist 40.3 vs 40.43, H 7.0 arc/obs 2013-2026 101 epoch 61200
+   MATCH    known R1400-K007 mag 23.328 | 2017 RZ137 off 0.9 drift 0.03 arcsec, dist 38.3 vs 37.88, H 7.7 arc/obs 2017-2025 43 epoch 61200
+   possible strip50 R1400-D048 mag 26.269 | 2025 WX46 off 698.7 drift 6.79 arcsec, dist 45.3 vs 44.27, H 7.2 arc/obs 49 days 11 epoch 61200
+MPCORB.DAT.gz orbits 1604103 in 3.6 deg of the field centre 1245
+   possible other149 R1400-S114 mag 26.2985 | 2025 VG39 off 876.7 drift 9.39 arcsec, dist 39.2 vs 40.03, H 7.8 arc/obs 38 days 23 epoch 61200
+   possible known R1400-K004 mag 23.669 | 2025 VG39 off 37.1 drift 0.28 arcsec, dist 39.2 vs 39.62, H 7.8 arc/obs 38 days 23 epoch 61200
+   possible other149 R1400-S130 mag 26.324 | 2025 VG39 off 271.2 drift 5.73 arcsec, dist 39.2 vs 37.69, H 7.8 arc/obs 38 days 23 epoch 61200
+   possible other149 R1400-S142 mag 26.231 | 2025 VG39 off 830.6 drift 2.18 arcsec, dist 39.2 vs 40.44, H 7.8 arc/obs 38 days 23 epoch 61200
+   MATCH    known R1400-K006 mag 22.507 | 2015 TP362 off 0.9 drift 0.05 arcsec, dist 40.3 vs 40.43, H 7.0 arc/obs 2013-2026 101 epoch 61200
+   MATCH    known R1400-K007 mag 23.328 | 2017 RZ137 off 0.9 drift 0.03 arcsec, dist 38.3 vs 37.88, H 7.7 arc/obs 2017-2025 43 epoch 61200
+   possible strip50 R1400-D048 mag 26.269 | 2025 WX46 off 698.7 drift 6.79 arcsec, dist 45.3 vs 44.27, H 7.2 arc/obs 49 days 11 epoch 61200
+DAILY.DAT orbits 33350 in 3.6 deg of the field centre 84
+== B isolated tracklets
+tracklets since 2024 5680 with a rate 4538 | rate allows < 5 arcsec/h (2 sigma): 15 | those fainter than 22: [(('MV5O390', 'O18'), 22.7, 1.5), (('P21YHLS', 'F52'), 22.3, 6.6), (('P21YHOy', 'F52'), 22.0, 4.3), (('P21YHOY', 'F52'), 22.3, 6.4), (('P223XAa', 'F52'), 22.4, 6.0), (('P22dIqT', 'F52'), 22.2, 6.0), (('P22dIsO', 'F52'), 22.2, 7.4), (('P22dItk', 'F52'), 22.1, 4.1), (('WM00036', '274'), 26.5, 1.9)] | single or very short: 1142 [('G96', 551), ('V00', 434), ('O18', 80), ('F51', 30), ('F52', 15), ('I41', 10)]
+magnitudes of all since 2024: 10/50/90/100 per cent [21.5 22.  22.6 26.5]
+hits (group, shifted?, numbers used): {('other149', True, 2): 308, ('other149', False, 2): 33, ('bright15', True, 2): 128, ('bright15', False, 2): 19, ('known', True, 2): 5, ('strip50', True, 2): 89, ('strip50', False, 2): 11, ('strip50', True, 4): 1} ; shifted = sum of 8
+   other149 R1400-S001 26.65 ('CC8RRN2', 'G96') mjd 60616.30 mag 21.8 n=4 nd=2 chi2 2.0 sigma 4763 arcsec
+   other149 R1400-S001 26.65 ('CC8RUQ2', 'G96') mjd 60616.30 mag 21.8 n=4 nd=2 chi2 1.0 sigma 4763 arcsec
+   bright15 R1400-S009 23.9575 ('C160MA5', 'V00') mjd 60951.41 mag 23.3 n=3 nd=2 chi2 4.4 sigma 576 arcsec
+   bright15 R1400-S013 24.933 ('CC8RRK2', 'G96') mjd 60616.30 mag 21.9 n=4 nd=2 chi2 0.9 sigma 502 arcsec
+   other149 R1400-S020 26.4635 ('CC8RUQ2', 'G96') mjd 60616.30 mag 21.8 n=4 nd=2 chi2 1.7 sigma 661 arcsec
+   other149 R1400-S023 25.16 ('CC8RRN2', 'G96') mjd 60616.30 mag 21.8 n=4 nd=2 chi2 6.4 sigma 423 arcsec
+   other149 R1400-S025 26.341 ('CC8HVZ2', 'G96') mjd 60615.27 mag 21.7 n=4 nd=2 chi2 9.8 sigma 1569 arcsec
+   other149 R1400-S025 26.341 ('CC17C62', 'G96') mjd 60590.29 mag 22.2 n=4 nd=2 chi2 8.6 sigma 1407 arcsec
+   other149 R1400-S033 26.466 ('CC188R2', 'G96') mjd 60590.31 mag 21.9 n=4 nd=2 chi2 2.7 sigma 726 arcsec
+   other149 R1400-S037 26.211 ('C160MJ5', 'V00') mjd 60951.41 mag 22.4 n=4 nd=2 chi2 0.6 sigma 281 arcsec
+   other149 R1400-S040 26.195 ('CC8RUQ2', 'G96') mjd 60616.30 mag 21.8 n=4 nd=2 chi2 4.2 sigma 531 arcsec
+   other149 R1400-S042 26.346 ('CC8HY62', 'G96') mjd 60615.28 mag 21.9 n=3 nd=2 chi2 13.7 sigma 2078 arcsec
+   other149 R1400-S042 26.346 ('CC18C32', 'G96') mjd 60590.31 mag 21.8 n=4 nd=2 chi2 10.5 sigma 2036 arcsec
+   other149 R1400-S044 26.598 ('CC8RRN2', 'G96') mjd 60616.30 mag 21.8 n=4 nd=2 chi2 6.0 sigma 952 arcsec
+   other149 R1400-S044 26.598 ('CC8RUQ2', 'G96') mjd 60616.30 mag 21.8 n=4 nd=2 chi2 6.9 sigma 952 arcsec
+   other149 R1400-S046 26.745 ('CC8RUQ2', 'G96') mjd 60616.30 mag 21.8 n=4 nd=2 chi2 5.7 sigma 1012 arcsec
+   bright15 R1400-S053 24.985 ('C175405', 'V00') mjd 60968.30 mag 22.5 n=4 nd=2 chi2 0.5 sigma 1034 arcsec
+   bright15 R1400-S053 24.985 ('C175425', 'V00') mjd 60968.30 mag 22.9 n=4 nd=2 chi2 2.9 sigma 1034 arcsec
+   bright15 R1400-S053 24.985 ('C175435', 'V00') mjd 60968.30 mag 22.8 n=3 nd=2 chi2 0.4 sigma 1034 arcsec
+   bright15 R1400-S053 24.985 ('C160K95', 'V00') mjd 60951.41 mag 21.6 n=4 nd=2 chi2 0.3 sigma 968 arcsec
+   bright15 R1400-S053 24.985 ('C160KF5', 'V00') mjd 60951.41 mag 22.7 n=3 nd=2 chi2 10.6 sigma 968 arcsec
+   bright15 R1400-S053 24.985 ('C160KY5', 'V00') mjd 60951.41 mag 23.1 n=3 nd=2 chi2 12.9 sigma 968 arcsec
+   bright15 R1400-S053 24.985 ('C160L15', 'V00') mjd 60951.41 mag 22.3 n=4 nd=2 chi2 11.9 sigma 968 arcsec
+   bright15 R1400-S053 24.985 ('C160L45', 'V00') mjd 60951.41 mag 23.1 n=4 nd=2 chi2 8.9 sigma 968 arcsec
+   bright15 R1400-S053 24.985 ('C160LP5', 'V00') mjd 60951.41 mag 21.8 n=4 nd=2 chi2 9.7 sigma 968 arcsec
+   bright15 R1400-S053 24.985 ('C160LU5', 'V00') mjd 60951.41 mag 22.8 n=4 nd=2 chi2 11.3 sigma 968 arcsec
+   bright15 R1400-S053 24.985 ('C160MA5', 'V00') mjd 60951.41 mag 23.3 n=3 nd=2 chi2 4.9 sigma 968 arcsec
+   bright15 R1400-S053 24.985 ('C160QE5', 'V00') mjd 60951.41 mag 22.0 n=4 nd=2 chi2 12.5 sigma 968 arcsec
+   bright15 R1400-S053 24.985 ('C160QH5', 'V00') mjd 60951.41 mag 22.9 n=4 nd=2 chi2 6.0 sigma 968 arcsec
+   bright15 R1400-S053 24.985 ('CC8T4Z2', 'G96') mjd 60616.33 mag 22.3 n=4 nd=2 chi2 9.2 sigma 4123 arcsec
+   bright15 R1400-S053 24.985 ('CG8HVJZ', 'G96') mjd 60566.32 mag 21.7 n=4 nd=2 chi2 9.0 sigma 3554 arcsec
+   other149 R1400-S058 26.3595 ('CC17YU2', 'G96') mjd 60590.29 mag 22.1 n=3 nd=2 chi2 8.5 sigma 1589 arcsec
+   other149 R1400-S066 26.17 ('CC8J162', 'G96') mjd 60615.30 mag 21.7 n=4 nd=2 chi2 11.7 sigma 727 arcsec
+   bright15 R1400-S068 24.0865 ('CC8RRK2', 'G96') mjd 60616.30 mag 21.9 n=4 nd=2 chi2 2.1 sigma 606 arcsec
+   other149 R1400-S082 25.4745 ('CC8RRN2', 'G96') mjd 60616.30 mag 21.8 n=4 nd=2 chi2 4.9 sigma 533 arcsec
+   other149 R1400-S086 26.301 ('CC8J172', 'G96') mjd 60615.30 mag 21.3 n=4 nd=2 chi2 1.1 sigma 585 arcsec
+   other149 R1400-S097 26.386 ('JnX51Ih', 'W84') mjd 60608.34 mag 21.9 n=3 nd=2 chi2 11.9 sigma 509 arcsec
+   other149 R1400-S099 26.435 ('CC8J172', 'G96') mjd 60615.30 mag 21.3 n=4 nd=2 chi2 8.7 sigma 975 arcsec
+   other149 R1400-S110 26.099 ('JnX51Ih', 'W84') mjd 60608.34 mag 21.9 n=3 nd=2 chi2 12.9 sigma 594 arcsec
+   other149 R1400-S116 26.4385 ('CC8RRN2', 'G96') mjd 60616.30 mag 21.8 n=4 nd=2 chi2 4.5 sigma 1262 arcsec
+   other149 R1400-S120 26.47 ('CC18DY2', 'G96') mjd 60590.31 mag 21.8 n=4 nd=2 chi2 7.8 sigma 1976 arcsec
+   other149 R1400-S124 26.02 ('Jm9v1If', 'W84') mjd 60579.29 mag 21.9 n=4 nd=2 chi2 3.8 sigma 477 arcsec
+   other149 R1400-S125 26.551 ('CC8J3J2', 'G96') mjd 60615.30 mag 21.5 n=3 nd=2 chi2 8.0 sigma 2007 arcsec
+   bright15 R1400-S126 24.8035 ('CC8J162', 'G96') mjd 60615.30 mag 21.7 n=4 nd=2 chi2 10.8 sigma 540 arcsec
+   other149 R1400-S131 25.665 ('CC18TG2', 'G96') mjd 60590.32 mag 22.0 n=4 nd=2 chi2 12.2 sigma 713 arcsec
+   other149 R1400-S149 26.073 ('CC8J172', 'G96') mjd 60615.30 mag 21.3 n=4 nd=2 chi2 9.2 sigma 707 arcsec
+   other149 R1400-S149 26.073 ('CC18DY2', 'G96') mjd 60590.31 mag 21.8 n=4 nd=2 chi2 7.9 sigma 682 arcsec
+   other149 R1400-S153 26.2005 ('CC8J172', 'G96') mjd 60615.30 mag 21.3 n=4 nd=2 chi2 10.4 sigma 738 arcsec
+   other149 R1400-S156 26.473 ('CC8J172', 'G96') mjd 60615.30 mag 21.3 n=4 nd=2 chi2 3.9 sigma 823 arcsec
+   other149 R1400-S160 25.634 ('CC8RUQ2', 'G96') mjd 60616.30 mag 21.8 n=4 nd=2 chi2 8.8 sigma 872 arcsec
+   other149 R1400-S160 25.634 ('CC18DY2', 'G96') mjd 60590.31 mag 21.8 n=4 nd=2 chi2 7.5 sigma 831 arcsec
+   other149 R1400-S163 26.218 ('CC8RRK2', 'G96') mjd 60616.30 mag 21.9 n=4 nd=2 chi2 9.7 sigma 1248 arcsec
+   strip50 R1400-D004 26.3465 ('CC8J162', 'G96') mjd 60615.30 mag 21.7 n=4 nd=2 chi2 3.8 sigma 817 arcsec
+   strip50 R1400-D004 26.3465 ('Jm9v1If', 'W84') mjd 60579.29 mag 21.9 n=4 nd=2 chi2 7.8 sigma 789 arcsec
+   strip50 R1400-D011 26.015 ('Jm9v1If', 'W84') mjd 60579.29 mag 21.9 n=4 nd=2 chi2 2.4 sigma 831 arcsec
+   strip50 R1400-D029 26.06 ('CC8RRN2', 'G96') mjd 60616.30 mag 21.8 n=4 nd=2 chi2 0.0 sigma 940 arcsec
+   strip50 R1400-D030 24.363 ('CC18DY2', 'G96') mjd 60590.31 mag 21.8 n=4 nd=2 chi2 12.6 sigma 473 arcsec
+   strip50 R1400-D036 26.263 ('CC18TF2', 'G96') mjd 60590.32 mag 22.0 n=4 nd=2 chi2 1.0 sigma 719 arcsec
+   strip50 R1400-D041 25.807 ('CC8T5C2', 'G96') mjd 60616.32 mag 22.8 n=4 nd=2 chi2 10.8 sigma 12114 arcsec
+   strip50 R1400-D041 25.807 ('CC8T5P2', 'G96') mjd 60616.32 mag 22.2 n=3 nd=2 chi2 9.9 sigma 12114 arcsec
+   strip50 R1400-D041 25.807 ('CC8T5U2', 'G96') mjd 60616.32 mag 22.1 n=4 nd=2 chi2 10.0 sigma 12114 arcsec
+   strip50 R1400-D043 26.227 ('CC8J3F2', 'G96') mjd 60615.30 mag 21.1 n=4 nd=2 chi2 9.6 sigma 404 arcsec
+   strip50 R1400-D048 26.269 ('CC8J3F2', 'G96') mjd 60615.30 mag 21.1 n=4 nd=2 chi2 5.6 sigma 545 arcsec
