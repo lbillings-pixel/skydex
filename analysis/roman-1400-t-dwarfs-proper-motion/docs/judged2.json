@@ -1,0 +1,60 @@
+{
+ "counts": {
+  "survivor": {
+   "cannot tell": 1,
+   "moved": 2
+  },
+  "moving control": {
+   "moved": 4
+  },
+  "still control": {
+   "not moved": 5
+  }
+ },
+ "big_movers": 0,
+ "big_movers_called_moved": null,
+ "still_called_moved": 0.0,
+ "check_works": null,
+ "kept": 3,
+ "rows": [
+  {
+   "item": 10,
+   "video_row": 481066,
+   "ra": 35.00776567025598,
+   "dec": -5.303476303430359,
+   "J": 22.66,
+   "offset": 0.62,
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "moved",
+   "note": "",
+   "dropped": false
+  },
+  {
+   "item": 5,
+   "video_row": 150902,
+   "ra": 34.236080463975156,
+   "dec": -4.5391685769969055,
+   "J": 23.5,
+   "offset": 0.39,
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "cannot tell",
+   "note": "leans moved; blob between marks, shift under claim",
+   "dropped": false
+  },
+  {
+   "item": 6,
+   "video_row": 1243896,
+   "ra": 37.09986236378049,
+   "dec": -4.1278701013726575,
+   "J": 24.2,
+   "offset": 0.34,
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "moved",
+   "note": "low confidence: OLD faint, extended up-left",
+   "dropped": false
+  }
+ ]
+}
