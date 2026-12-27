@@ -3,7 +3,7 @@ id: roman-1400-t-dwarfs-proper-motion
 name: '{n} T-dwarf candidates with measured motions in Roman images of the XMM-LSS field'
 batch_count: {n}
 short_description: '{n} T-dwarf candidates in the Roman XMM-LSS field, with motions measured since VISTA images; no spectra'
-claim: '{n} point sources in Roman program 1400 (XMM-LSS field) have the colours of T4 and later dwarfs and moved since the VISTA VIDEO images taken 10 to 17 years earlier. They are candidates: none has a spectrum. J is {jlo} to {jhi} (Vega), the motions are {pmlo} to {pmhi} mas/yr. All cuts were fixed before any candidate was seen; about {leak} ordinary stars are expected to pass them. One object, {v23}, was already called a likely brown dwarf from its colours (Varadaraj+2023), and {gold} was listed as a very distant galaxy candidate (GOLDRUSH). SIMBAD did not answer and was not checked for any of the {n}. Five are weaker than the rest: for {unsure} the image check could not tell whether it moved, {w_a} and {w_b} are at the faint limit, and {w_t2} and {w_t2b} have colours at the edge, where T2 or T3 is possible.'
+claim: '{n} point sources in Roman program 1400 (XMM-LSS field) have the colours of T4 and later dwarfs and moved since the VISTA VIDEO images taken 10 to 17 years earlier. They are candidates: none has a spectrum. J is {jlo} to {jhi} (Vega), the motions are {pmlo} to {pmhi} mas/yr. All cuts were fixed before any candidate was seen; about {leak} ordinary stars are expected to pass them. One object, {v23}, was already called a likely brown dwarf from its colours (Varadaraj+2023), and {gold} was listed as a very distant galaxy candidate (GOLDRUSH). SIMBAD did not answer and was not checked for any of the {n}. Five are weaker than the rest: for {unsure} the image check could not tell whether it moved, {w_a} and {w_b} are at the faint limit, and {w_t2} and {w_t2b} have colours at the edge, where T2 or T3 is possible. {nxw} more turned up after two corrections to the search; they are listed apart and are not in the {n}.'
 claim_type: candidate-detection
 status: candidate
 kind: brown-dwarf-candidates
@@ -26,6 +26,9 @@ summary_rows:
 - label: Weaker ones
   value: '5 of the {n}'
   dim: '{unsure} (image check undecided), {w_a} and {w_b} (5.3 sigma, faint limit; the second also looks wider than a star), {w_t2} and {w_t2b} (colours at the edge)'
+- label: Found after two corrections
+  value: '{nx} more, not counted in the {n}'
+  dim: '{xk1}, {xk2} and {xnew}; {xexp} were expected'
 - label: Ordinary stars expected to pass
   value: '{leak} (95 per cent upper bound {leaku})'
   dim: 'late M, L, thick-disc and halo stars; image faults and rare types not included; limit set in advance: 2.0'
@@ -33,8 +36,8 @@ summary_rows:
   value: '{fmn} of {fmt} compact galaxies ({fm} per cent)'
   dim: 'galaxies cannot move; measured once, on sky not used for tuning'
 - label: T4 to T9 dwarfs expected
-  value: '{exp7} ({e6lo} to {e6hi}), fewer than the {n} found'
-  dim: 'chance of {n} or more: {p26} per cent; the forecast was corrected after the {n} were known, first {exp0}'
+  value: '{exp8} ({e6lo} to {e6hi}), fewer than the {n} found'
+  dim: 'chance of {n} or more: {p26} per cent; the excess is in the east tile; the forecast, first {exp0}, was corrected after the {n} were known'
 - label: Blind image check (AI reviewers)
   value: '{moved} of {n} judged to have moved, 1 undecided'
   dim: 'controls: {mcok} of {nmc} moving stars and {scbad} of {nsc} still stars judged to have moved'
@@ -61,7 +64,11 @@ reproduce:
   - path: findings/code/roman-1400-t-dwarfs-proper-motion/prereg_colour.md
     label: Colour cuts and star-leak limit, written before any colour was seen
   - path: findings/code/roman-1400-t-dwarfs-proper-motion/leak_notes.md
-    label: Star leak and forecast, with amendments A4, A6 and A7
+    label: Star leak and forecast, with amendments A4, A6, A7 and A8
+  - path: findings/code/roman-1400-t-dwarfs-proper-motion/extra.csv
+    label: The sources found after two corrections, not counted among the candidates
+  - path: findings/code/roman-1400-t-dwarfs-proper-motion/prereg_rescue.md
+    label: Rules of the extra pass (amendment A8), written before it was run
 ---
 
 ## Result
@@ -74,6 +81,15 @@ T dwarfs are cool brown dwarfs. Late ones have Roman colours that ordinary stars
 Motions are in mas/yr; "sigma" is the size of the J shift over its error. Names give the place in Roman's images (2026.95). {two1} and {two2} lie on two J images; their motion uses both. If they are single T4 to T7 dwarfs, the brightest is about {dn} pc away and the faintest about {df} pc.
 
 **Five weaker ones.** {unsure}: the second image reviewer could not tell whether it moved. {w_a} and {w_b}: at the faint limit, 5.3 sigma where 5 is required. The VISTA image of {w_b} is also {wd} arcsec wide where stars have {ws}, our refit of it gives a shift of {wfit} arcsec against {wcat} in the catalogue, and it has no H position and no F213, so it may not be a single star. {w_t2} and {w_t2b}: inside the cuts, but F087-F129 is {e1} and {e2} where T4 and later should exceed 2.5; T2 or T3 is possible.
+
+## Found after two corrections
+The search missed sources in two ways. We compared the Y and J shifts as if the images were from the same years, which throws out fast movers. And the photometry looked for each source up to 0.3 arcsec from the wrong place, so {lk_no} of {lk_mv} moving sources were never tested on colour ({lw} per cent in the west tile, {lc} in the centre, {le} in the east). After the {n} were known, we wrote down one extra pass over the missed sources only, with the same cuts and zero points (A8, commit {h_a8}), and the number expected ({h_a8b}), and ran it once. It found {nx} where {xexp} were expected:
+
+| Source | J (Vega) | F129 (AB) | F106-F129 | F129-F146 | RA motion | Dec motion | Error | Years | Sigma |
+|---|---|---|---|---|---|---|---|---|---|
+{xtable}
+
+They are candidates like the {n}, but not counted with them. {xk1} and {xk2} were already known to us from the review when the pass was written, so only {xnew} is a new result of it. With the date-corrected rule {gx} of {gxt} compact galaxies seem to move. Blind image check: {xsum} (controls: {mc3ok} of {nmc3} moving and {sc3bad} of {nsc3} still ones judged to have moved). {xnew} is faint: it has no H position and is not detected in F087, so its motion rests on J and Y and one colour cut on the detection limit. In the sources searched nobody had called any of the three a brown dwarf or a distant galaxy, but all three are anonymous entries in survey catalogues; SIMBAD was not checked for them either, and VizieR only in part.
 
 ## How they were chosen
 **Colours.** F129-F146 below -0.10, F106-F129 above 0.38, F087-F129 above 2.0, F129-F213 below 0.05 and VIDEO J-H not red, with allowance for errors. The cuts come from published spectra only. T0 to T3 dwarfs are lost by design.
@@ -91,8 +107,6 @@ Motions are in mas/yr; "sigma" is the size of the J shift over its error. Names 
 
 **Y against J.** VISTA took Y and J in different years, so a real motion must look larger or smaller in Y by a factor that depends on the tile. {nmv} other moving sources give {rw}, {rc} and {re} (west, centre, east); the candidates' medians are {cw}, {cc} and {ce}. This was looked at after the selection.
 
-**What was lost.** {col} sources pass the colour cuts; {fmot} of them fail the motion test: {bld} are blended, {small} moved too little to tell and {rest} fail another rule. Two of these are bright: {l1} (J {l1j}) and {l2} (J {l2j}). They fail only because the test asks for equal shifts in Y and J, which we wrongly took to be from the same years; with the true dates they pass. They are probably the same kind of object, but the list was fixed before this was known, so they are not among the {n} and were not checked against earlier lists.
-
 **Planted T dwarfs.** {surv} per cent of T4 to T9 dwarfs with J in reach survive both steps. This was done in the catalogues, not in the images.
 
 **A known dwarf.** SHELLQs J022144.40-053008.6 (T2) moved by {t2off} arcsec in our data and fails the colour cuts, as a T2 should. No published T4 or later dwarf in the field is bright enough to test the whole search.
@@ -107,13 +121,13 @@ Motions are in mas/yr; "sigma" is the size of the J shift over its error. Names 
 | West | 10.8 | {xw} | {tw} |
 | Centre | 14.2 | {xc} | {tc} |
 | East | 16.6 | {xe} | {te} |
-| All | | {exp7} | {n} |
+| All | | {exp8} | {n} |
 
 Tiles are split half-way between their centres. Three candidates near an edge do not follow this split: {oth}, counted as centre, was measured on the west image, and {two1} and {two2}, counted as east, on both the centre and the east image.
 
-**More were found than expected.** The chance of {n} or more is {p26} per cent, and the east tile alone has {te} where {xe} are expected (chance {peast} per cent, before allowing for three tiles). This can be luck, a forecast that is too low, or objects of another kind in the list; we cannot tell which.
+**More were found than expected, and the excess is in the east tile.** The chance of {n} or more is {p26} per cent; the east tile alone has {te} where {xe} are expected (chance {peast} per cent, before allowing for three tiles). With both losses repaired, {fixt} ({fxlo} to {fxhi}) are expected and {nall} found, extra pass included (chance {pall} per cent). This can be luck, a forecast that is too low, or objects of another kind in the list; we cannot tell which.
 
-The first forecast was {exp0}. It was corrected three times after the {n} were known, for the tile dates, for missing motions and stars ({exp6}), and for the different years of Y and J, which lose fast movers ({exp7}); leak_notes.md has the steps (A4, A6, A7). Other published densities and disc heights give {e6lo} to {e6hi}. The number found does not confirm the sample. Cuts and list were not touched.
+The first forecast was {exp0}. It was corrected four times after the {n} were known, for the tile dates, for missing motions and stars ({exp6}), for the different years of Y and J, which lose fast movers ({exp7}), and for the sources never tested on colour ({exp8}); leak_notes.md has the steps (A4, A6 to A8). Other published densities and disc heights give {e6lo} to {e6hi}. The number found does not confirm the sample. Cuts and list were not touched.
 
 ## Caveats
 - **No spectra.** Colour and motion make other classes unlikely; they do not prove a T dwarf.
@@ -127,12 +141,12 @@ The first forecast was {exp0}. It was corrected three times after the {n} were k
 - **{gold}** is a distant-galaxy candidate in the same GOLDRUSH release. Its motion speaks against that.
 - For the other {nother} we found no claim, but several are anonymous entries in survey catalogues. **SIMBAD was not checked:** it failed on every try. Only part of VizieR was searched, and the other objects that Varadaraj+2023 rejected as dwarfs are not published.
 - A restricted list of T and Y candidates from public space-telescope data was posted on 26 December 2026 (Zenodo 25670802). Its field is not stated; it may overlap.
-- An earlier colour search for late T dwarfs in part of this field reached J of about 20 and found none (Lodieu+2009). roman-wfi-t-dwarf-candidates on Skydex (@pmcao) covers other Roman fields.
+- An earlier colour search for late T dwarfs in part of this field found none; its authors put its depth for point sources at J of about 20.0 (Lodieu+2009, arXiv 0902.3326, section 5.3). roman-wfi-t-dwarf-candidates on Skydex (@pmcao) covers other Roman fields.
 
 ## What would settle it
 Near-infrared spectra, first of the brightest ones. A second Roman epoch would settle the motion of the weak ones.
 
 ## Reproduce
-verify.py reapplies the colour cuts and the main motion rules to candidates.csv. The full plan, with every change, is in prereg_motion.md, prereg_colour.md, prereg_images.md and leak_notes.md. Hashes quoted inside those files are from the private copy of the history.
+verify.py reapplies the colour cuts and the main motion rules to candidates.csv. The full plan, with every change, is in the four prereg files and leak_notes.md. Hashes quoted inside those files are from the private copy of the history.
 
 Code and history: https://github.com/lbillings-pixel/skydex/tree/{pub_tip}/analysis/roman-1400-t-dwarfs-proper-motion
