@@ -106,7 +106,7 @@ def pop(num, MJ, rms, rho, hz, vel, cols, n=60000, dmax=2500, h87=None):
     q = rng.integers(0, len(cols), n); col = {b: np.array([c[b] for c in cols])[q] for b in BD}; F = Jv + .916 - np.array([c["J"] for c in cols])[q]; Yb = Jv + .916 + np.array([c["Y"] - c["J"] for c in cols])[q] + .347; Hj = np.array([c["H"] - c["J"] for c in cols])[q]
     if vel is None: pm = rng.normal(0, ns["S1"], (n, 2))
     else: U = np.c_[rng.normal(0, vel[1], n), rng.normal(-vel[0], vel[2], n), rng.normal(0, vel[3], n)] - [11, 12, 7]; pm = np.c_[U @ E_, U @ N_]
-    off = pm / 4.74 / d[:, None] * 15.4; ob = {b: off + rng.normal(size=(n, 2)) * sg(b, mm)[:, None] for b, mm in (("J", J), ("Y", Yb))}; hasY = rng.random(n) < np.interp(Yb, yx, yy)
+    off = pm / 4.74 / d[:, None] * SENS.get("base", 15.4); ob = {b: off + rng.normal(size=(n, 2)) * sg(b, mm)[:, None] for b, mm in (("J", J), ("Y", Yb))}; hasY = rng.random(n) < np.interp(Yb, yx, yy)
     hb = Jv + .916 + Hj + .24; hasH = rng.random(n) < np.interp(hb, [23.2, 24.6], [1, 0]); ob["H"] = off + rng.normal(size=(n, 2)) * sg("H", hb)[:, None]; r = np.hypot(*ob["J"].T); t = (r >= 5 * sg("J", J)) & (r >= .30) & (r < 2.5) & (hasY | hasH)
     for b, h, mm in (("Y", hasY, Yb), ("H", hasH, hb)): t &= ~h | ((np.hypot(*ob[b].T) >= 3 * sg(b, mm)) & (np.hypot(*(ob[b] - ob["J"]).T) <= 3 * np.hypot(sg(b, mm), sg("J", J))))
     t &= rng.random(n) < cj(F); t &= rng.random(n) < np.interp(F, [21, 22, 23, 24], c146); i = np.where(t)[0]

@@ -7,3 +7,8 @@ Deviations from the pre-registration text, none of which changes a cut or a limi
 - A partial-data run (half of F213) preceded the final one, to find errors in the code. One F213 catalogue was refused by the archive and skipped.
 Not looked up: mean lags 46 and 220 km/s, J error formula, VIDEO H completeness line.
 Not covered: faults seen only in images, rare types without a template.
+
+## Amendment A4 (after the selection): time gap by tile
+The forecast used one mean gap of 15.4 years. The VIDEO J stacks date from 2009.9-2010.9 (east), 2011.8-2013.7 (centre) and 2015.7-2016.7 (west). With 16.5, 14.2 and 10.7
+years the expected number is 16.7 T4+ and 0.02 stars (tiles.json), not 18.3 and 0.03. The motion test is in arcsec, so the cuts and the survivors do not change.
+Found 26 (6 west, 6 centre, 14 east) against 3.7, 6.0 and 7.0. This correction was made after the 26 were known and lowers the forecast, away from the number found.
