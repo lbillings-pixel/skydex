@@ -9,3 +9,9 @@ Written before the frozen cuts were applied to real sources and before any image
 - A survivor is dropped if (1) or (2) is judged "no" or (3) "not moved". "Cannot tell" stays, and is labelled so.
 - The check itself counts as working only if at least 80% of the moving controls with offsets above 0.5 arcsec are judged moved, and at most 10% of the still ones.
 - Then prior claims for every remaining object; known objects are reported as recovered, not as new.
+
+## Amendment A3 (before any image was seen)
+- A still control with both marks on one spot would give itself away. Still controls get a decoy mark at the offset of a random survivor, on the Roman or the VIDEO side at
+  random. The judge is told that red marks the claimed new place and blue the claimed old place and that some claims are false.
+- Question (2) is then "is there a source at the blue mark in OLD", and (3) "does the star sit at red in NEW and at blue in OLD".
+- VIDEO J stacks: the three deep tile images at ESO, taken in 2009-10 (east), 2011-13 (centre) and 2015-16 (west); motions per year use these dates, not one mean.
