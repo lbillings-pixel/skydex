@@ -1,0 +1,23 @@
+{
+ "video_row": 277642,
+ "separation_arcsec": 0.35,
+ "ra_video": 34.547363933520245,
+ "dec_video": -5.499012353714903,
+ "J_vega": 22.01,
+ "searched_in_first_run": false,
+ "F106_F129": 0.477,
+ "F129_F146": -0.224,
+ "F087_F129": 2.652,
+ "F129_F213": -0.486,
+ "J_H_vega": -0.88,
+ "cuts": {
+  "K1": true,
+  "K2": true,
+  "K3": true,
+  "K4": true,
+  "K5": true
+ },
+ "shift_J_arcsec": 0.052,
+ "sigma_J_arcsec": 0.042,
+ "passes_motion_size": false
+}
