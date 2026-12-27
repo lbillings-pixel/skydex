@@ -34,3 +34,14 @@ The rule that Y and J shifts agree therefore loses fast movers. Cuts and list st
    both fits. For 23 of the other 24 the refit and the catalogue agree within 0.05 arcsec, for row 1243896 within 0.13 (2 sigma); their motions are unchanged.
 4. Labels added: VIDEO row 1243896 looks wider than a star in J; rows 624226 and 1089603 have F087-F129 below the 2.5 expected of T4.
 The star leak was not redone. Its model of L and thick-disc stars also assumed equal dates, which overstates the number that pass the motion test, so the leak is not understated.
+
+## Amendment A8 (after red-team review 1 and an audit by the owner's supervising session): sources never tested, extra pass, names
+Rules in prereg_rescue.md, written and committed before the pass. Results:
+1. 11,472 of 110,307 point sources had no Roman photometry because it was looked up at a place up to 0.3 arcsec wrong; 204 of 3,068 moving sources were among them, most in the west tile
+   (rescue_count.json). In the forecast this lowers 19.1 (A7) to 17.3, range 12.4 to 20.4; survival 23 per cent. Chance of 26 or more: 3 per cent; 14 or more in the east: 0.9 per cent.
+2. Compact galaxies with the date-corrected rule: 38 of 42,046 pass in the evaluation cells (limit set beforehand: 0.3 per cent).
+3. Extra pass, run once: 342 sources in scope, 3 pass the colour cuts (rescue.json); 6.3 were expected. Two of them were known before. With both losses repaired 23.6 are expected in all
+   (17.5 to 28.1) and 29 are found.
+4. Outside the scope and not opened: 6 searched sources that failed only because rule e was applied at the wrong place. 8 others passed rule e only at the wrong place; none of the 26 is among them.
+5. Blind image check of the 3 with 12 controls of the first review, fresh judge: all 3 moved; moving controls 6 of 6, still controls 0 of 6 (judged3.json).
+6. Names and coordinates now are Roman's own F129 positions (places.py); 25 of the 26 names changed in the last digits.

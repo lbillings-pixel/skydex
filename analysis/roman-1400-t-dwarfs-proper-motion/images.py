@@ -1,5 +1,6 @@
 """Blind image check (docs/prereg_images.md, amendment A3).
 usage: images.py plan <eight arguments of leak.py, the last being survivors.json> <F129 catalogue dir> <plan.json>
+       images.py extra <rescue.json> <places.json> <F129 catalogue dir> <first plan.json> <img_key2.json> <first cutout dir> <new plan.json> <new cutout dir>   (amendment A8)
        images.py roman <loop/tools> <plan.json> <cutout dir>
        images.py panels <plan.json> <cutout dir> <out dir> <key.json> <VIDEO J stack> [...]"""
 import glob, json, sys
@@ -42,6 +43,23 @@ def plan(a):
         if kind == "still control": z = A[int(rng.choice(real)), 8:10]; off = z.tolist()       # A3: decoy offset of a survivor, on a random side
         P.append(dict(kind=kind, vid=int(vid[i]), J=float(J[i]), video=[float(ra), float(de)], true_offset=o.tolist(), shown_offset=off, decoy=("first" if rng.random() < .5 else "second") if kind == "still control" else None, file=Path(best[1]).stem, roman=best[2:4], match=best[4], fit=fit(cat(best[1]), best[2], best[3]), edge=float(best[0])))
     json.dump(P, open(out, "w"), indent=1); print({k: sum(p["kind"] == k for p in P) for k in ("survivor", "moving control", "still control")}, "images", len({p["file"] for p in P}), "smallest edge", round(min(p["edge"] for p in P)))
+def extra(rf, plf, cdir, p1, k2, cd1, out, cd2):
+    """A8: the extra sources, found in each exposure at their measured Roman place, with 6 moving and 6 still controls of the first review that the second one did not use"""
+    import pyarrow.parquet as pq, shutil
+    S = json.load(open(rf))["rows"]; L = json.load(open(plf)); P1 = json.load(open(p1)); used = {v["vid"] for v in json.load(open(k2)).values()}; rng = np.random.default_rng(1404); P = []; cd2 = Path(cd2); cd2.mkdir(parents=True, exist_ok=True); best = {}
+    for f in sorted(glob.glob(cdir + "/r0140001*_f129.parquet")):
+        t = pq.read_table(f, columns=["ra_psf", "dec_psf", "x_psf", "y_psf", "psf_flux", "psf_flux_err"]); c = {k: t[k].to_numpy(zero_copy_only=False).astype(float) for k in t.column_names}; ok = np.isfinite(sum(c.values())); c = {k: v[ok] for k, v in c.items()}
+        for r in S:
+            q = L[str(r["video_row"])]
+            if not len(c["ra_psf"]) or not (c["ra_psf"].min() < q["ra"] < c["ra_psf"].max() and c["dec_psf"].min() < q["dec"] < c["dec_psf"].max()): continue
+            d = np.hypot((c["ra_psf"] - q["ra"]) * np.cos(np.radians(q["dec"])), c["dec_psf"] - q["dec"]) * 3600; j = int(np.argmin(d)); e = min(c["x_psf"][j], c["y_psf"][j], 4087 - c["x_psf"][j], 4087 - c["y_psf"][j])
+            if d[j] < .1 and (r["video_row"] not in best or min(e, 80) > min(best[r["video_row"]][0], 80)): best[r["video_row"]] = (e, Path(f).stem, float(c["ra_psf"][j]), float(c["dec_psf"][j]), float(d[j]), fit(c, c["ra_psf"][j], c["dec_psf"][j]))
+    for r in S:
+        e, f, ra, de, d, ft = best[r["video_row"]]; o = r["offset_arcsec"]["J"]; P.append(dict(kind="survivor", vid=r["video_row"], J=r["J_eso"], video=[r["ra_video"], r["dec_video"]], true_offset=o, shown_offset=o, decoy=None, file=f, roman=[ra, de], match=d, fit=ft, edge=float(e)))
+    for kind in ("moving control", "still control"):
+        pool = [n for n, p in enumerate(P1) if p["kind"] == kind and p["vid"] not in used and (Path(cd1) / f"r{n}.npy").exists()]; big = [n for n in pool if kind[0] == "m" and np.hypot(*P1[n]["true_offset"]) > .5]; rest = [n for n in pool if n not in big]
+        for n in big + [int(x) for x in rng.permutation(rest)[:6 - len(big)]]: shutil.copy(Path(cd1) / f"r{n}.npy", cd2 / f"r{len(P)}.npy"); P.append(P1[n])
+    json.dump(P, open(out, "w"), indent=1); print([(p["kind"], p["J"].__round__(2)) for p in P if p["kind"] != "survivor"], len(P))
 def roman(tools, pf, cd):
     import asdf
     from scipy.ndimage import map_coordinates
@@ -84,4 +102,4 @@ def panels(pf, cd, out, key, *stacks):
             ax[q].set_title(f"item {num}: {t}", fontsize=11); ax[q].set_xticks(range(-4, 5)); ax[q].set_yticks(range(-4, 5)); ax[q].grid(alpha=.15); ax[q].tick_params(labelsize=7)
         fig.tight_layout(); fig.savefig(out / f"item_{num:02d}.png", dpi=75); plt.close(fig); K[num] = dict(n=int(n), kind=p["kind"], vid=p["vid"], offset=float(np.hypot(*p["true_offset"])), stack=V[n][1])
     json.dump(K, open(key, "w"), indent=1); print("items", len(K))
-if __name__ == "__main__": {"plan": lambda a: plan(a), "roman": lambda a: roman(*a), "panels": lambda a: panels(*a)}[sys.argv[1]](sys.argv[2:])
+if __name__ == "__main__": {"plan": lambda a: plan(a), "extra": lambda a: extra(*a), "roman": lambda a: roman(*a), "panels": lambda a: panels(*a)}[sys.argv[1]](sys.argv[2:])

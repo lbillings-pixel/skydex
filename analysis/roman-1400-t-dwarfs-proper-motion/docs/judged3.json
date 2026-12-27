@@ -1,0 +1,59 @@
+{
+ "counts": {
+  "survivor": {
+   "moved": 3
+  },
+  "moving control": {
+   "moved": 6
+  },
+  "still control": {
+   "not moved": 6
+  }
+ },
+ "big_movers": 2,
+ "big_movers_called_moved": 1.0,
+ "still_called_moved": 0.0,
+ "check_works": true,
+ "kept": 3,
+ "rows": [
+  {
+   "item": 13,
+   "video_row": 1169020,
+   "ra": 36.87565285621565,
+   "dec": -4.51924260663027,
+   "J": 21.74,
+   "offset": 1.13,
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "moved",
+   "note": "NEW source very compact, centre about 0.0,0.1",
+   "dropped": false
+  },
+  {
+   "item": 9,
+   "video_row": 457041,
+   "ra": 34.967775914878416,
+   "dec": -4.356893007983096,
+   "J": 22.2,
+   "offset": 0.79,
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "moved",
+   "note": "OLD centre about 0.2 right of blue mark",
+   "dropped": false
+  },
+  {
+   "item": 8,
+   "video_row": 1244004,
+   "ra": 37.05065237814965,
+   "dec": -4.004336160388877,
+   "J": 23.95,
+   "offset": 0.38,
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "moved",
+   "note": "small shift, OLD noisy, slightly elongated; medium confidence",
+   "dropped": false
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "850794": {
+  "name": "J022415.78-052037.0",
+  "ra": 36.065765,
+  "dec": -5.343619,
+  "exposures": 7,
+  "largest_scatter_arcsec": 0.015
+ },
+ "925447": {
+  "name": "J022505.71-052051.0",
+  "ra": 36.27381,
+  "dec": -5.347501,
+  "exposures": 6,
+  "largest_scatter_arcsec": 0.009
+ },
+ "244859": {
+  "name": "J021738.26-050442.4",
+  "ra": 34.409423,
+  "dec": -5.078453,
+  "exposures": 2,
+  "largest_scatter_arcsec": 0.004
+ },
+ "624226": {
+  "name": "J022138.82-040624.7",
+  "ra": 35.411787,
+  "dec": -4.106863,
+  "exposures": 4,
+  "largest_scatter_arcsec": 0.014
+ },
+ "546016": {
+  "name": "J022051.20-051440.5",
+  "ra": 35.213368,
+  "dec": -5.244585,
+  "exposures": 4,
+  "largest_scatter_arcsec": 0.005
+ },
+ "345375": {
+  "name": "J021837.24-045001.6",
+  "ra": 34.655201,
+  "dec": -4.833785,
+  "exposures": 1,
+  "largest_scatter_arcsec": 0.0
+ },
+ "481066": {
+  "name": "J022001.83-051812.8",
+  "ra": 35.00764,
+  "dec": -5.303564,
+  "exposures": 2,
+  "largest_scatter_arcsec": 0.0
+ },
+ "1089603": {
+  "name": "J022637.94-040625.0",
+  "ra": 36.658096,
+  "dec": -4.106947,
+  "exposures": 6,
+  "largest_scatter_arcsec": 0.008
+ },
+ "225855": {
+  "name": "J021732.95-042403.8",
+  "ra": 34.387303,
+  "dec": -4.40107,
+  "exposures": 2,
+  "largest_scatter_arcsec": 0.0
+ },
+ "841799": {
+  "name": "J022410.68-050049.5",
+  "ra": 36.044528,
+  "dec": -5.013758,
+  "exposures": 5,
+  "largest_scatter_arcsec": 0.007
+ },
+ "183495": {
+  "name": "J021700.92-044035.7",
+  "ra": 34.253868,
+  "dec": -4.676594,
+  "exposures": 2,
+  "largest_scatter_arcsec": 0.002
+ },
+ "1130158": {
+  "name": "J022710.58-044814.6",
+  "ra": 36.794108,
+  "dec": -4.804057,
+  "exposures": 5,
+  "largest_scatter_arcsec": 0.008
+ },
+ "150902": {
+  "name": "J021656.63-043221.4",
+  "ra": 34.235973,
+  "dec": -4.539294,
+  "exposures": 3,
+  "largest_scatter_arcsec": 0.003
+ },
+ "1053409": {
+  "name": "J022623.51-043459.9",
+  "ra": 36.597972,
+  "dec": -4.583308,
+  "exposures": 5,
+  "largest_scatter_arcsec": 0.005
+ },
+ "331883": {
+  "name": "J021832.81-042303.0",
+  "ra": 34.636718,
+  "dec": -4.384178,
+  "exposures": 3,
+  "largest_scatter_arcsec": 0.05
+ },
+ "1234570": {
+  "name": "J022807.26-041238.5",
+  "ra": 37.03027,
+  "dec": -4.210696,
+  "exposures": 5,
+  "largest_scatter_arcsec": 0.004
+ },
+ "942971": {
+  "name": "J022522.58-041218.6",
+  "ra": 36.344084,
+  "dec": -4.205192,
+  "exposures": 4,
+  "largest_scatter_arcsec": 0.013
+ },
+ "1238321": {
+  "name": "J022818.57-045010.8",
+  "ra": 37.077377,
+  "dec": -4.836347,
+  "exposures": 4,
+  "largest_scatter_arcsec": 0.012
+ },
+ "660982": {
+  "name": "J022211.28-041234.2",
+  "ra": 35.547033,
+  "dec": -4.209504,
+  "exposures": 6,
+  "largest_scatter_arcsec": 0.01
+ },
+ "948176": {
+  "name": "J022522.62-043825.1",
+  "ra": 36.344253,
+  "dec": -4.640319,
+  "exposures": 3,
+  "largest_scatter_arcsec": 0.006
+ },
+ "1100436": {
+  "name": "J022648.94-040319.2",
+  "ra": 36.703941,
+  "dec": -4.055342,
+  "exposures": 6,
+  "largest_scatter_arcsec": 0.009
+ },
+ "1088019": {
+  "name": "J022642.55-045628.9",
+  "ra": 36.677322,
+  "dec": -4.941389,
+  "exposures": 4,
+  "largest_scatter_arcsec": 0.004
+ },
+ "738707": {
+  "name": "J022309.08-043933.0",
+  "ra": 35.787866,
+  "dec": -4.659179,
+  "exposures": 6,
+  "largest_scatter_arcsec": 0.008
+ },
+ "1110230": {
+  "name": "J022651.82-043244.4",
+  "ra": 36.715942,
+  "dec": -4.545681,
+  "exposures": 4,
+  "largest_scatter_arcsec": 0.01
+ },
+ "687701": {
+  "name": "J022232.43-045458.2",
+  "ra": 35.635144,
+  "dec": -4.916194,
+  "exposures": 5,
+  "largest_scatter_arcsec": 0.012
+ },
+ "1243896": {
+  "name": "J022823.96-040740.6",
+  "ra": 37.099858,
+  "dec": -4.127968,
+  "exposures": 4,
+  "largest_scatter_arcsec": 0.01
+ },
+ "1169020": {
+  "name": "J022730.12-043110.0",
+  "ra": 36.87553,
+  "dec": -4.51947,
+  "exposures": 5,
+  "largest_scatter_arcsec": 0.011
+ },
+ "457041": {
+  "name": "J021952.33-042124.9",
+  "ra": 34.968054,
+  "dec": -4.356919,
+  "exposures": 3,
+  "largest_scatter_arcsec": 0.006
+ },
+ "1244004": {
+  "name": "J022812.15-040015.5",
+  "ra": 37.05064,
+  "dec": -4.004312,
+  "exposures": 3,
+  "largest_scatter_arcsec": 0.005
+ }
+}
