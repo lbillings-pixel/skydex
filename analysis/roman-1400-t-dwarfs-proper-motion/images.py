@@ -69,7 +69,8 @@ def panels(pf, cd, out, key, *stacks):
                 ra, de = p["video"]; cd_ = np.cos(np.radians(de)); o = p["true_offset"]; E, N = np.meshgrid(G + o[0], G + o[1]); px, py = w.all_world2pix(ra + E.ravel() / 3600 / cd_, de + N.ravel() / 3600, 0)   # centred on the Roman place, VIDEO frame
                 if px.min() < 2 or py.min() < 2 or px.max() > d.shape[1] - 3 or py.max() > d.shape[0] - 3: continue
                 v = map_coordinates(d, [py, px], order=1).reshape(E.shape)
-                if np.count_nonzero(v) > .9 * v.size and (n not in V or np.std(v) < np.std(V[n][0]) * .5): V[n] = (v, Path(s).name)
+                big = d[int(py.min()):int(py.max()) + 1, int(px.min()):int(px.max()) + 1]; noise = 1.4826 * np.median(abs(big - np.median(big)))
+                if noise > .3 and (n not in V or np.std(v) < np.std(V[n][0]) * .5): V[n] = (v, Path(s).name)
     order = np.random.default_rng(20261227).permutation(len(P)); K = {}
     for num, n in enumerate(order, 1):
         p = P[n]

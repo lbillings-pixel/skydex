@@ -15,3 +15,9 @@ Written before the frozen cuts were applied to real sources and before any image
   random. The judge is told that red marks the claimed new place and blue the claimed old place and that some claims are false.
 - Question (2) is then "is there a source at the blue mark in OLD", and (3) "does the star sit at red in NEW and at blue in OLD".
 - VIDEO J stacks: the three deep tile images at ESO, taken in 2009-10 (east), 2011-13 (centre) and 2015-16 (west); motions per year use these dates, not one mean.
+
+## Amendment A5 (after the first review; item 26 only fails through a tool fault)
+Result of the review: 13 of 13 moving controls called moved (only 2 had offsets above 0.5 arcsec), 0 of 13 still ones; 25 of 26 survivors kept. Item 26 (VIDEO row 481066) was drawn
+from the edge of a stack that holds filler noise there (noise 0.09 against 1 to 1.8 in real data). Fix: stacks with noise under 0.3 at the place are not used.
+Second review by another fresh agent: item 26, the two least certain survivors (items 5 and 29), 4 moving and 5 still controls, new numbers and order. Same rules: a "no" drops
+any of the three. No other survivor is reviewed again.
