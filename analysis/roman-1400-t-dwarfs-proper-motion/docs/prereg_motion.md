@@ -34,3 +34,9 @@ Limits: Y, J and H were taken over the same years, so rule b guards against nois
 Aim: under 0.5% (95% upper limit) in A compact and in B for J brighter than 24.2 AB, all bins together; C added. If calibration cells already show
 more, the 5 s and 0.15 arcsec limits may only be RAISED, by an amendment committed before the evaluation run. If the evaluation run misses the aim, the
 result is reported as it is; no second evaluation run on the same cells. Either way: stop and show the owner.
+
+## Amendment A1 (before any offset statistic or rate was seen)
+1. ESO's 2 arcsec aperture magnitudes are not plain AB: against the Edinburgh archive's Vega magnitudes, bright stars give +0.947 (Y), +1.192 (J), +2.051 (Ks)
+   (zpcol.py, docs/zpcol.json), i.e. AB plus lost light plus a small archive difference. The M0-M3 box uses these to reach Vega colours. The J limits
+   written "AB" (22 to 24.2) are ESO aperture magnitudes as catalogued.
+2. A source seen in several overlapping Roman exposures is tested in each; it counts as a pass if it passes in any. This raises the false rate, never lowers it.
