@@ -48,4 +48,5 @@ if __name__ == "__main__":
     page = Path(sys.argv[2]).read_text("utf8"); v = values(A, ok); want = (A / "template.md").read_text("utf8").format_map(v).rstrip("\n").split("\n"); got = page.rstrip("\n").split("\n"); fence = [i for i, l in enumerate(got) if l == "---"][:2]; wf = [i for i, l in enumerate(want) if l == "---"][:2]
     for part, g, q in (("front matter", got[:fence[1]], want[:wf[1]]), ("body", got[fence[1]:], want[wf[1]:])):
         diff = [(x, y) for x, y in zip(g, q) if x != y]; ok(not diff and len(g) == len(q), f"{part}: {len(q)} lines agree with the tables"); [print("   page: ", x[:160], "\n   table:", y[:160]) for x, y in diff[:5]]
+    tl = [[float(x) for x in l.split("|")[3:5]] for l in got if l.startswith(("| West", "| Centre", "| East", "| All"))]; ok(len(tl) == 4 and all(abs(sum(r[i] for r in tl[:3]) - tl[3][i]) < .16 for i in (0, 1)), "tile rows of the page add up to its last row")
     ok(sum(l.startswith("| J02") for l in got) == v["n"], "one table row per candidate"); print("failed:", bad); sys.exit(bad > 0)

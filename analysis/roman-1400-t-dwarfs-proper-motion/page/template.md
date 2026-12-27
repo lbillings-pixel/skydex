@@ -107,7 +107,7 @@ Motions are in mas/yr; "sigma" is the size of the J shift over its error. Names 
 | West | 10.8 | {xw} | {tw} |
 | Centre | 14.2 | {xc} | {tc} |
 | East | 16.6 | {xe} | {te} |
-| All | | {exp6} | {n} |
+| All | | {exp7} | {n} |
 
 Tiles are split half-way between their centres. Three candidates near an edge do not follow this split: {oth}, counted as centre, was measured on the west image, and {two1} and {two2}, counted as east, on both the centre and the east image.
 
