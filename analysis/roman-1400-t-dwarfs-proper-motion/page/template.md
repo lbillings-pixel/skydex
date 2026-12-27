@@ -13,7 +13,7 @@ discovered_date: '2026-12-27'
 viewer: figure
 images:
   figure: findings/assets/roman-1400-t-dwarfs-proper-motion/figure.webp
-  figure_caption: 'Top: the brightest candidate and the one of median J, in VISTA J and Roman F129 (6 arcsec wide, north up, east left; blue: old place, red: new place). Bottom left: Roman colours; dashed lines: two of the cuts. Bottom right: motions'
+  figure_caption: 'Top: the brightest candidate and the one of median J, in VISTA J and Roman F129 (6 arcsec wide, north up, east left; blue: old place, red: new place). Bottom left: Roman colours; dashed lines: two of the cuts. Bottom right: motions, and the drift expected of old-disc stars'
 coords:
   ra_deg: 35.5
   dec_deg: -4.8
@@ -65,7 +65,7 @@ reproduce:
 ---
 
 ## Result
-T dwarfs are cool brown dwarfs. Late ones have Roman colours that ordinary stars lack, and the near ones drift across the sky. We looked for point sources in the 4.9 sq deg shared by Roman program 1400 and the deep VISTA VIDEO survey that show both.
+T dwarfs are cool brown dwarfs. Late ones have Roman colours that ordinary stars lack, and the near ones drift across the sky. We looked for point sources in the area shared by Roman program 1400 and the deep VISTA VIDEO survey ({area} sq deg, bad areas taken out) that show both.
 
 | Candidate | J (Vega) | F129 (AB) | F106-F129 | F129-F146 | RA motion | Dec motion | Error | Years | Sigma |
 |---|---|---|---|---|---|---|---|---|---|
@@ -122,7 +122,7 @@ The forecast changed twice after the {n} were known. The first was {exp0}, with 
 - An earlier colour search for late T dwarfs in part of this field reached J of about 20 and found none (Lodieu+2009). roman-wfi-t-dwarf-candidates on Skydex (@pmcao) covers other Roman fields.
 
 ## What would settle it
-Near-infrared spectra, first of the brightest ones. A second Roman epoch would settle the motion of the four weaker ones.
+Near-infrared spectra, first of the brightest ones. A second Roman epoch would settle the motion of the weak ones.
 
 ## Reproduce
 verify.py reapplies the colour cuts and the main motion rules to candidates.csv. The full plan, with every change, is in prereg_motion.md, prereg_colour.md, prereg_images.md and leak_notes.md. Hashes quoted inside those files are from the private copy of the history.

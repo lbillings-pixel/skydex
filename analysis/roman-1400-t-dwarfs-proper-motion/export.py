@@ -15,7 +15,7 @@ for r in FN:
     if "cannot tell" in q: note.append("image check could not tell whether it moved")
     if r["n_sigma"] < 5.5: note.append("faint limit: motion only %.1f sigma" % r["n_sigma"])
     if r["F129_F146"] > -.105: note.append("colours nearer T2 than T4")
-    rows.append(dict(name=name(ra, de), ra_deg_2026_95=f"{ra:.6f}", dec_deg_2026_95=f"{de:.6f}", video_row=r["video_row"], ra_deg_video=f'{r["ra"]:.6f}', dec_deg_video=f'{r["dec"]:.6f}', years=r["years"], **{f"{b}_eso": f3(v[b + "_eso"]) for b in "YJH"},
+    rows.append(dict(name=name(ra, de), ra_deg_2026_95=f"{ra:.6f}", dec_deg_2026_95=f"{de:.6f}", video_row=r["video_row"], ra_deg_video=f'{r["ra"]:.6f}', dec_deg_video=f'{r["dec"]:.6f}', years=r["years"], **{f"{b}_eso": f"{v[b + '_eso']:.4f}" for b in "YJH"},
         **{f"d{x}_{b}_arcsec": f3(o[b][i]) for b in "JHY" for i, x in enumerate(("ra", "dec"))}, sigma_J_arcsec=f3(r["offset"] / r["n_sigma"] if 0 else max(float(np.interp(r["J_eso"], S["J"]["m"], S["J"]["s"])), .035)), pm_ra_mas_yr=r["pm_ra"], pm_dec_mas_yr=r["pm_dec"], pm_mas_yr=r["pm"], pm_err_mas_yr=r["pm_err"],
         **{b: f3(v["mag"][b]) for b in BD}, **{b + "_err": f3(v["mag_err"][b]) for b in BD}, **{b + "_n": v["n_exp"][b] for b in BD}, image_review_1=q[0], image_review_2=q[1], weak="; ".join(note)))
 with open(E / "candidates.csv", "w", newline="\n", encoding="utf8") as f: w = csv.DictWriter(f, rows[0]); w.writeheader(); w.writerows(rows)

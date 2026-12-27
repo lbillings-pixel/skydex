@@ -15,7 +15,7 @@ Found 26 (6 west, 6 centre, 14 east) against 3.7, 6.0 and 7.0. This correction w
 
 ## Amendment A6 (after the 26 were known): forecast corrected
 Asked for by the owner's supervising session after the count was known. Cuts and list unchanged (forecast.py, forecast.json).
-1. J detection was looked up at each star's F129. T dwarfs are about 0.5 mag brighter in J (AB) than in F129, ordinary stars about 0.2. Now looked up at J: 16.6 becomes 17.8.
+1. J detection was looked up at each star's F129. T dwarfs are about 0.5 mag brighter in J (AB) than in F129, ordinary stars about 0.2. Now looked up at J: 16.6 (16.65; 16.7 in A4) becomes 17.8.
 2. The Sun's motion and the disc's drift were left out. Now Soubiran+2003 velocities relative to the Sun, and the Sun's U and W from Schoenrich+2010: 20.7.
 3. The thick disc was left out for T dwarfs. Now 12% locally, 900 pc, taken out of the published density, which counts all stars: 24.7.
 Range 18.0 to 28.8 (disc height 200 or 400 pc, or the densities of Best+2021). All three steps raise the forecast towards the 26 found, so the agreement is not an independent test.
