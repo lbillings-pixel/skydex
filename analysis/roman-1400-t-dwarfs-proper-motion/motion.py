@@ -111,5 +111,6 @@ def run(mode, pz, sj, out):
         if isinstance(v, dict) and "0-22" in v:
             print(k); [print("  ", x, {i: (round(j, 5) if isinstance(j, float) else j) for i, j in y.items()}) for x, y in v.items()]
         else: print(k, v)
-if sys.argv[1] == "pairs": pairs(*sys.argv[2:])
+if __name__ != "__main__": pass
+elif sys.argv[1] == "pairs": pairs(*sys.argv[2:])
 else: run(*sys.argv[1:])

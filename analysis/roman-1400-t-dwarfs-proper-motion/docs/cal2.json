@@ -1,0 +1,235 @@
+{
+ "min_offset": 0.3,
+ "n_sigma": 5.0,
+ "compact_fwhm": 0.4635401070117951,
+ "sigma_J": {
+  "21": 0.037,
+  "22": 0.037,
+  "23": 0.039,
+  "23.7": 0.051,
+  "24.2": 0.065
+ },
+ "A_all": {
+  "0-22": {
+   "tested": 40457,
+   "untestable": 0.041,
+   "a": 2225,
+   "abc": 411,
+   "all": 337,
+   "rate": 0.00833,
+   "upper95": 0.00911
+  },
+  "22-23": {
+   "tested": 52617,
+   "untestable": 0.083,
+   "a": 1251,
+   "abc": 177,
+   "all": 108,
+   "rate": 0.00205,
+   "upper95": 0.00241
+  },
+  "23-23.7": {
+   "tested": 64408,
+   "untestable": 0.117,
+   "a": 1296,
+   "abc": 203,
+   "all": 115,
+   "rate": 0.00179,
+   "upper95": 0.00208
+  },
+  "23.7-24.2": {
+   "tested": 64573,
+   "untestable": 0.125,
+   "a": 1808,
+   "abc": 275,
+   "all": 150,
+   "rate": 0.00232,
+   "upper95": 0.00266
+  },
+  "0-24.2": {
+   "tested": 222055,
+   "untestable": 0.099,
+   "a": 6580,
+   "abc": 1066,
+   "all": 710,
+   "rate": 0.0032,
+   "upper95": 0.0034
+  },
+  "direction": {
+   "expected_E_N": [
+    0.65,
+    -0.76
+   ],
+   "along": 408,
+   "against": 302,
+   "false_rate_2x_against": 0.00272,
+   "upper95": 0.00299
+  },
+  "passes": {
+   "offsets": [
+    0,
+    625,
+    52,
+    16,
+    10,
+    7
+   ],
+   "mean_direction_E_N": [
+    0.07,
+    -0.09
+   ],
+   "isotropic_1sigma": 0.03
+  }
+ },
+ "A_compact": {
+  "0-22": {
+   "tested": 324,
+   "untestable": 0.138,
+   "a": 110,
+   "abc": 29,
+   "all": 0,
+   "rate": 0.0,
+   "upper95": 0.0092
+  },
+  "22-23": {
+   "tested": 3996,
+   "untestable": 0.124,
+   "a": 281,
+   "abc": 55,
+   "all": 3,
+   "rate": 0.00075,
+   "upper95": 0.00194
+  },
+  "23-23.7": {
+   "tested": 14020,
+   "untestable": 0.166,
+   "a": 446,
+   "abc": 89,
+   "all": 19,
+   "rate": 0.00136,
+   "upper95": 0.00199
+  },
+  "23.7-24.2": {
+   "tested": 25795,
+   "untestable": 0.169,
+   "a": 618,
+   "abc": 139,
+   "all": 32,
+   "rate": 0.00124,
+   "upper95": 0.00167
+  },
+  "0-24.2": {
+   "tested": 44135,
+   "untestable": 0.164,
+   "a": 1455,
+   "abc": 312,
+   "all": 54,
+   "rate": 0.00122,
+   "upper95": 0.00153
+  },
+  "direction": {
+   "expected_E_N": [
+    0.65,
+    -0.76
+   ],
+   "along": 28,
+   "against": 26,
+   "false_rate_2x_against": 0.00118,
+   "upper95": 0.00163
+  },
+  "passes": {
+   "offsets": [
+    0,
+    43,
+    4,
+    0,
+    2,
+    5
+   ],
+   "mean_direction_E_N": [
+    0.02,
+    0.04
+   ],
+   "isotropic_1sigma": 0.1
+  }
+ },
+ "B_red_stars": {
+  "0-22": {
+   "tested": 208,
+   "untestable": 0.019,
+   "a": 13,
+   "abc": 13,
+   "all": 12,
+   "rate": 0.05769,
+   "upper95": 0.0918
+  },
+  "22-23": {
+   "tested": 534,
+   "untestable": 0.048,
+   "a": 27,
+   "abc": 20,
+   "all": 19,
+   "rate": 0.03558,
+   "upper95": 0.05177
+  },
+  "23-23.7": {
+   "tested": 440,
+   "untestable": 0.118,
+   "a": 21,
+   "abc": 11,
+   "all": 7,
+   "rate": 0.01591,
+   "upper95": 0.02967
+  },
+  "23.7-24.2": {
+   "tested": 378,
+   "untestable": 0.222,
+   "a": 26,
+   "abc": 6,
+   "all": 3,
+   "rate": 0.00794,
+   "upper95": 0.02038
+  },
+  "0-24.2": {
+   "tested": 1560,
+   "untestable": 0.113,
+   "a": 87,
+   "abc": 50,
+   "all": 41,
+   "rate": 0.02628,
+   "upper95": 0.03397
+  },
+  "direction": {
+   "expected_E_N": [
+    0.65,
+    -0.76
+   ],
+   "along": 41,
+   "against": 0,
+   "false_rate_2x_against": 0.0,
+   "upper95": 0.00384
+  },
+  "passes": {
+   "offsets": [
+    0,
+    36,
+    5,
+    0,
+    0,
+    0
+   ],
+   "mean_direction_E_N": [
+    0.52,
+    -0.69
+   ],
+   "isotropic_1sigma": 0.11
+  }
+ },
+ "C_random_places": {
+  "places": 139413,
+  "paired": 131,
+  "all": 57,
+  "rate": 0.00040885713670891523,
+  "upper95": 0.0005097479701854923
+ }
+}

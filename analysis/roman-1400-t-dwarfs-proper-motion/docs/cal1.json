@@ -1,0 +1,156 @@
+{
+ "compact_fwhm": 0.4632228215535482,
+ "sigma_J": {
+  "21": 0.088,
+  "22": 0.088,
+  "23": 0.088,
+  "23.7": 0.088,
+  "24.2": 0.088
+ },
+ "A_all": {
+  "0-22": {
+   "tested": 40457,
+   "untestable_blend": 0.041,
+   "pass_a": 1600,
+   "pass_ab": 1480,
+   "pass_all": 211,
+   "rate": 0.005215413896235509,
+   "upper95": 0.005843975129607467
+  },
+  "22-23": {
+   "tested": 52617,
+   "untestable_blend": 0.083,
+   "pass_a": 771,
+   "pass_ab": 622,
+   "pass_all": 107,
+   "rate": 0.002033563297033278,
+   "upper95": 0.002387458682168748
+  },
+  "23-23.7": {
+   "tested": 64408,
+   "untestable_blend": 0.117,
+   "pass_a": 676,
+   "pass_ab": 440,
+   "pass_all": 119,
+   "rate": 0.001847596571854428,
+   "upper95": 0.0021510956262985564
+  },
+  "23.7-24.2": {
+   "tested": 64573,
+   "untestable_blend": 0.125,
+   "pass_a": 797,
+   "pass_ab": 400,
+   "pass_all": 176,
+   "rate": 0.002725597385904325,
+   "upper95": 0.0030879893970798115
+  },
+  "0-24.2": {
+   "tested": 222055,
+   "untestable_blend": 0.099,
+   "pass_a": 3844,
+   "pass_ab": 2942,
+   "pass_all": 613,
+   "rate": 0.002760577334444169,
+   "upper95": 0.0029508722190672975
+  }
+ },
+ "A_compact": {
+  "0-22": {
+   "tested": 323,
+   "untestable_blend": 0.139,
+   "pass_a": 105,
+   "pass_ab": 80,
+   "pass_all": 30,
+   "rate": 0.09287925696594428,
+   "upper95": 0.12386823947342356
+  },
+  "22-23": {
+   "tested": 3971,
+   "untestable_blend": 0.124,
+   "pass_a": 234,
+   "pass_ab": 173,
+   "pass_all": 57,
+   "rate": 0.014354066985645933,
+   "upper95": 0.017865247733228437
+  },
+  "23-23.7": {
+   "tested": 13977,
+   "untestable_blend": 0.167,
+   "pass_a": 316,
+   "pass_ab": 197,
+   "pass_all": 86,
+   "rate": 0.0061529655863203836,
+   "upper95": 0.007356877903313644
+  },
+  "23.7-24.2": {
+   "tested": 25766,
+   "untestable_blend": 0.169,
+   "pass_a": 412,
+   "pass_ab": 228,
+   "pass_all": 144,
+   "rate": 0.005588760381898626,
+   "upper95": 0.006415045587938735
+  },
+  "0-24.2": {
+   "tested": 44037,
+   "untestable_blend": 0.164,
+   "pass_a": 1067,
+   "pass_ab": 678,
+   "pass_all": 317,
+   "rate": 0.00719849217703295,
+   "upper95": 0.007897158297371783
+  }
+ },
+ "B_red_stars": {
+  "0-22": {
+   "tested": 208,
+   "untestable_blend": 0.019,
+   "pass_a": 4,
+   "pass_ab": 4,
+   "pass_all": 4,
+   "rate": 0.019230769230769232,
+   "upper95": 0.043464334368695096
+  },
+  "22-23": {
+   "tested": 534,
+   "untestable_blend": 0.048,
+   "pass_a": 11,
+   "pass_ab": 8,
+   "pass_all": 7,
+   "rate": 0.013108614232209739,
+   "upper95": 0.024480324352842902
+  },
+  "23-23.7": {
+   "tested": 440,
+   "untestable_blend": 0.118,
+   "pass_a": 12,
+   "pass_ab": 11,
+   "pass_all": 5,
+   "rate": 0.011363636363636364,
+   "upper95": 0.023743824529404912
+  },
+  "23.7-24.2": {
+   "tested": 378,
+   "untestable_blend": 0.222,
+   "pass_a": 17,
+   "pass_ab": 11,
+   "pass_all": 3,
+   "rate": 0.007936507936507936,
+   "upper95": 0.020383659109085822
+  },
+  "0-24.2": {
+   "tested": 1560,
+   "untestable_blend": 0.113,
+   "pass_a": 44,
+   "pass_ab": 34,
+   "pass_all": 19,
+   "rate": 0.01217948717948718,
+   "upper95": 0.01782040009447172
+  }
+ },
+ "C_wrong_pairs": {
+  "point_sources": 24971,
+  "passes_8_shifts": 184115,
+  "per_source": 0.9216441071643106
+ }
+}
