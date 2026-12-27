@@ -2,7 +2,7 @@
 id: roman-1400-t-dwarfs-proper-motion
 name: '{n} T-dwarf candidates with measured motions in Roman images of the XMM-LSS field'
 batch_count: {n}
-short_description: '{n} T-dwarf candidates in the Roman XMM-LSS field, all seen to move since VISTA images; no spectra'
+short_description: '{n} T-dwarf candidates in the Roman XMM-LSS field, with motions measured since VISTA images; no spectra'
 claim: '{n} point sources in Roman program 1400 (XMM-LSS field) have the colours of T4 and later dwarfs and moved since the VISTA VIDEO images taken 10 to 17 years earlier. They are candidates: none has a spectrum. J is {jlo} to {jhi} (Vega), the motions are {pmlo} to {pmhi} mas/yr. All cuts were fixed before any candidate was seen; about {leak} ordinary stars are expected to pass them. One object, {v23}, was already called a likely brown dwarf from its colours (Varadaraj+2023), and {gold} was listed as a very distant galaxy candidate (GOLDRUSH). SIMBAD did not answer and was not checked for any of the {n}. Five are weaker than the rest: for {unsure} the image check could not tell whether it moved, {w_a} and {w_b} are at the faint limit, and {w_t2} and {w_t2b} have colours at the edge, where T2 or T3 is possible.'
 claim_type: candidate-detection
 status: candidate
@@ -73,7 +73,7 @@ T dwarfs are cool brown dwarfs. Late ones have Roman colours that ordinary stars
 
 Motions are in mas/yr; "sigma" is the size of the J shift over its error. Names give the place in Roman's images (2026.95). {two1} and {two2} lie on two J images; their motion uses both. If they are single T4 to T7 dwarfs, the brightest is about {dn} pc away and the faintest about {df} pc.
 
-**Five weaker ones.** {unsure}: the second image reviewer could not tell whether it moved. {w_a} and {w_b}: at the faint limit, 5.3 sigma where 5 is required. The VISTA image of {w_b} is also {wd} arcsec wide where stars have {ws}, and it has no H position and no F213, so it may not be a single star. {w_t2} and {w_t2b}: inside the cuts, but F087-F129 is {e1} and {e2} where T4 and later should exceed 2.5; T2 or T3 is possible.
+**Five weaker ones.** {unsure}: the second image reviewer could not tell whether it moved. {w_a} and {w_b}: at the faint limit, 5.3 sigma where 5 is required. The VISTA image of {w_b} is also {wd} arcsec wide where stars have {ws}, our refit of it gives a shift of {wfit} arcsec against {wcat} in the catalogue, and it has no H position and no F213, so it may not be a single star. {w_t2} and {w_t2b}: inside the cuts, but F087-F129 is {e1} and {e2} where T4 and later should exceed 2.5; T2 or T3 is possible.
 
 ## How they were chosen
 **Colours.** F129-F146 below -0.10, F106-F129 above 0.38, F087-F129 above 2.0, F129-F213 below 0.05 and VIDEO J-H not red, with allowance for errors. The cuts come from published spectra only. T0 to T3 dwarfs are lost by design.
@@ -97,7 +97,7 @@ Motions are in mas/yr; "sigma" is the size of the J shift over its error. Names 
 
 **A known dwarf.** SHELLQs J022144.40-053008.6 (T2) moved by {t2off} arcsec in our data and fails the colour cuts, as a T2 should. No published T4 or later dwarf in the field is bright enough to test the whole search.
 
-**Images.** AI reviewers judged numbered pictures without knowing which were candidates. In the first round {mcok} of {nmc} moving controls and {scbad} of {nsc} still controls were judged to have moved; only {bigm} of the moving ones had shifts above 0.5 arcsec. One candidate had been drawn from an empty part of an image. After a fix (A5) a second reviewer judged it again with the two least certain ones and {nmc2} moving and {nsc2} still controls, all judged correctly. In the end {moved} of {n} moved and 1 is undecided.
+**Images.** AI reviewers judged numbered pictures without knowing which were candidates. In the first round {mcok} of {nmc} moving controls and {scbad} of {nsc} still controls were judged to have moved; only {bigm} of the moving ones had shifts above 0.5 arcsec. One candidate had been drawn from an empty part of an image. After a fix (A5) a second reviewer judged it again with the two least certain ones and {nmc2} moving and {nsc2} still controls; all nine controls were judged correctly. In the end {moved} of {n} moved and 1 is undecided.
 
 **Direction.** {along} of the {n} move the way nearby stars should drift, {against} do not. This was looked at afterwards.
 
@@ -113,7 +113,7 @@ Tiles are split half-way between their centres. Three candidates near an edge do
 
 **More were found than expected.** The chance of {n} or more is {p26} per cent, and the east tile alone has {te} where {xe} are expected (chance {peast} per cent, before allowing for three tiles). This can be luck, a forecast that is too low, or objects of another kind in the list; we cannot tell which.
 
-The forecast changed three times after the {n} were known. The first was {exp0}, with one mean time gap for all tiles; with the true dates it became {exp4} (A4). It also used the wrong band for VIDEO's detection rate and left out the Sun's motion and the thick disc; correcting these gives {s1}, {s2} and {exp6} (A6). The independent review then found that Y and J are not from the same years, which loses fast movers: {exp7} (A7). Other published densities and disc heights give {e6lo} to {e6hi}. The number found does not confirm the sample. Cuts and list were not touched.
+The first forecast was {exp0}. It was corrected three times after the {n} were known, for the tile dates, for missing motions and stars ({exp6}), and for the different years of Y and J, which lose fast movers ({exp7}); leak_notes.md has the steps (A4, A6, A7). Other published densities and disc heights give {e6lo} to {e6hi}. The number found does not confirm the sample. Cuts and list were not touched.
 
 ## Caveats
 - **No spectra.** Colour and motion make other classes unlikely; they do not prove a T dwarf.
