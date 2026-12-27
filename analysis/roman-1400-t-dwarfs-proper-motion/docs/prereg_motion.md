@@ -56,3 +56,6 @@ coded in motion2.py, which replaces the cal/eval part of motion.py:
    Counting them as false was wrong. For B the false rate is now 2 x (passes against that direction) / tested, as false motions have no preferred
    direction; the direction is computed from Galactic geometry, not fitted. The raw pass rate is still reported.
 Aim unchanged (95% upper limit under 0.5%, J under 24.2): A compact, B as in 5, C. Limits 5 s and 0.30 arcsec are frozen. Evaluation cells: one run.
+
+## Correction (after the selection; see amendment A7 in leak_notes.md)
+"Y, J and H were taken over the same years" (Limits, above) is wrong: Y runs to 2017 in every tile, J ends in 2010, 2013 and 2016. The test itself is unchanged.

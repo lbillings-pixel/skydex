@@ -14,8 +14,9 @@ for r in FN:
     note = []
     if "cannot tell" in q: note.append("image check could not tell whether it moved")
     if r["n_sigma"] < 5.5: note.append("faint limit: motion only %.1f sigma" % r["n_sigma"])
-    if r["F129_F146"] > -.105: note.append("colours nearer T2 than T4")
-    rows.append(dict(name=name(ra, de), ra_deg_2026_95=f"{ra:.6f}", dec_deg_2026_95=f"{de:.6f}", video_row=r["video_row"], ra_deg_video=f'{r["ra"]:.6f}', dec_deg_video=f'{r["dec"]:.6f}', years=r["years"], **{f"{b}_eso": f"{v[b + '_eso']:.4f}" for b in "YJH"},
+    if v["mag"]["f087"] - v["mag"]["f129"] < 2.5: note.append("colours at the edge: T2 or T3 possible")
+    if r["J_width"][0] > 1.3 * r["star_width"][0]: note.append("VISTA image wider than a star")
+    rows.append(dict(name=name(ra, de), ra_deg_2026_95=f"{ra:.6f}", dec_deg_2026_95=f"{de:.6f}", video_row=r["video_row"], ra_deg_video=f'{r["ra"]:.6f}', dec_deg_video=f'{r["dec"]:.6f}', years=r["years"], j_images=r["j_images"], shifts_by_image="; ".join(f"{y:.2f} {a_:.3f} {b_:.3f}" for y, a_, b_ in r["epochs"]), j_width_arcsec=r["J_width"][0], star_width_arcsec=r["star_width"][0], **{f"{b}_eso": f"{v[b + '_eso']:.4f}" for b in "YJH"},
         **{f"d{x}_{b}_arcsec": f3(o[b][i]) for b in "JHY" for i, x in enumerate(("ra", "dec"))}, sigma_J_arcsec=f3(r["offset"] / r["n_sigma"] if 0 else max(float(np.interp(r["J_eso"], S["J"]["m"], S["J"]["s"])), .035)), pm_ra_mas_yr=r["pm_ra"], pm_dec_mas_yr=r["pm_dec"], pm_mas_yr=r["pm"], pm_err_mas_yr=r["pm_err"],
         **{b: f3(v["mag"][b]) for b in BD}, **{b + "_err": f3(v["mag_err"][b]) for b in BD}, **{b + "_n": v["n_exp"][b] for b in BD}, image_review_1=q[0], image_review_2=q[1], weak="; ".join(note)))
 with open(E / "candidates.csv", "w", newline="\n", encoding="utf8") as f: w = csv.DictWriter(f, rows[0]); w.writeheader(); w.writerows(rows)
@@ -28,15 +29,15 @@ from scipy.ndimage import map_coordinates
 P0 = json.load(open(plan)); ix = {p["vid"]: n for n, p in enumerate(P0)}; order = sorted(FN, key=lambda r: r["J_eso"]); show = [order[0], order[len(order) // 2]]; ink, grey, red, blue = "#222222", "#6b6b6b", "#c2410c", "#2a6f97"
 plt.rcParams.update({"font.size": 11, "text.color": ink, "axes.labelcolor": ink, "xtick.color": grey, "ytick.color": grey, "axes.edgecolor": "#bbbbbb"}); fig = plt.figure(figsize=(12, 9)); g = fig.add_gridspec(2, 4, height_ratios=[1, 1.75], hspace=.25, wspace=.08, left=.07, right=.97, top=.95, bottom=.07); G_ = np.arange(-3, 3.01, .1); full = np.arange(-4, 4 + 1e-6, .1); kk = np.abs(full) <= 3.0001
 for c, r in enumerate(show):
-    n = name(float(rows[[x["video_row"] for x in rows].index(r["video_row"])]["ra_deg_2026_95"]), float(rows[[x["video_row"] for x in rows].index(r["video_row"])]["dec_deg_2026_95"])); o = np.array(SV[r["video_row"]]["offset_arcsec"]["J"]); best = None
-    for s in stacks.values():
+    n = name(float(rows[[x["video_row"] for x in rows].index(r["video_row"])]["ra_deg_2026_95"]), float(rows[[x["video_row"] for x in rows].index(r["video_row"])]["dec_deg_2026_95"])); o = np.array(SV[r["video_row"]]["offset_arcsec"]["J"]); best = None; sh = r["epochs"][0]; o = np.array(sh[1:])
+    for s in [dict(west=stacks["172"], centre=stacks["197"], east=stacks["218"])[r["j_images"].split("+")[0]]]:
         with fits.open(s) as h: x = next(q for q in h if getattr(q, "data", None) is not None and q.data.ndim == 2); d = np.asarray(x.data, np.float32); w_ = WCS(x.header)
         EE, NN = np.meshgrid(G_ + o[0], G_ + o[1]); px, py = w_.all_world2pix(r["ra"] + EE.ravel() / 3600 / math.cos(math.radians(r["dec"])), r["dec"] + NN.ravel() / 3600, 0)
         if px.min() < 2 or py.min() < 2 or px.max() > d.shape[1] - 3 or py.max() > d.shape[0] - 3: continue
         im = map_coordinates(d, [py, px], order=1).reshape(EE.shape)
         if 1.4826 * np.median(abs(im - np.median(im))) > .3: best = im
     new = np.load(Path(cuts_dir) / f"r{ix[r['video_row']]}.npy")[np.ix_(kk, kk)]
-    for q, (im, t) in enumerate(((best, f"{n}\nVISTA J, {2026.95 - r['years']:.0f}"), (new, "Roman F129, 2026"))):
+    for q, (im, t) in enumerate(((best, f"{n}\nVISTA J, {math.floor(2026.95 - sh[0])}"), (new, "Roman F129, 2026"))):
         ax = fig.add_subplot(g[0, 2 * c + q]); m = np.nanmedian(im); s = 1.4826 * np.nanmedian(abs(im - m)); rr = np.hypot(*np.meshgrid(G_, G_)); top = np.nanmax(im[rr < 1.2]); ax.imshow(im[:, ::-1], origin="lower", extent=[3, -3, -3, 3], cmap="gray_r", vmin=m - 2 * s, vmax=max(m + 8 * s, m + .8 * (top - m)), interpolation="nearest")
         ax.add_patch(plt.Circle((0, 0), .4, fill=False, ec=red, lw=1.4)); ax.add_patch(plt.Circle(tuple(-o), .4, fill=False, ec=blue, lw=1.4, ls="--")); ax.set_xticks([]); ax.set_yticks([]); ax.set_title(t, fontsize=10)
 a1 = fig.add_subplot(g[1, :2]); b_ = ordn & (M["f129"] > 20) & (M["f129"] < 21.5); a1.scatter((M["f106"] - M["f129"])[b_], (M["f129"] - M["f146"])[b_], s=3, c="#bbbbbb", lw=0, label="ordinary bright stars", rasterized=True)

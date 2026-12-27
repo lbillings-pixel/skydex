@@ -21,3 +21,16 @@ Asked for by the owner's supervising session after the count was known. Cuts and
 Range 18.0 to 28.8 (disc height 200 or 400 pc, or the densities of Best+2021). All three steps raise the forecast towards the 26 found, so the agreement is not an independent test.
 The star leak was not redone: it keeps the thick disc on top of the full density and a slightly larger drift (58 and 232 km/s relative to the Sun), both of which overstate it.
 The lags of 46 and 220 km/s used there remain not looked up.
+
+## Amendment A7 (after the first red-team review): VIDEO's bands are not from the same years
+The motion pre-registration says Y, J and H cover the same years. That is wrong: Y runs to 2017 in all three tiles, J ends in 2010, 2013 and 2016 (east, centre, west; ESO archive).
+Measured on moving sources that do not pass the colour cuts (epochs.py, epochs.json): Y shift over J shift 1.17, 0.85, 0.80 (west, centre, east), H over J 1.09, 1.00, 0.99.
+The rule that Y and J shifts agree therefore loses fast movers. Cuts and list stay as they were; what changes is the forecast and what the page says.
+1. Forecast: 24.7 (A6) becomes 19.1, range 14.1 to 22.8; survival 26 per cent. Chance of 26 or more: 8 per cent; of 14 or more in the east (6.7 expected): 0.9 per cent.
+   A6 corrected only effects that raise the forecast; this one lowers it.
+2. Two sources (VIDEO rows 1169020 and 457041) pass the colour cuts and fail only this rule; with the measured ratios they pass. They are named on the page, not added to the list.
+   All 26 also pass with the ratio of the tile whose J image they are on.
+3. Motions: in the overlap of two tiles the catalogue's J place mixes both dates. All 26 were refitted on each J image; the two that lie on two images now have the motion through
+   both fits. For 23 of the other 24 the refit and the catalogue agree within 0.05 arcsec, for row 1243896 within 0.13 (2 sigma); their motions are unchanged.
+4. Labels added: VIDEO row 1243896 looks wider than a star in J; rows 624226 and 1089603 have F087-F129 below the 2.5 expected of T4.
+The star leak was not redone. Its model of L and thick-disc stars also assumed equal dates, which overstates the number that pass the motion test, so the leak is not understated.
