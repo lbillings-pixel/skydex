@@ -69,6 +69,8 @@ reproduce:
     label: The sources found after two corrections, not counted among the candidates
   - path: findings/code/roman-1400-t-dwarfs-proper-motion/prereg_rescue.md
     label: Rules of the extra pass (amendment A8), written before it was run
+  - path: findings/code/roman-1400-t-dwarfs-proper-motion/photoz.csv
+    label: Automatic galaxy redshifts of the listed sources in survey catalogues
 ---
 
 ## Result
@@ -80,7 +82,7 @@ T dwarfs are cool brown dwarfs. Late ones have Roman colours that ordinary stars
 
 Motions are in mas/yr; "sigma" is the size of the J shift over its error. Names give the place in Roman's images (2026.95). {two1} and {two2} lie on two J images; their motion uses both. If they are single T4 to T7 dwarfs, the brightest is about {dn} pc away and the faintest about {df} pc.
 
-**Five weaker ones.** {unsure}: the second image reviewer could not tell whether it moved. {w_a} and {w_b}: at the faint limit, 5.3 sigma where 5 is required. The VISTA image of {w_b} is also {wd} arcsec wide where stars have {ws}, our refit of it gives a shift of {wfit} arcsec against {wcat} in the catalogue, and it has no H position and no F213, so it may not be a single star. {w_t2} and {w_t2b}: inside the cuts, but F087-F129 is {e1} and {e2} where T4 and later should exceed 2.5; T2 or T3 is possible.
+**Five weaker ones.** {unsure}: the second image reviewer could not tell whether it moved. {w_a} and {w_b}: at the faint limit, 5.3 sigma where 5 is required. The VISTA image of {w_b} is also {wd} arcsec wide where stars have {ws}, our refit of it gives a shift of {wfit} arcsec against {wcat} in the catalogue, and it has no H position and no F213, so it may not be a single star. {w_a} has no H position and no F213 either. {w_t2} and {w_t2b}: inside the cuts, but F087-F129 is {e1} and {e2} where T4 and later should exceed 2.5; T2 or T3 is possible.
 
 ## Found after two corrections
 The search missed sources in two ways. We compared the Y and J shifts as if the images were from the same years, which throws out fast movers. And the photometry searched within 0.3 arcsec of a place that was itself up to 0.3 arcsec off, so {lk_no} of {lk_mv} moving sources were never tested on colour ({lw} per cent in the west tile, {lc} in the centre, {le} in the east). After the {n} were known, we wrote down one extra pass over the missed sources, with the same cuts and zero points (A8, commit {h_a8}), and the number expected ({h_a8b}), and ran it once. {nophot} of the {scope} sources in its scope still have no Roman photometry, and {lefte} other movers, lost because the empty-place rule was applied at the wrong place, were left out by its rules and not looked at. The pass found {nx} where {xexp} were expected:
@@ -89,7 +91,7 @@ The search missed sources in two ways. We compared the Y and J shifts as if the 
 |---|---|---|---|---|---|---|---|---|---|
 {xtable}
 
-They are candidates like the {n}, but not counted with them. {xk1} and {xk2} were already known to us from the review when the pass was written, so only {xnew} is a new result of it. With the date-corrected rule {gx} of {gxt} compact galaxies seem to move, the same number as with the first rule (one Roman exposure per galaxy; the {fmn} under Tests counts a galaxy if any of its exposures passes). Blind image check: {xsum} (controls, reused from the first check: {mc3ok} of {nmc3} moving and {sc3bad} of {nsc3} still ones judged to have moved). {xnew} is faint: it has no H position and is not detected in F087, so its motion rests on J and Y and one colour cut on the detection limit. In the sources searched nobody had called any of the three a brown dwarf or a distant galaxy, but all three are anonymous entries in survey catalogues; SIMBAD was not checked for them either, and VizieR only in part.
+They are candidates like the {n}, but not counted with them. {xk1} and {xk2} were already known to us from the review when the pass was written, so only {xnew} is a new result of it. With the date-corrected rule {gx} of {gxt} compact galaxies seem to move, the same number as with the first rule (one Roman exposure per galaxy; the {fmn} under Tests counts a galaxy if any of its exposures passes). Blind image check: {xsum} (controls, reused from the first check: {mc3ok} of {nmc3} moving and {sc3bad} of {nsc3} still ones judged to have moved). {xnew} is faint: it has no H position and is not detected in F087, so its motion rests on J and Y and one colour cut on the detection limit. In the sources searched no paper singles out any of the three as a brown dwarf or a distant galaxy, but all three are entries in survey catalogues, where automatic galaxy fits put {zx} at redshifts of up to {zxhi}; SIMBAD was not checked for them either, and VizieR only in part.
 
 ## How they were chosen
 **Colours.** F129-F146 below -0.10, F106-F129 above 0.38, F087-F129 above 2.0, F129-F213 below 0.05 and VIDEO J-H not red, with allowance for errors. The cuts come from published spectra only. T0 to T3 dwarfs are lost by design.
@@ -113,7 +115,7 @@ They are candidates like the {n}, but not counted with them. {xk1} and {xk2} wer
 
 **Images.** AI reviewers judged numbered pictures without knowing which were candidates. In the first round {mcok} of {nmc} moving controls and {scbad} of {nsc} still controls were judged to have moved; only {bigm} of the moving ones had shifts above 0.5 arcsec. One candidate had been drawn from an empty part of an image. After a fix (A5) a second reviewer judged it again with the two least certain ones and {nmc2} moving and {nsc2} still controls; all nine controls were judged correctly. In the end {moved} of {n} moved and 1 is undecided.
 
-**Direction.** {along} of the {n} move the way nearby stars should drift, {against} do not. This was looked at afterwards.
+**Direction.** {along} of the {n} move within 90 degrees of the direction in which nearby stars should drift, where {half} would by chance; {against} do not. This was looked at afterwards.
 
 ## Expected number
 | VIDEO tile | Years to Roman | Expected (corrected) | Found |
@@ -139,14 +141,14 @@ The first forecast was {exp0}. It was corrected four times after the {n} were kn
 ## Prior work
 - **{v23}** is in Varadaraj+2023 (arXiv 2304.02494, section 4.1), who preferred a brown dwarf to a galaxy at redshift 7 from its colours. Before that it was a distant-galaxy candidate in GOLDRUSH (Harikane+2022, Zenodo 5512721). The motion and the Roman colours are new here.
 - **{gold}** is a distant-galaxy candidate in the same GOLDRUSH release. Its motion speaks against that.
-- For the other {nother} we found no claim, but several are anonymous entries in survey catalogues. **SIMBAD was not checked:** it failed on every try. Only part of VizieR was searched, and the other objects that Varadaraj+2023 rejected as dwarfs are not published.
+- For the other {nother} we found no claim, but several are entries in survey catalogues. Automatic galaxy fits there put at least {nz} of them ({zc}) at redshifts of {zlo} to {zhi} (photoz.csv; other fits of some of them give low values). Their motions speak against that. **SIMBAD was not checked:** it failed on every try. Only part of VizieR was searched, and the other objects that Varadaraj+2023 rejected as dwarfs are not published.
 - A restricted list of T and Y candidates from public space-telescope data was posted on 26 December 2026 (Zenodo 25670802). Its field is not stated; it may overlap.
-- An earlier colour search for late T dwarfs covered two parts of this field and kept none (Lodieu+2009, arXiv 0902.3326). In 0.77 sq deg of the UKIDSS DXS (depth K of about 20.4) it had three candidates and rejected them because they are seen in optical images (sections 2 and 5.2). In the UKIDSS UDS, where its authors put the depth for point sources at J of about 20.0, it had none, nor in a later, deeper release (section 5.3). roman-wfi-t-dwarf-candidates on Skydex (@pmcao) covers other Roman fields.
+- An earlier colour search for late T dwarfs covered two parts of this field and kept none (Lodieu+2009, arXiv 0902.3326). In 0.77 sq deg of the UKIDSS DXS (depth K of about 20.4) it had three candidates and rejected them because they are seen in optical images (sections 2 and 5.2). In the UKIDSS UDS, where its authors put the depth for point sources at J of about 20.0, it had none, nor in a later release deeper in J (section 5.3). roman-wfi-t-dwarf-candidates on Skydex (@pmcao) covers other Roman fields.
 
 ## What would settle it
 Near-infrared spectra, first of the brightest ones. A second Roman epoch would settle the motion of the weak ones.
 
 ## Reproduce
-verify.py reapplies the colour cuts and the main motion rules to candidates.csv. The full plan, with every change, is in the four prereg files and leak_notes.md. Hashes quoted inside those files are from the private copy of the history.
+verify.py reapplies the colour cuts and the main motion rules to candidates.csv. The full plan, with every change, is in the four prereg files and leak_notes.md.
 
 Code and history: https://github.com/lbillings-pixel/skydex/tree/{pub_tip}/analysis/roman-1400-t-dwarfs-proper-motion
