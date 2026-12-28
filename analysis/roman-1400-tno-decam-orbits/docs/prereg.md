@@ -183,3 +183,10 @@ Shortly after A11 the owner decided that targets are to be opened one by one in 
 - a 2024 exposure is fetched only when every testable target that needs it has its 2025 peaks committed, and 2024 images are reduced only when all are in;
 - no target's own 2024 path is read before T24 (all 17 together) and both planted sets in 2024 are committed.
 The last paragraph of A11 stays true: a fault found later in the 2025 search would be mended after some targets' own 2025 paths were seen; the page would say so and name them.
+
+---
+# Note A13 (28 December 2026; how planted objects of 2025 are counted; no rule, limit or result of the search changed; before the own path of S054 was read)
+One bright planted object of R1400-S054 (true score 6.3, no change of brightness) was listed as missed although the tenth peak had 4.4. It had been found: the best peak (6.6) is its path, 0.4 arcsec off in the median and 1.33 arcsec at worst.
+`plant25` counts a planted object as found if a peak stays within 1.0 arcsec of it in every exposure, but peaks are only kept if more than 2 arcsec apart, so a better path 1 to 2 arcsec away hides the nearer one. S054 is seen on 8 nights only, which leaves its path loose.
+Within 2 arcsec, the distance of A6, A7 and A9: 24 of 40 instead of 19 (as expected), 11 instead of 10 (0.5 mag fainter). The stored counts stay as they are; the page will give the final count of A9, which already uses 2 arcsec.
+The distances were computed from the stored peaks and the geometry of the exposures (`missgeo.py`); no image was scored.
