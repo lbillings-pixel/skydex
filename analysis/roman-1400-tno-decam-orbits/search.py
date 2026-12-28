@@ -15,24 +15,34 @@ def local(sn, q=64):
     up = lambda x: torch.nn.functional.interpolate(x[None, None], size=(ny, nx), mode="bilinear", align_corners=False)[0, 0]
     return (sn - up(m)) / up(d)
 class Season:
-    def __init__(s, q, rows, red, R, p=None, C=None, plants=False, log=print, extra=()):
+    def __init__(s, q, rows, red, R, p=None, C=None, plants=False, log=print, extra=(), store=None):
         s.R, s.q = R, q; s.B = np.array(q["B"]); s.p = np.array(q["p"] if p is None else p); s.C = np.array(q["cov"] if C is None else C); Z = []
         for r in rows:
             f = Path(red) / f"{r['md5']}_{r['hdu']}.npz"
-            if f.exists(): z = np.load(f); Z.append(dict(r, F=z["F"], sig=float(z["sig"]), c0=z["c0"], cf=z["cf"], scat=float(z["scat"]), fwhm=float(z["fwhm"])))
+            if f.exists(): z = np.load(f); Z.append(dict(r, file=str(f), sig=float(z["sig"]), c0=z["c0"], cf=z["cf"], scat=float(z["scat"]), fwhm=float(z["fwhm"])))
         Z.sort(key=lambda r: r["utc"]); s.Z = Z; s.t = np.array([r["utc"] for r in Z]); s.ut, s.ui = np.unique(s.t, return_inverse=True); s.ob = R.ctio(s.ut); s.night = np.array([NIGHT(t) for t in s.t])
         s.M, s.amp = grid.modes(s.p, s.C, s.B, s.ut, s.ob, R); s.act = [k for k in range(6) if 3 * s.amp[k] > 0.05] or [0]; s.nom = o.path(s.p, s.B, s.ut, s.ob, R)[0][s.ui]
         # A3: every other reduced detector of the season can serve as sky for the template
         mine = {(r["md5"], r["hdu"]) for r in Z}; E = [dict(r) for r in extra if (r["md5"], r["hdu"]) not in mine and Path(r["file"]).exists() and any(abs(r["ra0"] - w["ra0"]) < .28 and abs(r["de0"] - w["de0"]) < .14 for w in Z)]
         if E: t = np.array([r["utc"] for r in E]); ut, i = np.unique(t, return_inverse=True); n = o.path(s.p, s.B, ut, R.ctio(ut), R)[0][i]
         for k, r in enumerate(E): z = np.load(r["file"]); r.update(nom=n[k], sig=float(z["sig"]), c0=z["c0"], cf=z["cf"])
-        s.E = E; s.maps(log); s.setpoly()
+        s.E = E
+        if store and Path(store).with_suffix(".json").exists():  # cleaned images of an earlier stage, same images and templates
+            import json; m = json.load(open(Path(store).with_suffix(".json"))); assert m["keys"] == [[r["md5"], r["hdu"]] for r in Z] and m["extra"] == len(E), "stored images do not match"
+            b = np.load(store, mmap_mode="r"); s.S = [None if k is None else b[k] for k in m["at"]]; s.ok = np.array(m["ok"]); s.a = np.array(m["a"]); s.expect = m["expect"]; s.nref = m["nref"]; log(f"{s.q['id']}: stored images, {len(Z)} detectors, {int(s.ok.sum())} with a template, expected score {s.expect:.1f}")
+        else:
+            s.maps(log)
+            if store:
+                import json; J = [j for j in range(len(Z)) if s.S[j] is not None]; Path(store).parent.mkdir(exist_ok=True); b = np.lib.format.open_memmap(store, mode="w+", dtype=np.float16, shape=(len(J), *s.S[J[0]].shape))
+                for k, j in enumerate(J): b[k] = s.S[j]
+                b.flush(); del b; at = {j: k for k, j in enumerate(J)}; Path(store).with_suffix(".json").write_text(json.dumps(dict(keys=[[r["md5"], r["hdu"]] for r in Z], extra=len(E), at=[at.get(j) for j in range(len(Z))], ok=[bool(x) for x in s.ok], a=s.a.tolist(), expect=s.expect, nref=[int(x) for x in s.nref])))
+        s.setpoly()
     def to_pix(s, r, xy):
         """tangent-plane arcsec of the object's plane -> pixels of detector r"""
         ra, de = o.sky(xy, s.B); ex, ey = (ra - r["c0"][0]) * np.cos(np.radians(r["c0"][1])) * 3.6, (de - r["c0"][1]) * 3.6; return poly(ex, ey) @ r["cf"]
     def maps(s, log):
         """subtract the fixed sky: mean of the flux maps of other nights (same band, object elsewhere by 6 arcsec or more), then S/N per pixel"""
-        Z = s.Z; ny, nx = Z[0]["F"].shape; gx, gy = np.meshgrid(np.linspace(0, nx - 1, 17), np.linspace(0, ny - 1, 33)); S, keep = [], []; s.sig_eff = []
+        Z = s.Z; ny, nx = np.load(Z[0]["file"])["F"].shape; gx, gy = np.meshgrid(np.linspace(0, nx - 1, 17), np.linspace(0, ny - 1, 33)); S, keep = [], []; s.sig_eff = []
         for r in Z:  # inverse polynomial on scaled pixels
             ex, ey = np.meshgrid(np.linspace(-.60, .60, 30), np.linspace(-.32, .32, 24)); sky = np.c_[ex.ravel(), ey.ravel()]; P = poly(sky[:, 0], sky[:, 1]) @ r["cf"]  # units: degrees x 3.6
             k = (P[:, 0] > -100) & (P[:, 0] < nx + 100) & (P[:, 1] > -100) & (P[:, 1] < ny + 100); V = poly((P[k, 0] - nx / 2) / 1000, (P[k, 1] - ny / 2) / 2000); r["inv"] = np.linalg.lstsq(V, sky[k], rcond=None)[0]; r["inverr"] = abs(V @ r["inv"] - sky[k]).max() * 1e6
@@ -41,10 +51,9 @@ class Season:
         T = lambda x: torch.as_tensor(np.nan_to_num(x), device=DEV, dtype=torch.float32)
         A = Z + s.E; nt = [NIGHT(w["utc"]) for w in A]; nm = [*s.nom, *[w["nom"] for w in s.E]]; cache = {}
         def flux(k):
-            if k < len(Z): return Z[k]["F"]
             if k not in cache:
-                if len(cache) >= 150: cache.pop(next(iter(cache)))
-                cache[k] = np.load(A[k]["file"])["F"]
+                if len(cache) >= 380: cache.pop(next(iter(cache)))
+                cache[k] = np.clip(np.load(A[k]["file"])["F"], -6e4, 6e4).astype(np.float16)  # half the memory; brighter pixels are masked anyway
             else: cache[k] = cache.pop(k)
             return cache[k]
         S = [None] * len(Z); keep = [False] * len(Z); s.sig_eff = [np.inf] * len(Z); s.nref = [0] * len(Z)
@@ -58,30 +67,34 @@ class Season:
                 V = torch.stack([torch.ones_like(ex), ex, ey, ex * ex, ex * ey, ey * ey, ex**3, ex * ex * ey, ex * ey * ey, ey**3], -1) @ torch.as_tensor(w["cf"], device=DEV)
                 g = torch.stack([V[..., 0] / (nx - 1) * 2 - 1, V[..., 1] / (ny - 1) * 2 - 1], -1)[None].float(); im = torch.stack([T(Fk), torch.as_tensor(np.isfinite(Fk), device=DEV, dtype=torch.float32)])[None]
                 q = torch.nn.functional.grid_sample(im, g, mode="bilinear", padding_mode="zeros", align_corners=True)[0]; ok = (q[1] > .99).float(); wt = ok / w["sig"] ** 2; num += q[0] * wt; den += wt; cnt += ok
-            tm = num / den.clamp_min(1e-12); D = T(r["F"]) - tm; var = r["sig"] ** 2 + 1 / den.clamp_min(1e-12) + (TERR * tm) ** 2; good = (cnt >= 2) & torch.as_tensor(np.isfinite(r["F"]), device=DEV) & (tm.abs() < TMAX * r["sig"])
+            tm = num / den.clamp_min(1e-12); D = T(flux(j)) - tm; var = r["sig"] ** 2 + 1 / den.clamp_min(1e-12) + (TERR * tm) ** 2; good = (cnt >= 2) & torch.as_tensor(np.isfinite(flux(j)), device=DEV) & (tm.abs() < TMAX * r["sig"])
             sn = torch.where(good, D / var.sqrt(), torch.nan); v = sn[::5, ::5]; v = v[torch.isfinite(v)]; med = v.median(); mad = 1.4826 * (v - med).abs().median(); sn = (sn - med) / mad; sn = local(sn); S[j] = sn.cpu().numpy().astype(np.float16); s.sig_eff[j] = float((var.sqrt()[good]).median() * mad)
         s.S = S; s.ok = np.array(keep); s.sig_eff = np.array(s.sig_eff); m = s.q["mag146"]; s.a = np.array([0 if not np.isfinite(e) else 10 ** (-.4 * (m + COL[r["filt"]] - 31.4)) / e for e, r in zip(s.sig_eff, Z)])
-        for r in Z: r["F"] = None
+        cache.clear()
         torch.cuda.empty_cache(); s.expect = float(np.sqrt((s.a**2).sum()))
         log(f"{s.q['id']}: {len(Z)} detectors, {int(s.ok.sum())} with a template (median {np.median(s.nref):.0f} images), {len(set(s.night[s.ok]))} nights, expected score {s.expect:.1f}, inverse error {max(r['inverr'] for r in Z):.0f} mas, star scatter {np.median([r['scat'] for r in Z]):.3f}, fwhm {np.median([r['fwhm'] for r in Z]):.2f}")
     def refocus(s, p, C):
         """same images, another region of orbits (after a fit in the other season)"""
         s.p, s.C = np.array(p), np.array(C); s.M, s.amp = grid.modes(s.p, s.C, s.B, s.ut, s.ob, s.R); s.act = [k for k in range(6) if 3 * s.amp[k] > 0.05] or [0]; s.nom = o.path(s.p, s.B, s.ut, s.ob, s.R)[0][s.ui]; ac = getattr(s, "across", None); s.setpoly(); s.across = s.across if ac is None else ac
     def feats(s, u): return np.stack([np.prod(u[:, list(c)], 1) if c else np.ones(len(u)) for c in s.mon], 1)
-    def setpoly(s, rad=4.2):
-        n = len(s.act); s.mon = [c for d in range(4) for c in itertools.combinations_with_replacement(range(n), d)]; rng = np.random.default_rng(5); v = rng.normal(size=(500, n)); v *= rad * rng.random((500, 1)) ** (1 / n) / np.linalg.norm(v, axis=1)[:, None]
-        W = o.path(s.p + v @ s.M[:, s.act].T, s.B, s.ut, s.ob, s.R)[:, s.ui]; X = s.feats(v); P = np.concatenate([s.to_pix(r, W[:, j]) for j, r in enumerate(s.Z)], 1); c = np.linalg.lstsq(X[:350], P[:350], rcond=None)[0]; e = abs(X[350:] @ c - P[350:]).max(); s.pc = c.reshape(len(c), -1, 2).transpose(1, 0, 2); s.polyerr = e * .263; assert s.polyerr < 0.06, s.polyerr
+    def setpoly(s, rad=4.2, deg=3):
+        n = len(s.act); s.mon = [c for d in range(deg + 1) for c in itertools.combinations_with_replacement(range(n), d)]; rng = np.random.default_rng(5); v = rng.normal(size=(500, n)); v *= rad * rng.random((500, 1)) ** (1 / n) / np.linalg.norm(v, axis=1)[:, None]
+        W = o.path(s.p + v @ s.M[:, s.act].T, s.B, s.ut, s.ob, s.R)[:, s.ui]; X = s.feats(v); P = np.concatenate([s.to_pix(r, W[:, j]) for j, r in enumerate(s.Z)], 1); c = np.linalg.lstsq(X[:350], P[:350], rcond=None)[0]; e = abs(X[350:] @ c - P[350:]).max(); s.pc = c.reshape(len(c), -1, 2).transpose(1, 0, 2); s.polyerr = e * .263
+        if s.polyerr >= 0.06 and deg < 5: return s.setpoly(rad, deg + 1)  # wide regions need one more order
+        assert s.polyerr < 0.06, s.polyerr
         if hasattr(s, "dp"): return  # the shift's effect on pixels does not depend on the orbit
         # pixel shift for a constant shift on the sky (arcsec), and the direction across the motion
         s.dp = np.array([[s.to_pix(r, s.nom[j] + d) - s.to_pix(r, s.nom[j]) for d in np.eye(2)] for j, r in enumerate(s.Z)]).reshape(len(s.Z), 2, 2); k = s.nom[-1] - s.nom[0]; c = np.cov((W[:, len(s.Z) // 2]).T); w, V = np.linalg.eigh(c); s.across = V[:, 0]
     def grid(s, nsig=3.0, tol=grid.TOL):
         A = s.amp[s.act]; use = [k for k in range(len(A)) if nsig * A[k] > .25 * tol]; half = tol / np.sqrt(max(len(use), 1)); ax = [grid.axis(nsig, A[k], half) if k in use else np.zeros(1) for k in range(len(A))]
         U = torch.cartesian_prod(*[torch.as_tensor(a, device=DEV, dtype=torch.float32) for a in ax]).reshape(-1, len(A)); U = U[(U**2).sum(1) <= (nsig + .4) ** 2]; ok = []
-        for c in U.split(400000): ok.append(torch.as_tensor(o.energy(s.p + c.cpu().numpy().astype(float) @ s.M[:, s.act].T, s.B, s.R) < 0, device=DEV))
+        D8 = dict(device=DEV, dtype=torch.float64); M, p0, B = torch.as_tensor(s.M[:, s.act].T.copy(), **D8), torch.as_tensor(s.p, **D8), torch.as_tensor(s.B, **D8)
+        for c in U.split(1000000):  # orbit.energy on the graphics card
+            p = p0 + c.double() @ M; x = torch.stack([p[:, 0], p[:, 1], torch.ones_like(p[:, 0])], 1) / p[:, 2:3] @ B; v = p[:, 3:6] / p[:, 2:3] @ B; ok.append((v**2).sum(1) / 2 - o.MTOT / x.norm(dim=1) < 0)
         return U[torch.cat(ok)]
     def load(s):
         J = np.where(s.ok)[0]; s.T = torch.empty((len(J), *s.S[J[0]].shape), dtype=torch.float16, device=DEV); s.J = J  # one block, so that small sets of orbits read all detectors at once
-        for k, j in enumerate(J): s.T[k] = torch.as_tensor(s.S[j], device=DEV)
+        for k, j in enumerate(J): s.T[k] = torch.as_tensor(np.array(s.S[j]), device=DEV); s.S[j] = True  # the copy in main memory is not needed any more
         at = {j: k for k, j in enumerate(J)}; s.G = [s.T[at[j]] if j in at else None for j in range(len(s.S))]; s.nights = sorted(set(s.night[s.ok])); s.Jn = torch.as_tensor([s.nights.index(n) for n in s.night[J]], device=DEV)
     def free(s): s.G = s.T = None; torch.cuda.empty_cache()
     def fast(s, u, pc, sh):

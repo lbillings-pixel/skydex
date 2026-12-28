@@ -20,7 +20,7 @@ def committed(f):
     r = subprocess.run(["git", "-C", str(OUT), "status", "--porcelain", "--", str(f)], capture_output=True, text=True); assert f.exists() and r.returncode == 0 and not r.stdout.strip(), f"{f.name} must exist and be committed first"
 def season(y, red):
     P = json.load(open(D / f"plan{y}.json")); X = {(r["md5"], r["hdu"]): dict(r, file=str(D / f"red{y}" / f"{r['md5']}_{r['hdu']}.npz")) for v in P.values() for r in v}
-    return search.Season(q, P[oid], D / red, Rf, extra=list(X.values()))
+    return search.Season(q, P[oid], D / red, Rf, extra=list(X.values()), store=D / "maps" / f"{oid}_{y}.npy" if red == f"red{y}" else None)
 def save(st, d): name(st).write_text(json.dumps(d, indent=0) + "\n", newline="\n"); print("wrote", name(st).name)
 def shifts(n):
     v = np.linspace(15, 300, n // 2); return np.concatenate([v, -v])
@@ -34,13 +34,16 @@ def look25(S, U, sh, npk=10):
     pk = S.peaks(U, S.score(U, sh), n=npk); return pk
 def carry(S, u, sh):
     ub, p, C, sc = S.refine(u, sh); d = p - p0; return dict(u=np.array(ub).tolist(), p=p.tolist(), C=C.tolist(), score=sc, roman=float(np.sqrt(d @ C0i @ d)), d25=detail(S, ub, sh))
+FAIL = dict(score=-9., nights=0, positive=0, without_best=-9., amp=0., info=0., bands={f: [0., 0.] for f in "gri"}, night=[], u=None, tried=0)
 def look24(S, c, sh):
-    S.refocus(c["p"], c["C"]); U = S.grid(); pk = S.peaks(U, S.score(U, sh), n=1); d = detail(S, pk[0][1], sh); d.update(u=pk[0][1], tried=len(U), region=np.round(3 * S.amp, 2).tolist()); return d
+    S.refocus(c["p"], c["C"]); U = S.grid()
+    if not len(U): return dict(FAIL)  # no bound orbit in the refitted region: the peak fails
+    pk = S.peaks(U, S.score(U, sh), n=1); d = detail(S, pk[0][1], sh); d.update(u=pk[0][1], tried=len(U), region=np.round(3 * S.amp, 2).tolist()); return d
 def best25(S, pk, sh):
     """score of the best peak after refinement, as the test in open24 uses it (the 3 highest grid peaks are refined)"""
     return max([S.refine(u, sh)[3] for v, u in pk[:3]], default=-9.)
 def seasons2(st):
-    committed(name("null25")); committed(name("open25")); a, b = season(2025, "red2025" if st != "plant" else arg[1]), season(2024, "red2024" if st != "plant" else arg[2]); a.load(); b.load(); return a, b
+    committed(name("null25")); committed(name("open25")); a = season(2025, "red2025" if st != "plant" else arg[1]); a.load(); b = season(2024, "red2024" if st != "plant" else arg[2]); b.load(); return a, b
 def apart(S, u, v):
     """largest distance (arcsec) between two orbits' paths over the exposures of this season"""
     P = np.einsum("nt,jtp->njp", S.feats(np.array([u, v], float)), S.pc) * .263; return float(np.hypot(*(P[0] - P[1]).T).max())
@@ -56,8 +59,15 @@ def distinct(S, U, sh, n=10, sep=2.0):
 def both(S5, S4, U5, sh):
     """each separate peak carried into 2024"""
     out = []
-    for c in distinct(S5, U5, sh): d = look24(S4, c, sh); out.append(dict(c, d24=d))
+    for c in distinct(S5, U5, sh):
+        a = c["d25"]; dead = a["nights"] < 5 or a["positive"] < .7 * a["nights"] or c["roman"] > 3.0  # rule 2 or 6 has failed already: 2024 cannot change that
+        out.append(dict(c, d24=dict(FAIL, skipped=True) if dead else look24(S4, c, sh)))
     return out
+def resumed(st, items, f):
+    """one result per item, kept on disk as it comes, so that a stopped run goes on where it was"""
+    p = D / f"part_{oid}_{st}.jsonl"; got = [json.loads(x) for x in p.read_text().splitlines()] if p.exists() else []; h = open(p, "a", newline="\n")
+    for x in items[len(got):]: r = f(x); got.append(r); h.write(json.dumps(r) + "\n"); h.flush()
+    h.close(); return json.loads(json.dumps(got))
 def passed(pks, T25, T24): return [i for i, c in enumerate(pks) if all(rules(c, c["d24"], T25, T24).values())]
 def upper95(n):
     """95 per cent upper limit on a Poisson mean when n are seen"""
@@ -85,7 +95,7 @@ if __name__ == "__main__":
     elif stage == "open25":
         committed(name("null25")); N = json.load(open(name("null25"))); S = season(2025, "red2025"); S.load(); U = S.grid(); res = distinct(S, U, (0., 0.)); save("open25", dict(id=oid, T25=N["T25"], peaks=res)); print(oid, "T25 %.2f" % N["T25"], "peaks", [round(r["score"], 2) for r in res])
     elif stage == "null24":
-        N = json.load(open(name("null25"))); A, B = seasons2("null"); U = A.grid(); res = [dict(shift=r["shift"], peaks=both(A, B, U, r["sh"])) for r in N["res"]]; save("null24", dict(id=oid, T25=N["T25"], res=res)); print(oid, "shifted searches", len(res), "2024 best: median %.2f, max %.2f" % tuple(f([max([c["d24"]["score"] for c in r["peaks"]], default=-9) for r in res]) for f in (np.median, np.max)), "%.0fs" % (time.time() - t0))
+        N = json.load(open(name("null25"))); A, B = seasons2("null"); U = A.grid(); res = resumed("null24", N["res"], lambda r: dict(shift=r["shift"], peaks=both(A, B, U, r["sh"]))); save("null24", dict(id=oid, T25=N["T25"], res=res)); print(oid, "shifted searches", len(res), "2024 best: median %.2f, max %.2f" % tuple(f([max([c["d24"]["score"] for c in r["peaks"]], default=-9) for r in res]) for f in (np.median, np.max)), "%.0fs" % (time.time() - t0))
     elif stage == "limits":
         M = int(arg[0]); ids = arg[1:]; F = [name("null24", i) for i in ids]; X = [json.load(open(f)) for f in F]; n = sum(len(x["res"]) for x in X); L = {}; assert oid in ids and all((i in ("R1400-S084", "R1400-K004")) == CTL for i in ids)
         for way in WAYS:

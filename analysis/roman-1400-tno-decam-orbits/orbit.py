@@ -35,7 +35,7 @@ def acc(x, t, R):
     for n, m in GM.items():
         d = body(R, n, t) - x; a += m * d / (np.sum(d * d, -1, keepdims=True)) ** 1.5
     return a
-def integrate(x, v, tend, R, h=5.0):
+def integrate(x, v, tend, R, h=10.0):
     """RK4 from T0 to tend (TDB); returns node times and states, ascending"""
     n = max(1, int(np.ceil(abs(tend - T0) / h))); h = (tend - T0) / n; ts, X, V = [T0], [x], [v]; t = T0
     for _ in range(n):
