@@ -60,12 +60,12 @@ We looked for the {acc} candidates and {prov} provisional objects of the main pa
 - *Not confirmed*: at least 3 detections expected, and less than 1 chance in 100 to see so few. These are {nc_ids}, and the provisional {pnc_ids}.
 - *Not testable*: all others (objects.csv). The provisional objects stay provisional.
 
-**Images the main page had not used.** In passes 63, 75 and 76 alone, {new_once} of the {new_n} candidates covered at least twice are found at least once, and {new_twice} at least twice; chance would give {new_chance}. We had already seen {early_acc} of the {acc} in these passes, in unpublished work; without those it is {newx_once} of {newx_n}. {nu_n} of the {seen} have no match in these passes, so their arcs stay at {nu_lo}-{nu_hi} days.
+**Images the main page had not used.** The main page had already tested late F106 images of pass 72 and part of pass 73. In passes 63, 75 and 76 alone, {new_once} of the {new_n} candidates covered at least twice are found at least once, and {new_twice} at least twice; chance would give {new_chance}. We had already seen {early_acc} of the {acc} in these passes, in unpublished work; without those it is {newx_once} of {newx_n}. {nu_n} of the {seen} have no match in these passes, so their arcs stay at {nu_lo}-{nu_hi} days.
 
-**Controls.** None of {shifted} paths shifted by 60 arcsec is "seen again". All {kn_n} known objects are, and the {kn_dist} with a known distance come out within {kn_pct} per cent.
+**Controls.** None of {shifted} paths shifted by 60 arcsec is "seen again". All {kn_n} known objects are, and the {kn_dist} with a known distance come out within {kn_pct} per cent ({kn_jpl} from JPL, {kn_pub} from Skydex pages).
 
 ## Distances
-The typical arc grows from {arc0} to {arc1} days, and the typical 95 per cent range shrinks from ±{hw0} au (the same fit to the first detections alone) to ±{hw1} au. A range given here is the formal one or, if larger, the spread when any one pass is left out. No distance moved by more than 3 sigma. {far_n} candidates lie beyond 60 au:
+The typical arc grows from {arc0} to {arc1} days, and the typical 95 per cent range shrinks from ±{hw0} au (the same fit to the first detections alone) to ±{hw1} au. A range given here is the formal one or, if larger, the spread when any one pass is left out. No distance moved by more than 3 sigma of that fit, but {out_ids} now lie just outside the main page's 3-sigma ranges. {far_n} candidates lie beyond 60 au:
 
 | Object | AB | Main page, 3 sigma (au) | Now (au) | 95 per cent (au) | Perihelion above (any one pass left out) (au) |
 |---|---|---|---|---|---|
@@ -78,10 +78,10 @@ All of this was worked out after the results were known. It changes no verdict a
 
 - **Some failures are expected.** Up to one or two of the {tested} candidates tested would be "not confirmed" by chance ({ch_exp} expected, at most {ch_max}). The test is also harsher than its limit: {low_n} candidates that were seen again have fewer matches than it allows. "Not confirmed" does not mean "not there".
 - **S035 and S060 are probably there.** Each has two matches, and nearly all their misses lie beside a much brighter source, where the catalogues lose faint ones.
-- **S049 is probably there.** A source of its brightness runs beside the predicted path, {s49_73} arcsec away in {s49_73n} of {s49_73all} exposures of pass 73 and {s49_63} in all {s49_63n} of pass 63. Its first detection in pass 72 is probably another source. Without it the distance is {s49_dist} ± {s49_sig} au (main page: {s49_lo}-{s49_hi}), but only {s49_left} first detections are left and the main page requires 6.
+- **S049 is probably there.** A source of its brightness runs beside the predicted path, {s49_73} arcsec away in {s49_73n} of {s49_73all} exposures of pass 73 and {s49_63} in all {s49_63n} of pass 63. Its first detection in pass 72 is probably another source. Without it the distance is {s49_dist} ± {s49_sig} au (95 per cent; main page {s49_lo}-{s49_hi}), but only {s49_left} first detections are left and the main page requires 6.
 - **S120 and S125 are open.** S120 has two matches where more were expected. S125 has none; allowing for its brighter neighbours, about {s125_e} were expected and the chance of none is about {s125_c} per cent. The main page's image test had found both.
-- **S104 and P007 are doubtful.** Neither shows a match, but both were tested less well than the rule assumes: in {s104_x} of its {s104_n} exposures S104 lies 5 arcsec from a very bright star, and the place of P007 was less certain than the area searched. Allowing for this, the chance of none is {s104_c} per cent for S104 and about {p7_c1} for P007.
-- **Poor fits.** {poor_n} of the {seen_all} objects seen again fit badly ({poor_ids}). In each, one position (two for S156) lies {po_min}-{po_max} arcsec, about half a pixel, off the path. Leaving it out moves no distance by more than {po_shift} au, so these are not wrong objects. All {pa_n} positions are shifted more along the motion than across it, as are {b35_along} of all {b35} positions beyond 3.5 sigma. So a catalogue position probably does not always refer to the middle of its exposure, the time we assume.
+- **S104 and P007 are doubtful.** Neither shows a match, but both were tested less well than the rule assumes: in {s104_x} of the {s104_n} exposures deep enough to show it, S104 lies 5 arcsec from a very bright star, and the place of P007 was less certain than the area searched. Allowing for this, the chance of none is {s104_c} per cent for S104 and about {p7_c1} for P007.
+- **Poor fits.** {poor_n} of the {seen_all} objects seen again fit badly ({poor_ids}). In each, one position (two for S156) lies {po_min}-{po_max} arcsec, about half a pixel, off the path. Leaving it out moves no distance by more than {po_shift} au, so these are not wrong objects. All {pa_n} positions are shifted more along the motion than across it, as are {b35_along} of all {b35} positions beyond 3.5 sigma. So a catalogue position may not always refer to the middle of its exposure, the time we assume.
 
 ## Caveats
 - **Candidates, not orbits.** Same telescope, same kind of catalogue, and the first detections are part of every fit: the arcs are longer, not independent. The ranges rest on formal errors and on bound motion.
@@ -94,6 +94,6 @@ All of this was worked out after the results were known. It changes no verdict a
 
 {prior}
 
-Nothing was sent to the Minor Planet Center.
+We sent nothing to the Minor Planet Center; @WoshuaJolk reported S059 to it on 28 December.
 
 {code_line}

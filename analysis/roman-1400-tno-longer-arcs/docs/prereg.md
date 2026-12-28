@@ -126,3 +126,8 @@ The second reviewer got the same counts, distances and ranges with own code, and
 - **R1400-S049:** the source beside its path is seen in 3 of 6 exposures of pass 73 and in 3 of 3 of pass 63.
 - None of the later matches was looked at in the images. The page says so.
 - **Shortened:** the lists of objects not testable, the detail on 2025 VG39 (N5) and on S049 (N4) are here and in the tables, not on the page.
+
+---
+# Note N7 (28 December 2026; after a third independent review of the page; nothing here changes a verdict)
+The third reviewer confirmed counts, distances and ranges with own code and a search of the raw catalogues for 24 random candidates. Corrected on the page: S157 and S164 lie just outside the first page's 3-sigma ranges (cut by mistake in the shortening); errors of one sigma are labelled, S049's is given at 95 per cent;
+S059 was reported to the Minor Planet Center by @WoshuaJolk; S104 is covered by 16 exposures, 9 of them deep enough to show it. New from the reviewer: outliers of fixed sources show no preference for the direction of motion, so an error fixed on the sky does not explain the poor fits; two of the seven offsets are half of the motion in one exposure or a little more, the most that timing can explain, so the page says "may".
