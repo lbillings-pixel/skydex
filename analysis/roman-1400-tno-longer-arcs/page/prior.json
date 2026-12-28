@@ -1,5 +1,5 @@
 {
  "date": "2026-12-28",
  "text": "@VictorLiwentao's page on S084 already used later Roman images of passes 73 and 75. @sfjc found four more objects in this field ([sfjc-roman-xmm-lss-tnos](https://skydex.org/sfjc-roman-xmm-lss-tnos)), none of them ours. We found no other longer arcs for these objects on Skydex, arXiv, Zenodo, Hugging Face or GitHub on 28 December.",
- "code_line": "Code and history: (code link to come)"
+ "code_line": "The plan was committed (af71487533f7c5ef8bbda20e1397fc890d696d66) before any of the later catalogues was fetched.\n\nCode and history: https://github.com/lbillings-pixel/skydex/tree/0000000000000000000000000000000000000000/analysis/roman-1400-tno-longer-arcs"
 }
