@@ -5,6 +5,7 @@
   null24  <id>          the shifted searches carried into 2024
   plant24 <id> <truth>  planted objects carried into 2024
   open24  <id>          own path in 2024 and the verdict
+  limits  <M> <ids...>  T24 from the shifted searches of all those objects together (M = number of objects the limit covers)
 usage: link.py <data dir> <out dir (in the repository)> <stage> <id> [...]"""
 import json, subprocess, sys, time
 from pathlib import Path
@@ -23,7 +24,7 @@ def detail(S, u, sh):
     """score, nights, bands, score without the best night, amplitude (1 = expected flux at the nominal colour)"""
     U = torch.as_tensor(np.array(u, float)[None], device="cuda", dtype=torch.float32); sc, per = S.score(U, sh, full=True); z, b = [per[:, i, 0].cpu().numpy() for i in (0, 1)]; k = b > 0; w = np.sqrt(b[k]); z = z[k]; n = np.array(S.nights)[k]; best = np.argmax(z * w); m = np.arange(len(z)) != best; bands = {}
     for f in "gri":
-        a = S.a; S.a = np.where([r["filt"] == f for r in S.Z], a, 0); _, pf = S.score(U, sh, full=True); S.a = a; zf, bf = [pf[:, i, 0].cpu().numpy() for i in (0, 1)]; bands[f] = float((zf * np.sqrt(bf)).sum() / np.sqrt(max(bf.sum(), 1e-9)))
+        a = S.a; S.a = np.where([r["filt"] == f for r in S.Z], a, 0); _, pf = S.score(U, sh, full=True); S.a = a; zf, bf = [pf[:, i, 0].cpu().numpy() for i in (0, 1)]; bands[f] = [float((zf * np.sqrt(bf)).sum()), float(bf.sum())]  # sum and information: seasons add
     return dict(score=float(sc[0]), nights=int(k.sum()), positive=int((z > 0).sum()), without_best=float((z * w)[m].sum() / np.sqrt((w[m] ** 2).sum())), amp=float((z * w).sum() / (w**2).sum()), info=float((w**2).sum()), bands=bands, night=[[int(a), round(float(c), 2)] for a, c in zip(n, z)])
 def look25(S, U, sh, npk=10):
     pk = S.peaks(U, S.score(U, sh), n=npk); return pk
@@ -31,16 +32,31 @@ def carry(S, u, sh):
     ub, p, C, sc = S.refine(u, sh); d = p - p0; return dict(u=np.array(ub).tolist(), p=p.tolist(), C=C.tolist(), score=sc, roman=float(np.sqrt(d @ C0i @ d)), d25=detail(S, ub, sh))
 def look24(S, c, sh):
     S.refocus(c["p"], c["C"]); U = S.grid(); pk = S.peaks(U, S.score(U, sh), n=1); d = detail(S, pk[0][1], sh); d.update(u=pk[0][1], tried=len(U), region=np.round(3 * S.amp, 2).tolist()); return d
+def best25(S, pk, sh):
+    """score of the best peak after refinement, as the test in open24 uses it (the 3 highest grid peaks are refined)"""
+    return max([S.refine(u, sh)[3] for v, u in pk[:3]], default=-9.)
+def seasons2(st):
+    committed(name("null25")); committed(name("open25")); a, b = season(2025, "red2025" if st != "plant" else arg[1]), season(2024, "red2024" if st != "plant" else arg[2]); a.load(); b.load(); return a, b
+def both(S5, S4, pk, sh):
+    """each peak carried into 2024"""
+    out = []
+    for v, u in pk: c = carry(S5, u, sh); d = look24(S4, c, sh); out.append(dict(c, d24=d))
+    return out
+def passed(pks, T25, T24): return [i for i, c in enumerate(pks) if all(rules(c, c["d24"], T25, T24).values())]
+def upper95(n):
+    """95 per cent upper limit on a Poisson mean when n are seen"""
+    from scipy.stats import chi2; return float(chi2.ppf(.95, 2 * (n + 1)) / 2)
 def rules(c, d, T25, T24):
-    a, b = c["d25"], d; A = (a["amp"] * a["info"] + b["amp"] * b["info"]) / (a["info"] + b["info"]); combo = {f: (a["bands"][f] + b["bands"][f]) / np.sqrt(2) for f in "gri"}
-    r = dict(r1=c["score"] >= T25 and b["score"] >= T24, r2=min(a["nights"], b["nights"]) >= 5 and a["positive"] >= .7 * a["nights"] and b["positive"] >= .7 * b["nights"], r3=sum(v > 1.5 for v in combo.values()) >= 2, r4=b["without_best"] > .7 * T24, r5=.4 * 10**-.2 <= A <= 2.5 * 10**.2, r6=c["roman"] <= 3.5)
+    a, b = c["d25"], d; A = (a["amp"] * a["info"] + b["amp"] * b["info"]) / (a["info"] + b["info"]); combo = {f: (a["bands"][f][0] + b["bands"][f][0]) / np.sqrt(max(a["bands"][f][1] + b["bands"][f][1], 1e-9)) for f in "gri"}
+    r = dict(r1=c["score"] >= T25 and b["score"] >= T24, r2=min(a["nights"], b["nights"]) >= 5 and a["positive"] >= .7 * a["nights"] and b["positive"] >= .7 * b["nights"], r3=sum(v > 1.5 for v in combo.values()) >= 2, r4=b["without_best"] > .7 * T24, r5=.4 * 10**-.2 <= A <= 2.5 * 10**.2, r6=c["roman"] <= 3.0)
     return {k: bool(v) for k, v in r.items()}
 if __name__ == "__main__":
     t0 = time.time()
     if stage == "null25":
         S = season(2025, "red2025"); S.load(); U = S.grid(); n = int(arg[0]); res = []
         for v in shifts(n): sh = (S.across * v).tolist(); res.append(dict(shift=float(v), sh=sh, peaks=look25(S, U, sh)))
-        b = np.array([r["peaks"][0][0] if r["peaks"] else -9 for r in res]); T = float(np.quantile(b, .9)); save("null25", dict(id=oid, orbits=len(U), nights=len(S.nights), expect=S.expect, T25=T, best=np.round(b, 3).tolist(), res=res, npeak=10)); print(oid, "orbits", len(U), "expected", round(S.expect, 1), "null best median %.2f, 90%% %.2f, max %.2f" % (np.median(b), T, b.max()), "%.0fs" % (time.time() - t0))
+        for r in res: r["best"] = best25(S, r["peaks"], r["sh"])
+        b = np.array([r["best"] for r in res]); T = float(np.quantile(b, .9)); save("null25", dict(id=oid, orbits=len(U), nights=len(S.nights), expect=S.expect, T25=T, best=np.round(b, 3).tolist(), res=res, npeak=10)); print(oid, "orbits", len(U), "expected", round(S.expect, 1), "null best median %.2f, 90%% %.2f, max %.2f" % (np.median(b), T, b.max()), "%.0fs" % (time.time() - t0))
     elif stage == "plant25":
         N = json.load(open(name("null25"))); tr = json.load(open(arg[0])); S = season(2025, arg[1]); S.load(); U = S.grid(); Mi = np.linalg.inv(S.M); res = []
         for z in tr:
@@ -48,7 +64,23 @@ if __name__ == "__main__":
             for i, (v, u) in enumerate(pk):
                 P = np.einsum("nt,jtp->njp", S.feats(np.array([u, ut])), S.pc) * .263
                 if np.hypot(*(P[0] - P[1]).T).max() < 1.0: hit = i; break
-            res.append(dict(k=z["k"], shift=z["shift"], dm=z["dm"], truth=st, rank=hit, score=pk[hit][0] if hit is not None else None, sh=sh.tolist(), peaks=pk))
+            res.append(dict(k=z["k"], shift=z["shift"], dm=z["dm"], truth=st, rank=hit, score=S.refine(pk[hit][1], sh)[3] if hit is not None else None, sh=sh.tolist(), peaks=pk))
         save("plant25_dm%s" % tr[0]["dm"], dict(id=oid, res=res)); print(oid, "dm", tr[0]["dm"], "planted", len(res), "score at the true path: median %.1f" % np.median([r["truth"] for r in res]), "| among the 10 best", sum(r["rank"] is not None for r in res), "| best", sum(r["rank"] == 0 for r in res), "| and above T25", sum(r["rank"] is not None and r["score"] >= N["T25"] for r in res), "%.0fs" % (time.time() - t0))
     elif stage == "open25":
         committed(name("null25")); N = json.load(open(name("null25"))); S = season(2025, "red2025"); S.load(); U = S.grid(); pk = look25(S, U, (0., 0.)); res = [carry(S, u, (0., 0.)) for v, u in pk]; save("open25", dict(id=oid, T25=N["T25"], peaks=res)); print(oid, "T25 %.2f" % N["T25"], "peaks", [round(r["score"], 2) for r in res])
+    elif stage == "null24":
+        N = json.load(open(name("null25"))); A, B = seasons2("null"); res = [dict(shift=r["shift"], peaks=both(A, B, r["peaks"], r["sh"])) for r in N["res"]]; save("null24", dict(id=oid, T25=N["T25"], res=res)); print(oid, "shifted searches", len(res), "2024 best: median %.2f, max %.2f" % tuple(f([max([c["d24"]["score"] for c in r["peaks"]], default=-9) for r in res]) for f in (np.median, np.max)), "%.0fs" % (time.time() - t0))
+    elif stage == "limits":
+        M = int(arg[0]); ids = arg[1:]; F = [name("null24", i) for i in ids]; X = [json.load(open(f)) for f in F]; n = sum(len(x["res"]) for x in X); out = []
+        for T in np.arange(5.5, 12, .1):
+            k = sum(bool(passed(r["peaks"], x["T25"], T)) for x in X for r in x["res"]); out.append((round(float(T), 2), k, M * upper95(k) / n))
+            if out[-1][2] <= 0.05: break
+        ok = out[-1][2] <= 0.05; save("limits", dict(ids=ids, objects=M, searches=n, scan=out, T24=out[-1][0] if ok else None, false_upper95=out[-1][2])); print("searches", n, "T24", out[-1], "met" if ok else "NOT MET")
+    elif stage == "plant24":
+        L = json.load(open(name("limits", arg[3]))); P = json.load(open(arg[0])); A, B = seasons2("plant"); res = []
+        for r in P["res"]: pks = both(A, B, r["peaks"], r["sh"]); w = passed(pks, json.load(open(name("null25")))["T25"], L["T24"]); res.append(dict(k=r["k"], dm=r["dm"], rank=r["rank"], passed=w, linked=len(w) == 1 and w[0] == r["rank"], wrong=[i for i in w if i != r["rank"]], peaks=pks))
+        save("plant24_dm%s" % P["res"][0]["dm"], dict(id=oid, T24=L["T24"], res=res)); print(oid, "planted", len(res), "linked", sum(r["linked"] for r in res), "wrong peak passes", sum(bool(r["wrong"]) for r in res), "%.0fs" % (time.time() - t0))
+    elif stage == "open24":
+        committed(name("limits", arg[0])); L = json.load(open(name("limits", arg[0]))); assert L["T24"] and oid in L["ids"]; T25 = json.load(open(name("null25")))["T25"]; A, B = seasons2("open"); O = json.load(open(name("open25"))); pks = []
+        for c in O["peaks"]: pks.append(dict(c, d24=look24(B, c, (0., 0.))))
+        w = passed(pks, T25, L["T24"]); v = "linked" if len(w) == 1 else "ambiguous" if w else "not linked"; save("open24", dict(id=oid, T25=T25, T24=L["T24"], verdict=v, passed=w, rules=[rules(c, c["d24"], T25, L["T24"]) for c in pks], peaks=pks)); print(oid, v, w, [(round(c["score"], 1), round(c["d24"]["score"], 1)) for c in pks])
