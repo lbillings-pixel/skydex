@@ -16,15 +16,17 @@ Rf = o.Ref(D / "ref"); q = next(z for z in json.load(open(D / "step1.json"))["ob
 def name(st, i=oid): return OUT / f"{i}_{st}.json"
 def committed(f):
     r = subprocess.run(["git", "-C", str(OUT), "status", "--porcelain", "--", str(f)], capture_output=True, text=True); assert f.exists() and r.returncode == 0 and not r.stdout.strip(), f"{f.name} must exist and be committed first"
-def season(y, red): return search.Season(q, json.load(open(D / f"plan{y}.json"))[oid], D / red, Rf)
+def season(y, red):
+    P = json.load(open(D / f"plan{y}.json")); X = {(r["md5"], r["hdu"]): dict(r, file=str(D / f"red{y}" / f"{r['md5']}_{r['hdu']}.npz")) for v in P.values() for r in v}
+    return search.Season(q, P[oid], D / red, Rf, extra=list(X.values()))
 def save(st, d): name(st).write_text(json.dumps(d, indent=0) + "\n", newline="\n"); print("wrote", name(st).name)
 def shifts(n):
     v = np.linspace(15, 300, n // 2); return np.concatenate([v, -v])
 def detail(S, u, sh):
     """score, nights, bands, score without the best night, amplitude (1 = expected flux at the nominal colour)"""
-    U = torch.as_tensor(np.array(u, float)[None], device="cuda", dtype=torch.float32); sc, per = S.score(U, sh, full=True); z, b = [per[:, i, 0].cpu().numpy() for i in (0, 1)]; k = b > 0; w = np.sqrt(b[k]); z = z[k]; n = np.array(S.nights)[k]; best = np.argmax(z * w); m = np.arange(len(z)) != best; bands = {}
+    U = torch.as_tensor(np.array(u, float)[None], device="cuda", dtype=torch.float32); sc, per = S.score(U, sh, full=True); z, b = [per[i, :, 0].cpu().numpy() for i in (0, 1)]; k = b > 0; w = np.sqrt(b[k]); z = z[k]; n = np.array(S.nights)[k]; best = np.argmax(z * w); m = np.arange(len(z)) != best; bands = {}
     for f in "gri":
-        a = S.a; S.a = np.where([r["filt"] == f for r in S.Z], a, 0); _, pf = S.score(U, sh, full=True); S.a = a; zf, bf = [pf[:, i, 0].cpu().numpy() for i in (0, 1)]; bands[f] = [float((zf * np.sqrt(bf)).sum()), float(bf.sum())]  # sum and information: seasons add
+        a = S.a; S.a = np.where([r["filt"] == f for r in S.Z], a, 0); _, pf = S.score(U, sh, full=True); S.a = a; zf, bf = [pf[i, :, 0].cpu().numpy() for i in (0, 1)]; bands[f] = [float((zf * np.sqrt(bf)).sum()), float(bf.sum())]  # sum and information: seasons add
     return dict(score=float(sc[0]), nights=int(k.sum()), positive=int((z > 0).sum()), without_best=float((z * w)[m].sum() / np.sqrt((w[m] ** 2).sum())), amp=float((z * w).sum() / (w**2).sum()), info=float((w**2).sum()), bands=bands, night=[[int(a), round(float(c), 2)] for a, c in zip(n, z)])
 def look25(S, U, sh, npk=10):
     pk = S.peaks(U, S.score(U, sh), n=npk); return pk

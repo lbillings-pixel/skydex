@@ -24,10 +24,14 @@ for q in S:
     keep = {v[1] for v in best.values()}; H = [h for h in H if (h.get("md5sum") or h["file:md5sum"]) in keep]
     if not H: out[q["id"]] = []; print(q["id"], "no detectors"); continue
     t = np.array([mjd(meta[h.get("md5sum") or h["file:md5sum"]]["dateobs_center"]) for h in H]); ut, inv = np.unique(t, return_inverse=True); ob = R.ctio(ut); M, amp = grid.modes(p, C, B, ut, ob, R)
-    P = np.r_[[p], [p + s * 3 * M[:, k] for k in range(6) for s in (-1, 1)]]; W = o.path(P, B, ut, ob, R); rows = []
+    rng = np.random.default_rng(3); L = np.linalg.cholesky(C); P = [p]  # A3: 400 random allowed orbits
+    while len(P) < 401:
+        e = rng.normal(size=6)
+        if e @ e < 9 and o.energy(p + L @ e, B, R)[0] < 0: P.append(p + L @ e)
+    P = np.array(P); W = o.path(P, B, ut, ob, R); rows = []
     for h, j in zip(H, inv):
         ra, de = o.sky(W[:, j], B); g = lambda k: float(h["hdu:" + k]); ins = (ra > g("ra_min") + .004) & (ra < g("ra_max") - .004) & (de > g("dec_min") + .004) & (de < g("dec_max") - .004)
-        if ins[0] or ins.sum() >= 3: m = meta[h.get("md5sum") or h["file:md5sum"]]; rows.append(dict(md5=m["md5sum"], hdu=int(g("hdu_idx")) + 1, ra0=g("ra_center"), de0=g("dec_center"),  # the archive counts detectors from 0, the file has the primary header at 0
+        if ins[0] or ins.mean() >= .02: m = meta[h.get("md5sum") or h["file:md5sum"]]; rows.append(dict(md5=m["md5sum"], hdu=int(g("hdu_idx")) + 1, ra0=g("ra_center"), de0=g("dec_center"),  # the archive counts detectors from 0, the file has the primary header at 0
                                               utc=float(ut[j]), filt=m["ifilter"][0], exp=m["exposure"], fwhm=h["hdu:FWHM"], frac=float(ins.mean()), name=m["archive_filename"].split("/")[-1]))
     out[q["id"]] = rows; X = {r["md5"] for r in rows}; P, amp, num = grid.allowed(p, C, B, ut, ob, R, cap=3e8)
     print(q["id"], q["mag"], "exposures", len(X), "detectors", len(rows), "nights", len({int(r["utc"] - .2) for r in rows}), "bands", {b: len({r["md5"] for r in rows if r["filt"] == b}) for b in "gri"}, "hours %.1f" % (sum({r["md5"]: r["exp"] for r in rows}.values()) / 3600), "3-sigma arcsec", np.round(3 * amp, 1).tolist(), "orbits", None if P is None else len(P), num, flush=True)

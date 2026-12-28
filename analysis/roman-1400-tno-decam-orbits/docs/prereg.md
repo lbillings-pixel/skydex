@@ -95,3 +95,14 @@ Reason: the plan listed the filters from memory of the first run.
 # Amendment A2 (before any of these catalogues was matched)
 The first search had no F213, so there is no "median colour of the 164" in it. For F213 the matching is done twice: first within 1.2 mag of the F146 brightness, which
 gives the median F146 - F213 of the 25 objects; then within 0.75 mag after that colour. Only the second pass counts. The false places are treated in the same way.
+
+---
+# Amendment A3 (after 2025 images were opened, before any score at an object's own path in any DECam image)
+Made from shifted and planted paths of S084 in 2025 only. **No linking rule and no limit is changed.** What changes is how the images are chosen and cleaned:
+- Detectors: every detector that at least 2 per cent of 400 random allowed orbits cross. The first list followed the central orbit; in 2024 the median orbit lost 5 to 26 per cent of its
+  exposures with it, which would have made the chance-match rate look too low (`cover.py`).
+- Templates: from all reduced detectors of the same season and band on other nights (30 at most), not only the object's own list. The object is elsewhere by 6 arcsec or more.
+- Pixels where the template is brighter than 4 sigma are left out (was 40); 20 per cent template error (was 10); cells of 64 pixels with excess scatter are scaled down.
+- T25 is taken from refined peaks, as the test itself uses them. Rule 6 was coded as 3.5 sigma and is now 3, as registered.
+- A fault was mended: the per-night values used by rules 2 to 5 were read along the wrong axis. No result had used them.
+Effect on 40 planted objects at the expected brightness of S084: 30 above T25 before, 35 after.
