@@ -131,3 +131,8 @@ The second reviewer got the same counts, distances and ranges with own code, and
 # Note N7 (28 December 2026; after a third independent review of the page; nothing here changes a verdict)
 The third reviewer confirmed counts, distances and ranges with own code and a search of the raw catalogues for 24 random candidates. Corrected on the page: S157 and S164 lie just outside the first page's 3-sigma ranges (cut by mistake in the shortening); errors of one sigma are labelled, S049's is given at 95 per cent;
 S059 was reported to the Minor Planet Center by @WoshuaJolk; S104 is covered by 16 exposures, 9 of them deep enough to show it. New from the reviewer: outliers of fixed sources show no preference for the direction of motion, so an error fixed on the sky does not explain the poor fits; two of the seven offsets are half of the motion in one exposure or a little more, the most that timing can explain, so the page says "may".
+
+---
+# Note N8 (28 December 2026; after the fourth and last independent review of the page; nothing here changes a verdict)
+**N7 is wrong about R1400-S157 and R1400-S164.** The first page's distances and ranges are from Roman, those of this run from the Sun, 0.44 to 0.50 au more. Compared in the same way (`after5.py`: from Roman, at the mean time of the first detections) all 145, and the 8 provisional objects seen again, lie inside the first page's 3-sigma ranges;
+the closest is R1400-S157, 37.15 au against 35.32-37.48. The error was in the comparison only, not in any distance. The columns of `objects.csv`, the tables and the page now say from where each distance is measured, and `verify.py` makes the comparison from Roman.
