@@ -4,6 +4,7 @@
   open25  <id>          own path in 2025: the 10 best peaks, each refitted
   null24  <id>          the shifted searches carried into 2024
   plant24 <id> <truth>  planted objects carried into 2024
+  judge24 <id> <dm>     rule 7 as amended (A7) on the planted objects of plant24
   open24  <id>          own path in 2024 and the verdict
   limits  <M> <ids...>  T24 from the shifted searches of all those objects together (M = number of objects the limit covers)
 usage: link.py <data dir> <out dir (in the repository)> <stage> <id> [...]"""
@@ -69,6 +70,12 @@ def resumed(st, items, f):
     for x in items[len(got):]: r = f(x); got.append(r); h.write(json.dumps(r) + "\n"); h.flush()
     h.close(); return json.loads(json.dumps(got))
 def passed(pks, T25, T24): return [i for i, c in enumerate(pks) if all(rules(c, c["d24"], T25, T24).values())]
+def path24(S, c): S.refocus(c["p"], c["C"]); return np.einsum("nt,jtp->njp", S.feats(np.array([c["d24"]["u"]], float)), S.pc)[0] * .263
+def keep(S, pks, w):
+    """A7: of the passing peaks w, the one that is kept (None if ambiguous or if none passes): all on one 2024 path (2 arcsec) and a lead of 9 in the sum of squared scores"""
+    if len(w) < 2: return w[0] if w else None
+    P = [path24(S, pks[i]) for i in w]; j = np.array([pks[i]["score"] ** 2 + pks[i]["d24"]["score"] ** 2 for i in w]); k = np.argsort(-j)
+    one = all(np.hypot(*(a - b).T).max() <= 2.0 for a in P for b in P); return int(w[k[0]]) if one and j[k[0]] - j[k[1]] >= 9 else None
 def upper95(n):
     """95 per cent upper limit on a Poisson mean when n are seen"""
     from scipy.stats import chi2; return float(chi2.ppf(.95, 2 * (n + 1)) / 2)
@@ -112,8 +119,13 @@ if __name__ == "__main__":
             pks = both(A, B, U, r["sh"]); hit = None if r["rank"] is None else next((i for i, c in enumerate(pks) if apart(A, c["u"], A.refine(r["peaks"][r["rank"]][1], r["sh"])[0]) <= 2.0), None)
             w = {y: passed(pks, floor25(y, T25), L["ways"][y]["T24"]) for y in WAYS}; res.append(dict(k=r["k"], dm=r["dm"], rank=hit, passed=w, linked={y: len(v) == 1 and v[0] == hit for y, v in w.items()}, wrong={y: [i for i in v if i != hit] for y, v in w.items()}, peaks=pks))
         save("plant24_dm%s" % P["res"][0]["dm"], dict(id=oid, T24={y: L["ways"][y]["T24"] for y in WAYS}, res=res)); print(oid, "planted", len(res), {y: ("linked", sum(r["linked"][y] for r in res), "wrong peak passes", sum(bool(r["wrong"][y]) for r in res)) for y in WAYS}, "%.0fs" % (time.time() - t0))
+    elif stage == "judge24":
+        f = name("plant24_dm%s" % arg[0]); R = json.load(open(f)); B = season(2024, "red2024")
+        for r in R["res"]: r["kept"] = {y: keep(B, r["peaks"], v) for y, v in r["passed"].items()}
+        save("judge24_dm%s" % arg[0], dict(id=oid, T24=R["T24"], res=[{k: r[k] for k in ("k", "dm", "rank", "passed", "kept")} for r in R["res"]]))
+        for y in WAYS: print(oid, "dm", arg[0], y, "planted", len(R["res"]), "right peak kept", sum(r["kept"][y] is not None and r["kept"][y] == r["rank"] for r in R["res"]), "wrong peak kept", sum(r["kept"][y] is not None and r["kept"][y] != r["rank"] for r in R["res"]), "ambiguous", sum(bool(r["passed"][y]) and r["kept"][y] is None for r in R["res"]))
     elif stage == "open24":
         committed(name("limits", arg[0])); L = json.load(open(name("limits", arg[0]))); assert all(L["ways"][y]["T24"] for y in WAYS) and oid in L["ids"]; T25 = json.load(open(name("null25")))["T25"]; A, B = seasons2("open"); O = json.load(open(name("open25"))); pks = []
         for c in O["peaks"]: pks.append(dict(c, d24=look24(B, c, (0., 0.))))
-        T4 = {y: L["ways"][y]["T24"] for y in WAYS}; w = {y: passed(pks, floor25(y, T25), T4[y]) for y in WAYS}; v = {y: "linked" if len(x) == 1 else "ambiguous" if x else "not linked" for y, x in w.items()}; every = all(x == "linked" for x in v.values()) and len({x[0] for x in w.values()}) == 1
-        save("open24", dict(id=oid, T25=T25, T24=T4, verdict=v, accepted=every, passed=w, rules={y: [rules(c, c["d24"], floor25(y, T25), T4[y]) for c in pks] for y in WAYS}, peaks=pks)); print(oid, v, "ACCEPTED" if every else "NOT ACCEPTED", w, [(round(c["score"], 1), round(c["d24"]["score"], 1)) for c in pks])
+        T4 = {y: L["ways"][y]["T24"] for y in WAYS}; w = {y: passed(pks, floor25(y, T25), T4[y]) for y in WAYS}; kp = {y: keep(B, pks, x) for y, x in w.items()}; v = {y: "linked" if kp[y] is not None else "ambiguous" if x else "not linked" for y, x in w.items()}; every = all(x == "linked" for x in v.values()) and len(set(kp.values())) == 1
+        save("open24", dict(id=oid, T25=T25, T24=T4, verdict=v, accepted=every, passed=w, kept=kp, rules={y: [rules(c, c["d24"], floor25(y, T25), T4[y]) for c in pks] for y in WAYS}, peaks=pks)); print(oid, v, "ACCEPTED" if every else "NOT ACCEPTED", w, [(round(c["score"], 1), round(c["d24"]["score"], 1)) for c in pks])

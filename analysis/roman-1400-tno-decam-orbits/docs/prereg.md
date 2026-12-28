@@ -135,3 +135,13 @@ With the mended grid, S084: T25 is 6.30; of 40 planted objects 0.5 mag fainter, 
 of the 10 peaks became one and the same orbit after it, so rule 7 would have called a real link "ambiguous", and copies would have taken the places of other peaks. The same test, with the same 2 arcsec, is
 now also made after the refit; the higher score is kept, and the list is filled up to 10 from the 40 best peaks. It holds alike for shifted searches, planted objects, controls and targets.
 First written lists: commit 04e96d106 (S084 best 14.0, 2025 VG39 best 19.5). This was seen on the controls, and it makes it easier for them to pass; the page must say so.
+
+---
+# Amendment A7 (28 December 2026; a linking rule changed after 2025 images were opened; before any object's own path in 2024, controls included, was read)
+**Rule 7, for controls and targets alike:** passing peaks whose 2024 paths agree within 2 arcsec in every exposure count as one object. The one with the highest sum of squared scores (2025 score squared plus
+2024 score squared) is kept if it leads every other by 9 or more; otherwise the object is "ambiguous". Passing peaks on different 2024 paths are "ambiguous", as before.
+Reason: 40 objects planted at the brightness of S084. Under the registered way (2025 minimum) 35 were linked and none was ambiguous; under the changed way of A4, 29 were linked and in 7 a wrong peak passed.
+In all 7 the passing peaks had the same 2024 path (within 0.5 arcsec): a weak 2025 peak leaves a 2024 region of 100 to 330 arcsec, which also holds the true path, so the same signal was counted twice.
+In 6 of the 7 the true peak leads by 75 or more; in the seventh the true peak is not in the list, the lead is 4.4, and it stays ambiguous.
+The chance limit and T24 are not affected: a shifted search with any passing peak already counts as a false link.
+The 2 arcsec and the lead of 9 were chosen after these planted objects were seen, and the change makes it easier for the controls to pass. The owner of the run was shown this and agreed on 28 December 2026. The page must say so.
