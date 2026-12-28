@@ -1,0 +1,648 @@
+{
+ "accepted": {
+  "63+75+76": {
+   "objects": 162,
+   "found_once": 144,
+   "found_twice": 123,
+   "exposures": 1468,
+   "with_match": 380,
+   "chance_finds_expected": 0.67,
+   "not_found": [
+    "R1400-S001",
+    "R1400-S002",
+    "R1400-S003",
+    "R1400-S008",
+    "R1400-S012",
+    "R1400-S034",
+    "R1400-S047",
+    "R1400-S049",
+    "R1400-S060",
+    "R1400-S076",
+    "R1400-S089",
+    "R1400-S104",
+    "R1400-S116",
+    "R1400-S123",
+    "R1400-S125",
+    "R1400-S134",
+    "R1400-S152",
+    "R1400-S159"
+   ]
+  },
+  "63": {
+   "objects": 134,
+   "found_once": 125,
+   "found_twice": 122,
+   "exposures": 345,
+   "with_match": 311,
+   "chance_finds_expected": 0.16,
+   "not_found": [
+    "R1400-S012",
+    "R1400-S034",
+    "R1400-S049",
+    "R1400-S060",
+    "R1400-S104",
+    "R1400-S116",
+    "R1400-S123",
+    "R1400-S125",
+    "R1400-S152"
+   ]
+  },
+  "75+76": {
+   "objects": 162,
+   "found_once": 12,
+   "found_twice": 9,
+   "exposures": 1102,
+   "with_match": 51,
+   "chance_finds_expected": 0.5,
+   "not_found": [
+    "R1400-S001",
+    "R1400-S002",
+    "R1400-S003",
+    "R1400-S004",
+    "R1400-S006",
+    "R1400-S007",
+    "R1400-S008",
+    "R1400-S010",
+    "R1400-S011",
+    "R1400-S012",
+    "R1400-S014",
+    "R1400-S015",
+    "R1400-S016",
+    "R1400-S017",
+    "R1400-S018",
+    "R1400-S020",
+    "R1400-S021",
+    "R1400-S022",
+    "R1400-S023",
+    "R1400-S024",
+    "R1400-S025",
+    "R1400-S026",
+    "R1400-S027",
+    "R1400-S028",
+    "R1400-S029",
+    "R1400-S030",
+    "R1400-S031",
+    "R1400-S032",
+    "R1400-S033",
+    "R1400-S034",
+    "R1400-S035",
+    "R1400-S036",
+    "R1400-S037",
+    "R1400-S038",
+    "R1400-S039",
+    "R1400-S040",
+    "R1400-S041",
+    "R1400-S042",
+    "R1400-S043",
+    "R1400-S044",
+    "R1400-S045",
+    "R1400-S046",
+    "R1400-S047",
+    "R1400-S048",
+    "R1400-S049",
+    "R1400-S050",
+    "R1400-S051",
+    "R1400-S052",
+    "R1400-S053",
+    "R1400-S055",
+    "R1400-S057",
+    "R1400-S058",
+    "R1400-S059",
+    "R1400-S060",
+    "R1400-S061",
+    "R1400-S062",
+    "R1400-S063",
+    "R1400-S064",
+    "R1400-S065",
+    "R1400-S066",
+    "R1400-S069",
+    "R1400-S070",
+    "R1400-S071",
+    "R1400-S072",
+    "R1400-S073",
+    "R1400-S074",
+    "R1400-S075",
+    "R1400-S076",
+    "R1400-S077",
+    "R1400-S078",
+    "R1400-S079",
+    "R1400-S080",
+    "R1400-S081",
+    "R1400-S083",
+    "R1400-S085",
+    "R1400-S086",
+    "R1400-S087",
+    "R1400-S088",
+    "R1400-S089",
+    "R1400-S090",
+    "R1400-S091",
+    "R1400-S092",
+    "R1400-S093",
+    "R1400-S094",
+    "R1400-S095",
+    "R1400-S096",
+    "R1400-S097",
+    "R1400-S098",
+    "R1400-S099",
+    "R1400-S100",
+    "R1400-S101",
+    "R1400-S102",
+    "R1400-S103",
+    "R1400-S104",
+    "R1400-S105",
+    "R1400-S106",
+    "R1400-S107",
+    "R1400-S108",
+    "R1400-S109",
+    "R1400-S110",
+    "R1400-S111",
+    "R1400-S112",
+    "R1400-S113",
+    "R1400-S114",
+    "R1400-S115",
+    "R1400-S116",
+    "R1400-S118",
+    "R1400-S119",
+    "R1400-S120",
+    "R1400-S121",
+    "R1400-S122",
+    "R1400-S123",
+    "R1400-S124",
+    "R1400-S125",
+    "R1400-S127",
+    "R1400-S128",
+    "R1400-S129",
+    "R1400-S130",
+    "R1400-S131",
+    "R1400-S132",
+    "R1400-S133",
+    "R1400-S134",
+    "R1400-S136",
+    "R1400-S137",
+    "R1400-S138",
+    "R1400-S139",
+    "R1400-S141",
+    "R1400-S142",
+    "R1400-S143",
+    "R1400-S144",
+    "R1400-S145",
+    "R1400-S146",
+    "R1400-S147",
+    "R1400-S148",
+    "R1400-S149",
+    "R1400-S150",
+    "R1400-S151",
+    "R1400-S152",
+    "R1400-S153",
+    "R1400-S154",
+    "R1400-S155",
+    "R1400-S156",
+    "R1400-S157",
+    "R1400-S158",
+    "R1400-S159",
+    "R1400-S160",
+    "R1400-S161",
+    "R1400-S162",
+    "R1400-S163",
+    "R1400-S164"
+   ]
+  },
+  "72+73": {
+   "objects": 158,
+   "found_once": 149,
+   "found_twice": 138,
+   "exposures": 784,
+   "with_match": 584,
+   "chance_finds_expected": 0.37,
+   "not_found": [
+    "R1400-S024",
+    "R1400-S035",
+    "R1400-S042",
+    "R1400-S049",
+    "R1400-S052",
+    "R1400-S069",
+    "R1400-S104",
+    "R1400-S120",
+    "R1400-S125"
+   ]
+  },
+  "63+75+76, without those of the unpublished first step": {
+   "objects": 148,
+   "found_once": 130,
+   "found_twice": 109,
+   "exposures": 1344,
+   "with_match": 300,
+   "chance_finds_expected": 0.58,
+   "not_found": [
+    "R1400-S001",
+    "R1400-S002",
+    "R1400-S003",
+    "R1400-S008",
+    "R1400-S012",
+    "R1400-S034",
+    "R1400-S047",
+    "R1400-S049",
+    "R1400-S060",
+    "R1400-S076",
+    "R1400-S089",
+    "R1400-S104",
+    "R1400-S116",
+    "R1400-S123",
+    "R1400-S125",
+    "R1400-S134",
+    "R1400-S152",
+    "R1400-S159"
+   ]
+  },
+  "63+75+76, brighter than 26": {
+   "objects": 72,
+   "found_once": 64,
+   "found_twice": 58,
+   "exposures": 653,
+   "with_match": 200,
+   "chance_finds_expected": 0.1,
+   "not_found": [
+    "R1400-S008",
+    "R1400-S012",
+    "R1400-S034",
+    "R1400-S089",
+    "R1400-S123",
+    "R1400-S134",
+    "R1400-S152",
+    "R1400-S159"
+   ]
+  },
+  "63+75+76, 26 and fainter": {
+   "objects": 90,
+   "found_once": 80,
+   "found_twice": 65,
+   "exposures": 815,
+   "with_match": 180,
+   "chance_finds_expected": 0.58,
+   "not_found": [
+    "R1400-S001",
+    "R1400-S002",
+    "R1400-S003",
+    "R1400-S047",
+    "R1400-S049",
+    "R1400-S060",
+    "R1400-S076",
+    "R1400-S104",
+    "R1400-S116",
+    "R1400-S125"
+   ]
+  },
+  "seen again without any match in 63, 75, 76": [
+   "R1400-S008",
+   "R1400-S012",
+   "R1400-S034",
+   "R1400-S047",
+   "R1400-S076",
+   "R1400-S116",
+   "R1400-S123",
+   "R1400-S134",
+   "R1400-S152",
+   "R1400-S159"
+  ]
+ },
+ "provisional": {
+  "63+75+76": {
+   "objects": 14,
+   "found_once": 11,
+   "found_twice": 10,
+   "exposures": 132,
+   "with_match": 26,
+   "chance_finds_expected": 0.09,
+   "not_found": [
+    "R1400-P004",
+    "R1400-P007",
+    "R1400-P011"
+   ]
+  },
+  "63": {
+   "objects": 13,
+   "found_once": 11,
+   "found_twice": 10,
+   "exposures": 36,
+   "with_match": 26,
+   "chance_finds_expected": 0.03,
+   "not_found": [
+    "R1400-P004",
+    "R1400-P007"
+   ]
+  },
+  "75+76": {
+   "objects": 14,
+   "found_once": 0,
+   "found_twice": 0,
+   "exposures": 95,
+   "with_match": 0,
+   "chance_finds_expected": 0.07,
+   "not_found": [
+    "R1400-P001",
+    "R1400-P002",
+    "R1400-P003",
+    "R1400-P004",
+    "R1400-P005",
+    "R1400-P006",
+    "R1400-P007",
+    "R1400-P008",
+    "R1400-P009",
+    "R1400-P010",
+    "R1400-P011",
+    "R1400-P012",
+    "R1400-P013",
+    "R1400-P014"
+   ]
+  },
+  "72+73": {
+   "objects": 14,
+   "found_once": 8,
+   "found_twice": 7,
+   "exposures": 69,
+   "with_match": 24,
+   "chance_finds_expected": 0.05,
+   "not_found": [
+    "R1400-P002",
+    "R1400-P004",
+    "R1400-P007",
+    "R1400-P008",
+    "R1400-P009",
+    "R1400-P011"
+   ]
+  },
+  "63+75+76, without those of the unpublished first step": {
+   "objects": 14,
+   "found_once": 11,
+   "found_twice": 10,
+   "exposures": 132,
+   "with_match": 26,
+   "chance_finds_expected": 0.09,
+   "not_found": [
+    "R1400-P004",
+    "R1400-P007",
+    "R1400-P011"
+   ]
+  },
+  "63+75+76, brighter than 26": {
+   "objects": 0,
+   "found_once": 0,
+   "found_twice": 0,
+   "exposures": 0,
+   "with_match": 0,
+   "chance_finds_expected": 0.0,
+   "not_found": []
+  },
+  "63+75+76, 26 and fainter": {
+   "objects": 14,
+   "found_once": 11,
+   "found_twice": 10,
+   "exposures": 132,
+   "with_match": 26,
+   "chance_finds_expected": 0.09,
+   "not_found": [
+    "R1400-P004",
+    "R1400-P007",
+    "R1400-P011"
+   ]
+  },
+  "seen again without any match in 63, 75, 76": []
+ },
+ "of_the_unpublished_first_step": [
+  "R1400-S009",
+  "R1400-S013",
+  "R1400-S019",
+  "R1400-S039",
+  "R1400-S041",
+  "R1400-S053",
+  "R1400-S054",
+  "R1400-S056",
+  "R1400-S067",
+  "R1400-S068",
+  "R1400-S084",
+  "R1400-S117",
+  "R1400-S126",
+  "R1400-S140",
+  "R1400-S146"
+ ],
+ "not_confirmed_by_chance": {
+  "objects_with_3_or_more_expected": {
+   "accepted": 152,
+   "provisional": 13
+  },
+  "expected": {
+   "accepted": 0.5909728775481546,
+   "provisional": 0.03874251884708489
+  },
+  "limit_at_1_per_cent": {
+   "accepted": 1.52,
+   "provisional": 0.13
+  },
+  "below_1_per_cent_but_seen_again": [
+   "R1400-S027",
+   "R1400-S034",
+   "R1400-S039",
+   "R1400-S041",
+   "R1400-S105",
+   "R1400-S123"
+  ]
+ },
+ "poor": {
+  "R1400-P005": {
+   "mag": 26.705,
+   "chi2": 47.5,
+   "dof": 16,
+   "positions": 11,
+   "removed": [
+    {
+     "utc": 61399.78237696759,
+     "part": "later",
+     "tag": "073",
+     "sigma": 3.8,
+     "off_arcsec": 0.056,
+     "err_arcsec": 0.015,
+     "nearest_other_sources": [
+      [
+       0.86,
+       "first run"
+      ]
+     ]
+    }
+   ],
+   "chi2_after": 27.9,
+   "dof_after": 14,
+   "dist": 18.27,
+   "dist_after": 18.28,
+   "sigma_after": 0.03
+  },
+  "R1400-P014": {
+   "mag": 26.478,
+   "chi2": 40.8,
+   "dof": 20,
+   "positions": 13,
+   "removed": [
+    {
+     "utc": 61400.107366961805,
+     "part": "later",
+     "tag": "073",
+     "sigma": 3.5,
+     "off_arcsec": 0.053,
+     "err_arcsec": 0.015,
+     "nearest_other_sources": [
+      [
+       0.95,
+       "first run"
+      ],
+      [
+       0.98,
+       "63F146",
+       26.8
+      ],
+      [
+       1.0,
+       "73F106",
+       25.9
+      ]
+     ]
+    }
+   ],
+   "chi2_after": 26.3,
+   "dof_after": 18,
+   "dist": 38.9,
+   "dist_after": 38.79,
+   "sigma_after": 0.14
+  },
+  "R1400-S025": {
+   "mag": 26.341,
+   "chi2": 38.7,
+   "dof": 18,
+   "positions": 12,
+   "removed": [
+    {
+     "utc": 61399.114447,
+     "part": "first",
+     "tag": "072",
+     "sigma": 3.8,
+     "off_arcsec": 0.053,
+     "err_arcsec": 0.014,
+     "nearest_other_sources": [
+      [
+       0.78,
+       "first run"
+      ]
+     ]
+    }
+   ],
+   "chi2_after": 21.0,
+   "dof_after": 16,
+   "dist": 20.52,
+   "dist_after": 20.52,
+   "sigma_after": 0.04
+  },
+  "R1400-S053": {
+   "mag": 24.985,
+   "chi2": 71.6,
+   "dof": 26,
+   "positions": 16,
+   "removed": [
+    {
+     "utc": 61400.03511193866,
+     "part": "later",
+     "tag": "073",
+     "sigma": 4.5,
+     "off_arcsec": 0.047,
+     "err_arcsec": 0.01,
+     "nearest_other_sources": [
+      [
+       0.36,
+       "63F146",
+       24.9
+      ],
+      [
+       0.78,
+       "73F106",
+       25.0
+      ]
+     ]
+    }
+   ],
+   "chi2_after": 47.4,
+   "dof_after": 24,
+   "dist": 16.8,
+   "dist_after": 16.8,
+   "sigma_after": 0.02
+  },
+  "R1400-S150": {
+   "mag": 26.4215,
+   "chi2": 55.5,
+   "dof": 26,
+   "positions": 16,
+   "removed": [
+    {
+     "utc": 61399.65070491319,
+     "part": "later",
+     "tag": "073",
+     "sigma": 4.5,
+     "off_arcsec": 0.064,
+     "err_arcsec": 0.014,
+     "nearest_other_sources": []
+    }
+   ],
+   "chi2_after": 32.5,
+   "dof_after": 24,
+   "dist": 39.95,
+   "dist_after": 39.99,
+   "sigma_after": 0.12
+  },
+  "R1400-S156": {
+   "mag": 26.473,
+   "chi2": 62.5,
+   "dof": 26,
+   "positions": 16,
+   "removed": [
+    {
+     "utc": 61398.865627,
+     "part": "first",
+     "tag": "072",
+     "sigma": 4.8,
+     "off_arcsec": 0.078,
+     "err_arcsec": 0.016,
+     "nearest_other_sources": []
+    },
+    {
+     "utc": 61400.227460451395,
+     "part": "later",
+     "tag": "073",
+     "sigma": 4.5,
+     "off_arcsec": 0.069,
+     "err_arcsec": 0.015,
+     "nearest_other_sources": [
+      [
+       0.95,
+       "first run"
+      ],
+      [
+       0.98,
+       "63F146",
+       26.6
+      ]
+     ]
+    }
+   ],
+   "chi2_after": 14.7,
+   "dof_after": 22,
+   "dist": 39.69,
+   "dist_after": 39.79,
+   "sigma_after": 0.12
+  }
+ },
+ "all_positions": {
+  "n": 2742,
+  "beyond_3p5_sigma": 15,
+  "expected_beyond_3p5": 6.0,
+  "median_chi": 0.9593142052040962,
+  "expected_median": 1.1774100225154747,
+  "total_chi2": 4238.560189420671,
+  "total_dof": 4566
+ }
+}

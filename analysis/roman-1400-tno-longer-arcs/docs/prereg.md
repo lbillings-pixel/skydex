@@ -92,3 +92,15 @@ The owner sees the results before any page is written.
 - **R1400-S049** lies just outside the 3-sigma search: a source of its magnitude keeps the same offset in three exposures of pass 73 (0.36 arcsec) and in all three of pass 63 (1.5 arcsec). At places 60 arcsec away no such chain was found (0 of 200, `posthoc/diag4.txt`).
 - **R1400-S120** has two matches in pass 63 and is missed elsewhere, mostly near other sources. **R1400-S104, S125 and P007** show nothing; for S125 half of the exposures lie near a bright source.
 - The registered verdicts stay (6 accepted and 1 provisional object not confirmed) and would be given as registered, with these findings beside them, marked as made after the opening.
+
+---
+# Note N4 (28 December 2026; after the opening and after the owner had seen the results; nothing here changes a verdict)
+Asked for by the owner for the page: the count from the images never used before given apart, the registered verdicts first and later explanations marked as such, the failures expected by chance, the poor fits explained.
+- **Images never used before** (`after.py`): passes 63, 75 and 76, with the first page's definition (covered at least twice, found at least once). 15 accepted objects had been looked at in these passes in step 1 of `roman-1400-tno-decam-orbits`; the count is also given without them.
+- **Failures by chance** (`after.py`): 152 accepted objects have 3 or more expected detections, so at most 1.5 would fail by chance at the 1 per cent limit. Six objects that were seen again fall below that limit too: the test is harsher than its nominal rate, for the reasons in N3.
+- **Bright neighbours, now by one rule** (`after2.py`): a source at least 3 mag brighter within 2 arcsec in any later catalogue. This gives 1.17 to 1.40 arcsec for S035 and 1.31 to 1.44 for S060, and replaces the loose wording of N3 ("some hundred times brighter").
+- **R1400-S049:** its first detection of pass 72 (MJD 61398.922369) does not fit the others together with the later chain. Without it: 42.4 au, chi-square 19.8 for 16.
+- **Poor fits:** chi-square per degree of freedom above 2 or one position beyond 4 sigma; the worst position is left out until neither holds, at most three times. Six objects, seven positions.
+- **Ranges:** the first page gave 3-sigma ranges, this plan 95 per cent ones. The comparison on the new page uses the 95 per cent range of the same fit to the first detections alone.
+- **Known objects:** JPL and SkyBoT asked again with the new orbits (`bodies.py`): no match among the 178; the three known ones they hold are returned. Minor Planet Center files were not read.
+- **Wording:** as planned; the six not confirmed are named in the summary, the provisional one (P007) in the evidence table.
