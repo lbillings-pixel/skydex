@@ -108,7 +108,7 @@ class Season:
         out, cov = [], []; pc = torch.as_tensor(s.pc, device=DEV, dtype=torch.float32); sh = torch.as_tensor(np.einsum("jkp,k->jp", s.dp, np.asarray(shift, float)), device=DEV, dtype=torch.float32); Nn = []
         if len(U) <= 300000 and skip is None:
             for u in U.split(max(1, 6000000 // len(s.J))):
-                z, b = s.fast(u, pc, sh); den = b.sum(0); out.append(torch.where(((b > 0).sum(0) >= MINN) & (den > .4 * s.expect**2), (z * b.sqrt()).sum(0) / den.clamp_min(1e-12).sqrt(), torch.full_like(den, -9.))); Nn.append(torch.stack([z, b])) if full else None
+                z, b = s.fast(u, pc, sh); den = b.sum(0); out.append(torch.where(((b > 0).sum(0) >= MINN), (z * b.sqrt()).sum(0) / den.clamp_min(1e-12).sqrt(), torch.full_like(den, -9.))); Nn.append(torch.stack([z, b])) if full else None
             return (torch.cat(out), torch.cat(Nn, 2)) if full else torch.cat(out)
         for u in U.split(chunk):
             X = torch.stack([u[:, list(c)].prod(1) if c else torch.ones(len(u), device=DEV) for c in s.mon], 1); num = torch.zeros(len(u), device=DEV); den = torch.zeros_like(num); nn = torch.zeros_like(num); wt = torch.zeros_like(num); per = []
@@ -119,7 +119,7 @@ class Season:
                     P = X @ pc[j] + sh[j]; m = s.G[j]; ny, nx = m.shape; x, y = P[:, 0], P[:, 1]; ins = (x > 1) & (x < nx - 2) & (y > 1) & (y < ny - 2); x, y = x.clamp(1, nx - 3), y.clamp(1, ny - 3); ix, iy = x.long(), y.long(); fx, fy = x - ix, y - iy
                     v = m[iy, ix].float() * (1 - fx) * (1 - fy) + m[iy, ix + 1].float() * fx * (1 - fy) + m[iy + 1, ix].float() * (1 - fx) * fy + m[iy + 1, ix + 1].float() * fx * fy; g = ins & torch.isfinite(v); w = float(s.a[j]); a += torch.where(g, v.clamp(-CLIP, CLIP) * w, 0.); b += g * w * w
                 z = torch.where(b > 0, a / b.clamp_min(1e-12).sqrt(), 0.).clamp(-NCLIP, NCLIP); num += z * b.sqrt(); den += b; nn += b > 0; per.append(torch.stack([z, b])) if full else None
-            sc = torch.where((nn >= MINN) & (den > .4 * s.expect**2), num / den.clamp_min(1e-12).sqrt(), torch.full_like(num, -9.)); out.append(sc)
+            sc = torch.where((nn >= MINN), num / den.clamp_min(1e-12).sqrt(), torch.full_like(num, -9.)); out.append(sc)
             if full: Nn.append(torch.stack(per, 1))
         return (torch.cat(out), torch.cat(Nn, 2)) if full else torch.cat(out)
     def peaks(s, U, sc, n=10, sep=2.0, shift=(0., 0.)):

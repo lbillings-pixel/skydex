@@ -145,3 +145,12 @@ In all 7 the passing peaks had the same 2024 path (within 0.5 arcsec): a weak 20
 In 6 of the 7 the true peak leads by 75 or more; in the seventh the true peak is not in the list, the lead is 4.4, and it stays ambiguous.
 The chance limit and T24 are not affected: a shifted search with any passing peak already counts as a false link.
 The 2 arcsec and the lead of 9 were chosen after these planted objects were seen, and the change makes it easier for the controls to pass. The owner of the run was shown this and agreed on 28 December 2026. The page must say so.
+
+---
+# Amendment A8 (28 December 2026; a fault, after the controls' own paths in 2025 were read, before any object's own path in 2024 and before any target's own path was read)
+The code gave no score to an orbit whose path held less than 40 per cent of the information of all listed detectors of the season together. This cut was never registered. Since A3 the list covers all allowed
+orbits, so that no single path crosses all of it, and good paths were thrown away. Found with planted objects: of 40 at the brightness of 2025 VG39, 11 were the best peak in 2025 and got no score in 2024 (22 to 31 nights
+of data). In 2025 the cut left 0 to 15 of 40 planted objects untested, depending on the object. The cut is removed; what stays is the registered minimum of 5 nights in each season. No linking rule and no limit is
+changed. The 40 planted objects of 2025 VG39 then all pass rules 1 to 6 in 2024 at their right peak.
+The cut also hid chance peaks in the shifted searches, so T25 and T24 may change. All shifted searches, planted objects and thresholds, and the controls' 2025 peaks, are done again; the results made with the cut stay in
+the history of this branch and are not used. The planted numbers in A3 to A7 come from the code with the cut. The change can help the controls to pass; the page must say so.
