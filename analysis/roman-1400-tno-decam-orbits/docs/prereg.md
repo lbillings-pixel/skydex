@@ -128,3 +128,10 @@ was tried at -3 and +3 sigma only, and the 3-sigma sphere then cut the other dir
 registration (no allowed path more than 0.35 arcsec from a tried one) is meant to hold in every direction. No rule or limit is changed. All shifted searches and planted objects of both
 controls are done again with the mended grid, after all 2025 detectors are reduced, so that every object uses the same set of images for its templates. The numbers in A3 and A4 come from the old grid.
 With the mended grid, S084: T25 is 6.30; of 40 planted objects 0.5 mag fainter, 26 are among the 10 best peaks and 21 above T25 (`results/`).
+
+---
+# Amendment A6 (28 December 2026; after the two controls' own paths in 2025 were read, before any 2024 image was fetched and before any target's own path was read)
+"The 10 best **separate** peaks": two peaks are separate if their paths are more than 2 arcsec apart in at least one exposure. The code tested this before the refit only. For both controls most
+of the 10 peaks became one and the same orbit after it, so rule 7 would have called a real link "ambiguous", and copies would have taken the places of other peaks. The same test, with the same 2 arcsec, is
+now also made after the refit; the higher score is kept, and the list is filled up to 10 from the 40 best peaks. It holds alike for shifted searches, planted objects, controls and targets.
+First written lists: commit 04e96d106 (S084 best 14.0, 2025 VG39 best 19.5). This was seen on the controls, and it makes it easier for them to pass; the page must say so.

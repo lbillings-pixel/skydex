@@ -41,10 +41,22 @@ def best25(S, pk, sh):
     return max([S.refine(u, sh)[3] for v, u in pk[:3]], default=-9.)
 def seasons2(st):
     committed(name("null25")); committed(name("open25")); a, b = season(2025, "red2025" if st != "plant" else arg[1]), season(2024, "red2024" if st != "plant" else arg[2]); a.load(); b.load(); return a, b
-def both(S5, S4, pk, sh):
-    """each peak carried into 2024"""
+def apart(S, u, v):
+    """largest distance (arcsec) between two orbits' paths over the exposures of this season"""
+    P = np.einsum("nt,jtp->njp", S.feats(np.array([u, v], float)), S.pc) * .263; return float(np.hypot(*(P[0] - P[1]).T).max())
+def distinct(S, U, sh, n=10, sep=2.0):
+    """A6: the n best peaks that are still separate (more than sep arcsec apart in at least one exposure) after the refit; of equal ones the highest score is kept"""
     out = []
-    for v, u in pk: c = carry(S5, u, sh); d = look24(S4, c, sh); out.append(dict(c, d24=d))
+    for v, u in look25(S, U, sh, 40):
+        c = carry(S, u, sh); same = [i for i, k in enumerate(out) if apart(S, k["u"], c["u"]) <= sep]
+        if same: out[same[0]] = max(out[same[0]], c, key=lambda k: k["score"])
+        elif len(out) < n: out.append(c)
+        if len(out) == n: break
+    return out
+def both(S5, S4, U5, sh):
+    """each separate peak carried into 2024"""
+    out = []
+    for c in distinct(S5, U5, sh): d = look24(S4, c, sh); out.append(dict(c, d24=d))
     return out
 def passed(pks, T25, T24): return [i for i, c in enumerate(pks) if all(rules(c, c["d24"], T25, T24).values())]
 def upper95(n):
@@ -71,9 +83,9 @@ if __name__ == "__main__":
             res.append(dict(k=z["k"], shift=z["shift"], dm=z["dm"], truth=st, rank=hit, score=S.refine(pk[hit][1], sh)[3] if hit is not None else None, sh=sh.tolist(), peaks=pk))
         save("plant25_dm%s" % tr[0]["dm"], dict(id=oid, res=res)); print(oid, "dm", tr[0]["dm"], "planted", len(res), "score at the true path: median %.1f" % np.median([r["truth"] for r in res]), "| among the 10 best", sum(r["rank"] is not None for r in res), "| best", sum(r["rank"] == 0 for r in res), "| and above T25", sum(r["rank"] is not None and r["score"] >= N["T25"] for r in res), "%.0fs" % (time.time() - t0))
     elif stage == "open25":
-        committed(name("null25")); N = json.load(open(name("null25"))); S = season(2025, "red2025"); S.load(); U = S.grid(); pk = look25(S, U, (0., 0.)); res = [carry(S, u, (0., 0.)) for v, u in pk]; save("open25", dict(id=oid, T25=N["T25"], peaks=res)); print(oid, "T25 %.2f" % N["T25"], "peaks", [round(r["score"], 2) for r in res])
+        committed(name("null25")); N = json.load(open(name("null25"))); S = season(2025, "red2025"); S.load(); U = S.grid(); res = distinct(S, U, (0., 0.)); save("open25", dict(id=oid, T25=N["T25"], peaks=res)); print(oid, "T25 %.2f" % N["T25"], "peaks", [round(r["score"], 2) for r in res])
     elif stage == "null24":
-        N = json.load(open(name("null25"))); A, B = seasons2("null"); res = [dict(shift=r["shift"], peaks=both(A, B, r["peaks"], r["sh"])) for r in N["res"]]; save("null24", dict(id=oid, T25=N["T25"], res=res)); print(oid, "shifted searches", len(res), "2024 best: median %.2f, max %.2f" % tuple(f([max([c["d24"]["score"] for c in r["peaks"]], default=-9) for r in res]) for f in (np.median, np.max)), "%.0fs" % (time.time() - t0))
+        N = json.load(open(name("null25"))); A, B = seasons2("null"); U = A.grid(); res = [dict(shift=r["shift"], peaks=both(A, B, U, r["sh"])) for r in N["res"]]; save("null24", dict(id=oid, T25=N["T25"], res=res)); print(oid, "shifted searches", len(res), "2024 best: median %.2f, max %.2f" % tuple(f([max([c["d24"]["score"] for c in r["peaks"]], default=-9) for r in res]) for f in (np.median, np.max)), "%.0fs" % (time.time() - t0))
     elif stage == "limits":
         M = int(arg[0]); ids = arg[1:]; F = [name("null24", i) for i in ids]; X = [json.load(open(f)) for f in F]; n = sum(len(x["res"]) for x in X); L = {}; assert oid in ids and all((i in ("R1400-S084", "R1400-K004")) == CTL for i in ids)
         for way in WAYS:
@@ -84,9 +96,11 @@ if __name__ == "__main__":
             ok = out[-1][2] <= 0.05; L[way] = dict(scan=out, T24=out[-1][0] if ok else None, false_upper95=out[-1][2]); print(way, "searches", n, "T24", out[-1], "met" if ok else "NOT MET")
         save("limits", dict(ids=ids, objects=M, searches=n, ways=L))
     elif stage == "plant24":
-        L = json.load(open(name("limits", arg[3]))); P = json.load(open(arg[0])); A, B = seasons2("plant"); res = []
+        L = json.load(open(name("limits", arg[3]))); P = json.load(open(arg[0])); A, B = seasons2("plant"); U = A.grid(); res = []
         T25 = json.load(open(name("null25")))["T25"]
-        for r in P["res"]: pks = both(A, B, r["peaks"], r["sh"]); w = {y: passed(pks, floor25(y, T25), L["ways"][y]["T24"]) for y in WAYS}; res.append(dict(k=r["k"], dm=r["dm"], rank=r["rank"], passed=w, linked={y: len(v) == 1 and v[0] == r["rank"] for y, v in w.items()}, wrong={y: [i for i in v if i != r["rank"]] for y, v in w.items()}, peaks=pks))
+        for r in P["res"]:
+            pks = both(A, B, U, r["sh"]); hit = None if r["rank"] is None else next((i for i, c in enumerate(pks) if apart(A, c["u"], A.refine(r["peaks"][r["rank"]][1], r["sh"])[0]) <= 2.0), None)
+            w = {y: passed(pks, floor25(y, T25), L["ways"][y]["T24"]) for y in WAYS}; res.append(dict(k=r["k"], dm=r["dm"], rank=hit, passed=w, linked={y: len(v) == 1 and v[0] == hit for y, v in w.items()}, wrong={y: [i for i in v if i != hit] for y, v in w.items()}, peaks=pks))
         save("plant24_dm%s" % P["res"][0]["dm"], dict(id=oid, T24={y: L["ways"][y]["T24"] for y in WAYS}, res=res)); print(oid, "planted", len(res), {y: ("linked", sum(r["linked"][y] for r in res), "wrong peak passes", sum(bool(r["wrong"][y]) for r in res)) for y in WAYS}, "%.0fs" % (time.time() - t0))
     elif stage == "open24":
         committed(name("limits", arg[0])); L = json.load(open(name("limits", arg[0]))); assert all(L["ways"][y]["T24"] for y in WAYS) and oid in L["ids"]; T25 = json.load(open(name("null25")))["T25"]; A, B = seasons2("open"); O = json.load(open(name("open25"))); pks = []
