@@ -104,3 +104,13 @@ Asked for by the owner for the page: the count from the images never used before
 - **Ranges:** the first page gave 3-sigma ranges, this plan 95 per cent ones. The comparison on the new page uses the 95 per cent range of the same fit to the first detections alone.
 - **Known objects:** JPL and SkyBoT asked again with the new orbits (`bodies.py`): no match among the 178; the three known ones they hold are returned. Minor Planet Center files were not read.
 - **Wording:** as planned; the six not confirmed are named in the summary, the provisional one (P007) in the evidence table.
+
+---
+# Note N5 (28 December 2026; after a first independent review of the page; nothing here changes a verdict)
+The reviewer repeated the matching with own code from the raw catalogues and got the same verdicts for all 145 (1,014 of 1,018 matches identical). It rejected the text of the page for the points below. Each was checked again here (`after3.py`, `results/after3.json`).
+- **Catalogues already on disk.** The first line of this plan says "before any catalogue is fetched or read for this work, except as disclosed below". 1,139 of the 3,106 catalogues in the named passes were on disk already, from the first page's test and from step 1 of the other run; 490 of them are of passes 63, 75 and 76. The page now says so.
+- **R1400-S104.** Three of its nine exposures are those of the first page's image test, which left it undecided (5 arcsec from a very bright star that no catalogue lists). Without them 3.0 detections are expected and the chance of none is 1.3 per cent.
+- **R1400-P007.** The search circle ends at 1.5 arcsec, as planned, but the allowed region is larger in pass 63. With that counted the chance of no match is 2.0 per cent instead of 0.1 (the reviewer's own estimate: 0.7).
+- **Poor fits.** Six of the seven positions left out lie along the motion, and so do 14 of the 15 positions beyond 3.5 sigma. The likely cause is the effective time of a catalogue position within its exposure. Not tested on images. This replaces the first explanation (speed alone), which does not hold: two other fast objects fit well.
+- **Known objects.** The plan says "true distances from JPL". Only three have a JPL orbit; for the other three the distance on their Skydex pages was used, which is rounded to 0.1 au. For 2025 VG39 JPL's orbit rests on 38 days; @VictorLiwentao's orbit from 4,391 days gives 39.85 au from the Sun at MJD 61400, ours 39.86.
+- **Groups.** The 3-hour bins are fixed in time and can split one visit. The matches of R1400-S034 (4) and R1400-S047 (4) all fall within 2 hours, in two filters. In the reviewer's own shifted paths at 15 to 120 arcsec, 1 of 5,648 passed, two matches of one visit split in this way.
