@@ -76,7 +76,7 @@ class Season:
         # pixel shift for a constant shift on the sky (arcsec), and the direction across the motion
         s.dp = np.array([[s.to_pix(r, s.nom[j] + d) - s.to_pix(r, s.nom[j]) for d in np.eye(2)] for j, r in enumerate(s.Z)]).reshape(len(s.Z), 2, 2); k = s.nom[-1] - s.nom[0]; c = np.cov((W[:, len(s.Z) // 2]).T); w, V = np.linalg.eigh(c); s.across = V[:, 0]
     def grid(s, nsig=3.0, tol=grid.TOL):
-        A = s.amp[s.act]; use = [k for k in range(len(A)) if nsig * A[k] > .25 * tol]; half = tol / np.sqrt(max(len(use), 1)); ax = [np.linspace(-nsig, nsig, int(np.ceil(nsig * A[k] / half)) + 1) if k in use else np.zeros(1) for k in range(len(A))]
+        A = s.amp[s.act]; use = [k for k in range(len(A)) if nsig * A[k] > .25 * tol]; half = tol / np.sqrt(max(len(use), 1)); ax = [grid.axis(nsig, A[k], half) if k in use else np.zeros(1) for k in range(len(A))]
         U = torch.cartesian_prod(*[torch.as_tensor(a, device=DEV, dtype=torch.float32) for a in ax]).reshape(-1, len(A)); U = U[(U**2).sum(1) <= (nsig + .4) ** 2]; ok = []
         for c in U.split(400000): ok.append(torch.as_tensor(o.energy(s.p + c.cpu().numpy().astype(float) @ s.M[:, s.act].T, s.B, s.R) < 0, device=DEV))
         return U[torch.cat(ok)]

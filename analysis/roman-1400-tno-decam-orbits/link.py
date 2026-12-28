@@ -13,7 +13,8 @@ import numpy as np, torch
 sys.path.insert(0, str(Path(__file__).parent)); import orbit as o, search
 D, OUT, stage, oid = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], sys.argv[4]; arg = sys.argv[5:]; OUT.mkdir(parents=True, exist_ok=True)
 Rf = o.Ref(D / "ref"); q = next(z for z in json.load(open(D / "step1.json"))["objects"] if z["id"] == oid); p0, C0i = np.array(q["p"]), np.linalg.inv(np.array(q["cov"])); CTL = oid in ("R1400-S084", "R1400-K004")
-def floor25(i, T): return T if i in ("R1400-S084", "R1400-K004") else -9.  # A4: the 2025 minimum holds for the two controls only
+WAYS = ("registered", "changed") if CTL else ("changed",)  # A4: the 2025 minimum is dropped for the targets; the controls must pass with it and without it
+def floor25(way, T): return T if way == "registered" else -9.
 def name(st, i=oid): return OUT / f"{i}_{st}.json"
 def committed(f):
     r = subprocess.run(["git", "-C", str(OUT), "status", "--porcelain", "--", str(f)], capture_output=True, text=True); assert f.exists() and r.returncode == 0 and not r.stdout.strip(), f"{f.name} must exist and be committed first"
@@ -74,16 +75,21 @@ if __name__ == "__main__":
     elif stage == "null24":
         N = json.load(open(name("null25"))); A, B = seasons2("null"); res = [dict(shift=r["shift"], peaks=both(A, B, r["peaks"], r["sh"])) for r in N["res"]]; save("null24", dict(id=oid, T25=N["T25"], res=res)); print(oid, "shifted searches", len(res), "2024 best: median %.2f, max %.2f" % tuple(f([max([c["d24"]["score"] for c in r["peaks"]], default=-9) for r in res]) for f in (np.median, np.max)), "%.0fs" % (time.time() - t0))
     elif stage == "limits":
-        M = int(arg[0]); ids = arg[1:]; F = [name("null24", i) for i in ids]; X = [json.load(open(f)) for f in F]; n = sum(len(x["res"]) for x in X); out = []
-        for T in np.arange(5.5, 12, .1):
-            k = sum(bool(passed(r["peaks"], floor25(x["id"], x["T25"]), T)) for x in X for r in x["res"]); out.append((round(float(T), 2), k, M * upper95(k) / n))
-            if out[-1][2] <= 0.05: break
-        ok = out[-1][2] <= 0.05; save("limits", dict(ids=ids, objects=M, searches=n, scan=out, T24=out[-1][0] if ok else None, false_upper95=out[-1][2])); print("searches", n, "T24", out[-1], "met" if ok else "NOT MET")
+        M = int(arg[0]); ids = arg[1:]; F = [name("null24", i) for i in ids]; X = [json.load(open(f)) for f in F]; n = sum(len(x["res"]) for x in X); L = {}; assert oid in ids and all((i in ("R1400-S084", "R1400-K004")) == CTL for i in ids)
+        for way in WAYS:
+            out = []
+            for T in np.arange(5.5, 12, .1):
+                k = sum(bool(passed(r["peaks"], floor25(way, x["T25"]), T)) for x in X for r in x["res"]); out.append((round(float(T), 2), k, M * upper95(k) / n))
+                if out[-1][2] <= 0.05: break
+            ok = out[-1][2] <= 0.05; L[way] = dict(scan=out, T24=out[-1][0] if ok else None, false_upper95=out[-1][2]); print(way, "searches", n, "T24", out[-1], "met" if ok else "NOT MET")
+        save("limits", dict(ids=ids, objects=M, searches=n, ways=L))
     elif stage == "plant24":
         L = json.load(open(name("limits", arg[3]))); P = json.load(open(arg[0])); A, B = seasons2("plant"); res = []
-        for r in P["res"]: pks = both(A, B, r["peaks"], r["sh"]); w = passed(pks, floor25(oid, json.load(open(name("null25")))["T25"]), L["T24"]); res.append(dict(k=r["k"], dm=r["dm"], rank=r["rank"], passed=w, linked=len(w) == 1 and w[0] == r["rank"], wrong=[i for i in w if i != r["rank"]], peaks=pks))
-        save("plant24_dm%s" % P["res"][0]["dm"], dict(id=oid, T24=L["T24"], res=res)); print(oid, "planted", len(res), "linked", sum(r["linked"] for r in res), "wrong peak passes", sum(bool(r["wrong"]) for r in res), "%.0fs" % (time.time() - t0))
+        T25 = json.load(open(name("null25")))["T25"]
+        for r in P["res"]: pks = both(A, B, r["peaks"], r["sh"]); w = {y: passed(pks, floor25(y, T25), L["ways"][y]["T24"]) for y in WAYS}; res.append(dict(k=r["k"], dm=r["dm"], rank=r["rank"], passed=w, linked={y: len(v) == 1 and v[0] == r["rank"] for y, v in w.items()}, wrong={y: [i for i in v if i != r["rank"]] for y, v in w.items()}, peaks=pks))
+        save("plant24_dm%s" % P["res"][0]["dm"], dict(id=oid, T24={y: L["ways"][y]["T24"] for y in WAYS}, res=res)); print(oid, "planted", len(res), {y: ("linked", sum(r["linked"][y] for r in res), "wrong peak passes", sum(bool(r["wrong"][y]) for r in res)) for y in WAYS}, "%.0fs" % (time.time() - t0))
     elif stage == "open24":
-        committed(name("limits", arg[0])); L = json.load(open(name("limits", arg[0]))); assert L["T24"] and oid in L["ids"]; T25 = floor25(oid, json.load(open(name("null25")))["T25"]); A, B = seasons2("open"); O = json.load(open(name("open25"))); pks = []
+        committed(name("limits", arg[0])); L = json.load(open(name("limits", arg[0]))); assert all(L["ways"][y]["T24"] for y in WAYS) and oid in L["ids"]; T25 = json.load(open(name("null25")))["T25"]; A, B = seasons2("open"); O = json.load(open(name("open25"))); pks = []
         for c in O["peaks"]: pks.append(dict(c, d24=look24(B, c, (0., 0.))))
-        w = passed(pks, T25, L["T24"]); v = "linked" if len(w) == 1 else "ambiguous" if w else "not linked"; save("open24", dict(id=oid, T25=T25, T24=L["T24"], verdict=v, passed=w, rules=[rules(c, c["d24"], T25, L["T24"]) for c in pks], peaks=pks)); print(oid, v, w, [(round(c["score"], 1), round(c["d24"]["score"], 1)) for c in pks])
+        T4 = {y: L["ways"][y]["T24"] for y in WAYS}; w = {y: passed(pks, floor25(y, T25), T4[y]) for y in WAYS}; v = {y: "linked" if len(x) == 1 else "ambiguous" if x else "not linked" for y, x in w.items()}; every = all(x == "linked" for x in v.values()) and len({x[0] for x in w.values()}) == 1
+        save("open24", dict(id=oid, T25=T25, T24=T4, verdict=v, accepted=every, passed=w, rules={y: [rules(c, c["d24"], floor25(y, T25), T4[y]) for c in pks] for y in WAYS}, peaks=pks)); print(oid, v, "ACCEPTED" if every else "NOT ACCEPTED", w, [(round(c["score"], 1), round(c["d24"]["score"], 1)) for c in pks])

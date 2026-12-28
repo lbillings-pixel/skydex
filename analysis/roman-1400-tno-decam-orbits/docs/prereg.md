@@ -114,3 +114,16 @@ Everything else stays: T24 (never below 5.5), rules 2 to 7, and the chance limit
 Reason: planted objects 0.5 mag fainter than S084 are among the 10 best peaks in 24 of 40 cases, but above T25 in only 7 of 40.
 The owner of the run had asked for the linking rules to be fixed before any other-season image was opened, was shown these numbers, and agreed to this change
 on 27 December 2026. At that time only shifted and planted paths in 2025 images had been read. The page must say so.
+
+**Addition of 28 December 2026 (owner's request, before the own path of any object, controls included, was read):** S084 and 2025 VG39 are also run under the changed rule
+(no 2025 minimum, all 10 peaks to 2024), in addition to the registered rule. **Both controls must be accepted links both ways, as the same peak, before any target's own path is scored.**
+Each way has its own T24, from the same shifted searches of the controls.
+Newer numbers: with the images of A3 complete, T25 of S084 fell from 6.44 to 5.98. Of 40 planted objects 0.5 mag fainter, 23 are then among the 10 best peaks and 17 above T25,
+so the change gains less than the first numbers said. The owner knew this when confirming the change.
+
+---
+# Amendment A5 (28 December 2026; a fault, before any object's own path was read)
+The planted objects of S084 showed a hole in the grid of tried orbits: three strong ones (true path 9.7 to 10.8) were not found. A direction that hardly moves the object on the sky
+was tried at -3 and +3 sigma only, and the 3-sigma sphere then cut the other directions to about half their range. The grid now uses the centres of equal cells, so the promise of the
+registration (no allowed path more than 0.35 arcsec from a tried one) is meant to hold in every direction. No rule or limit is changed. All shifted searches and planted objects of both
+controls are done again with the mended grid, after all 2025 detectors are reduced, so that every object uses the same set of images for its templates. The numbers in A3 and A4 come from the old grid.
