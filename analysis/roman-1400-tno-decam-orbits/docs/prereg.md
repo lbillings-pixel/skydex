@@ -161,3 +161,8 @@ A planted object counts as recovered if the linked orbit, after both seasons, st
 Reason: a weak chance peak of 2025 can lead to the object's true 2024 path; the fit to that path then gives the right orbit in both seasons, although the first peak was up to 70 arcsec away. This happened in the "wrong
 peaks" described in A7: in the seventh case there both orbits were right, so "ambiguous" was only a loss, not a protection. For such a link the 2025 score of the first peak says little about the object; the
 2025 score quoted for any link is therefore taken on the final orbit.
+
+---
+# Note A10 (28 December 2026; order of work, no rule or limit changed; before any target's own path was read)
+The targets' own 2025 paths are opened one by one, each after its shifted searches and planted objects are committed, instead of all together. A 2024 exposure is fetched only when every testable target that needs
+it has its 2025 peaks committed (`free.py`). T24 still comes from the shifted searches of all 17 testable targets together, committed before any target's own path in 2024 is read; the limit still covers 23. Agreed by the owner of the run.
