@@ -85,3 +85,8 @@ files can't be read, the page says "not checked" and the word "new" is not used.
 - None accepted, planted objects recovered: a null result, with the limits.
 - Controls fail: no page.
 - S084 and 2025 VG39 are independent recoveries of links first published by @VictorLiwentao and are never counted in N.
+
+---
+# Amendment A1 (before any of these catalogues was read)
+MAST's file list shows that pass 73 has F106 as well as F129. Step 1 uses both, and the late F106 exposures of pass 72 that the first search did not use. The rules are unchanged.
+Reason: the plan listed the filters from memory of the first run.
