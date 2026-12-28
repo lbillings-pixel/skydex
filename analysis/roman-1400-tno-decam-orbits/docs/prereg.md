@@ -90,3 +90,8 @@ files can't be read, the page says "not checked" and the word "new" is not used.
 # Amendment A1 (before any of these catalogues was read)
 MAST's file list shows that pass 73 has F106 as well as F129. Step 1 uses both, and the late F106 exposures of pass 72 that the first search did not use. The rules are unchanged.
 Reason: the plan listed the filters from memory of the first run.
+
+---
+# Amendment A2 (before any of these catalogues was matched)
+The first search had no F213, so there is no "median colour of the 164" in it. For F213 the matching is done twice: first within 1.2 mag of the F146 brightness, which
+gives the median F146 - F213 of the 25 objects; then within 0.75 mag after that colour. Only the second pass counts. The false places are treated in the same way.
