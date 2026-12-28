@@ -175,3 +175,11 @@ From here on the registered order holds again:
 2. Their 2025 peaks are committed; then the 2024 exposures are fetched. The download begun under A10 was stopped; what it had fetched is kept and not reduced or looked at before then.
 3. No target's own 2024 path is read before T24 and both planted sets in 2024 are committed.
 What this leaves open: a fault found from now on in the 2025 search would be mended after five targets' own 2025 paths were seen. If that happens, the page says so and names the five.
+
+---
+# Note A12 (28 December 2026; A10 back in force, A11 withdrawn, both by the owner of the run; no rule or limit changed)
+Shortly after A11 the owner decided that targets are to be opened one by one in 2025 after all, as in A10. No target was opened while A11 was in force. Unchanged from A10 and A11:
+- a target's own 2025 path is read only after its shifted searches and both sets of planted objects (expected brightness and 0.5 mag fainter) are finished, checked and committed;
+- a 2024 exposure is fetched only when every testable target that needs it has its 2025 peaks committed, and 2024 images are reduced only when all are in;
+- no target's own 2024 path is read before T24 (all 17 together) and both planted sets in 2024 are committed.
+The last paragraph of A11 stays true: a fault found later in the 2025 search would be mended after some targets' own 2025 paths were seen; the page would say so and name them.
