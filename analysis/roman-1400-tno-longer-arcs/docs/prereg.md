@@ -70,3 +70,11 @@ does not. If more than 1 per cent of the shifted paths in a magnitude bin are "s
 
 **Order.** Controls (the 7 known objects and the 25 of the earlier run) are run and committed first; then the 164 and the 14 are opened, together and once.
 The owner sees the results before any page is written.
+
+---
+# Note N1 (28 December 2026; controls, before any of the 178 is opened)
+- **Known objects:** pass (`results/controls.json`): all 7 seen again; the 6 with an orbit lie within 3 sigma and within 0.4 per cent of its distance.
+- **The 25 of the earlier run:** the first comparison did not agree: R1400-S056 had one match more (`r0140001073001001023_0002_wfi12_f129`). Cause: MAST answered 404 for that one catalogue on 27 December and serves it now. On exactly the files the
+  earlier run had, all 263 matches are the same, at the same positions (`results/controls_oldfiles.json`). The code passes; the new catalogue is kept here, and the frozen step 1 of the other run is not touched.
+- Whole shifted paths: 0 of 248 seen again (31 objects, R1400-K004 being in both sets) in the controls, all brighter than magnitude 25, so this says nothing yet about the faint ones.
+- For the 25, 263 matches were found where 221 were expected with the flux factor 0.75: for bright objects the expected number is on the low side, as intended.

@@ -63,6 +63,7 @@ if __name__ == "__main__":
                 d, j = BR.query(xy[s] - off, distance_upper_bound=0.08); k = np.isfinite(d); off = off + np.median((xy[s] - off)[k] - BR.data[j[k]], 0) if k.sum() >= 8 else off
             e.update(off=off.tolist(), nst=int(k.sum()), scat=float(1.4826 * np.median(abs((xy[s] - off)[k] - BR.data[j[k]]))) if k.sum() >= 8 else None); xy = xy - off; E.append(e)
             if e["nst"] < 8: continue
+            r = near(xy)
             for q in np.unique(r[:, 0]): j = r[r[:, 0] == q, 1]; near_[q].append((len(E) - 1, xy[j], np.c_[c["psf_flux"][j], c["psf_flux_err"][j], c["ra_psf_err"][j], c["dec_psf_err"][j]]))
         good = [e for e in E if e["nst"] >= 8]; say("later:", len(E), "exposures,", len(good), "aligned; median |offset| mas", np.round(1000 * np.median([np.abs(e["off"]) for e in good], 0), 1), "scatter", round(1000 * np.median([e["scat"] for e in good]), 1))
         pool_ = [(e["file"], (np.array(e["off_mas"]) / 1000).tolist(), catd, EP[e["epoch"]], o.tan(*np.array(e["poly"]).T, B0).mean(0)) for e in X] + [(e["file"], e["off"], str(where(e["file"]).parent), e["epoch"], e["poly"].mean(0)) for e in good]

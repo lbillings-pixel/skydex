@@ -1,0 +1,142 @@
+{
+ "same_matches": {
+  "objects": 25,
+  "frozen": 263,
+  "now": 264,
+  "differing": [
+   [
+    "R1400-S056",
+    [],
+    [
+     "r0140001073001001023_0002_wfi12_f129"
+    ]
+   ]
+  ],
+  "max_separation_mas": 0.0,
+  "max_distance_change_au": 0.011844526276398426
+ },
+ "calibration_25": {
+  "expected": 221.15526764026257,
+  "matched": 263,
+  "covering": 333
+ },
+ "known": {
+  "R1400-K001": {
+   "matched": 13,
+   "covering": 13,
+   "expected": 10.572700665347725,
+   "verdict": "seen again",
+   "arc": 4.422293333336711,
+   "name": "XMM38A",
+   "ours": 37.232366096020954,
+   "sig": 0.053770703189671774,
+   "sig_first": 0.36588841217269935,
+   "true": 37.2,
+   "source": "published, one decimal",
+   "off": 0.03236609602095086,
+   "sigma": 0.0,
+   "percent": 0.0,
+   "passed": true,
+   "seen_ok": true
+  },
+  "R1400-K002": {
+   "matched": 12,
+   "covering": 12,
+   "expected": 8.29225113485871,
+   "verdict": "seen again",
+   "arc": 4.434451172455738,
+   "name": "XMM40D",
+   "ours": 40.38131839480476,
+   "sig": 0.069614287354582,
+   "sig_first": 0.42796571801881467,
+   "true": 40.4,
+   "source": "published, one decimal",
+   "off": -0.018681605195240536,
+   "sigma": 0.0,
+   "percent": 0.0,
+   "passed": true,
+   "seen_ok": true
+  },
+  "R1400-K003": {
+   "matched": 15,
+   "covering": 15,
+   "expected": 9.560675839905027,
+   "verdict": "seen again",
+   "arc": 4.570376505784225,
+   "name": "XMM35B",
+   "ours": 34.46295903805665,
+   "sig": 0.045727880188123037,
+   "sig_first": 0.29480641900364946,
+   "true": 34.5,
+   "source": "published, one decimal",
+   "off": -0.037040961943347384,
+   "sigma": 0.0,
+   "percent": 0.0,
+   "passed": true,
+   "seen_ok": true
+  },
+  "R1400-K004": {
+   "matched": 17,
+   "covering": 17,
+   "expected": 12.085335796649332,
+   "verdict": "seen again",
+   "arc": 4.446873238426633,
+   "name": "2025 VG39",
+   "ours": 39.3689353225145,
+   "sig": 0.06126879710601872,
+   "sig_first": 0.3149336531347839,
+   "true": 39.2190990531557,
+   "source": "JPL Horizons",
+   "off": 0.14983626935880068,
+   "sigma": 2.4455559181213555,
+   "percent": 0.38204923870311175,
+   "passed": true,
+   "seen_ok": true
+  },
+  "R1400-K005": {
+   "matched": 13,
+   "covering": 17,
+   "expected": 13.121938019175651,
+   "verdict": "seen again",
+   "arc": 4.547543708329613,
+   "seen_ok": true
+  },
+  "R1400-K006": {
+   "matched": 13,
+   "covering": 13,
+   "expected": 10.71682015523205,
+   "verdict": "seen again",
+   "arc": 4.583502238427172,
+   "name": "2015 TP362",
+   "ours": 40.28439618712903,
+   "sig": 0.07713076558443052,
+   "sig_first": 0.28382887639528087,
+   "true": 40.3160764520601,
+   "source": "JPL Horizons",
+   "off": -0.03168026493106879,
+   "sigma": 0.4107344804764094,
+   "percent": 0.0785797322533105,
+   "passed": true,
+   "seen_ok": true
+  },
+  "R1400-K007": {
+   "matched": 4,
+   "covering": 4,
+   "expected": 0.0,
+   "verdict": "seen again",
+   "arc": 4.013747620367212,
+   "name": "2017 RZ137",
+   "ours": 38.231411963527535,
+   "sig": 0.10162472201986349,
+   "sig_first": 0.2628547304755411,
+   "true": 38.27284218384788,
+   "source": "JPL Horizons",
+   "off": -0.04143022032034338,
+   "sigma": 0.40767855987094814,
+   "percent": 0.10824965682279013,
+   "passed": true,
+   "seen_ok": true
+  }
+ },
+ "passed": false
+}
