@@ -1,18 +1,26 @@
 """Step 1: add detections from the later Roman passes to the 25 objects, in time order, refitting after each exposure group.
-usage: extend.py <ref dir> <objects.csv> <detections.csv> <first run's all.npz> <newcats_plan.json> <new cat dir> <old held-out cat dir> <out.json>"""
+usage: extend.py <ref dir> <objects.csv> <detections.csv> <first run's all.npz> <newcats_plan.json> <new cat dir> <old held-out cat dir> <first run's catalogue dir> <out.json>"""
 import csv, json, sys
 from pathlib import Path
 import numpy as np, pyarrow.parquet as pq
 from scipy.spatial import cKDTree
 sys.path.insert(0, str(Path(__file__).parent)); import orbit as o
-ref, objf, detf, allf, planf, newd, oldd, outf = sys.argv[1:]; R = o.Ref(ref); RA0, DE0 = 35.65, -4.85; B0 = o.basis(RA0, DE0); FLOOR = 0.009
+ref, objf, detf, allf, planf, newd, oldd, catd, outf = sys.argv[1:]; R = o.Ref(ref); RA0, DE0 = 35.65, -4.85; B0 = o.basis(RA0, DE0); FLOOR = 0.009
 ZP = lambda f: 31.4 - 2.5 * np.log10(f); mjd = lambda s: (np.datetime64(s[:23], "ms") - np.datetime64("1858-11-17T00:00:00", "ms")).astype(float) / 86400000.0
 O = {r["id"]: r for r in csv.DictReader(open(objf))}; D = {}
 for r in csv.DictReader(open(detf)): D.setdefault(r["id"], []).append(r)
 plan = json.load(open(planf)); ids = sorted({i for v in plan.values() for i in v}); acc = [r for r in O.values() if r["group"] == "accepted" and not r["known"]]
 col = {f: float(np.median([float(r["mag_" + f]) - float(r["mag_median"]) for r in acc if r["mag_" + f] and r["mag_median"]])) for f in ("F146", "F129", "F106")}
-Z = np.load(allf); X = json.load(open(allf.replace(".npz", "_exp.json"))); old = {e["file"] for e in X}
-gx, gy, gi, ge = Z["x"], Z["y"], Z["img"], Z["ep"]; bright = (Z["psf_flux"] > 20 * Z["psf_flux_err"]) & (abs(Z["psf_gof"]) < 3); ALL = cKDTree(np.c_[gx, gy]); BR = cKDTree(np.c_[gx, gy][bright])
+X = json.load(open(allf.replace(".npz", "_exp.json"))); old = {e["file"] for e in X}
+# all.npz holds only sources WITHOUT a fixed counterpart: the reference stars and fixed sources come from the first run's full catalogues, with its alignment
+near = np.array([o.tan(np.array([float(O[i]["ra_deg"])]), np.array([float(O[i]["dec_deg"])]), B0)[0] for i in ids]); px, pb, pe = [], [], []
+for e in X:
+    q = np.array(e["poly"]); c0 = o.tan(q[:, 0], q[:, 1], B0).mean(0)
+    if np.hypot(*(near - c0).T).min() > 900: continue
+    t = pq.read_table(Path(catd) / (e["file"] + ".parquet"), columns=["ra_psf", "dec_psf", "psf_flux", "psf_flux_err", "psf_gof"]); v = [t[k].to_numpy(zero_copy_only=False).astype(float) for k in t.column_names]
+    ok = np.isfinite(v[0] + v[1]); px.append(o.tan(v[0][ok], v[1][ok], B0) - np.array(e["off_mas"]) / 1000); pb.append(((v[2] > 20 * v[3]) & (abs(v[4]) < 3))[ok]); pe.append(np.full(ok.sum(), len(pe)))
+px, pb = np.concatenate(px), np.concatenate(pb); ALL = cKDTree(px); print("first run: %d catalogues near the objects, %d sources, %d reference stars" % (len(pe), len(px), pb.sum()), flush=True)
+BR = cKDTree(px[pb])
 E = []
 for n in sorted(plan):
     if n in old: continue

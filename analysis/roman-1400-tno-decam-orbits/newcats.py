@@ -1,7 +1,7 @@
 """Fetch the Roman catalogues of the later passes that lie near the predicted places of the 25 objects; keep only the needed columns.
 usage: newcats.py <loop/tools> <inventory.json> <objects.csv> <old catalogue dir> <out dir> [plan]
 Restartable. A refused single file (403 from the store behind MAST) stops the program: the owner is told."""
-import csv, json, sys, time
+import csv, json, sys, time, urllib.error
 from pathlib import Path
 import numpy as np, pyarrow.parquet as pq
 sys.path.insert(0, sys.argv[1]); import fetch
@@ -20,11 +20,15 @@ for r in json.load(open(sys.argv[2])):
 print(len(want), "catalogues near", len({i for v in want.values() for i in v}), "objects;", "already here", sum((old / f"{n}.parquet").exists() for n in want), flush=True)
 json.dump(want, open(out.parent / "newcats_plan.json", "w"))
 if len(sys.argv) > 6: raise SystemExit
-t0, k = time.time(), 0
+t0, k, missing = time.time(), 0, []
 for n in sorted(want):
     red = out / f"{n}.parquet"
     if red.exists() or (old / f"{n}.parquet").exists(): continue
-    full = out / "full" / f"{n}_cat.parquet"; fetch.download(URL + n + "_cat.parquet", full)
+    full = out / "full" / f"{n}_cat.parquet"; 
+    try: fetch.download(URL + n + "_cat.parquet", full)
+    except urllib.error.HTTPError as e:
+        if e.code != 404 or len(missing) >= 40: raise
+        missing.append(n); print("404", n, flush=True); continue
     t = pq.read_table(full); tmp = red.with_suffix(".tmp"); pq.write_table(t.select(KEEP), tmp, compression="zstd"); tmp.replace(red); full.unlink(); k += 1
     if k % 25 == 0: print(k, "done", round((time.time() - t0) / k, 1), "s each", flush=True)
-print("DONE", k)
+json.dump(missing, open(out.parent / "newcats_missing.json", "w")); print("DONE", k, "missing", len(missing))
