@@ -154,3 +154,10 @@ of data). In 2025 the cut left 0 to 15 of 40 planted objects untested, depending
 changed. The 40 planted objects of 2025 VG39 then all pass rules 1 to 6 in 2024 at their right peak.
 The cut also hid chance peaks in the shifted searches, so T25 and T24 may change. All shifted searches, planted objects and thresholds, and the controls' 2025 peaks, are done again; the results made with the cut stay in
 the history of this branch and are not used. The planted numbers in A3 to A7 come from the code with the cut. The change can help the controls to pass; the page must say so.
+
+---
+# Amendment A9 (28 December 2026; how planted objects are counted, no rule or limit changed; before any object's own path in 2024 was read)
+A planted object counts as recovered if the linked orbit, after both seasons, stays within 2 arcsec of the planted path in every exposure of both seasons (`judge24`). Before, the 2025 peak it started from was compared.
+Reason: a weak chance peak of 2025 can lead to the object's true 2024 path; the fit to that path then gives the right orbit in both seasons, although the first peak was up to 70 arcsec away. This happened in the "wrong
+peaks" described in A7: in the seventh case there both orbits were right, so "ambiguous" was only a loss, not a protection. For such a link the 2025 score of the first peak says little about the object; the
+2025 score quoted for any link is therefore taken on the final orbit.

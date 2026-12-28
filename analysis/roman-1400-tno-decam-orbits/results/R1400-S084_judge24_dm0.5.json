@@ -1,0 +1,809 @@
+{
+"id": "R1400-S084",
+"T24": {
+"registered": 5.5,
+"changed": 6.5
+},
+"res": [
+{
+"k": 0,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [],
+"changed": []
+},
+"kept": {
+"registered": null,
+"changed": null
+},
+"off": {}
+},
+{
+"k": 1,
+"dm": 0.5,
+"rank": null,
+"passed": {
+"registered": [],
+"changed": [
+7
+]
+},
+"kept": {
+"registered": null,
+"changed": 7
+},
+"off": {
+"changed": [
+0.3727733133065682,
+0.326001749590411
+]
+}
+},
+{
+"k": 2,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [],
+"changed": []
+},
+"kept": {
+"registered": null,
+"changed": null
+},
+"off": {}
+},
+{
+"k": 3,
+"dm": 0.5,
+"rank": null,
+"passed": {
+"registered": [],
+"changed": []
+},
+"kept": {
+"registered": null,
+"changed": null
+},
+"off": {}
+},
+{
+"k": 4,
+"dm": 0.5,
+"rank": null,
+"passed": {
+"registered": [],
+"changed": []
+},
+"kept": {
+"registered": null,
+"changed": null
+},
+"off": {}
+},
+{
+"k": 5,
+"dm": 0.5,
+"rank": 1,
+"passed": {
+"registered": [],
+"changed": [
+1
+]
+},
+"kept": {
+"registered": null,
+"changed": 1
+},
+"off": {
+"changed": [
+0.21541782078368926,
+0.37807922660970295
+]
+}
+},
+{
+"k": 6,
+"dm": 0.5,
+"rank": null,
+"passed": {
+"registered": [],
+"changed": []
+},
+"kept": {
+"registered": null,
+"changed": null
+},
+"off": {}
+},
+{
+"k": 7,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [],
+"changed": [
+0,
+7
+]
+},
+"kept": {
+"registered": null,
+"changed": 0
+},
+"off": {
+"changed": [
+0.05158996071506259,
+0.1549625066855196
+]
+}
+},
+{
+"k": 8,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [
+0
+],
+"changed": []
+},
+"kept": {
+"registered": 0,
+"changed": null
+},
+"off": {
+"registered": [
+0.0499401922242319,
+0.06728198425516149
+]
+}
+},
+{
+"k": 9,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [
+0
+],
+"changed": [
+0,
+3
+]
+},
+"kept": {
+"registered": 0,
+"changed": 0
+},
+"off": {
+"registered": [
+0.043242302056498795,
+0.09132631745862149
+],
+"changed": [
+0.043242302056498795,
+0.09132631745862149
+]
+}
+},
+{
+"k": 10,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [
+0
+],
+"changed": [
+0
+]
+},
+"kept": {
+"registered": 0,
+"changed": 0
+},
+"off": {
+"registered": [
+0.11497640300739165,
+0.21464515572500698
+],
+"changed": [
+0.11497640300739165,
+0.21464515572500698
+]
+}
+},
+{
+"k": 11,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [],
+"changed": []
+},
+"kept": {
+"registered": null,
+"changed": null
+},
+"off": {}
+},
+{
+"k": 12,
+"dm": 0.5,
+"rank": 1,
+"passed": {
+"registered": [
+1
+],
+"changed": [
+1
+]
+},
+"kept": {
+"registered": 1,
+"changed": 1
+},
+"off": {
+"registered": [
+0.038661341133476725,
+0.14587202418358852
+],
+"changed": [
+0.038661341133476725,
+0.14587202418358852
+]
+}
+},
+{
+"k": 13,
+"dm": 0.5,
+"rank": 3,
+"passed": {
+"registered": [],
+"changed": []
+},
+"kept": {
+"registered": null,
+"changed": null
+},
+"off": {}
+},
+{
+"k": 14,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [],
+"changed": []
+},
+"kept": {
+"registered": null,
+"changed": null
+},
+"off": {}
+},
+{
+"k": 15,
+"dm": 0.5,
+"rank": null,
+"passed": {
+"registered": [],
+"changed": []
+},
+"kept": {
+"registered": null,
+"changed": null
+},
+"off": {}
+},
+{
+"k": 16,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [
+0
+],
+"changed": [
+0
+]
+},
+"kept": {
+"registered": 0,
+"changed": 0
+},
+"off": {
+"registered": [
+0.34684707909135987,
+1.0261251931864575
+],
+"changed": [
+0.34684707909135987,
+1.0261251931864575
+]
+}
+},
+{
+"k": 17,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [],
+"changed": []
+},
+"kept": {
+"registered": null,
+"changed": null
+},
+"off": {}
+},
+{
+"k": 18,
+"dm": 0.5,
+"rank": null,
+"passed": {
+"registered": [],
+"changed": []
+},
+"kept": {
+"registered": null,
+"changed": null
+},
+"off": {}
+},
+{
+"k": 19,
+"dm": 0.5,
+"rank": null,
+"passed": {
+"registered": [],
+"changed": []
+},
+"kept": {
+"registered": null,
+"changed": null
+},
+"off": {}
+},
+{
+"k": 20,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [
+0
+],
+"changed": [
+0
+]
+},
+"kept": {
+"registered": 0,
+"changed": 0
+},
+"off": {
+"registered": [
+0.18915549734516138,
+0.16316622959559487
+],
+"changed": [
+0.18915549734516138,
+0.16316622959559487
+]
+}
+},
+{
+"k": 21,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [
+0
+],
+"changed": []
+},
+"kept": {
+"registered": 0,
+"changed": null
+},
+"off": {
+"registered": [
+0.14205855143421198,
+0.29135352584838764
+]
+}
+},
+{
+"k": 22,
+"dm": 0.5,
+"rank": null,
+"passed": {
+"registered": [],
+"changed": []
+},
+"kept": {
+"registered": null,
+"changed": null
+},
+"off": {}
+},
+{
+"k": 23,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [
+0
+],
+"changed": [
+0,
+5,
+6,
+8
+]
+},
+"kept": {
+"registered": 0,
+"changed": 0
+},
+"off": {
+"registered": [
+0.20126336802261627,
+0.3859036474587478
+],
+"changed": [
+0.20126336802261627,
+0.3859036474587478
+]
+}
+},
+{
+"k": 24,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [
+0
+],
+"changed": [
+0
+]
+},
+"kept": {
+"registered": 0,
+"changed": 0
+},
+"off": {
+"registered": [
+0.1298014056247856,
+0.18972182478321556
+],
+"changed": [
+0.1298014056247856,
+0.18972182478321556
+]
+}
+},
+{
+"k": 25,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [
+0
+],
+"changed": []
+},
+"kept": {
+"registered": 0,
+"changed": null
+},
+"off": {
+"registered": [
+0.15966786505642153,
+0.30470959617851306
+]
+}
+},
+{
+"k": 26,
+"dm": 0.5,
+"rank": 1,
+"passed": {
+"registered": [],
+"changed": [
+1
+]
+},
+"kept": {
+"registered": null,
+"changed": 1
+},
+"off": {
+"changed": [
+0.1848455801528335,
+0.3154075557838345
+]
+}
+},
+{
+"k": 27,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [
+0
+],
+"changed": []
+},
+"kept": {
+"registered": 0,
+"changed": null
+},
+"off": {
+"registered": [
+0.10796467045145963,
+0.1998687188138415
+]
+}
+},
+{
+"k": 28,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [
+0
+],
+"changed": [
+0
+]
+},
+"kept": {
+"registered": 0,
+"changed": 0
+},
+"off": {
+"registered": [
+0.11361696514867277,
+0.1271330062356522
+],
+"changed": [
+0.11361696514867277,
+0.1271330062356522
+]
+}
+},
+{
+"k": 29,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [
+0
+],
+"changed": [
+0,
+8
+]
+},
+"kept": {
+"registered": 0,
+"changed": 0
+},
+"off": {
+"registered": [
+0.17501433231992425,
+0.23356793218512634
+],
+"changed": [
+0.17501433231992425,
+0.23356793218512634
+]
+}
+},
+{
+"k": 30,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [],
+"changed": [
+0
+]
+},
+"kept": {
+"registered": null,
+"changed": 0
+},
+"off": {
+"changed": [
+0.07507581231602527,
+0.1652147306222142
+]
+}
+},
+{
+"k": 31,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [
+0
+],
+"changed": [
+0
+]
+},
+"kept": {
+"registered": 0,
+"changed": 0
+},
+"off": {
+"registered": [
+0.10700545369936935,
+0.25442520770650756
+],
+"changed": [
+0.10700545369936935,
+0.25442520770650756
+]
+}
+},
+{
+"k": 32,
+"dm": 0.5,
+"rank": 1,
+"passed": {
+"registered": [],
+"changed": [
+1
+]
+},
+"kept": {
+"registered": null,
+"changed": 1
+},
+"off": {
+"changed": [
+0.1732948867088426,
+0.14032287929679504
+]
+}
+},
+{
+"k": 33,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [],
+"changed": []
+},
+"kept": {
+"registered": null,
+"changed": null
+},
+"off": {}
+},
+{
+"k": 34,
+"dm": 0.5,
+"rank": 2,
+"passed": {
+"registered": [],
+"changed": [
+2
+]
+},
+"kept": {
+"registered": null,
+"changed": 2
+},
+"off": {
+"changed": [
+0.2760817209970108,
+0.6218563244865041
+]
+}
+},
+{
+"k": 35,
+"dm": 0.5,
+"rank": null,
+"passed": {
+"registered": [],
+"changed": []
+},
+"kept": {
+"registered": null,
+"changed": null
+},
+"off": {}
+},
+{
+"k": 36,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [
+0
+],
+"changed": [
+0
+]
+},
+"kept": {
+"registered": 0,
+"changed": 0
+},
+"off": {
+"registered": [
+0.1546403492894774,
+0.2520407669400579
+],
+"changed": [
+0.1546403492894774,
+0.2520407669400579
+]
+}
+},
+{
+"k": 37,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [
+0
+],
+"changed": [
+0,
+8
+]
+},
+"kept": {
+"registered": 0,
+"changed": 0
+},
+"off": {
+"registered": [
+0.2179292408041576,
+0.2611971527272977
+],
+"changed": [
+0.2179292408041576,
+0.2611971527272977
+]
+}
+},
+{
+"k": 38,
+"dm": 0.5,
+"rank": 0,
+"passed": {
+"registered": [],
+"changed": []
+},
+"kept": {
+"registered": null,
+"changed": null
+},
+"off": {}
+},
+{
+"k": 39,
+"dm": 0.5,
+"rank": null,
+"passed": {
+"registered": [],
+"changed": []
+},
+"kept": {
+"registered": null,
+"changed": null
+},
+"off": {}
+}
+]
+}

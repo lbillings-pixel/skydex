@@ -76,6 +76,7 @@ def keep(S, pks, w):
     if len(w) < 2: return w[0] if w else None
     P = [path24(S, pks[i]) for i in w]; j = np.array([pks[i]["score"] ** 2 + pks[i]["d24"]["score"] ** 2 for i in w]); k = np.argsort(-j)
     one = all(np.hypot(*(a - b).T).max() <= 2.0 for a in P for b in P); return int(w[k[0]]) if one and j[k[0]] - j[k[1]] >= 9 else None
+def final24(S, c): S.refocus(c["p"], c["C"]); return S.p + S.M[:, S.act] @ np.array(c["d24"]["u"], float)  # the orbit after both seasons
 def upper95(n):
     """95 per cent upper limit on a Poisson mean when n are seen"""
     from scipy.stats import chi2; return float(chi2.ppf(.95, 2 * (n + 1)) / 2)
@@ -120,10 +121,14 @@ if __name__ == "__main__":
             w = {y: passed(pks, floor25(y, T25), L["ways"][y]["T24"]) for y in WAYS}; res.append(dict(k=r["k"], dm=r["dm"], rank=hit, passed=w, linked={y: len(v) == 1 and v[0] == hit for y, v in w.items()}, wrong={y: [i for i in v if i != hit] for y, v in w.items()}, peaks=pks))
         save("plant24_dm%s" % P["res"][0]["dm"], dict(id=oid, T24={y: L["ways"][y]["T24"] for y in WAYS}, res=res)); print(oid, "planted", len(res), {y: ("linked", sum(r["linked"][y] for r in res), "wrong peak passes", sum(bool(r["wrong"][y]) for r in res)) for y in WAYS}, "%.0fs" % (time.time() - t0))
     elif stage == "judge24":
-        f = name("plant24_dm%s" % arg[0]); R = json.load(open(f)); B = season(2024, "red2024")
-        for r in R["res"]: r["kept"] = {y: keep(B, r["peaks"], v) for y, v in r["passed"].items()}
-        save("judge24_dm%s" % arg[0], dict(id=oid, T24=R["T24"], res=[{k: r[k] for k in ("k", "dm", "rank", "passed", "kept")} for r in R["res"]]))
-        for y in WAYS: print(oid, "dm", arg[0], y, "planted", len(R["res"]), "right peak kept", sum(r["kept"][y] is not None and r["kept"][y] == r["rank"] for r in R["res"]), "wrong peak kept", sum(r["kept"][y] is not None and r["kept"][y] != r["rank"] for r in R["res"]), "ambiguous", sum(bool(r["passed"][y]) and r["kept"][y] is None for r in R["res"]))
+        f = name("plant24_dm%s" % arg[0]); R = json.load(open(f)); A, B = season(2025, "red2025"), season(2024, "red2024"); tr = {z["k"]: np.array(z["p"], float) for z in json.load(open(D / f"tr25_{oid[-4:]}_{arg[0]}.json"))}
+        for r in R["res"]:
+            r["kept"] = {y: keep(B, r["peaks"], v) for y, v in r["passed"].items()}; r["off"] = {}
+            for y, i in r["kept"].items():  # largest distance (arcsec) of the linked orbit from the planted one, 2025 and 2024
+                if i is not None: pf = final24(B, r["peaks"][i]); r["off"][y] = [float(np.hypot(*(o.path(pf, S.B, S.ut, S.ob, S.R)[0] - o.path(tr[r["k"]], S.B, S.ut, S.ob, S.R)[0]).T).max()) for S in (A, B)]
+        save("judge24_dm%s" % arg[0], dict(id=oid, T24=R["T24"], res=[{k: r[k] for k in ("k", "dm", "rank", "passed", "kept", "off")} for r in R["res"]]))
+        for y in WAYS:
+            v = [max(r["off"][y]) for r in R["res"] if y in r["off"]]; print(oid, "dm", arg[0], y, "planted", len(R["res"]), "linked with the planted orbit (2 arcsec in every exposure)", sum(x <= 2 for x in v), "with another orbit", sum(x > 2 for x in v), "largest distance", round(max(v, default=0), 2), "ambiguous", sum(bool(r["passed"][y]) and r["kept"][y] is None for r in R["res"]), "| linked from a peak that was not the planted one in 2025", sum(r["kept"][y] is not None and r["kept"][y] != r["rank"] for r in R["res"]))
     elif stage == "open24":
         committed(name("limits", arg[0])); L = json.load(open(name("limits", arg[0]))); assert all(L["ways"][y]["T24"] for y in WAYS) and oid in L["ids"]; T25 = json.load(open(name("null25")))["T25"]; A, B = seasons2("open"); O = json.load(open(name("open25"))); pks = []
         for c in O["peaks"]: pks.append(dict(c, d24=look24(B, c, (0., 0.))))
