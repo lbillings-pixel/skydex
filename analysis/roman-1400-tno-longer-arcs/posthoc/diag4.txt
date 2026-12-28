@@ -1,0 +1,26 @@
+R1400-P002 26.78 not testable 2 of 16 | pass: (exposures, of, offset, mag) {'63': (2, 3, [0.0, -0.0], 26.9)} | 1 sigma at the last pass F146: 0.35
+R1400-P004 26.80 not testable 0 of 13 | pass: (exposures, of, offset, mag) none | 1 sigma at the last pass F146: 0.50
+R1400-P007 26.78 not confirmed 0 of 18 | pass: (exposures, of, offset, mag) none | 1 sigma at the last pass F146: 0.50
+R1400-P008 26.94 not testable 3 of 17 | pass: (exposures, of, offset, mag) {'63': (2, 3, [0.0, -0.02], 26.6)} | 1 sigma at the last pass F146: 0.49
+R1400-P009 26.72 not testable 2 of 12 | pass: (exposures, of, offset, mag) {'63': (2, 2, [0.0, 0.0], 26.6)} | 1 sigma at the last pass F146: 0.47
+R1400-P011 26.76 not testable 0 of 11 | pass: (exposures, of, offset, mag) none | 1 sigma at the last pass F146: 0.50
+R1400-S001 26.65 not testable 1 of 13 | pass: (exposures, of, offset, mag) none | 1 sigma at the last pass F146: 0.18
+R1400-S002 26.23 not testable 0 of 2 | pass: (exposures, of, offset, mag) none | 1 sigma at the last pass F146: 0.10
+R1400-S003 26.00 not testable 0 of 6 | pass: (exposures, of, offset, mag) none | 1 sigma at the last pass F146: 0.08
+R1400-S005 25.82 not testable 0 of 0 | pass: (exposures, of, offset, mag) none | 1 sigma at the last pass F146: 0.00
+R1400-S009 23.96 not testable 0 of 0 | pass: (exposures, of, offset, mag) none | 1 sigma at the last pass F146: 0.00
+R1400-S024 26.72 not testable 3 of 15 | pass: (exposures, of, offset, mag) {'63': (3, 3, [0.0, -0.0], 26.7)} | 1 sigma at the last pass F146: 0.28
+R1400-S035 25.09 not confirmed 2 of 14 | pass: (exposures, of, offset, mag) {'63': (2, 2, [0.0, 0.0], 25.1)} | 1 sigma at the last pass F146: 0.10
+R1400-S042 26.35 not testable 3 of 12 | pass: (exposures, of, offset, mag) {'63': (3, 3, [-0.0, 0.0], 26.7)} | 1 sigma at the last pass F146: 0.50
+R1400-S044 26.60 not testable 2 of 14 | pass: (exposures, of, offset, mag) none | 1 sigma at the last pass F146: 0.07
+R1400-S049 26.52 not confirmed 0 of 14 | pass: (exposures, of, offset, mag) {'73': (3, 6, [0.36, 0.05], 26.2), '63': (3, 3, [1.41, 0.45], 26.3)} | 1 sigma at the last pass F146: 0.46
+R1400-S052 26.39 not testable 1 of 8 | pass: (exposures, of, offset, mag) none | 1 sigma at the last pass F146: 0.24
+R1400-S060 26.12 not confirmed 2 of 12 | pass: (exposures, of, offset, mag) {'73': (3, 4, [-0.01, -0.01], 25.9)} | 1 sigma at the last pass F146: 0.06
+R1400-S069 26.41 not testable 2 of 12 | pass: (exposures, of, offset, mag) {'63': (2, 2, [-0.0, 0.0], 26.4)} | 1 sigma at the last pass F146: 0.17
+R1400-S089 25.72 not testable 0 of 4 | pass: (exposures, of, offset, mag) none | 1 sigma at the last pass F146: 0.10
+R1400-S104 26.61 not confirmed 0 of 16 | pass: (exposures, of, offset, mag) none | 1 sigma at the last pass F146: 0.29
+R1400-S107 26.49 not testable 2 of 15 | pass: (exposures, of, offset, mag) none | 1 sigma at the last pass F146: 0.44
+R1400-S120 26.47 not confirmed 2 of 17 | pass: (exposures, of, offset, mag) {'63': (2, 3, [-0.0, -0.0], 26.6)} | 1 sigma at the last pass F146: 0.44
+R1400-S125 26.55 not confirmed 0 of 15 | pass: (exposures, of, offset, mag) none | 1 sigma at the last pass F146: 0.44
+R1400-S129 26.86 not testable 2 of 17 | pass: (exposures, of, offset, mag) none | 1 sigma at the last pass F146: 0.19
+shifted places with any such chain: 0 of 200

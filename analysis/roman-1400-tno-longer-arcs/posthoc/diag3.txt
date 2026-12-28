@@ -1,0 +1,43 @@
+R1400-S049 first detections: tag, chi [('061', 1.6), ('062', 0.4), ('062', 0.7), ('062', 1.7), ('062', 1.5), ('072', 2.0)]
+  73F129 61399.859 d=(+0.34,+0.04) mag 26.2 S/N 7 first-run source at 2.36; also in other epochs (h, arcsec): []
+  73F106 61399.887 d=(+0.39,+0.02) mag 26.1 S/N 7 first-run source at 2.12; also in other epochs (h, arcsec): []
+  73F106 61399.891 d=(+0.36,+0.10) mag 26.3 S/N 6 first-run source at 2.18; also in other epochs (h, arcsec): []
+  63F146 61401.834 d=(+0.22,-1.25) mag 26.4 S/N 10 first-run source at 0.02; also in other epochs (h, arcsec): [('73F129', np.float64(-47.4), 0.05), ('73F106', np.float64(-46.6), 0.02), ('73F106', np.float64(-46.5), 0.03)]
+  63F146 61401.834 d=(+1.40,+0.43) mag 26.7 S/N 9 first-run source at 1.60; also in other epochs (h, arcsec): []
+  63F146 61401.850 d=(+1.41,+0.43) mag 25.9 S/N 13 first-run source at 1.87; also in other epochs (h, arcsec): []
+  63F146 61401.850 d=(+0.72,-1.30) mag 26.0 S/N 12 first-run source at 0.02; also in other epochs (h, arcsec): [('73F129', np.float64(-47.8), 0.03), ('73F106', np.float64(-47.0), 0.03), ('73F106', np.float64(-46.9), 0.06)]
+  63F146 61401.854 d=(+0.84,-1.33) mag 26.6 S/N 9 first-run source at 0.02; also in other epochs (h, arcsec): [('73F129', np.float64(-47.9), 0.03), ('73F106', np.float64(-47.1), 0.03), ('73F106', np.float64(-47.0), 0.06)]
+  63F146 61401.854 d=(+1.42,+0.47) mag 26.4 S/N 11 first-run source at 1.89; also in other epochs (h, arcsec): []
+
+gap in hours between the two pass-73 filters, objects with less than 2 h:
+16 objects; {'seen again': 13, 'not confirmed': 2, 'not testable': 1}
+   ('R1400-S024', 1.34, 'not testable', 3, 4.0)
+   ('R1400-S035', 0.29, 'not confirmed', 2, 9.1)
+   ('R1400-S049', 0.19, 'not confirmed', 0, 4.6)
+
+bright neighbours (this catalogue, or another epoch: a source brighter than the object by 3 mag or more within 2 arcsec) not counted:
+   R1400-P002 26.78 not testable | all: 2 of 4.4 expected, p 0.0956 | without 3 bright ones: 2 of 4.4, p 0.0956
+   R1400-P004 26.80 not testable | all: 0 of 3.2 expected, p 0.0101 | without 2 bright ones: 0 of 2.1, p 0.0532
+   R1400-P007 26.78 not confirmed | all: 0 of 4.7 expected, p 0.0013 | without 3 bright ones: 0 of 4.7, p 0.0013
+   R1400-P008 26.94 not testable | all: 3 of 3.1 expected, p 0.6215 | without 7 bright ones: 3 of 3.1, p 0.6215
+   R1400-P009 26.72 not testable | all: 2 of 3.6 expected, p 0.1695 | without 0 bright ones: 2 of 3.6, p 0.1695
+   R1400-P011 26.76 not testable | all: 0 of 1.7 expected, p 0.0851 | without 3 bright ones: 0 of 1.7, p 0.0851
+   R1400-S001 26.65 not testable | all: 1 of 3.4 expected, p 0.0411 | without 3 bright ones: 1 of 3.4, p 0.0411
+   R1400-S002 26.23 not testable | all: 0 of 0.0 expected, p 1.0000 | without 0 bright ones: 0 of 0.0, p 1.0000
+   R1400-S003 26.00 not testable | all: 0 of 0.0 expected, p 1.0000 | without 0 bright ones: 0 of 0.0, p 1.0000
+   R1400-S005 25.82 not testable | all: 0 of 0.0 expected, p 1.0000 | without 0 bright ones: 0 of 0.0, p 1.0000
+   R1400-S009 23.96 not testable | all: 0 of 0.0 expected, p 1.0000 | without 0 bright ones: 0 of 0.0, p 1.0000
+   R1400-S024 26.72 not testable | all: 3 of 4.0 expected, p 0.3437 | without 1 bright ones: 3 of 3.5, p 0.4911
+   R1400-S035 25.09 not confirmed | all: 2 of 9.1 expected, p 0.0000 | without 6 bright ones: 2 of 3.3, p 0.1992
+   R1400-S042 26.35 not testable | all: 3 of 4.8 expected, p 0.1372 | without 0 bright ones: 3 of 4.8, p 0.1372
+   R1400-S044 26.60 not testable | all: 2 of 3.8 expected, p 0.1546 | without 2 bright ones: 2 of 3.8, p 0.1546
+   R1400-S049 26.52 not confirmed | all: 0 of 4.6 expected, p 0.0003 | without 1 bright ones: 0 of 4.6, p 0.0003
+   R1400-S052 26.39 not testable | all: 1 of 1.8 expected, p 0.3316 | without 0 bright ones: 1 of 1.8, p 0.3316
+   R1400-S060 26.12 not confirmed | all: 2 of 5.0 expected, p 0.0036 | without 3 bright ones: 2 of 2.1, p 0.6335
+   R1400-S069 26.41 not testable | all: 2 of 3.9 expected, p 0.1106 | without 0 bright ones: 2 of 3.9, p 0.1106
+   R1400-S089 25.72 not testable | all: 0 of 0.0 expected, p 1.0000 | without 0 bright ones: 0 of 0.0, p 1.0000
+   R1400-S104 26.61 not confirmed | all: 0 of 4.2 expected, p 0.0031 | without 3 bright ones: 0 of 4.2, p 0.0031
+   R1400-S107 26.49 not testable | all: 2 of 3.9 expected, p 0.1180 | without 1 bright ones: 2 of 3.3, p 0.2195
+   R1400-S120 26.47 not confirmed | all: 2 of 6.1 expected, p 0.0033 | without 3 bright ones: 0 of 3.8, p 0.0007
+   R1400-S125 26.55 not confirmed | all: 0 of 5.7 expected, p 0.0000 | without 7 bright ones: 0 of 0.7, p 0.3111
+   R1400-S129 26.86 not testable | all: 2 of 4.6 expected, p 0.0822 | without 6 bright ones: 2 of 3.3, p 0.2690

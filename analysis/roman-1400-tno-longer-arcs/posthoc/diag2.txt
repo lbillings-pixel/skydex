@@ -1,0 +1,75 @@
+
+ R1400-S035 not confirmed mag 25.09 matched 2 of 14 expected 9.1
+  73F129 61399.859 sigma 0.00 ch 1.00 miss | in this catalogue (arcsec, mag, S/N): 1.33/22.6/89 | nearest fixed: first run 1.24, later 1.29 (mag 20.7)
+  73F129 61399.863 sigma 0.00 ch 0.95 miss | in this catalogue (arcsec, mag, S/N): 1.44/22.0/118 | nearest fixed: first run 1.36, later 1.40 (mag 20.7)
+  73F129 61399.880 sigma 0.00 ch 0.96 miss | in this catalogue (arcsec, mag, S/N): 1.48/18.7/472 | nearest fixed: first run 1.41, later 1.40 (mag 18.4)
+  73F106 61399.891 sigma 0.00 ch 0.95 miss | in this catalogue (arcsec, mag, S/N): 1.29/18.9/379 | nearest fixed: first run 1.22, later 1.23 (mag 18.4)
+  73F106 61399.895 sigma 0.00 ch 0.98 miss | in this catalogue (arcsec, mag, S/N): 1.24/19.6/386 | nearest fixed: first run 1.18, later 1.20 (mag 18.4)
+  73F106 61399.899 sigma 0.00 ch 1.00 miss | in this catalogue (arcsec, mag, S/N): 1.17/19.3/446 | nearest fixed: first run 1.15, later 1.18 (mag 18.4)
+  63F146 61401.834 sigma 0.01 ch 0.96 HIT  | in this catalogue (arcsec, mag, S/N): 0.00/25.1/28 0.67/26.8/8 | nearest fixed: first run 0.62, later 0.70 (mag 26.4)
+  63F146 61401.854 sigma 0.01 ch 1.00 HIT  | in this catalogue (arcsec, mag, S/N): 0.00/25.1/28 | nearest fixed: first run 0.40, later 0.47 (mag 26.4)
+
+ R1400-S060 not confirmed mag 26.12 matched 2 of 12 expected 5.0
+  73F129 61399.766 sigma 0.01 ch 0.76 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 0.52, later 1.03 (mag 25.4)
+  73F129 61399.774 sigma 0.01 ch 0.72 HIT  | in this catalogue (arcsec, mag, S/N): 0.00/25.9/9 | nearest fixed: first run 0.75, later 1.25 (mag 25.4)
+  73F106 61399.979 sigma 0.01 ch 0.67 HIT  | in this catalogue (arcsec, mag, S/N): 0.02/25.9/10 1.04/26.6/5 | nearest fixed: first run 1.01, later 0.61 (mag 26.0)
+  73F106 61399.995 sigma 0.01 ch 0.68 miss | in this catalogue (arcsec, mag, S/N): 0.05/25.9/9 0.87/26.4/6 | nearest fixed: first run 0.84, later 0.20 (mag 26.0)
+  63F146 61401.741 sigma 0.05 ch 0.95 miss | in this catalogue (arcsec, mag, S/N): 1.31/20.4/474 | nearest fixed: first run 1.30, later 1.31 (mag 19.7)
+  63F146 61401.745 sigma 0.05 ch 0.96 miss | in this catalogue (arcsec, mag, S/N): 1.38/20.3/502 | nearest fixed: first run 1.36, later 1.37 (mag 19.7)
+  63F146 61401.749 sigma 0.05 ch 0.96 miss | in this catalogue (arcsec, mag, S/N): 1.45/20.4/486 | nearest fixed: first run 1.43, later 1.44 (mag 19.7)
+
+ R1400-S120 not confirmed mag 26.47 matched 2 of 17 expected 6.1
+  72F106 61399.367 sigma 0.01 ch 0.80 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 0.36, later 0.31 (mag 24.1)
+  72F106 61399.371 sigma 0.01 ch 0.00 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 0.52, later 0.35 (mag 24.1)
+  72F106 61399.375 sigma 0.01 ch 0.82 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 0.68, later 0.44 (mag 24.1)
+  73F129 61399.606 sigma 0.01 ch 0.64 miss | in this catalogue (arcsec, mag, S/N): 0.62/25.7/11 | nearest fixed: first run 0.59, later 0.52 (mag 25.2)
+  73F106 61400.139 sigma 0.01 ch 0.76 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 1.17, later 1.18 (mag 26.7)
+  73F106 61400.147 sigma 0.01 ch 0.77 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 1.01, later 1.03 (mag 26.7)
+  63F146 61401.581 sigma 0.01 ch 0.77 HIT  | in this catalogue (arcsec, mag, S/N): 0.02/26.7/8 | nearest fixed: first run 1.82, later 1.84 (mag 23.8)
+  63F146 61401.597 sigma 0.01 ch 0.75 HIT  | in this catalogue (arcsec, mag, S/N): 0.02/26.5/10 | nearest fixed: first run 1.54, later 1.52 (mag 23.8)
+  63F146 61401.601 sigma 0.01 ch 0.76 miss | in this catalogue (arcsec, mag, S/N): 1.47/23.7/84 | nearest fixed: first run 1.49, later 1.48 (mag 23.8)
+
+ R1400-S049 not confirmed mag 26.52 matched 0 of 14 expected 4.6
+  73F129 61399.859 sigma 0.10 ch 0.56 miss | in this catalogue (arcsec, mag, S/N): 0.34/26.2/7 | nearest fixed: first run 2.15, later 0.53 (mag 26.1)
+  73F129 61399.876 sigma 0.10 ch 0.57 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 2.04, later 0.08 (mag 26.1)
+  73F129 61399.880 sigma 0.10 ch 0.43 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 2.03, later 0.15 (mag 26.1)
+  73F106 61399.887 sigma 0.10 ch 0.55 miss | in this catalogue (arcsec, mag, S/N): 0.39/26.1/7 | nearest fixed: first run 2.04, later 1.24 (mag 26.2)
+  73F106 61399.891 sigma 0.10 ch 0.70 miss | in this catalogue (arcsec, mag, S/N): 0.37/26.3/6 | nearest fixed: first run 2.06, later 1.37 (mag 26.2)
+  73F106 61399.895 sigma 0.10 ch 0.74 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 2.09, later 1.50 (mag 26.2)
+  63F146 61401.834 sigma 0.46 ch 0.79 miss | in this catalogue (arcsec, mag, S/N): 1.27/26.4/10 1.46/26.7/9 | nearest fixed: first run 1.26, later 1.22 (mag 26.1)
+  63F146 61401.850 sigma 0.46 ch 0.53 miss | in this catalogue (arcsec, mag, S/N): 1.48/25.9/13 1.49/26.0/12 | nearest fixed: first run 1.51, later 1.08 (mag 25.9)
+  63F146 61401.854 sigma 0.46 ch 0.78 miss | in this catalogue (arcsec, mag, S/N): 1.49/26.4/11 | nearest fixed: first run 1.59, later 0.97 (mag 25.9)
+
+ R1400-S104 not confirmed mag 26.61 matched 0 of 16 expected 4.2
+  73F129 61399.631 sigma 0.06 ch 0.38 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 0.71, later 0.69 (mag 26.8)
+  73F129 61399.647 sigma 0.06 ch 0.39 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 0.62, later 0.62 (mag 26.8)
+  73F129 61399.651 sigma 0.06 ch 0.37 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 0.66, later 0.66 (mag 26.9)
+  73F106 61400.115 sigma 0.10 ch 0.42 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 2.58, later 2.63 (mag 24.4)
+  73F106 61400.119 sigma 0.10 ch 0.38 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 2.64, later 2.61 (mag 24.4)
+  73F106 61400.123 sigma 0.10 ch 0.39 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 2.64, later 2.59 (mag 24.4)
+  63F146 61401.605 sigma 0.29 ch 0.60 miss | in this catalogue (arcsec, mag, S/N): 1.14/26.3/11 | nearest fixed: first run 2.19, later 0.66 (mag 26.4)
+  63F146 61401.621 sigma 0.29 ch 0.60 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 2.43, later 0.74 (mag 26.4)
+  63F146 61401.625 sigma 0.29 ch 0.63 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 2.31, later 0.80 (mag 26.4)
+
+ R1400-S125 not confirmed mag 26.55 matched 0 of 15 expected 5.7
+  72F106 61399.355 sigma 0.04 ch 0.80 miss | in this catalogue (arcsec, mag, S/N): 0.50/24.6/25 | nearest fixed: first run 0.46, later 0.49 (mag 23.2)
+  72F106 61399.359 sigma 0.04 ch 0.80 miss | in this catalogue (arcsec, mag, S/N): 0.42/24.5/26 | nearest fixed: first run 0.38, later 0.39 (mag 24.6)
+  73F129 61399.635 sigma 0.07 ch 0.56 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 0.26, later 1.24 (mag 25.6)
+  73F129 61399.651 sigma 0.07 ch 0.69 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 0.44, later 1.81 (mag 23.6)
+  73F106 61400.119 sigma 0.13 ch 0.69 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 1.21, later 0.75 (mag 24.4)
+  73F106 61400.127 sigma 0.13 ch 0.67 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 0.93, later 0.63 (mag 26.7)
+  63F146 61401.605 sigma 0.43 ch 0.69 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 1.67, later 0.48 (mag 24.7)
+  63F146 61401.609 sigma 0.43 ch 0.68 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 1.52, later 0.61 (mag 24.7)
+  63F146 61401.625 sigma 0.44 ch 0.64 miss | in this catalogue (arcsec, mag, S/N): 0.99/23.7/82 | nearest fixed: first run 0.90, later 0.92 (mag 23.9)
+
+ R1400-P007 not confirmed mag 26.78 matched 0 of 18 expected 4.7
+  73F129 61399.594 sigma 0.40 ch 0.54 miss | in this catalogue (arcsec, mag, S/N): 0.66/24.2/33 | nearest fixed: first run 0.63, later 0.61 (mag 24.0)
+  73F129 61399.610 sigma 0.41 ch 0.52 miss | in this catalogue (arcsec, mag, S/N): 1.05/24.2/31 1.40/24.7/22 | nearest fixed: first run 1.03, later 0.69 (mag 26.8)
+  73F129 61399.614 sigma 0.41 ch 0.52 miss | in this catalogue (arcsec, mag, S/N): 1.17/24.2/33 | nearest fixed: first run 1.17, later 0.62 (mag 26.8)
+  73F129 61399.774 sigma 0.50 ch 0.57 miss | in this catalogue (arcsec, mag, S/N): 0.99/25.0/14 | nearest fixed: first run 0.71, later 0.29 (mag 24.3)
+  73F106 61399.979 sigma 0.62 ch 0.63 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 1.92, later 1.71 (mag 24.5)
+  73F106 61400.151 sigma 0.73 ch 0.51 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 1.60, later 1.64 (mag 26.4)
+  73F106 61400.155 sigma 0.73 ch 0.63 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 1.59, later 1.65 (mag 26.4)
+  73F106 61400.159 sigma 0.73 ch 0.36 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 1.60, later 1.66 (mag 26.4)
+  63F146 61401.569 sigma 1.97 ch 0.50 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 3.09, later 2.00 (mag 24.3)
+  63F146 61401.585 sigma 1.99 ch 0.45 miss | in this catalogue (arcsec, mag, S/N): nothing in 1.5 | nearest fixed: first run 3.05, later 1.75 (mag 24.3)

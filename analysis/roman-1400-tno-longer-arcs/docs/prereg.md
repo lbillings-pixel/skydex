@@ -83,3 +83,12 @@ The owner sees the results before any page is written.
 # Note N2 (28 December 2026; before any of the 178 is opened)
 - The list of planned catalogues held five late arrivals of passes the plan does not name (pass 62 F087 and F146, pass 72 F129; one each for R1400-P010, S060, S063, S129, S163). They are left out: only late F106 of pass 72 and passes 73, 63, 75 and 76 are used. No control used any of them.
 - MAST may refuse or lack single catalogues. They are listed by the program and count as not covering; nothing else changes.
+
+---
+# Note N3 (28 December 2026; after the opening, so nothing here changes a verdict)
+- The 178 were opened once (`results/arcs_178.json`). Two of the 3,111 planned catalogues were refused by MAST (`results/refused.json`) and count as not covering.
+- **A weakness of the "not confirmed" test, found afterwards.** The chance to detect an object is measured on fixed sources with nothing within 0.4 arcsec, so it does not know about bright neighbours; and misses of one pass are not independent, because
+  the object hardly moves between them. R1400-S035 (all six misses) and R1400-S060 (three misses) lie 1.2 to 1.5 arcsec from sources some hundred times brighter; where the sky is free, both are at the predicted place with the right magnitude.
+- **R1400-S049** lies just outside the 3-sigma search: a source of its magnitude keeps the same offset in three exposures of pass 73 (0.36 arcsec) and in all three of pass 63 (1.5 arcsec). At places 60 arcsec away no such chain was found (0 of 200, `posthoc/diag4.txt`).
+- **R1400-S120** has two matches in pass 63 and is missed elsewhere, mostly near other sources. **R1400-S104, S125 and P007** show nothing; for S125 half of the exposures lie near a bright source.
+- The registered verdicts stay (6 accepted and 1 provisional object not confirmed) and would be given as registered, with these findings beside them, marked as made after the opening.
