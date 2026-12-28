@@ -46,3 +46,27 @@ On the day the page is made: JPL, SkyBoT, the Skydex entries and open pull reque
 ## Wording
 - "Later Roman images show N of 164 distant candidates where their first detections predict; the arc grows from 1.8 to 4.4 days and the typical distance error falls from X to Y au." Claim type: confirmation of our own page. Status: candidates.
 - The not-confirmed objects are named in the summary, whatever their number.
+
+---
+# Amendment A1 (28 December 2026; before any catalogue is fetched or opened for this work)
+Read since the plan was written: the text of @WoshuaJolk's page `98au-object` (not its table of positions), and on our own page the note that @VictorLiwentao reports longer arcs for R1400-S084, R1400-S107 and 2025 VG39 (no positions read here).
+MAST's list was taken on 28 December: no exposure of this field later than 27 December 20:26 UTC (passes 140 and 142 point elsewhere).
+
+**Added: whole shifted paths.** For every object the first detections are moved by 60 arcsec in 8 directions and the complete procedure is run on them, refits and verdict included. This catches false matches that come in groups, which a rate per exposure
+does not. If more than 1 per cent of the shifted paths in a magnitude bin are "seen again", that bin is reported without the verdict. The number is given on the page in any case.
+
+**Made exact, where the plan left room:**
+1. False places count under the same conditions as real ones: inside the detector, no fixed source within 0.3 arcsec, exactly one candidate.
+2. An exposure with a fixed source within 0.3 arcsec of the predicted place counts neither as covering nor as a match in the verdicts. If it does hold a matching detection outside 0.3 arcsec of any fixed source, that position is still used in the fit,
+   as in the earlier run.
+3. Chance to detect an object in an exposure: fixed sources seen in at least 2 exposures of other passes in the same filter, not flagged extended in at least half of them, nothing else within 0.4 arcsec, mean magnitude within 0.25 of the object's
+   (its flux times 0.75; widened to 0.5 and 0.75 if fewer than 30); the share of them that this catalogue shows within 0.1 arcsec at S/N 4 or more and within 0.75 mag of the object's catalogue magnitude. With fewer than 10 such sources the chance is set to 0,
+   which makes "not confirmed" harder to reach, not easier.
+4. "The chance of seeing as few as were seen" uses these chances exposure by exposure (independent trials).
+5. Leaving out a pass: all positions of that pass number, early or late, are removed and the orbit is fitted again.
+6. The sky is read in pieces around each object's path (75 arcsec to each side), not all at once.
+
+**S059.** After our own matches are committed, they are compared with @WoshuaJolk's published later positions (his table is opened only then): the median separation in common exposures should be below 0.05 arcsec, since both read the same catalogues. The result is given whatever it is.
+
+**Order.** Controls (the 7 known objects and the 25 of the earlier run) are run and committed first; then the 164 and the 14 are opened, together and once.
+The owner sees the results before any page is written.
