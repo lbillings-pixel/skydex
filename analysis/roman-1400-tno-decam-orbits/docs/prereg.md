@@ -1,0 +1,87 @@
+# Pre-registration: older images and orbits for the brighter Roman 1400 distant objects
+
+Written before any DECam pixel was looked at, and before any Roman catalogue of passes 63, 75 or 76 was read. Later changes are
+amendments below, each with its reason. Three conditions were set by the owner of the run: the linking rules and the chance-match limit are fixed before
+any other-season image is opened; S084 and 2025 VG39 are recovered blind to their published DECam positions; the current Minor Planet
+Center files are checked before any object is called new.
+
+## Question
+Which candidates of `roman-1400-xmm-lss-tnos` are also in public DECam images of 2024 and 2025, and what orbits follow?
+
+## Already known to the author (disclosed)
+- Read on 27 December 2026: the text and METHODS of @VictorLiwentao's follow-ups of S084 (51.86 au, a 46.23, q 35.98; seen 2024 and 2025, a 2023
+  test failed), S107 (Webb) and K004 = 2025 VG39 (a 54.20, q 35.94). No DECam or VST position, state vector or per-image table was seen.
+- His tables with positions, states and orbits stay unopened until our recovery of both controls is frozen and committed. The numbers above are not used
+  as priors, starting values or cuts. 2025 VG39's published orbit is not used either. The search code reads Roman detections only.
+- He names no other targets of his "larger search". If one of ours appears on Skydex during the run, it is credited and reported as an independent recovery.
+- One DECam detector was fetched to test access. Only its header was printed; the file was deleted.
+
+## Objects
+- **Targets (23):** the accepted objects of the search field and tuning strip with median magnitude below 25.0, without S084. Fixed list: `objects.csv`, column mag_median.
+- **Controls (2):** S084 and K004.
+- No target is added later. Fainter objects may only be tried as a separate, labelled extension after the 23 are finished.
+
+## Step 1: longer Roman arcs
+Catalogues of passes 63 (F146), 73 (F129), 75 and 76 (F213) that cover the prediction. In time order, refitting after each exposure group. A detection is taken if it is
+1. inside the 3-sigma prediction (all distances the fit allows; at least 0.10, at most 1.5 arcsec; 0.03 arcsec alignment error included),
+2. at S/N 4 or more and within 0.75 mag of the object's median, after the median colour of the 164 in that filter,
+3. not at a fixed source (nothing within 0.3 arcsec in any exposure of another epoch).
+Two candidates in one exposure: neither is taken. The same search at 8 places 60 arcsec away gives the false rate; it must be below 1 per cent
+per exposure. An object without any new detection stays in with its old arc.
+
+## Step 2: linking season, June 2025 to February 2026
+- Public DECam g, r, i exposures of 30 s or more, one version per exposure. Detector positions tied to Gaia stars; a detector with fewer than 8 stars or
+  a scatter above 0.15 arcsec is not used.
+- Fixed sources are removed with a template from other nights of the SAME season in the same band, when the object was elsewhere by 3 arcsec or more.
+- **Orbits tried:** bound barycentric orbits with the Sun and the four giant planets that agree with the Roman positions within 3 sigma. The grid
+  is fine enough that no allowed path is more than 0.35 arcsec from a tried one in any exposure.
+- **Score:** PSF signal-to-noise ratio at the predicted places, weighted by the expected signal for a neutral-to-red colour, each exposure clipped at 4 and each night at 5.
+- The 10 best separate peaks go on. A link needs a score at or above T25: the level that the best peak of 10 per cent of the shifted searches exceeds.
+
+## Step 3: held-out season, June 2024 to February 2025
+- **Not downloaded for a target until its 2025 peaks are written to a file and committed.**
+- Each peak is refitted with its 2025 images. The refit alone gives the 2024 path and its 3-sigma region. Same score, over that region only.
+- **Accepted link**, all of:
+  1. 2025 score at or above T25, 2024 score at or above T24;
+  2. positive on at least 70 per cent of the nights in each season, with at least 5 nights in each;
+  3. at least two bands above 1.5 in the two seasons together;
+  4. still above 0.7 x T24 without the best night of 2024;
+  5. mean brightness within 0.4 to 2.5 times that expected from the Roman magnitudes and a colour range of r - F146 from 0.2 to 1.2;
+  6. all Roman positions still fit (no worse than 3 sigma from the fit without DECam);
+  7. only one of the 10 peaks passes. If two do, the object is "ambiguous" and not linked.
+- Fewer than 5 usable nights in 2024: the object can only be "possible, 2025 only", and is not counted.
+
+## Chance-match limit
+**At most 0.05 false links expected over all 23 targets together, as a 95 per cent upper limit.**
+- Measured with complete shifted searches: the same grid, both seasons and all rules, with the whole path moved by 15 to 300 arcsec, so that it never
+  touches the object's own path by less than 10 arcsec. At least 1,500 over all targets, in equal shares.
+- T24 is the lowest value that meets the limit, and never below 5.5. T24 and T25 are written down and committed before any score at an object's own path in 2024 is computed.
+- If the limit can't be met, the result is a list of "possible" matches without a link claimed.
+- Shifted searches share pixels, so they are not fully independent. The page says so.
+- A second check: the 2025 nights in shuffled order (at least 20 per target).
+
+## Planted objects
+At least 40 per target, put into the pixels of both seasons before templates are made, on random allowed orbits, at the expected
+brightness and 0.5 mag fainter. The share recovered is given per object. An unlinked target with 90 per cent or more recovered is "not there on any allowed orbit";
+otherwise "not found, not testable".
+
+## Gate: the two controls
+Both are run through steps 1 to 3 first, with the same rules, from Roman positions only. Their thresholds come from their own shifted searches (at least 300 each).
+- **Pass:** both are accepted links. Our predicted positions are then frozen and committed, and only after that compared with the published ones: the median separation
+  must be 0.5 arcsec or less in both seasons. The published 2024 and 2025 images are the same archive, so this tests our code, not the reality of the objects.
+- **Fail:** one repair is allowed, logged as an amendment, using planted objects only. If one control still fails, the run stops and no target is opened.
+
+## Orbits
+Fit to all Roman positions and the DECam images of both seasons. Given: a, e, i, q with ranges from leaving out one night at a time and from planted objects. An orbit class is named only if the whole
+range lies in it; resonances only as "possible". The 2023 season is an extra test of the final orbit, fixed before those images are opened, and reported whatever it gives.
+
+## Known objects
+On the day the page is made: current MPCORB, Distant and unusual-object files and the Isolated Tracklet File from the Minor Planet Center, JPL, and the Skydex, Zenodo and Hugging Face lists. With an
+orbit of two seasons, a match is a predicted place within 3 sigma (at least 30 arcsec) and a matching motion. **No object is called new before this is done. If the Minor Planet Center
+files can't be read, the page says "not checked" and the word "new" is not used.** Nothing is submitted to it.
+
+## Wording of the claim
+- N accepted (N at least 1): "N of 23 candidate distant objects found by Roman in December 2026 are also in DECam images of 2024 and 2025; their orbits are ...". Claim type: precovery/link. Status: candidate.
+- None accepted, planted objects recovered: a null result, with the limits.
+- Controls fail: no page.
+- S084 and 2025 VG39 are independent recoveries of links first published by @VictorLiwentao and are never counted in N.
