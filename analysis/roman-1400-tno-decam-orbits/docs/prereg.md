@@ -166,3 +166,12 @@ peaks" described in A7: in the seventh case there both orbits were right, so "am
 # Note A10 (28 December 2026; order of work, no rule or limit changed; before any target's own path was read)
 The targets' own 2025 paths are opened one by one, each after its shifted searches and planted objects are committed, instead of all together. A 2024 exposure is fetched only when every testable target that needs
 it has its 2025 peaks committed (`free.py`). T24 still comes from the shifted searches of all 17 testable targets together, committed before any target's own path in 2024 is read; the limit still covers 23. Agreed by the owner of the run.
+
+---
+# Note A11 (28 December 2026; A10 withdrawn by the owner of the run; no rule or limit changed)
+The owner decided against opening targets one by one. That reached the run after five targets had been opened under A10: D014, D021, D026, D030 and D031, their own 2025 paths only (the commit "Targets D014 D021 D026 D030 D031 opened in 2025").
+From here on the registered order holds again:
+1. The other twelve testable targets are opened in 2025 together, once the shifted searches and both sets of planted objects (at the expected brightness and 0.5 mag fainter) of all 17 are finished, checked and committed.
+2. Their 2025 peaks are committed; then the 2024 exposures are fetched. The download begun under A10 was stopped; what it had fetched is kept and not reduced or looked at before then.
+3. No target's own 2024 path is read before T24 and both planted sets in 2024 are committed.
+What this leaves open: a fault found from now on in the 2025 search would be mended after five targets' own 2025 paths were seen. If that happens, the page says so and names the five.
