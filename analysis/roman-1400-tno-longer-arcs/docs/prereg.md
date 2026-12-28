@@ -78,3 +78,8 @@ The owner sees the results before any page is written.
   earlier run had, all 263 matches are the same, at the same positions (`results/controls_oldfiles.json`). The code passes; the new catalogue is kept here, and the frozen step 1 of the other run is not touched.
 - Whole shifted paths: 0 of 248 seen again (31 objects, R1400-K004 being in both sets) in the controls, all brighter than magnitude 25, so this says nothing yet about the faint ones.
 - For the 25, 263 matches were found where 221 were expected with the flux factor 0.75: for bright objects the expected number is on the low side, as intended.
+
+---
+# Note N2 (28 December 2026; before any of the 178 is opened)
+- The list of planned catalogues held five late arrivals of passes the plan does not name (pass 62 F087 and F146, pass 72 F129; one each for R1400-P010, S060, S063, S129, S163). They are left out: only late F106 of pass 72 and passes 73, 63, 75 and 76 are used. No control used any of them.
+- MAST may refuse or lack single catalogues. They are listed by the program and count as not covering; nothing else changes.

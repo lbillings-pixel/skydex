@@ -9,6 +9,7 @@ import numpy as np, pyarrow.parquet as pq
 from scipy.spatial import cKDTree
 sys.path.insert(0, str(Path(__file__).parent)); import orbit as o
 planf, catd, expf, outf, NP, who = sys.argv[1:7]; dirs = [Path(d) for d in sys.argv[7:]]; RA0, DE0 = 35.65, -4.85; B0 = o.basis(RA0, DE0); TUBE = 75.0
+LISTED = {"072f106", "073f129", "073f106", "063f146", "075f213", "076f213"}  # the passes named in the plan
 EP = ["61F087", "61F146", "62F087", "62F146", "72F129", "72F106"]; mjd = lambda s: (np.datetime64(s[:23], "ms") - np.datetime64("1858-11-17T00:00:00", "ms")).astype(float) / 86400000.0
 P = json.load(open(planf)); ids = sorted({i for k, v in P["sel"].items() if who == "all" or k in who.split(",") for i in v}); X = json.load(open(expf))
 line = [o.tan(np.array(P["path"][i][0]), np.array(P["path"][i][1]), B0) for i in ids]; seg = []
@@ -50,7 +51,7 @@ def complete(job):
         hit = np.isfinite(d[i]); out.append((31.4 - 2.5 * np.log10(b[m].mean()), 31.4 - 2.5 * np.log10(fl[j[i]]) if hit else np.nan, fl[j[i]] / er[j[i]] if hit else 0))
     return e["file"], np.array(out, np.float32).reshape(-1, 3)
 if __name__ == "__main__":
-    t0 = time.time(); say = lambda *a: print("%5.0f s" % (time.time() - t0), *a, flush=True); names = sorted(n for n, v in P["want"].items() if set(v) & set(ids)); miss = [n for n in names if not any((d / f"{n}.parquet").exists() for d in dirs)]
+    t0 = time.time(); say = lambda *a: print("%5.0f s" % (time.time() - t0), *a, flush=True); names = sorted(n for n, v in P["want"].items() if set(v) & set(ids) and n[8:11] + n[-4:] in LISTED); miss = [n for n in names if not any((d / f"{n}.parquet").exists() for d in dirs)]
     say(len(ids), "objects,", len(names), "later catalogues planned,", len(miss), "not here"); names = [n for n in names if n not in set(miss)]
     with Pool(int(NP)) as pool:
         br, ko, kx = [], [], []
