@@ -106,3 +106,11 @@ Made from shifted and planted paths of S084 in 2025 only. **No linking rule and 
 - T25 is taken from refined peaks, as the test itself uses them. Rule 6 was coded as 3.5 sigma and is now 3, as registered.
 - A fault was mended: the per-night values used by rules 2 to 5 were read along the wrong axis. No result had used them.
 Effect on 40 planted objects at the expected brightness of S084: 30 above T25 before, 35 after.
+
+---
+# Amendment A4 (a linking rule changed after 2025 images were opened; before any object's own path was read)
+**Rule 1 for the 23 targets: the 2025 minimum T25 is dropped. All of the 10 best 2025 peaks go to the 2024 test.** The two controls keep the registered rule.
+Everything else stays: T24 (never below 5.5), rules 2 to 7, and the chance limit of 0.05 false links over the 23 targets, measured with complete shifted searches that follow the changed rule.
+Reason: planted objects 0.5 mag fainter than S084 are among the 10 best peaks in 24 of 40 cases, but above T25 in only 7 of 40.
+The owner of the run had asked for the linking rules to be fixed before any other-season image was opened, was shown these numbers, and agreed to this change
+on 27 December 2026. At that time only shifted and planted paths in 2025 images had been read. The page must say so.
