@@ -5,7 +5,7 @@ import json, sys, time, urllib.error
 from pathlib import Path
 import pyarrow.parquet as pq
 sys.path.insert(0, sys.argv[1]); import fetch
-SKIP = sys.argv[-1] == "skiprefused"; sys.argv = sys.argv[:-1] if SKIP else sys.argv; RF = Path(sys.argv[3]).parent / "refused.json"; refused = json.loads(RF.read_text()) if RF.exists() else []; row = 0
+SKIP = sys.argv[-1] == "skiprefused"; sys.argv = sys.argv[:-1] if SKIP else sys.argv; RF = Path(sys.argv[3]).parent / "refused.json"; refused = json.loads(RF.read_text()) if RF.exists() else []; row = min(len(refused), 1)
 URL = "https://mast.stsci.edu/search/roman_wfi/api/v0.1/retrieve_product?product_name="
 KEEP = ["label", "x_psf", "y_psf", "ra_psf", "dec_psf", "ra_psf_err", "dec_psf_err", "psf_flux", "psf_flux_err", "semimajor", "sharpness", "ellipticity", "is_extended", "warning_flags", "image_flags", "psf_flags", "psf_gof"]
 P = json.load(open(sys.argv[2])); out = Path(sys.argv[3]); out.mkdir(parents=True, exist_ok=True); have = [out, *map(Path, sys.argv[4:])]; ctl = set(P["sel"]["known"]) | set(P["sel"]["c25"])
