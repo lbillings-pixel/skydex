@@ -1,7 +1,8 @@
 """One DECam detector -> a map of PSF-fitted flux at every pixel, tied to Gaia. Planted objects go into the pixels first.
 usage: reduce.py <plan.json> <ccd dir> <gaia.csv> <out dir> <n processes> [plants.json]
 Output per detector: float32 flux map (AB 31.4 zero point = nJy), its noise, sky->pixel polynomial, star scatter. plants.json: {"md5_hdu": [[ra, dec, AB, trail_x, trail_y], ...]}"""
-import json, sys, warnings
+import json, os, sys, warnings
+os.environ.setdefault('OMP_NUM_THREADS', '1'); os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
 from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
@@ -16,6 +17,7 @@ def bilin(m, x, y):
 def cut(m, x, y, h):
     """(2h+1)^2 stamp centred on a sub-pixel place (bicubic)"""
     from scipy.ndimage import map_coordinates
+    q = h + 6; iy, ix = int(round(float(y))), int(round(float(x))); y0, x0 = max(iy - q, 0), max(ix - q, 0); m = m[y0:iy + q + 1, x0:ix + q + 1]; x, y = x - x0, y - y0  # only the surroundings are spline-filtered
     g = np.arange(-h, h + 1); return map_coordinates(m, np.meshgrid(y + g, x + g, indexing="ij"), order=3, mode="nearest")
 def one(a):
     key, utc, filt, src, dst, plants, ctr = a
@@ -68,7 +70,7 @@ def one(a):
         # sky -> pixel polynomial about the detector centre (arcsec), with the Gaia correction
         gx_, gy_ = np.meshgrid(np.linspace(0, nx - 1, 14), np.linspace(0, ny - 1, 22)); gr, gd = w.all_pix2world(gx_.ravel(), gy_.ravel(), 0); ex, ey = (gr - c0[0]) * np.cos(np.radians(c0[1])) * 3.6, (gd - c0[1]) * 3.6
         t = np.c_[np.ones(gx_.size), (gx_.ravel() - nx / 2) / 1000, (gy_.ravel() - ny / 2) / 2000] @ co; Q = np.c_[gx_.ravel(), gy_.ravel()] + t; V = poly(ex, ey); cf = np.linalg.lstsq(V, Q, rcond=None)[0]; er = abs(V @ cf - Q).max()
-        np.savez(dst + ".tmp.npz", F=(F * u).astype(np.float16) if False else (F * u).astype(np.float32), sig=sg * u, c0=c0, cf=cf, scat=scat, fwhm=fw, nstar=int(good.sum()), zp=zp, polyerr=er, utc=utc, filt=filt); Path(dst + ".tmp.npz").replace(dst); return key, "ok"
+        np.savez(dst + ".tmp.npz", F=(F * u).astype(np.float32), sig=sg * u, c0=c0, cf=cf, scat=scat, fwhm=fw, nstar=int(good.sum()), zp=zp, polyerr=er, utc=utc, filt=filt); Path(dst + ".tmp.npz").replace(dst); return key, "ok"
     except Exception as e: return key, "ERROR " + repr(e)[:150]
 def init(f):
     global G; G = load_gaia(f)
