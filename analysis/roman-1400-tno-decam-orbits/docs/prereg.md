@@ -127,3 +127,4 @@ The planted objects of S084 showed a hole in the grid of tried orbits: three str
 was tried at -3 and +3 sigma only, and the 3-sigma sphere then cut the other directions to about half their range. The grid now uses the centres of equal cells, so the promise of the
 registration (no allowed path more than 0.35 arcsec from a tried one) is meant to hold in every direction. No rule or limit is changed. All shifted searches and planted objects of both
 controls are done again with the mended grid, after all 2025 detectors are reduced, so that every object uses the same set of images for its templates. The numbers in A3 and A4 come from the old grid.
+With the mended grid, S084: T25 is 6.30; of 40 planted objects 0.5 mag fainter, 26 are among the 10 best peaks and 21 above T25 (`results/`).
