@@ -1,7 +1,8 @@
 """Recompute the page's numbers from the attached tables. usage: verify.py <attachments> <entry.md>   (Python standard library, a few seconds)
 Computed here from the tables: false-match rates and verdicts, the counts, all orbit fits (own code: straight path plus the Sun's pull, light time, Roman's place), ranges with any one pass left out, perihelion limits, the poor fits, S049, the
 comparison for S059. The numbers go into the page's template, and the page must then agree with it line by line, front matter and body apart.
-Taken over from other_numbers.json, not recomputed: false places per brightness bin, neighbours of the missed places, motion during an exposure, distances of known objects, published distances of others, the JPL and SkyBoT comparison, the catalogues already on disk, the search circle of P007, the distance of 2025 VG39 from another orbit."""
+Taken over from other_numbers.json, not recomputed: false places per brightness bin, neighbours of the missed places, motion during an exposure, distances of known objects, published distances of others, the JPL and SkyBoT comparison, the catalogues already on disk, the search circle of P007, the distance of 2025 VG39 from another orbit, the share of faint sources lost beside brighter ones (after4.py).
+Typed into the template from other pages: 98.5 au (97-101), 33 of 34, 5 arcsec from a very bright star, the image test's results. The two commit hashes are not checked."""
 import csv, json, math, random, re, sys
 from operator import mul
 from pathlib import Path
@@ -79,6 +80,11 @@ def atmost(k, p):
     d = [1.0]
     for q in p: d = [(d[j] if j < len(d) else 0) * (1 - q) + (d[j - 1] * q if j else 0) for j in range(len(d) + 1)]
     return sum(d[:k + 1])
+def kmax(p):
+    """the largest number of matches that would still be 'not confirmed'"""
+    k = -1
+    while k < len(p) and atmost(k + 1, p) < .01: k += 1
+    return k
 bin_ = lambda m: "<25" if m < 25 else "25-26" if m < 26 else ">=26"; up = {b: upper(*v) for b, v in J["false_places"].items()}; seen_rule = lambda k, n, g, b: g >= 2 and 1 - cdf(k - 1, n, up[b]) < 1e-4; ok(all(u < .03 for u in up.values()), "false-match rates below 3 per cent in every bin"); VD, EXP, FEW, HIT = {}, {}, {}, {}
 for i, r in OB.items():
     e = [x for x in EX.get(i, []) if x["counts"] == "1"]; h = [x for x in e if x["match"] == "1"]; p = [F(x["chance_to_detect"]) for x in e]; EXP[i], FEW[i], HIT[i] = sum(p), atmost(len(h), p), h; VD[i] = "seen again" if h and seen_rule(len(h), len(e), len({x["group"] for x in h}), bin_(F(r["mag_ab"]))) else "not confirmed" if EXP[i] >= 3 and FEW[i] < .01 else "not testable"
@@ -115,7 +121,8 @@ dq = 0.0
 for i in far:
     for ps, v in J["far"][i]["perihelion_without"].items(): q = [x for x in PO[i] if tag(x) != ps]; dq = max(dq, abs(peri(Fit(q, FT[i].dist(), FT[i].B, FT[i].p), 1000) - v))
 ok(dq < 1.6, "the same with any one pass left out: within %.1f au" % dq)
-V["far_rows"] = "\n".join("| {} | {:.1f} | {:.0f}-{:.0f} | {:.1f} | {:.1f}-{:.1f} | {:.0f} | {:.0f}-{:.0f} |".format(sh(i), F(OB[i]["mag_ab"]), F(OB[i]["page_dist_lo_au"]), F(OB[i]["page_dist_hi_au"]), FT[i].dist(), *RG[i], pe[i], min(J["far"][i]["perihelion_without"].values()), max(J["far"][i]["perihelion_without"].values())) for i in far)
+V["far_rows"] = "\n".join("| {} | {:.1f} | {:.0f}-{:.0f} | {:.1f} | {:.1f}-{:.1f} | {:.0f} ({:.0f}-{:.0f}) |".format(sh(i), F(OB[i]["mag_ab"]), F(OB[i]["page_dist_lo_au"]), F(OB[i]["page_dist_hi_au"]), FT[i].dist(), *RG[i], pe[i], min(J["far"][i]["perihelion_without"].values()), max(J["far"][i]["perihelion_without"].values())) for i in far)
+N4 = J["neighbours"]; ok(all(q["chance_no_detection_at_these"] > .1 for i, q in N4.items() if i in ("R1400-S035", "R1400-S060")), "S035 and S060: misses explained by brighter neighbours"); V.update(ch_exp=f"{sum(atmost(kmax(p), p) for p in ([F(x['chance_to_detect']) for x in EX.get(i, []) if x['counts'] == '1'] for i in acc if EXP[i] >= 3)):.1f}", s125_e=f"{N4['R1400-S125']['expected_with_neighbours']:.0f}", s125_c=f"{100 * N4['R1400-S125']['chance_no_detection_at_these']:.0f}", s49_73all=J["catalogues"]["s049"]["73"]["exposures"])
 low = [i for i in acc if VD[i] == "seen again" and EXP[i] >= 3 and FEW[i] < .01]; t3 = sum(EXP[i] >= 3 for i in acc); V.update(tested=t3, ch_max=f"{t3 / 100:.1f}", low_n=len(low), low_ids=names(low)); nb = lambda i, k: J["next_to"]["R1400-" + i][k]
 ok(all(nb(i[6:], "misses") == sum(x["counts"] == "1" and x["match"] == "0" and not x["exposure"].endswith("f213") for x in EX[i]) for i in OB if VD[i] == "not confirmed"), "misses of the not-confirmed objects"); ok(nb("S035", "beside_bright") == nb("S035", "misses"), "all misses of S035 beside a bright source"); ok([len(HIT["R1400-" + i]) for i in ("S035", "S060", "S120", "S049", "S104", "S125", "P007")] == [2, 2, 2, 0, 0, 0, 0], "matches of the not-confirmed objects")
 V.update(s35_m=nb("S035", "misses"), s60_b=nb("S060", "beside_bright"), s60_m=nb("S060", "misses"), nb_far=f"{max(nb('S035', 'farthest'), nb('S060', 'farthest')):.1f}", s120_e=f"{nb('S120', 'clear_expected'):.1f}", s125_b=nb("S125", "beside_bright"), s125_m=nb("S125", "misses"))
@@ -139,7 +146,7 @@ for i in OB:
         if g.chi2 / (2 * sum(g.keep) - 6) <= 2 and max(c) <= 16: break
         j = c.index(max(c)); s0 = math.sqrt(c[j]); g.keep[j] = 0; g.run(3); rm.append((s0, s0 / g.w[2 * j])); k0 += 1
     pa += [along(g, j) for j, k in enumerate(g.keep) if not k]; po[i] = (k0, abs(g.dist() - f.dist()), g.chi2, 2 * sum(g.keep) - 6)
-MO = J["motion"]["poor"]; ok({i: p[0] for i, p in po.items()} == {i: 2 if i == "R1400-S156" else 1 for i in MO}, "poor fits: one position each, two for S156"); good = [x for x in pa if abs(x[0]) > 2 * abs(x[1])]; w35 = [along(FT[i], j) for i in OB if VD[i] == "seen again" for j, c in enumerate(FT[i].chi) if c > 3.5**2]
+MO = J["motion"]["poor"]; ok({i: p[0] for i, p in po.items()} == {i: 2 if i == "R1400-S156" else 1 for i in MO}, "poor fits: one position each, two for S156"); good = [x for x in pa if abs(x[0]) > abs(x[1])]; ok(len(good) == len(pa), "positions left out: all shifted more along the motion than across it"); w35 = [along(FT[i], j) for i in OB if VD[i] == "seen again" for j, c in enumerate(FT[i].chi) if c > 3.5**2]
 V.update(poor_n=len(po), poor_ids=names(sorted(po, key=lambda i: (i[6] == "P", i))), seen_all=len(S) + V["pseen"], po_min=f"{min(r[1] for r in rm):.2f}", po_max=f"{max(r[1] for r in rm):.2f}", ps_min=f"{min(r[0] for r in rm):.1f}", ps_max=f"{max(r[0] for r in rm):.1f}", po_shift=f"{math.ceil(max(p[1] for p in po.values()) * 100) / 100:.2f}", pa_n=len(pa), pa_along=len(good), pa_frac=f"{max(abs(x[0]) / x[2] for x in good):.1f}", b35_along=sum(abs(x[0]) > abs(x[1]) for x in w35), b35=sum(c > 3.5**2 for c in al), b35e=f"{len(al) * math.exp(-3.5**2 / 2):.0f}", npos=f"{len(al):,}")
 ls = [math.hypot((F(x["ra_ours"]) - F(x["ra_98au_object"])) * math.cos(math.radians(F(x["dec_ours"]))), F(x["dec_ours"]) - F(x["dec_98au_object"])) * 3600 for x in rd("s059.csv")]; ok({x["exposure"] for x in rd("s059.csv")} == {x["exposure"] for x in PO["R1400-S059"] if x["part"] == "later"}, "S059: all its later positions compared"); V.update(refused=J["catalogues"]["refused"], planned=f"{J['catalogues']['planned']:,}", s59_n=len(ls), s59_max=f"{math.ceil(max(ls) * 1000) / 1000:.3f}", s59_d=f"{FT['R1400-S059'].dist():.1f}", s59_lo=f"{RG['R1400-S059'][0]:.1f}", s59_hi=f"{RG['R1400-S059'][1]:.1f}")
 # ---- the page, line by line; the points of the graph within 1 per cent

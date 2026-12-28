@@ -114,3 +114,15 @@ The reviewer repeated the matching with own code from the raw catalogues and got
 - **Poor fits.** Six of the seven positions left out lie along the motion, and so do 14 of the 15 positions beyond 3.5 sigma. The likely cause is the effective time of a catalogue position within its exposure. Not tested on images. This replaces the first explanation (speed alone), which does not hold: two other fast objects fit well.
 - **Known objects.** The plan says "true distances from JPL". Only three have a JPL orbit; for the other three the distance on their Skydex pages was used, which is rounded to 0.1 au. For 2025 VG39 JPL's orbit rests on 38 days; @VictorLiwentao's orbit from 4,391 days gives 39.85 au from the Sun at MJD 61400, ours 39.86.
 - **Groups.** The 3-hour bins are fixed in time and can split one visit. The matches of R1400-S034 (4) and R1400-S047 (4) all fall within 2 hours, in two filters. In the reviewer's own shifted paths at 15 to 120 arcsec, 1 of 5,648 passed, two matches of one visit split in this way.
+
+---
+# Note N6 (28 December 2026; after a second independent review of the page; nothing here changes a verdict)
+The second reviewer got the same counts, distances and ranges with own code, and rejected the text again. Checked here (`after4.py`, `results/after4.json`):
+- **What a brighter neighbour costs** was assumed (every miss within 2 arcsec of one was set aside), now it is measured: the density of catalogue sources of the object's magnitude at that distance from sources like the neighbour, over the density 3 to 5 arcsec away.
+  R1400-S035: 0.9 detections expected at its six misses instead of 5.8 (chance of none 31 per cent). R1400-S060: 0.9 at its four misses instead of 3.6 (22 per cent). **R1400-S125: still 3.2 expected instead of 5.7, chance of none 0.8 per cent** (the reviewer: 2.9 and 1.3).
+  So S125 was tested, and the page no longer says "hardly tested". R1400-S120: 4.2 instead of 4.6 expected at its seven misses.
+- **Failures by chance:** 0.6 expected among 152 accepted objects from the actual chances; 1.5 is only the ceiling. The page gives both.
+- **Along the motion:** N5 used two rules. With one (more along than across the motion) it is 7 of 7 positions left out and 14 of 15 beyond 3.5 sigma; one of the seven (R1400-S156, second) is almost diagonal.
+- **R1400-S049:** the source beside its path is seen in 3 of 6 exposures of pass 73 and in 3 of 3 of pass 63.
+- None of the later matches was looked at in the images. The page says so.
+- **Shortened:** the lists of objects not testable, the detail on 2025 VG39 (N5) and on S049 (N4) are here and in the tables, not on the page.

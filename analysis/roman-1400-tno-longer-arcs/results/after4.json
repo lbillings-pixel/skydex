@@ -1,0 +1,434 @@
+{
+ "R1400-P007": {
+  "matched": 0,
+  "misses": 9,
+  "expected_among_misses": 4.66,
+  "expected_with_neighbours": 4.66,
+  "chance_no_detection_at_these": 0.0012512742359039998,
+  "list": [
+   {
+    "epoch": "73F129",
+    "chance": 0.54,
+    "neighbour": null
+   },
+   {
+    "epoch": "73F129",
+    "chance": 0.52,
+    "neighbour": null
+   },
+   {
+    "epoch": "73F129",
+    "chance": 0.52,
+    "neighbour": null
+   },
+   {
+    "epoch": "73F106",
+    "chance": 0.63,
+    "neighbour": null
+   },
+   {
+    "epoch": "73F106",
+    "chance": 0.51,
+    "neighbour": null
+   },
+   {
+    "epoch": "73F106",
+    "chance": 0.63,
+    "neighbour": null
+   },
+   {
+    "epoch": "73F106",
+    "chance": 0.36,
+    "neighbour": null
+   },
+   {
+    "epoch": "63F146",
+    "chance": 0.5,
+    "neighbour": null
+   },
+   {
+    "epoch": "63F146",
+    "chance": 0.45,
+    "neighbour": null
+   }
+  ]
+ },
+ "R1400-S035": {
+  "matched": 2,
+  "misses": 6,
+  "expected_among_misses": 5.84,
+  "expected_with_neighbours": 0.94,
+  "chance_no_detection_at_these": 0.30502080000000004,
+  "list": [
+   {
+    "epoch": "73F129",
+    "chance": 1.0,
+    "neighbour": [
+     1.29,
+     20.7
+    ],
+    "share": 0.37,
+    "found": 49,
+    "expected": 131.2,
+    "neighbours": 3427
+   },
+   {
+    "epoch": "73F129",
+    "chance": 0.95,
+    "neighbour": [
+     1.4,
+     20.7
+    ],
+    "share": 0.48,
+    "found": 68,
+    "expected": 142.4,
+    "neighbours": 3427
+   },
+   {
+    "epoch": "73F129",
+    "chance": 0.96,
+    "neighbour": [
+     1.4,
+     18.4
+    ],
+    "share": 0.0,
+    "found": 0,
+    "expected": 29.9,
+    "neighbours": 870
+   },
+   {
+    "epoch": "73F106",
+    "chance": 0.95,
+    "neighbour": [
+     1.23,
+     18.4
+    ],
+    "share": 0.0,
+    "found": 0,
+    "expected": 23.8,
+    "neighbours": 835
+   },
+   {
+    "epoch": "73F106",
+    "chance": 0.98,
+    "neighbour": [
+     1.2,
+     18.4
+    ],
+    "share": 0.0,
+    "found": 0,
+    "expected": 23.2,
+    "neighbours": 835
+   },
+   {
+    "epoch": "73F106",
+    "chance": 1.0,
+    "neighbour": [
+     1.17,
+     19.3
+    ],
+    "share": 0.11,
+    "found": 4,
+    "expected": 36.3,
+    "neighbours": 1186
+   }
+  ]
+ },
+ "R1400-S049": {
+  "matched": 0,
+  "misses": 7,
+  "expected_among_misses": 4.65,
+  "expected_with_neighbours": 4.65,
+  "chance_no_detection_at_these": 0.00033535101599999984,
+  "list": [
+   {
+    "epoch": "73F129",
+    "chance": 0.56,
+    "neighbour": null
+   },
+   {
+    "epoch": "73F106",
+    "chance": 0.55,
+    "neighbour": null
+   },
+   {
+    "epoch": "73F106",
+    "chance": 0.7,
+    "neighbour": null
+   },
+   {
+    "epoch": "73F106",
+    "chance": 0.74,
+    "neighbour": null
+   },
+   {
+    "epoch": "63F146",
+    "chance": 0.79,
+    "neighbour": null
+   },
+   {
+    "epoch": "63F146",
+    "chance": 0.53,
+    "neighbour": null
+   },
+   {
+    "epoch": "63F146",
+    "chance": 0.78,
+    "neighbour": null
+   }
+  ]
+ },
+ "R1400-S060": {
+  "matched": 2,
+  "misses": 4,
+  "expected_among_misses": 3.63,
+  "expected_with_neighbours": 0.85,
+  "chance_no_detection_at_these": 0.219791728128,
+  "list": [
+   {
+    "epoch": "73F129",
+    "chance": 0.76,
+    "neighbour": null
+   },
+   {
+    "epoch": "63F146",
+    "chance": 0.95,
+    "neighbour": [
+     1.31,
+     19.7
+    ],
+    "share": 0.01,
+    "found": 1,
+    "expected": 86.4,
+    "neighbours": 1634
+   },
+   {
+    "epoch": "63F146",
+    "chance": 0.96,
+    "neighbour": [
+     1.37,
+     19.7
+    ],
+    "share": 0.03,
+    "found": 3,
+    "expected": 90.3,
+    "neighbours": 1634
+   },
+   {
+    "epoch": "63F146",
+    "chance": 0.96,
+    "neighbour": [
+     1.44,
+     19.7
+    ],
+    "share": 0.05,
+    "found": 5,
+    "expected": 94.9,
+    "neighbours": 1634
+   }
+  ]
+ },
+ "R1400-S104": {
+  "matched": 0,
+  "misses": 9,
+  "expected_among_misses": 4.16,
+  "expected_with_neighbours": 4.16,
+  "chance_no_detection_at_these": 0.0030940925404032,
+  "list": [
+   {
+    "epoch": "73F129",
+    "chance": 0.38,
+    "neighbour": null
+   },
+   {
+    "epoch": "73F129",
+    "chance": 0.39,
+    "neighbour": null
+   },
+   {
+    "epoch": "73F129",
+    "chance": 0.37,
+    "neighbour": null
+   },
+   {
+    "epoch": "73F106",
+    "chance": 0.42,
+    "neighbour": null
+   },
+   {
+    "epoch": "73F106",
+    "chance": 0.38,
+    "neighbour": null
+   },
+   {
+    "epoch": "73F106",
+    "chance": 0.39,
+    "neighbour": null
+   },
+   {
+    "epoch": "63F146",
+    "chance": 0.6,
+    "neighbour": null
+   },
+   {
+    "epoch": "63F146",
+    "chance": 0.6,
+    "neighbour": null
+   },
+   {
+    "epoch": "63F146",
+    "chance": 0.63,
+    "neighbour": null
+   }
+  ]
+ },
+ "R1400-S120": {
+  "matched": 2,
+  "misses": 7,
+  "expected_among_misses": 4.55,
+  "expected_with_neighbours": 4.15,
+  "chance_no_detection_at_these": 0.0004544169984,
+  "list": [
+   {
+    "epoch": "72F106",
+    "chance": 0.8,
+    "neighbour": null
+   },
+   {
+    "epoch": "72F106",
+    "chance": 0.0,
+    "neighbour": null
+   },
+   {
+    "epoch": "72F106",
+    "chance": 0.82,
+    "neighbour": null
+   },
+   {
+    "epoch": "73F129",
+    "chance": 0.64,
+    "neighbour": null
+   },
+   {
+    "epoch": "73F106",
+    "chance": 0.76,
+    "neighbour": null
+   },
+   {
+    "epoch": "73F106",
+    "chance": 0.77,
+    "neighbour": null
+   },
+   {
+    "epoch": "63F146",
+    "chance": 0.76,
+    "neighbour": [
+     1.49,
+     22.6
+    ],
+    "share": 0.48,
+    "found": 582,
+    "expected": 1215.7,
+    "neighbours": 15145
+   }
+  ]
+ },
+ "R1400-S125": {
+  "matched": 0,
+  "misses": 8,
+  "expected_among_misses": 5.66,
+  "expected_with_neighbours": 3.19,
+  "chance_no_detection_at_these": 0.008307494588266481,
+  "list": [
+   {
+    "epoch": "72F106",
+    "chance": 0.8,
+    "neighbour": [
+     0.49,
+     23.2
+    ],
+    "share": 0.07,
+    "found": 2,
+    "expected": 30.4,
+    "neighbours": 3193
+   },
+   {
+    "epoch": "72F106",
+    "chance": 0.8,
+    "neighbour": [
+     0.4,
+     23.2
+    ],
+    "share": 0.08,
+    "found": 2,
+    "expected": 24.8,
+    "neighbours": 3193
+   },
+   {
+    "epoch": "73F129",
+    "chance": 0.69,
+    "neighbour": null
+   },
+   {
+    "epoch": "73F106",
+    "chance": 0.69,
+    "neighbour": [
+     1.57,
+     23.3
+    ],
+    "share": 0.8,
+    "found": 629,
+    "expected": 786.8,
+    "neighbours": 25691
+   },
+   {
+    "epoch": "73F106",
+    "chance": 0.67,
+    "neighbour": [
+     1.89,
+     23.3
+    ],
+    "share": 0.87,
+    "found": 824,
+    "expected": 947.1,
+    "neighbours": 25691
+   },
+   {
+    "epoch": "63F146",
+    "chance": 0.69,
+    "neighbour": [
+     1.77,
+     23.3
+    ],
+    "share": 0.87,
+    "found": 2229,
+    "expected": 2554.4,
+    "neighbours": 25633
+   },
+   {
+    "epoch": "63F146",
+    "chance": 0.68,
+    "neighbour": [
+     1.61,
+     23.3
+    ],
+    "share": 0.81,
+    "found": 1875,
+    "expected": 2323.5,
+    "neighbours": 25633
+   },
+   {
+    "epoch": "63F146",
+    "chance": 0.64,
+    "neighbour": [
+     0.99,
+     23.3
+    ],
+    "share": 0.15,
+    "found": 215,
+    "expected": 1428.8,
+    "neighbours": 25633
+   }
+  ]
+ }
+}
