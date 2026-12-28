@@ -70,9 +70,8 @@ class Season:
     def feats(s, u): return np.stack([np.prod(u[:, list(c)], 1) if c else np.ones(len(u)) for c in s.mon], 1)
     def setpoly(s, rad=4.2):
         n = len(s.act); s.mon = [c for d in range(4) for c in itertools.combinations_with_replacement(range(n), d)]; rng = np.random.default_rng(5); v = rng.normal(size=(500, n)); v *= rad * rng.random((500, 1)) ** (1 / n) / np.linalg.norm(v, axis=1)[:, None]
-        W = o.path(s.p + v @ s.M[:, s.act].T, s.B, s.ut, s.ob, s.R)[:, s.ui]; X = s.feats(v); s.pc = []; e = 0
-        for j, r in enumerate(s.Z): P = s.to_pix(r, W[:, j]); c = np.linalg.lstsq(X[:350], P[:350], rcond=None)[0]; e = max(e, abs(X[350:] @ c - P[350:]).max()); s.pc.append(c)
-        s.pc = np.array(s.pc); s.polyerr = e * .263; assert s.polyerr < 0.06, s.polyerr
+        W = o.path(s.p + v @ s.M[:, s.act].T, s.B, s.ut, s.ob, s.R)[:, s.ui]; X = s.feats(v); P = np.concatenate([s.to_pix(r, W[:, j]) for j, r in enumerate(s.Z)], 1); c = np.linalg.lstsq(X[:350], P[:350], rcond=None)[0]; e = abs(X[350:] @ c - P[350:]).max(); s.pc = c.reshape(len(c), -1, 2).transpose(1, 0, 2); s.polyerr = e * .263; assert s.polyerr < 0.06, s.polyerr
+        if hasattr(s, "dp"): return  # the shift's effect on pixels does not depend on the orbit
         # pixel shift for a constant shift on the sky (arcsec), and the direction across the motion
         s.dp = np.array([[s.to_pix(r, s.nom[j] + d) - s.to_pix(r, s.nom[j]) for d in np.eye(2)] for j, r in enumerate(s.Z)]).reshape(len(s.Z), 2, 2); k = s.nom[-1] - s.nom[0]; c = np.cov((W[:, len(s.Z) // 2]).T); w, V = np.linalg.eigh(c); s.across = V[:, 0]
     def grid(s, nsig=3.0, tol=grid.TOL):
@@ -81,11 +80,23 @@ class Season:
         for c in U.split(400000): ok.append(torch.as_tensor(o.energy(s.p + c.cpu().numpy().astype(float) @ s.M[:, s.act].T, s.B, s.R) < 0, device=DEV))
         return U[torch.cat(ok)]
     def load(s):
-        s.G = [None if x is None else torch.as_tensor(x, device=DEV) for x in s.S]; s.nights = sorted(set(s.night[s.ok]))
-    def free(s): s.G = None; torch.cuda.empty_cache()
+        J = np.where(s.ok)[0]; s.T = torch.empty((len(J), *s.S[J[0]].shape), dtype=torch.float16, device=DEV); s.J = J  # one block, so that small sets of orbits read all detectors at once
+        for k, j in enumerate(J): s.T[k] = torch.as_tensor(s.S[j], device=DEV)
+        at = {j: k for k, j in enumerate(J)}; s.G = [s.T[at[j]] if j in at else None for j in range(len(s.S))]; s.nights = sorted(set(s.night[s.ok])); s.Jn = torch.as_tensor([s.nights.index(n) for n in s.night[J]], device=DEV)
+    def free(s): s.G = s.T = None; torch.cuda.empty_cache()
+    def fast(s, u, pc, sh):
+        """per-night z and information of a few orbits: the same sums as in score(), all detectors at once"""
+        X = torch.stack([u[:, list(c)].prod(1) if c else torch.ones(len(u), device=DEV) for c in s.mon], 1); P = torch.einsum("nm,jmp->jnp", X, pc[s.J]) + sh[s.J][:, None]; ny, nx = s.T.shape[1:]; x, y = P[..., 0], P[..., 1]
+        ins = (x > 1) & (x < nx - 2) & (y > 1) & (y < ny - 2); x, y = x.clamp(1, nx - 3), y.clamp(1, ny - 3); ix, iy = x.long(), y.long(); fx, fy = x - ix, y - iy; k = torch.arange(len(s.J), device=DEV)[:, None]
+        v = s.T[k, iy, ix].float() * (1 - fx) * (1 - fy) + s.T[k, iy, ix + 1].float() * fx * (1 - fy) + s.T[k, iy + 1, ix].float() * (1 - fx) * fy + s.T[k, iy + 1, ix + 1].float() * fx * fy; g = ins & torch.isfinite(v); w = torch.as_tensor(s.a[s.J], device=DEV, dtype=torch.float32)[:, None]
+        a = torch.zeros((len(s.nights), len(u)), device=DEV).index_add_(0, s.Jn, torch.where(g, v.clamp(-CLIP, CLIP) * w, 0.)); b = torch.zeros_like(a).index_add_(0, s.Jn, g * w * w); return torch.where(b > 0, a / b.clamp_min(1e-12).sqrt(), 0.).clamp(-NCLIP, NCLIP), b
     def score(s, U, shift=(0., 0.), full=False, chunk=1500000, skip=None):
         """score of each orbit; with full: also per-night values"""
         out, cov = [], []; pc = torch.as_tensor(s.pc, device=DEV, dtype=torch.float32); sh = torch.as_tensor(np.einsum("jkp,k->jp", s.dp, np.asarray(shift, float)), device=DEV, dtype=torch.float32); Nn = []
+        if len(U) <= 300000 and skip is None:
+            for u in U.split(max(1, 6000000 // len(s.J))):
+                z, b = s.fast(u, pc, sh); den = b.sum(0); out.append(torch.where(((b > 0).sum(0) >= MINN) & (den > .4 * s.expect**2), (z * b.sqrt()).sum(0) / den.clamp_min(1e-12).sqrt(), torch.full_like(den, -9.))); Nn.append(torch.stack([z, b])) if full else None
+            return (torch.cat(out), torch.cat(Nn, 2)) if full else torch.cat(out)
         for u in U.split(chunk):
             X = torch.stack([u[:, list(c)].prod(1) if c else torch.ones(len(u), device=DEV) for c in s.mon], 1); num = torch.zeros(len(u), device=DEV); den = torch.zeros_like(num); nn = torch.zeros_like(num); wt = torch.zeros_like(num); per = []
             for n in s.nights:

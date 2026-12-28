@@ -24,10 +24,16 @@ def state(p, B):
     p = np.atleast_2d(p); g = p[:, 2:3]; one = np.ones(len(p)); x = np.c_[p[:, 0], p[:, 1], one] / g; v = np.c_[p[:, 3], p[:, 4], p[:, 5]] / g; return x @ B, v @ B
 def params(x, v, B):
     q, w = np.atleast_2d(x) @ B.T, np.atleast_2d(v) @ B.T; g = 1 / q[:, 2]; return np.c_[q[:, 0] * g, q[:, 1] * g, g, w[:, 0] * g, w[:, 1] * g, w[:, 2] * g]
+def body(R, n, t):
+    k = (n, float(t)); c = R.__dict__.setdefault("cache", {})
+    if k not in c:
+        if len(c) > 200000: c.clear()
+        c[k] = R.f[n](t)
+    return c[k]
 def acc(x, t, R):
     a = np.zeros_like(x)
     for n, m in GM.items():
-        d = R.f[n](t) - x; a += m * d / (np.sum(d * d, -1, keepdims=True)) ** 1.5
+        d = body(R, n, t) - x; a += m * d / (np.sum(d * d, -1, keepdims=True)) ** 1.5
     return a
 def integrate(x, v, tend, R, h=5.0):
     """RK4 from T0 to tend (TDB); returns node times and states, ascending"""
