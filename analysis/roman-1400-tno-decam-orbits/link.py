@@ -7,6 +7,8 @@
   judge24 <id> <dm>     rule 7 as amended (A7) on the planted objects of plant24
   open24  <id>          own path in 2024 and the verdict
   limits  <M> <ids...>  T24 from the shifted searches of all those objects together (M = number of objects the limit covers)
+  null25_a17, null24_a17  <id>   A17: the eight new shifts of a target, same steps as null25 and null24
+For the targets there are two limits (A17): "shifts15", all shifts as registered, and "A17", no shift below 40 arcsec; the verdict follows A17.
 usage: link.py <data dir> <out dir (in the repository)> <stage> <id> [...]"""
 import json, subprocess, sys, time
 from pathlib import Path
@@ -14,7 +16,7 @@ import numpy as np, torch
 sys.path.insert(0, str(Path(__file__).parent)); import orbit as o, search
 D, OUT, stage, oid = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], sys.argv[4]; arg = sys.argv[5:]; OUT.mkdir(parents=True, exist_ok=True)
 Rf = o.Ref(D / "ref"); q = next(z for z in json.load(open(D / "step1.json"))["objects"] if z["id"] == oid); p0, C0i = np.array(q["p"]), np.linalg.inv(np.array(q["cov"])); CTL = oid in ("R1400-S084", "R1400-K004")
-WAYS = ("registered", "changed") if CTL else ("changed",)  # A4: the 2025 minimum is dropped for the targets; the controls must pass with it and without it
+WAYS = ("registered", "changed") if CTL else ("shifts15", "A17")  # A4: the 2025 minimum is dropped for the targets; the controls must pass with it and without it. A17: two limits for the targets, no 2025 minimum in either
 def floor25(way, T): return T if way == "registered" else -9.
 def name(st, i=oid): return OUT / f"{i}_{st}.json"
 def committed(f):
@@ -25,6 +27,16 @@ def season(y, red):
 def save(st, d): name(st).write_text(json.dumps(d, indent=0) + "\n", newline="\n"); print("wrote", name(st).name)
 def shifts(n):
     v = np.linspace(15, 300, n // 2); return np.concatenate([v, -v])
+def shifts_a17():
+    """A17: the middles of the registered gaps 8|9, 18|19, 28|29 and 38|39 (counted from 0), both signs; they replace the eight shifts below 40 arcsec"""
+    v = shifts(90)[:45]; m = (v[[8, 18, 28, 38]] + v[[9, 19, 29, 39]]) / 2; return np.concatenate([m, -m])
+def searches(i, way):
+    """2025 minimum and shifted searches that count for one object under one way"""
+    N = json.load(open(name("null24", i))); r = N["res"]
+    if not CTL:
+        assert len(r) == 90 and np.allclose([x["shift"] for x in r], shifts(90)), i
+        if way == "A17": n = json.load(open(name("null24_a17", i)))["res"]; assert len(n) == 8 and np.allclose([x["shift"] for x in n], shifts_a17()), i; r = [x for x in r if abs(x["shift"]) >= 40] + n; assert len(r) == 90, i
+    return floor25(way, N["T25"]), r
 def detail(S, u, sh):
     """score, nights, bands, score without the best night, amplitude (1 = expected flux at the nominal colour)"""
     U = torch.as_tensor(np.array(u, float)[None], device="cuda", dtype=torch.float32); sc, per = S.score(U, sh, full=True); z, b = [per[i, :, 0].cpu().numpy() for i in (0, 1)]; k = b > 0; w = np.sqrt(b[k]); z = z[k]; n = np.array(S.nights)[k]; best = np.argmax(z * w); m = np.arange(len(z)) != best; bands = {}
@@ -81,6 +93,7 @@ def upper95(n):
     """95 per cent upper limit on a Poisson mean when n are seen"""
     from scipy.stats import chi2; return float(chi2.ppf(.95, 2 * (n + 1)) / 2)
 def rules(c, d, T25, T24):
+    T24 = np.inf if T24 is None else T24  # limit not met: rules 1 and 4 can't be passed, so there is no link
     a, b = c["d25"], d; A = (a["amp"] * a["info"] + b["amp"] * b["info"]) / (a["info"] + b["info"]); combo = {f: (a["bands"][f][0] + b["bands"][f][0]) / np.sqrt(max(a["bands"][f][1] + b["bands"][f][1], 1e-9)) for f in "gri"}
     r = dict(r1=c["score"] >= T25 and b["score"] >= T24, r2=min(a["nights"], b["nights"]) >= 5 and a["positive"] >= .7 * a["nights"] and b["positive"] >= .7 * b["nights"], r3=sum(v > 1.5 for v in combo.values()) >= 2, r4=b["without_best"] > .7 * T24, r5=.4 * 10**-.2 <= A <= 2.5 * 10**.2, r6=c["roman"] <= 3.0)
     return {k: bool(v) for k, v in r.items()}
@@ -91,6 +104,10 @@ if __name__ == "__main__":
         for v in shifts(n): sh = (S.across * v).tolist(); res.append(dict(shift=float(v), sh=sh, peaks=look25(S, U, sh)))
         for r in res: r["best"] = best25(S, r["peaks"], r["sh"])
         b = np.array([r["best"] for r in res]); T = float(np.quantile(b, .9)); save("null25", dict(id=oid, orbits=len(U), nights=len(S.nights), expect=S.expect, T25=T, best=np.round(b, 3).tolist(), res=res, npeak=10)); print(oid, "orbits", len(U), "expected", round(S.expect, 1), "null best median %.2f, 90%% %.2f, max %.2f" % (np.median(b), T, b.max()), "%.0fs" % (time.time() - t0))
+    elif stage == "null25_a17":  # no score is printed (A17: none is read before all searches of all targets are finished)
+        assert not CTL or "test" in arg; committed(name("null25")); N = json.load(open(name("null25"))); S = season(2025, "red2025"); S.load(); U = S.grid(); z = N["res"][0]; assert len(U) == N["orbits"] and np.allclose(S.across * z["shift"], z["sh"], atol=1e-6); res = []
+        for v in shifts_a17(): sh = (S.across * v).tolist(); pk = look25(S, U, sh); res.append(dict(shift=float(v), sh=sh, peaks=pk, best=best25(S, pk, sh)))
+        save(stage, dict(id=oid, orbits=len(U), nights=len(S.nights), expect=S.expect, T25=N["T25"], res=res, npeak=10)); print(oid, "new shifted searches in 2025", len(res), "%.0fs" % (time.time() - t0))
     elif stage == "plant25":
         N = json.load(open(name("null25"))); tr = json.load(open(arg[0])); S = season(2025, arg[1]); S.load(); U = S.grid(); Mi = np.linalg.inv(S.M); res = []
         for z in tr:
@@ -102,14 +119,15 @@ if __name__ == "__main__":
         save("plant25_dm%s" % tr[0]["dm"], dict(id=oid, res=res)); print(oid, "dm", tr[0]["dm"], "planted", len(res), "score at the true path: median %.1f" % np.median([r["truth"] for r in res]), "| among the 10 best", sum(r["rank"] is not None for r in res), "| best", sum(r["rank"] == 0 for r in res), "| and above T25", sum(r["rank"] is not None and r["score"] >= N["T25"] for r in res), "%.0fs" % (time.time() - t0))
     elif stage == "open25":
         committed(name("null25")); N = json.load(open(name("null25"))); S = season(2025, "red2025"); S.load(); U = S.grid(); res = distinct(S, U, (0., 0.)); save("open25", dict(id=oid, T25=N["T25"], peaks=res)); print(oid, "T25 %.2f" % N["T25"], "peaks", [round(r["score"], 2) for r in res])
-    elif stage == "null24":
-        N = json.load(open(name("null25"))); A, B = seasons2("null"); U = A.grid(); res = resumed("null24", N["res"], lambda r: dict(shift=r["shift"], peaks=both(A, B, U, r["sh"]))); save("null24", dict(id=oid, T25=N["T25"], res=res)); print(oid, "shifted searches", len(res), "2024 best: median %.2f, max %.2f" % tuple(f([max([c["d24"]["score"] for c in r["peaks"]], default=-9) for r in res]) for f in (np.median, np.max)), "%.0fs" % (time.time() - t0))
+    elif stage in ("null24", "null24_a17"):  # no score is printed (A17)
+        f = name(stage.replace("24", "25")); committed(f); N = json.load(open(f)); A, B = seasons2("null"); U = A.grid(); res = resumed(stage, N["res"], lambda r: dict(shift=r["shift"], peaks=both(A, B, U, r["sh"]))); save(stage, dict(id=oid, T25=N["T25"], res=res)); print(oid, stage, "shifted searches", len(res), "%.0fs" % (time.time() - t0))
     elif stage == "limits":
-        M = int(arg[0]); ids = arg[1:]; F = [name("null24", i) for i in ids]; X = [json.load(open(f)) for f in F]; n = sum(len(x["res"]) for x in X); L = {}; assert oid in ids and all((i in ("R1400-S084", "R1400-K004")) == CTL for i in ids)
+        M = int(arg[0]); ids = arg[1:]; L = {}; assert oid in ids and all((i in ("R1400-S084", "R1400-K004")) == CTL for i in ids)
+        if not CTL: miss = [name(s, i).name for i in ids for s in ("null24", "null24_a17") if not name(s, i).exists()]; assert len(set(ids)) == len(ids) == 17 and not miss, f"A17: no target's shifted scores are read before all 1,530 registered and 136 new searches of the 17 are finished; missing: {miss}"
         for way in WAYS:
-            out = []
+            X = [searches(i, way) for i in ids]; n = sum(len(R) for _, R in X); out = []
             for T in np.arange(5.5, 12, .1):
-                k = sum(bool(passed(r["peaks"], floor25(way, x["T25"]), T)) for x in X for r in x["res"]); out.append((round(float(T), 2), k, M * upper95(k) / n))
+                k = sum(bool(passed(r["peaks"], t, T)) for t, R in X for r in R); out.append((round(float(T), 2), k, M * upper95(k) / n))
                 if out[-1][2] <= 0.05: break
             ok = out[-1][2] <= 0.05; L[way] = dict(scan=out, T24=out[-1][0] if ok else None, false_upper95=out[-1][2]); print(way, "searches", n, "T24", out[-1], "met" if ok else "NOT MET")
         save("limits", dict(ids=ids, objects=M, searches=n, ways=L))
@@ -130,7 +148,9 @@ if __name__ == "__main__":
         for y in WAYS:
             v = [max(r["off"][y]) for r in R["res"] if y in r["off"]]; print(oid, "dm", arg[0], y, "planted", len(R["res"]), "linked with the planted orbit (2 arcsec in every exposure)", sum(x <= 2 for x in v), "with another orbit", sum(x > 2 for x in v), "largest distance", round(max(v, default=0), 2), "ambiguous", sum(bool(r["passed"][y]) and r["kept"][y] is None for r in R["res"]), "| linked from a peak that was not the planted one in 2025", sum(r["kept"][y] is not None and r["kept"][y] != r["rank"] for r in R["res"]))
     elif stage == "open24":
-        committed(name("limits", arg[0])); L = json.load(open(name("limits", arg[0]))); assert all(L["ways"][y]["T24"] for y in WAYS) and oid in L["ids"]; T25 = json.load(open(name("null25")))["T25"]; A, B = seasons2("open"); O = json.load(open(name("open25"))); pks = []
+        committed(name("limits", arg[0])); L = json.load(open(name("limits", arg[0]))); assert oid in L["ids"] and set(L["ways"]) == set(WAYS) and (not CTL or all(L["ways"][y]["T24"] for y in WAYS)); T25 = json.load(open(name("null25")))["T25"]; A, B = seasons2("open"); O = json.load(open(name("open25"))); pks = []
         for c in O["peaks"]: pks.append(dict(c, d24=look24(B, c, (0., 0.))))
-        T4 = {y: L["ways"][y]["T24"] for y in WAYS}; w = {y: passed(pks, floor25(y, T25), T4[y]) for y in WAYS}; kp = {y: keep(B, pks, x) for y, x in w.items()}; v = {y: "linked" if kp[y] is not None else "ambiguous" if x else "not linked" for y, x in w.items()}; every = all(x == "linked" for x in v.values()) and len(set(kp.values())) == 1
-        save("open24", dict(id=oid, T25=T25, T24=T4, verdict=v, accepted=every, passed=w, kept=kp, rules={y: [rules(c, c["d24"], floor25(y, T25), T4[y]) for c in pks] for y in WAYS}, peaks=pks)); print(oid, v, "ACCEPTED" if every else "NOT ACCEPTED", w, [(round(c["score"], 1), round(c["d24"]["score"], 1)) for c in pks])
+        T4 = {y: L["ways"][y]["T24"] for y in WAYS}; w = {y: passed(pks, floor25(y, T25), T4[y]) for y in WAYS}; kp = {y: keep(B, pks, x) for y, x in w.items()}; v = {y: "limit not met" if T4[y] is None else "linked" if kp[y] is not None else "ambiguous" if x else "not linked" for y, x in w.items()}; every = all(x == "linked" for x in v.values()) and len(set(kp.values())) == 1
+        differs = len({(v[y], kp[y]) for y in WAYS}) > 1; more = {}
+        if not CTL: every = v["A17"] == "linked"; more = dict(differs=differs)  # A17: the verdict follows the new limit; whether the registered one gives another result is written down
+        save("open24", dict(id=oid, T25=T25, T24=T4, verdict=v, **more, accepted=every, passed=w, kept=kp, rules={y: [rules(c, c["d24"], floor25(y, T25), T4[y]) for c in pks] for y in WAYS}, peaks=pks)); print(oid, v, "ACCEPTED" if every else "NOT ACCEPTED", "| the two limits give", "DIFFERENT results" if differs else "the same result", w, [(round(c["score"], 1), round(c["d24"]["score"], 1)) for c in pks])

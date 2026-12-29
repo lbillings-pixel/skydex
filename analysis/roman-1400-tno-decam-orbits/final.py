@@ -4,7 +4,7 @@ import sys, json
 from pathlib import Path
 import numpy as np
 a = sys.argv[1:]; sys.argv = ["link.py", a[0], a[1], "final", a[2]]; sys.path.insert(0, str(Path(__file__).parent)); import link, orbit as o
-oid = a[2]; link.committed(link.name("open24")); Z = json.load(open(link.name("open24"))); assert Z["accepted"]; i = set(Z["kept"].values()); assert len(i) == 1; c = Z["peaks"][i.pop()]
+oid = a[2]; link.committed(link.name("open24")); Z = json.load(open(link.name("open24"))); assert Z["accepted"]; i = {Z["kept"]["A17"]} if "A17" in Z["kept"] else set(Z["kept"].values()); assert len(i) == 1 and None not in i; c = Z["peaks"][i.pop()]
 def on(S, u):
     """keep only the detectors that the orbit crosses (less memory; the others hold nothing for it)"""
     P = np.einsum("nt,jtp->njp", S.feats(np.array([u], float)), S.pc)[0]; sh = next(m.shape for m in S.S if m is not None); k = (P[:, 0] > 2) & (P[:, 0] < sh[1] - 3) & (P[:, 1] > 2) & (P[:, 1] < sh[0] - 3); S.ok = S.ok & k; return S
