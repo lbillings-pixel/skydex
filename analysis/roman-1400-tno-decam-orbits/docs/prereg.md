@@ -190,3 +190,10 @@ One bright planted object of R1400-S054 (true score 6.3, no change of brightness
 `plant25` counts a planted object as found if a peak stays within 1.0 arcsec of it in every exposure, but peaks are only kept if more than 2 arcsec apart, so a better path 1 to 2 arcsec away hides the nearer one. S054 is seen on 8 nights only, which leaves its path loose.
 Within 2 arcsec, the distance of A6, A7 and A9: 24 of 40 instead of 19 (as expected), 11 instead of 10 (0.5 mag fainter). The stored counts stay as they are; the page will give the final count of A9, which already uses 2 arcsec.
 The distances were computed from the stored peaks and the geometry of the exposures (`missgeo.py`); no image was scored.
+
+---
+# Note A14 (28 December 2026; blindness and who checks earlier claims; no rule or limit changed; before any target's own path in 2024 was read)
+On the owner's instruction, this run does not open or search any Skydex post, follow-up or pull request about these candidates until the results of all 17 testable targets are frozen and committed. The checks for earlier
+claims, here and in the section "Known objects", are made by a separate supervising session, not by this run.
+Read before this instruction: what "Already known to the author" lists; the published tables of S084 and 2025 VG39, after our own positions were committed; and, for a separate task on longer Roman arcs on the same day, Skydex
+pages about the same candidates. Whether those pages say anything about the 17 targets is not looked up now, because that would mean opening them again. All 2025 peaks of the 17 targets and all rules were committed before this note.
