@@ -197,3 +197,9 @@ On the owner's instruction, this run does not open or search any Skydex post, fo
 claims, here and in the section "Known objects", are made by a separate supervising session, not by this run.
 Read before this instruction: what "Already known to the author" lists; the published tables of S084 and 2025 VG39, after our own positions were committed; and, for a separate task on longer Roman arcs on the same day, Skydex
 pages about the same candidates. Whether those pages say anything about the 17 targets is not looked up now, because that would mean opening them again. All 2025 peaks of the 17 targets and all rules were committed before this note.
+
+---
+# Note A15 (28 December 2026; corrects A14 on who makes one check; no rule or limit changed; before any target's own path in 2024 was read)
+A14 gave all checks of the section "Known objects" to the supervising session. Corrected with the owner's agreement: the comparison with the Minor Planet Center files (MPCORB, Distant, unusual objects, Isolated Tracklet File)
+is made by this run, by the registered rule, and only after the results of all 17 testable targets are frozen and committed. This run can't reach the Minor Planet Center's site; the files are supplied to it from outside on
+the day the page is made. The checks against Skydex and of other earlier claims stay with the supervising session. The rest of A14 is unchanged.
