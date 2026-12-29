@@ -1,0 +1,34 @@
+R1400-K004 exposures 224 peaks above 6.0 43
+  2024 score 8.22, shift 17, distance from the object itself: smallest 0.17, median 2.21 arcsec; exposures within 1.5 arcsec 32%
+  2024 score 8.12, shift 17, distance from the object itself: smallest 0.21, median 2.23 arcsec; exposures within 1.5 arcsec 29%
+  2024 score 7.58, shift 15, distance from the object itself: smallest 0.39, median 2.60 arcsec; exposures within 1.5 arcsec 22%
+  2024 score 7.52, shift 19, distance from the object itself: smallest 0.20, median 7.66 arcsec; exposures within 1.5 arcsec 18%
+  2024 score 7.41, shift 19, distance from the object itself: smallest 0.01, median 2.80 arcsec; exposures within 1.5 arcsec 22%
+  2024 score 7.40, shift 19, distance from the object itself: smallest 0.11, median 7.58 arcsec; exposures within 1.5 arcsec 18%
+  2024 score 7.39, shift 21, distance from the object itself: smallest 0.14, median 7.96 arcsec; exposures within 1.5 arcsec 18%
+  2024 score 7.35, shift 19, distance from the object itself: smallest 0.10, median 7.77 arcsec; exposures within 1.5 arcsec 15%
+  2024 score 7.34, shift 23, distance from the object itself: smallest 0.24, median 8.06 arcsec; exposures within 1.5 arcsec 15%
+  2024 score 6.49, shift 34, distance from the object itself: smallest 171.03, median 187.91 arcsec; exposures within 1.5 arcsec 0%
+  2024 score 6.46, shift 30, distance from the object itself: smallest 171.26, median 188.02 arcsec; exposures within 1.5 arcsec 0%
+  2024 score 6.46, shift 23, distance from the object itself: smallest 0.14, median 3.88 arcsec; exposures within 1.5 arcsec 18%
+  shifts 15-25: peaks 13, highest 8.22, on the object (over 20% of exposures within 1.5 arcsec) 5
+  shifts 25-50: peaks 3, highest 6.49, on the object (over 20% of exposures within 1.5 arcsec) 0
+  shifts 50-100: peaks 11, highest 6.42, on the object (over 20% of exposures within 1.5 arcsec) 0
+  shifts 100-301: peaks 16, highest 6.33, on the object (over 20% of exposures within 1.5 arcsec) 0
+R1400-S084 exposures 186 peaks above 6.0 69
+  2024 score 6.70, shift 189, distance from the object itself: smallest 176.55, median 180.46 arcsec; exposures within 1.5 arcsec 0%
+  2024 score 6.63, shift 264, distance from the object itself: smallest 303.39, median 327.77 arcsec; exposures within 1.5 arcsec 0%
+  2024 score 6.59, shift 193, distance from the object itself: smallest 176.76, median 180.59 arcsec; exposures within 1.5 arcsec 0%
+  2024 score 6.55, shift 225, distance from the object itself: smallest 93.68, median 123.52 arcsec; exposures within 1.5 arcsec 0%
+  2024 score 6.55, shift 124, distance from the object itself: smallest 107.67, median 111.67 arcsec; exposures within 1.5 arcsec 0%
+  2024 score 6.49, shift 256, distance from the object itself: smallest 302.76, median 327.44 arcsec; exposures within 1.5 arcsec 0%
+  2024 score 6.47, shift 124, distance from the object itself: smallest 107.76, median 111.77 arcsec; exposures within 1.5 arcsec 0%
+  2024 score 6.42, shift 126, distance from the object itself: smallest 107.48, median 111.61 arcsec; exposures within 1.5 arcsec 0%
+  2024 score 6.42, shift 220, distance from the object itself: smallest 93.68, median 123.50 arcsec; exposures within 1.5 arcsec 0%
+  2024 score 6.41, shift 222, distance from the object itself: smallest 93.67, median 123.45 arcsec; exposures within 1.5 arcsec 0%
+  2024 score 6.37, shift 124, distance from the object itself: smallest 174.13, median 181.59 arcsec; exposures within 1.5 arcsec 0%
+  2024 score 6.37, shift 222, distance from the object itself: smallest 93.39, median 123.26 arcsec; exposures within 1.5 arcsec 0%
+  shifts 15-25: peaks 2, highest 6.14, on the object (over 20% of exposures within 1.5 arcsec) 0
+  shifts 25-50: peaks 2, highest 6.19, on the object (over 20% of exposures within 1.5 arcsec) 0
+  shifts 50-100: peaks 11, highest 6.35, on the object (over 20% of exposures within 1.5 arcsec) 0
+  shifts 100-301: peaks 54, highest 6.70, on the object (over 20% of exposures within 1.5 arcsec) 0

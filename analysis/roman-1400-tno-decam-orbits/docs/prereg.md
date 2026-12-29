@@ -212,3 +212,28 @@ the same orbits agree within 0.0004. The 69 searches finished before the change 
 Found on the way, and true of the code before the change as well: a search does not repeat exactly. The graphics card adds numbers in a changing order, and the refit of a weak 2025 peak (score about 4 to 5) enlarges such differences: repeated
 runs moved the 2025 score of single weak peaks by up to 0.6 and could change which weak peaks fill the end of the list of 10. Shifted searches, planted objects and own paths all go through the same steps, so the limit
 holds for them alike. The targets' own 2025 peaks are not searched again: the committed ones are used. The page says that weak peaks do not repeat exactly.
+
+---
+# Amendment A17 (29 December 2026; how the chance limit is measured; after one target's shifted searches in 2024 were seen; before any target's own path in 2024 was read)
+**The smallest shift of the shifted searches is 40 arcsec instead of 15, for all 17 testable targets alike.** Agreed by the owner of the run, who had set the chance-match limit as a condition. There is no second change: whatever high peak
+remains after this counts.
+
+**Reason.** The registration moves the search path by 15 to 300 arcsec "so that it never touches the object's own path by less than 10 arcsec". That is not so in 2024: a weak 2025 peak leaves a wide 2024 region, and a slightly shifted search can
+reach the object itself. On the opened control R1400-K004 all 9 shifted peaks above a 2024 score of 7 lie on K004's own path, within 0.4 arcsec at the closest and within 1.5 arcsec in 15 to 32 per cent of the exposures. Their shifts are 15 to 23 arcsec.
+Of the peaks above 6 at shifts of 25 arcsec or more, none lies on the object. R1400-S084 has none on the object at any shift (`selfhit.py`, `results/selfhit_controls.txt`; geometry only). 40 arcsec is these 23 plus the registered margin of 10, rounded up.
+
+**How it was found, and what had been seen.** The first finished target, R1400-D030, printed a highest 2024 score of 9.91, and its shifted peaks were then listed against the rules: 9.91 at a shift of 15 arcsec (2025 score 4.52) passes
+all other rules; the next that pass have 6.28 (shift -196), 6.02 (-158), 6.00 (-47) and 5.97 (-158); 7.52 and 7.41 (both at -15) fail rule 2. The 9.91 may be D030 itself, so D030 is partly unblinded. It was not looked at further. The test on the controls came
+after that. No 2024 score of any other target, shifted or not, had been seen. The change lowers the limit and so makes links easier to accept, for D030 and for the others. The page must say all of this, with the score.
+
+**No guarantee.** For most targets no shift up to 300 arcsec rules out that an allowed orbit, once shifted, meets another allowed orbit (`safeshift.py`, `results/safeshift.txt`). An object that still gets into a shifted search raises the limit; that makes links harder, not easier.
+
+**Replacement shifts, a fixed rule for every target.** The registered shifts are 45 equally spaced values from 15 to 300 arcsec, with both signs. The four below 40 (15.00, 21.48, 27.95, 34.43) are left out. The 41 kept values, from 40.91 to 300, have 40 gaps; these are divided
+into four groups of 10, and the middle of the fifth gap of each group is the new shift: 70.06, 134.83, 199.60 and 264.38 arcsec, with both signs. That makes 8 new searches per target, 90 in all as before, 1,530 for the 17. They run through the same steps in 2025 and 2024.
+
+**Two limits are computed and reported for every target:**
+- *as registered*: T24 from the 1,530 searches with the registered shifts, 15 to 300 arcsec;
+- *under A17*: T24 from the 1,530 searches with the 82 kept and 8 new shifts per target.
+Both follow the registered recipe: at most 0.05 false links over 23 objects at 95 per cent, never below 5.5, "not met" if no value below 12 meets it. The verdict follows A17. For each of the 17 targets the page gives the verdict under both and says whether they differ; a link accepted only
+under A17 is marked as such where it is claimed. The share of planted objects recovered is also given under both.
+No score of any target's shifted searches is read until all 1,530 registered and 136 new ones are finished. T25 is not used for the targets (A4) and stays as committed. The controls' limits and results stay as they are.
