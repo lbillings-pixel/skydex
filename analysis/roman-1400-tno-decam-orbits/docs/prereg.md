@@ -203,3 +203,12 @@ pages about the same candidates. Whether those pages say anything about the 17 t
 A14 gave all checks of the section "Known objects" to the supervising session. Corrected with the owner's agreement: the comparison with the Minor Planet Center files (MPCORB, Distant, unusual objects, Isolated Tracklet File)
 is made by this run, by the registered rule, and only after the results of all 17 testable targets are frozen and committed. This run can't reach the Minor Planet Center's site; the files are supplied to it from outside on
 the day the page is made. The checks against Skydex and of other earlier claims stay with the supervising session. The rest of A14 is unchanged.
+
+---
+# Note A16 (29 December 2026; memory use, and how far the search repeats itself; no rule or limit changed; before any target's own path in 2024 was read)
+The shifted searches of the targets in 2024 stalled in the 70th of R1400-D030, because the images and the trial orbits together no longer fitted on the graphics card. The box of trial orbits is now cut to the allowed region in slices, orbits are
+scored in smaller groups, and the process may not use more than its share of the card (`search.py`). Checked on shifted searches only: 25 orbit lists of up to 18 million orbits are identical bit for bit, and 3.5 million scores of
+the same orbits agree within 0.0004. The 69 searches finished before the change are kept.
+Found on the way, and true of the code before the change as well: a search does not repeat exactly. The graphics card adds numbers in a changing order, and the refit of a weak 2025 peak (score about 4 to 5) enlarges such differences: repeated
+runs moved the 2025 score of single weak peaks by up to 0.6 and could change which weak peaks fill the end of the list of 10. Shifted searches, planted objects and own paths all go through the same steps, so the limit
+holds for them alike. The targets' own 2025 peaks are not searched again: the committed ones are used. The page says that weak peaks do not repeat exactly.

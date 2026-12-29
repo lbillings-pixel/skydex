@@ -1,10 +1,11 @@
 """Search one object in one season of DECam flux maps (reduce.py). Library; run by link.py.
 Every tried orbit is a point u in the few modes of the allowed region that move it on the sky; pixel places are cubic polynomials in u, checked against full integrations."""
-import itertools
+import itertools, os
 from pathlib import Path
 import numpy as np, torch
 import orbit as o, grid
 from reduce import poly
+torch.cuda.set_per_process_memory_fraction(float(os.environ.get("DECAM_GPU_FRACTION", 0.92)))  # beyond this the process frees its unused blocks (or stops with an error) instead of spilling into main memory
 DEV = "cuda"; COL = dict(g=1.45, r=0.70, i=0.40)  # expected AB minus F146 (neutral-to-red object); used for weights only
 CLIP, NCLIP, MINN, NREF, TMAX, TERR = 4.0, 5.0, 5, 30, 4.0, 0.20
 NIGHT = lambda t: int(t - 0.2)
@@ -87,7 +88,10 @@ class Season:
         s.dp = np.array([[s.to_pix(r, s.nom[j] + d) - s.to_pix(r, s.nom[j]) for d in np.eye(2)] for j, r in enumerate(s.Z)]).reshape(len(s.Z), 2, 2); k = s.nom[-1] - s.nom[0]; c = np.cov((W[:, len(s.Z) // 2]).T); w, V = np.linalg.eigh(c); s.across = V[:, 0]
     def grid(s, nsig=3.0, tol=grid.TOL):
         A = s.amp[s.act]; use = [k for k in range(len(A)) if nsig * A[k] > .25 * tol]; half = tol / np.sqrt(max(len(use), 1)); ax = [grid.axis(nsig, A[k], half) if k in use else np.zeros(1) for k in range(len(A))]
-        U = torch.cartesian_prod(*[torch.as_tensor(a, device=DEV, dtype=torch.float32) for a in ax]).reshape(-1, len(A)); U = U[(U**2).sum(1) <= (nsig + .4) ** 2]; ok = []
+        X = [torch.as_tensor(a, device=DEV, dtype=torch.float32) for a in ax]; ok = []; U = []
+        for a in X[0].split(max(1, int(4e6 // np.prod([len(x) for x in X[1:]])))):  # the box in slices, cut to the ball at once: same orbits in the same order, little memory
+            V = torch.cartesian_prod(a, *X[1:]).reshape(-1, len(A)); U.append(V[(V**2).sum(1) <= (nsig + .4) ** 2])
+        U = torch.cat(U)
         D8 = dict(device=DEV, dtype=torch.float64); M, p0, B = torch.as_tensor(s.M[:, s.act].T.copy(), **D8), torch.as_tensor(s.p, **D8), torch.as_tensor(s.B, **D8)
         for c in U.split(1000000):  # orbit.energy on the graphics card
             p = p0 + c.double() @ M; x = torch.stack([p[:, 0], p[:, 1], torch.ones_like(p[:, 0])], 1) / p[:, 2:3] @ B; v = p[:, 3:6] / p[:, 2:3] @ B; ok.append((v**2).sum(1) / 2 - o.MTOT / x.norm(dim=1) < 0)
@@ -103,7 +107,7 @@ class Season:
         ins = (x > 1) & (x < nx - 2) & (y > 1) & (y < ny - 2); x, y = x.clamp(1, nx - 3), y.clamp(1, ny - 3); ix, iy = x.long(), y.long(); fx, fy = x - ix, y - iy; k = torch.arange(len(s.J), device=DEV)[:, None]
         v = s.T[k, iy, ix].float() * (1 - fx) * (1 - fy) + s.T[k, iy, ix + 1].float() * fx * (1 - fy) + s.T[k, iy + 1, ix].float() * (1 - fx) * fy + s.T[k, iy + 1, ix + 1].float() * fx * fy; g = ins & torch.isfinite(v); w = torch.as_tensor(s.a[s.J], device=DEV, dtype=torch.float32)[:, None]
         a = torch.zeros((len(s.nights), len(u)), device=DEV).index_add_(0, s.Jn, torch.where(g, v.clamp(-CLIP, CLIP) * w, 0.)); b = torch.zeros_like(a).index_add_(0, s.Jn, g * w * w); return torch.where(b > 0, a / b.clamp_min(1e-12).sqrt(), 0.).clamp(-NCLIP, NCLIP), b
-    def score(s, U, shift=(0., 0.), full=False, chunk=1500000, skip=None):
+    def score(s, U, shift=(0., 0.), full=False, chunk=750000, skip=None):
         """score of each orbit; with full: also per-night values"""
         out, cov = [], []; pc = torch.as_tensor(s.pc, device=DEV, dtype=torch.float32); sh = torch.as_tensor(np.einsum("jkp,k->jp", s.dp, np.asarray(shift, float)), device=DEV, dtype=torch.float32); Nn = []
         if len(U) <= 300000 and skip is None:
