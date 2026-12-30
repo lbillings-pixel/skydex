@@ -261,3 +261,15 @@ The owner of the run was shown the reason and the numbers below, and three ways 
 **What was known when it was chosen.** The 2025 scores of the targets' own peaks: the best one is above T25 for 14 of the 17, and below it for D014, S054 and S056, which can then be "possible" at most. No target's own path in 2024 had been scored. But while looking for the cause of the wrong orbit, D031's shifted peaks of note A18
 were compared with its own 2025 orbit, which was more than the question needed: of its 26 shifted peaks with a 2024 score above 7.2 (whether or not they pass the other rules), 24 lie on D031's best 2025 orbit carried to 2024, with a median distance under 2 arcsec. So D031 very probably has a counterpart in 2024, it sets the A17 limit itself, and it is no longer
 blind. The best 2025 score of D031 is 9.59, above its T25, so A19 makes no difference to that peak. The page must say all of this.
+
+---
+# Note A20 (30 December 2026; the planted objects through both seasons, all 34 sets; no rule or limit changed; before any target's own path in 2024 was scored)
+**1,360 planted objects, 80 per target** (`planted24.py`, `results/planted24.json`). Under A17: 65 recovered, 3 with a wrong orbit, 6 ambiguous; with A19: 45 recovered, none wrong. Under the registered limit: 47, 0 and 2; with A19: 29, none wrong.
+Everything recovered is at the expected brightness; **0.5 mag fainter nothing is recovered for any target.** No target reaches the 90 per cent that the registration asks for "not there on any allowed orbit", so a target without a link is "not found, not testable" in every case.
+With A19 under A17, of 40 at the expected brightness: D021 18, S140 16, D030 6, S117 2, D031 1, D032 1, S054 1; none for D014, D026, D044, S013, S019, S041, S056, S068, S126 and S146.
+
+**The two further wrong orbits** are in the fainter set of R1400-D031 (planted objects 1 and 30, 2025 scores 4.72 and 5.57, T25 6.31; A17 limit only; both removed by A19). Unlike the first one they **lie on the real D031 in 2024**: median distance 0.74 and 0.60 arcsec from D031's best 2025 orbit carried to 2024, and no planted object
+within 35 arcsec (`results/wrong_orbit_D031.txt`). So what is at D031's own place in 2024 passes the A17 limit when joined to a chance peak of 2025. D031's result under A17 is therefore expected before its own path is scored, and D031 is not a blind test. Under the registered limit these two did not pass.
+
+**How such an orbit arises.** A weak 2025 peak leaves a loose orbit, and the 2024 fit moves it away from its own 2025 signal, while the 2025 score still counts. The three wrong orbits moved by 8 to 28 arcsec in 2025 (median over the exposures). Of the 65 right ones, the 45 at or above T25 moved by 0.43 arcsec at most;
+of the 20 below it two moved by 1 arcsec or more (`drift25.py`, `results/drift25_planted.txt`). This move is reported for every link of a target. It is not a rule.

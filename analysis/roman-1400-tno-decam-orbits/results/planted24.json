@@ -1,0 +1,837 @@
+{
+"sets": [
+{
+"id": "R1400-D014",
+"dm": 0.0,
+"planted": 40,
+"T25": 7.16,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-D014",
+"dm": 0.5,
+"planted": 40,
+"T25": 7.16,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-D021",
+"dm": 0.0,
+"planted": 40,
+"T25": 6.41,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 13,
+"wrong": 0,
+"ambiguous": 1,
+"recovered_a19": 9,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 19,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 18,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-D021",
+"dm": 0.5,
+"planted": 40,
+"T25": 6.41,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-D026",
+"dm": 0.0,
+"planted": 40,
+"T25": 6.19,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-D026",
+"dm": 0.5,
+"planted": 40,
+"T25": 6.19,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-D030",
+"dm": 0.0,
+"planted": 40,
+"T25": 6.63,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 14,
+"wrong": 0,
+"ambiguous": 1,
+"recovered_a19": 6,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 15,
+"wrong": 0,
+"ambiguous": 2,
+"recovered_a19": 6,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-D030",
+"dm": 0.5,
+"planted": 40,
+"T25": 6.63,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-D031",
+"dm": 0.0,
+"planted": 40,
+"T25": 6.31,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 2,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 1,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 2,
+"wrong": 1,
+"ambiguous": 0,
+"recovered_a19": 1,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-D031",
+"dm": 0.5,
+"planted": 40,
+"T25": 6.31,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 2,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-D032",
+"dm": 0.0,
+"planted": 40,
+"T25": 6.44,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 3,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 5,
+"wrong": 0,
+"ambiguous": 3,
+"recovered_a19": 1,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-D032",
+"dm": 0.5,
+"planted": 40,
+"T25": 6.44,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-D044",
+"dm": 0.0,
+"planted": 40,
+"T25": 7.11,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 1,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 1,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-D044",
+"dm": 0.5,
+"planted": 40,
+"T25": 7.11,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-S013",
+"dm": 0.0,
+"planted": 40,
+"T25": 6.28,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-S013",
+"dm": 0.5,
+"planted": 40,
+"T25": 6.28,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-S019",
+"dm": 0.0,
+"planted": 40,
+"T25": 6.56,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-S019",
+"dm": 0.5,
+"planted": 40,
+"T25": 6.56,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-S041",
+"dm": 0.0,
+"planted": 40,
+"T25": 6.18,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-S041",
+"dm": 0.5,
+"planted": 40,
+"T25": 6.18,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-S054",
+"dm": 0.0,
+"planted": 40,
+"T25": 6.09,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 3,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 1,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-S054",
+"dm": 0.5,
+"planted": 40,
+"T25": 6.09,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-S056",
+"dm": 0.0,
+"planted": 40,
+"T25": 7.32,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-S056",
+"dm": 0.5,
+"planted": 40,
+"T25": 7.32,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-S068",
+"dm": 0.0,
+"planted": 40,
+"T25": 6.46,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-S068",
+"dm": 0.5,
+"planted": 40,
+"T25": 6.46,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-S117",
+"dm": 0.0,
+"planted": 40,
+"T25": 6.45,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 2,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 2,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-S117",
+"dm": 0.5,
+"planted": 40,
+"T25": 6.45,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-S126",
+"dm": 0.0,
+"planted": 40,
+"T25": 6.55,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-S126",
+"dm": 0.5,
+"planted": 40,
+"T25": 6.55,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-S140",
+"dm": 0.0,
+"planted": 40,
+"T25": 6.37,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 14,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 13,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 17,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 16,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-S140",
+"dm": 0.5,
+"planted": 40,
+"T25": 6.37,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-S146",
+"dm": 0.0,
+"planted": 40,
+"T25": 6.31,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 2,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+},
+{
+"id": "R1400-S146",
+"dm": 0.5,
+"planted": 40,
+"T25": 6.31,
+"T24": {
+"shifts15": 10.0,
+"A17": 9.4
+},
+"shifts15": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 0,
+"wrong": 0,
+"ambiguous": 0,
+"recovered_a19": 0,
+"wrong_a19": 0
+}
+}
+],
+"total": {
+"shifts15": {
+"recovered": 47,
+"wrong": 0,
+"ambiguous": 2,
+"recovered_a19": 29,
+"wrong_a19": 0
+},
+"A17": {
+"recovered": 65,
+"wrong": 3,
+"ambiguous": 6,
+"recovered_a19": 45,
+"wrong_a19": 0
+}
+},
+"missing": []
+}
