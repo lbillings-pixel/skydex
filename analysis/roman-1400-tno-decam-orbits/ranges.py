@@ -14,9 +14,10 @@ if stage == "nights":
     def start(S): return (np.linalg.inv(S.M) @ (pj - S.p))[S.act]
     def without(S, n): a = S.a.copy(); S.a = np.where(S.night == n, 0., a); return a
     A, B = link.season(2025, "red2025"), link.season(2024, "red2024"); on(A, c["u"]).load(); res = []; f25 = {}
-    B.refocus(c["p"], c["C"]); on(B, c["d24"]["u"]).load()
     for n in [None, *A.nights]: a = without(A, n); u, p, C, s = A.refine(c["u"]); A.a = a; f25[n] = (p, C, s)
-    A.free(); X25 = o.path(pj, A.B, A.ut, A.ob, A.R)[0]; X24 = o.path(pj, B.B, B.ut, B.ob, B.R)[0]
+    A.free()  # one season on the card at a time
+    B.refocus(c["p"], c["C"]); on(B, c["d24"]["u"]).load()
+    X25 = o.path(pj, A.B, A.ut, A.ob, A.R)[0]; X24 = o.path(pj, B.B, B.ut, B.ob, B.R)[0]
     def second(p, C, n, season):
         B.refocus(p, C); a = without(B, n if season == 2024 else None); u, pf, Cf, s = B.refine(start(B)); B.a = a; m = [float(np.hypot(*(o.path(pf, S.B, S.ut, S.ob, S.R)[0] - X).T).max()) for S, X in ((A, X25), (B, X24))]; res.append(dict(season=season, night=n, p=np.array(pf).tolist(), elements=dict(zip(EL, el(pf, A.B))), score24=s, moved=m))
     second(*f25[None][:2], None, None)
