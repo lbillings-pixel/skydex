@@ -38,6 +38,7 @@ Ranges in brackets. Distances, a, e and q are measured from the Solar System's b
 - **Chance.** The same search along {ns} shifted paths made no link, which allows at most {fl} false links over all {t} candidates. With the nights of 2025 in shuffled order: @@.
 - **Controls.** S084 and 2025 VG39 were linked from the Roman positions alone before their published places were opened. This tests the method; both links were first published by @VictorLiwentao.
 - **Test objects.** Of {pl} put into the images, {pr} came back on their own orbit and {pw} on a wrong one. None of those 0.5 mag fainter than expected came back. The real links are {bmin} to {bmax} times brighter in these images than Roman's infrared brightness suggests, so the test objects understate what we can find.
+- **One orbit for both seasons.** Adding 2024 to a fit moves its path in 2025 by {mv} arcsec at most, so the 2025 signal stays on the path.
 - **2023.** The orbits were fixed before any 2023 image was opened. Only {c23} have images then: @@.
 - **{d31} is a candidate only.** It would be an extreme orbit (a {d31a}, q {d31q}). It passes one of the two limits, was partly seen before its test, sets that limit itself, and has no images in 2023.
 
@@ -53,6 +54,8 @@ The rules were written first (prereg.md), but some changed after we had seen par
 - **Rules.** All ten 2025 paths go on to 2024, not only the strongest (A4). Paths that end on the same orbit count once (A6), and two that pass on one 2024 path are settled by their scores (A7). A cut that was never registered was removed (A8).
 - **The limit.** Shifts below 40 arcsec were replaced (A17), because a slightly shifted path can meet the object itself. We found this from a high score of R1400-D030 (9.91 at a shift of 15 arcsec), so D030 was partly seen. The change lowers the limit from {tr} to {ta} and makes links easier. {weak} depend on it.
 - **A stricter rule.** A link must also beat chance in 2025 on its own (A19). It was added after a test object had come back on a wrong orbit, and removed {a19} from the links.
+
+- **What we had read.** Up to 28 December we read Skydex pages about the same candidates for another task, and @VictorLiwentao's pages on the two controls. We have not reopened them to see whether they name any of these {ntest} (A14).
 
 ## Left out
 - **No positions for single nights.** The signals are sums over many nights, so we have nothing in the form the Minor Planet Center usually takes, and sent it nothing.
