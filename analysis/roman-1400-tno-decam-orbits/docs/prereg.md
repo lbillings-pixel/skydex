@@ -240,7 +240,7 @@ No score of any target's shifted searches is read until all 1,530 registered and
 
 ---
 # Note A18 (29 December 2026; the two limits of A17 and what was seen with them; no rule or limit changed; before any target's own path in 2024 was read)
-All 1,530 registered and 136 new shifted searches were finished and committed (7a03fef86) before any of their scores was read. Both limits are met (`results/R1400-D014_limits.json`):
+All 1,530 registered and 136 new shifted searches were finished and committed (7a03fef86) before any of their scores was read, except those of R1400-D030 given in A17. Both limits are met (`results/R1400-D014_limits.json`):
 **as registered T24 = 10.0, under A17 T24 = 9.4.** Each has 0 of 1,530 searches passing, at most 0.045 false links over 23 objects at 95 per cent. The verdict follows 9.4; both are applied to every target.
 What was then seen: the registered limit is set by the 9.91 of R1400-D030 at a shift of 15 arcsec (A17). Under A17 every shifted peak that still passes above 7.2 belongs to one target, R1400-D031: 18 peaks, up to 9.38, at 13 different shifts from -144 to 164 arcsec.
 These may be D031 itself, reached in spite of the shift ("No guarantee" in A17), or something else in its images; that has not been examined. D031 is therefore partly unblinded too. The strongest of every other target is 7.19 or less (S068).
