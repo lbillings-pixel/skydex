@@ -237,3 +237,11 @@ into four groups of 10, and the middle of the fifth gap of each group is the new
 Both follow the registered recipe: at most 0.05 false links over 23 objects at 95 per cent, never below 5.5, "not met" if no value below 12 meets it. The verdict follows A17. For each of the 17 targets the page gives the verdict under both and says whether they differ; a link accepted only
 under A17 is marked as such where it is claimed. The share of planted objects recovered is also given under both.
 No score of any target's shifted searches is read until all 1,530 registered and 136 new ones are finished. T25 is not used for the targets (A4) and stays as committed. The controls' limits and results stay as they are.
+
+---
+# Note A18 (29 December 2026; the two limits of A17 and what was seen with them; no rule or limit changed; before any target's own path in 2024 was read)
+All 1,530 registered and 136 new shifted searches were finished and committed (7a03fef86) before any of their scores was read. Both limits are met (`results/R1400-D014_limits.json`):
+**as registered T24 = 10.0, under A17 T24 = 9.4.** Each has 0 of 1,530 searches passing, at most 0.045 false links over 23 objects at 95 per cent. The verdict follows 9.4; both are applied to every target.
+What was then seen: the registered limit is set by the 9.91 of R1400-D030 at a shift of 15 arcsec (A17). Under A17 every shifted peak that still passes above 7.2 belongs to one target, R1400-D031, with up to 9.38, at shifts from -70 to 93 arcsec.
+These may be D031 itself, reached in spite of the shift ("No guarantee" in A17), or something else in its images; that has not been examined. D031 is therefore partly unblinded too. The strongest of every other target is 7.19 or less (S068).
+As agreed in A17 there is no second change: D031's peaks count, for all targets alike, and make links harder. For 8 of the 17 targets the score expected in 2024 from the Roman brightness is 9.4 or less, so they can hardly be linked; the planted objects will show this.
