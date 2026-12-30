@@ -273,3 +273,19 @@ within 35 arcsec (`results/wrong_orbit_D031.txt`). So what is at D031's own plac
 
 **How such an orbit arises.** A weak 2025 peak leaves a loose orbit, and the 2024 fit moves it away from its own 2025 signal, while the 2025 score still counts. The three wrong orbits moved by 8 to 28 arcsec in 2025 (median over the exposures). Of the 65 right ones, the 45 at or above T25 moved by 0.43 arcsec at most;
 of the 20 below it two moved by 1 arcsec or more (`drift25.py`, `results/drift25_planted.txt`). This move is reported for every link of a target. It is not a rule.
+
+---
+# Note A21 (30 December 2026; how the extra test in the 2023 season is judged; from archive metadata only, before any 2023 image is downloaded or opened)
+The registration asks for the 2023 season as an extra test of the final orbit, but not how it is judged. The joint orbits of the ten accepted targets are committed (1c8c7f23c, `*_final.json`) and are not changed by this test.
+
+**Who can be tested.** The public g, r, i images of 30 s or more from June 2023 to February 2024 cover (`step23.py`, `plan.py`, `results/coverage_2023.txt`): R1400-D032 on 24 nights, D044 on 31, S146 on 19. The other seven are on none (S140 on a single exposure), so 2023 says nothing about them,
+**R1400-D031 and R1400-D026 included, the two that are linked only under the A17 limit.** In 2022 only D044 is covered (12 nights), and of the images since June 2026 almost none is public yet (`results/coverage_2022.txt`, `results/coverage_2026.txt`). The 2022 season is not used.
+
+**The test, for each of the three.**
+- Same reduction, templates, score and clipping as in the other seasons. The path is searched only inside the 3-sigma region of the joint orbit's 2023 prediction (1.3 arcsec at most); the best score in it is the own score.
+- The same search with the whole path moved by each of the 90 shifts of A17 (40 to 300 arcsec, both signs) gives the chance level.
+- The expected score is the flux ratio of the link in 2024 and 2025 together (`amp24.py`) times the square root of the information along the own path in 2023.
+- **"Seen again in 2023":** the own score is above all 90 shifted ones and at least 4.0. By chance that happens at most once in 91 per target, 0.03 times for the three together.
+- **"Contradicted by 2023":** not seen again, and the own score is more than 3 below the expected one. Such a target is no longer claimed as a link on the page.
+- **"Undecided":** anything else.
+The own score, the expected score, the flux ratio, the nights and the highest shifted score are given for each, whatever comes out. The verdict table of 2024 stays as it is. No second try with other settings; a fault in the code is mended only if planted or shifted paths show it, and logged.

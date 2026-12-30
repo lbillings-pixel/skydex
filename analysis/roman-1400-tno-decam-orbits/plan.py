@@ -33,6 +33,6 @@ for q in S:
         ra, de = o.sky(W[:, j], B); g = lambda k: float(h["hdu:" + k]); ins = (ra > g("ra_min") + .004) & (ra < g("ra_max") - .004) & (de > g("dec_min") + .004) & (de < g("dec_max") - .004)
         if ins[0] or ins.mean() >= .02: m = meta[h.get("md5sum") or h["file:md5sum"]]; rows.append(dict(md5=m["md5sum"], hdu=int(g("hdu_idx")) + 1, ra0=g("ra_center"), de0=g("dec_center"),  # the archive counts detectors from 0, the file has the primary header at 0
                                               utc=float(ut[j]), filt=m["ifilter"][0], exp=m["exposure"], fwhm=h["hdu:FWHM"], frac=float(ins.mean()), name=m["archive_filename"].split("/")[-1]))
-    out[q["id"]] = rows; X = {r["md5"] for r in rows}; P, amp, num = grid.allowed(p, C, B, ut, ob, R, cap=3e8)
+    out[q["id"]] = rows; X = {r["md5"] for r in rows}; P, amp, num = grid.allowed(p, C, B, ut, ob, R, cap=3e8) if len(ut) > 5 else (None, amp, None)
     print(q["id"], q["mag"], "exposures", len(X), "detectors", len(rows), "nights", len({int(r["utc"] - .2) for r in rows}), "bands", {b: len({r["md5"] for r in rows if r["filt"] == b}) for b in "gri"}, "hours %.1f" % (sum({r["md5"]: r["exp"] for r in rows}.values()) / 3600), "3-sigma arcsec", np.round(3 * amp, 1).tolist(), "orbits", None if P is None else len(P), num, flush=True)
 json.dump(out, open(sys.argv[7], "w")); A = {(r["md5"], r["hdu"]) for v in out.values() for r in v}; print("different detectors", len(A), "GB at 5.2 MB each", round(len(A) * 5.2e-3, 1))

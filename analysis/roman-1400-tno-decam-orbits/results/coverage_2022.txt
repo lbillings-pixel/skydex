@@ -1,0 +1,11 @@
+R1400-D021 no detectors
+R1400-D026 no detectors
+R1400-D030 24.363 exposures 0 detectors 0 nights 0 bands {'g': 0, 'r': 0, 'i': 0} hours 0.0 3-sigma arcsec [2.4, 0.2, 0.0, 0.0, 0.0, 0.0] orbits 10 [10, 1, 1, 1, 1, 1]
+R1400-D031 no detectors
+R1400-D032 24.641 exposures 0 detectors 0 nights 0 bands {'g': 0, 'r': 0, 'i': 0} hours 0.0 3-sigma arcsec [2.0, 0.3, 0.2, 0.0, 0.0, 0.0] orbits 40 [10, 2, 2, 1, 1, 1]
+R1400-D044 24.913 exposures 68 detectors 68 nights 12 bands {'g': 22, 'r': 23, 'i': 23} hours 1.5 3-sigma arcsec [2.6, 0.3, 0.2, 0.0, 0.0, 0.0] orbits 28 [14, 2, 1, 1, 1, 1]
+R1400-S117 no detectors
+R1400-S126 no detectors
+R1400-S140 no detectors
+R1400-S146 24.738 exposures 0 detectors 0 nights 0 bands {'g': 0, 'r': 0, 'i': 0} hours 0.0 3-sigma arcsec [1.9, 0.3, 0.0, 0.0, 0.0, 0.0] orbits 16 [8, 2, 1, 1, 1, 1]
+different detectors 68 GB at 5.2 MB each 0.4
