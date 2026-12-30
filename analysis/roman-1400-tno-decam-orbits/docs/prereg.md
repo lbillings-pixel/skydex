@@ -245,3 +245,19 @@ All 1,530 registered and 136 new shifted searches were finished and committed (7
 What was then seen: the registered limit is set by the 9.91 of R1400-D030 at a shift of 15 arcsec (A17). Under A17 every shifted peak that still passes above 7.2 belongs to one target, R1400-D031: 18 peaks, up to 9.38, at 13 different shifts from -144 to 164 arcsec.
 These may be D031 itself, reached in spite of the shift ("No guarantee" in A17), or something else in its images; that has not been examined. D031 is therefore partly unblinded too. The strongest of every other target is 7.19 or less (S068).
 As agreed in A17 there is no second change: D031's peaks count, for all targets alike, and make links harder. For 8 of the 17 targets the score expected in 2024 from the Roman brightness is 9.4 or less, so they can hardly be linked; the planted objects will show this.
+
+---
+# Amendment A19 (30 December 2026; a link needs a 2025 match above the target's own chance level; after a wrong orbit was kept in a planted set; before any target's own path in 2024 was scored)
+**A link found under rules 1 to 7 counts only if the 2025 score of its peak is at or above the target's own T25. Otherwise the target is "possible", not linked.** For all 17 targets alike and under both limits. T25 is the committed value (`null25`): the level that the best peak
+of 10 per cent of the target's shifted searches in 2025 exceeds. It is checked after rule 7 has chosen the peak, so it can only take links away. The verdict with and without A19 is reported for every target (`verdict`, `verdict_before_a19`), and both counts of the planted objects are given (`planted24.py`).
+The owner of the run was shown the reason and the numbers below, and three ways to go on, and chose this one.
+
+**Reason.** In the planted set of R1400-D031 at the expected brightness one wrong orbit was kept (planted object 8, A17 limit only; none under the registered limit). It starts from a weak 2025 peak of 4.79, where T25 is 6.31, and lies in 2024 on another planted object of the same set, number 32
+(median distance 0.40 arcsec), from which it is 30 arcsec away in 2025. It is not D031 itself, which is 188 arcsec away (`wrongplant.py`, `wrongwho.py`, `results/wrong_orbit_D031.txt`). All 40 planted objects of a set are in the same images, so the test is more crowded than the sky. But since A4 dropped the
+2025 minimum, nothing in the rules stops a chance peak of 2025 from being joined to a real source in 2024. A19 brings T25 back for what is claimed; the ten peaks still all go to 2024.
+
+**What it costs.** In the 27 of 34 planted sets finished by then (1,080 objects), under A17: 65 recovered and 1 wrong without it, 45 and 0 with it. Under the registered limit: 47 and 0, then 29 and 0. The other 7 sets are run and counted in the same way; if one of them keeps a wrong orbit even with A19, the run stops again.
+
+**What was known when it was chosen.** The 2025 scores of the targets' own peaks: the best one is above T25 for 14 of the 17, and below it for D014, S054 and S056, which can then be "possible" at most. No target's own path in 2024 had been scored. But while looking for the cause of the wrong orbit, D031's shifted peaks of note A18
+were compared with its own 2025 orbit, which was more than the question needed: of its 26 shifted peaks with a 2024 score above 7.2 (whether or not they pass the other rules), 24 lie on D031's best 2025 orbit carried to 2024, with a median distance under 2 arcsec. So D031 very probably has a counterpart in 2024, it sets the A17 limit itself, and it is no longer
+blind. The best 2025 score of D031 is 9.59, above its T25, so A19 makes no difference to that peak. The page must say all of this.

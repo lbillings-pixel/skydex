@@ -1,0 +1,38 @@
+planted object k=8 shift 195 arcsec; planted one itself among the ten in 2025: True; check: distance from its orbit 113.45 297.59, stored [113.45, 297.59]
+  wrong orbit: 2025 score 4.79; own best 2025 peak of R1400-D031: 9.59
+  against own 2025 peak 0 (score 9.59): 2025 median 176.61, largest 184.83 arcsec | 2024, orbit from 2025 only: median 187.77, largest 217.09; closest of 4000 orbits it allows: largest distance 215.36
+  against own 2025 peak 1 (score 5.67): 2025 median 218.51, largest 222.26 arcsec | 2024, orbit from 2025 only: median 244.82, largest 246.90; closest of 4000 orbits it allows: largest distance 246.07
+  against own 2025 peak 2 (score 5.56): 2025 median 269.71, largest 289.60 arcsec | 2024, orbit from 2025 only: median 384.76, largest 403.31; closest of 4000 orbits it allows: largest distance 398.38
+  shifted-search peaks above 7.2 in 2024 (A18), distance on the sky from the wrong orbit:
+    shift -145: median 188.57, largest 219.04 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 1.66
+    shift -135: median 188.58, largest 219.00 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 1.61
+    shift -119: median 188.37, largest 219.17 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 1.20
+    shift -112: median 188.36, largest 218.97 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 1.10
+    shift -93: median 188.21, largest 218.77 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 0.90
+    shift -93: median 188.34, largest 218.86 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 0.92
+    shift -93: median 188.34, largest 219.16 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 1.06
+    shift -70: median 188.41, largest 219.01 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 1.00
+    shift -41: median 188.29, largest 218.68 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 0.80
+    shift -34: median 188.20, largest 218.26 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 0.61
+    shift -34: median 188.21, largest 218.39 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 0.74
+    shift 15: median 188.01, largest 217.27 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 0.62
+    shift 28: median 188.14, largest 217.80 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 0.69
+    shift 28: median 188.18, largest 217.78 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 0.58
+    shift 70: median 187.91, largest 216.19 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 0.86
+    shift 73: median 187.79, largest 215.63 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 0.82
+    shift 86: median 187.95, largest 215.97 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 0.95
+    shift 86: median 188.08, largest 215.89 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 0.93
+    shift 93: median 187.89, largest 216.25 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 1.01
+    shift 93: median 188.13, largest 216.67 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 0.92
+    shift 106: median 187.86, largest 216.06 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 1.26
+    shift 138: median 187.88, largest 216.20 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 1.36
+    shift 145: median 187.87, largest 215.83 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 1.35
+    shift 158: median 187.84, largest 215.77 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 1.46
+    shift 164: median 164.53, largest 167.60 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 105.78
+    shift 164: median 164.58, largest 167.73 arcsec, exposures within 1.5 arcsec 0% | from own 2025 orbit carried to 2024: median 105.82
+planted object 8 shift 195.0 | wrong peak is number 8 of 2025, score 4.79 | its own planted peak: number 1 2025 score 6.06, 2024 score 6.69 | passing: registered [] A17 [8]
+  allowed in 2024 to move (3 sigma, arcsec) [79.9, 34.34, 1.09, 0.04, 0.0, 0.0]
+  planted object 32 (shift 139): 2024 distance median 0.40, smallest 0.17, largest 3.35 arcsec, exposures within 1.5 arcsec 86% | 2025 median 29.92, within 1.5 arcsec 0%
+  planted object 22 (shift 132): 2024 distance median 50.25, smallest 48.22, largest 53.64 arcsec, exposures within 1.5 arcsec 0% | 2025 median 54.25, within 1.5 arcsec 0%
+  planted object 39 (shift 188): 2024 distance median 59.65, smallest 56.68, largest 74.30 arcsec, exposures within 1.5 arcsec 0% | 2025 median 22.70, within 1.5 arcsec 0%
+  planted object 18 (shift 251): 2024 distance median 83.42, smallest 78.60, largest 96.42 arcsec, exposures within 1.5 arcsec 0% | 2025 median 58.89, within 1.5 arcsec 0%
