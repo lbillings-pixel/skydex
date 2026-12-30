@@ -289,3 +289,24 @@ The registration asks for the 2023 season as an extra test of the final orbit, b
 - **"Contradicted by 2023":** not seen again, and the own score is more than 3 below the expected one. Such a target is no longer claimed as a link on the page.
 - **"Undecided":** anything else.
 The own score, the expected score, the flux ratio, the nights and the highest shifted score are given for each, whatever comes out. The verdict table of 2024 stays as it is. No second try with other settings; a fault in the code is mended only if planted or shifted paths show it, and logged.
+
+---
+# Note A22 (30 December 2026; how the 2025 nights are shuffled and how that check is read; two details of the 2023 test; before any shuffled score and before any 2023 image is opened)
+The registration asks for "a second check: the 2025 nights in shuffled order (at least 20 per target)" and does not say how. After both seasons of all 17 targets were opened, this is fixed as follows. No linking rule, limit or verdict is changed by it.
+
+**The shuffle.** The nominal path (best Roman orbit) keeps its dates, because an object crosses 1 to 2 degrees in the season and would leave the images otherwise. What is shuffled is the distance of every tried orbit from the nominal path: on night n it is replaced by the distance the same orbit has on
+another night. No night keeps its own. So no tried path is a real orbit, while the images, the grid, the number of tried orbits and the refit stay the same, at the object's own place. 20 random orders for each of the 17 targets, 340 in all, from a fixed seed (`shuffle25.py`). The 10 best separate peaks of each are refitted and carried into 2024 in
+its true order, with all rules, exactly as the shifted searches were.
+**What it cannot exclude.** The real object is in these images. A shuffled path can meet it on some nights, and the refit can end on it in 2024. Both raise the chance level; neither can lower it.
+
+**How it is read.**
+1. *2025:* the number of the 340 whose best peak reaches the target's committed T25. The shifted searches give 1 in 10 by construction. The two **agree** unless the shuffled share is higher with p below 0.01 (one-sided Fisher test against the 153 of 1,530). If they do not agree, the page gives a second T25 from the shuffled searches
+   for each target (the level that 2 of the 20 exceed) and names every link whose 2025 score is below it.
+2. *Both seasons:* the number of the 340 with a kept link under each limit (10.0 and 9.4), before and after A19. None is expected. One that lies within 2 arcsec of the target's accepted orbit in every 2024 exposure is the object itself, reached from a wrong 2025 orbit, and is counted apart. **Any other one is a false link:** the 95 per cent limit on
+   false links over 23 objects is then worked out again with the 340 added to the 1,530, given on the page, and shown to the owner of the run before anything else is done.
+All numbers are given whatever they are.
+
+**2023, two details of A21** (from geometry and from the open seasons only).
+- The images searched are the object's own detectors and those sky detectors of the same exposures that its own path or one of the 90 shifted paths crosses. With its own detectors alone a shifted path would keep as little as 25 per cent of the exposures, and the chance level would come out too low. The own score is not affected.
+- Before the own path is read, 20 planted objects per target, at the link's own brightness, on random orbits within 3 sigma of the joint one and moved across the path by 20 to 300 arcsec, are put into a second copy of the images and searched in the same way. They show whether 2023 is deep enough. If their median score is more than 3 below the expected one, a fault
+  in the code is looked for first. The outcomes of A21 are not changed by them.
