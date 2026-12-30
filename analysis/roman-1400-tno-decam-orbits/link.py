@@ -8,7 +8,7 @@
   open24  <id>          own path in 2024 and the verdict
   limits  <M> <ids...>  T24 from the shifted searches of all those objects together (M = number of objects the limit covers)
   null25_a17, null24_a17  <id>   A17: the eight new shifts of a target, same steps as null25 and null24
-For the targets there are two limits (A17): "shifts15", all shifts as registered, and "A17", no shift below 40 arcsec; the verdict follows A17.
+For the targets there are two limits (A17): "shifts15", all shifts as registered, and "A17", no shift below 40 arcsec; the verdict follows A17. A link that starts from a 2025 peak below the target's own T25 is only "possible" (A19).
 usage: link.py <data dir> <out dir (in the repository)> <stage> <id> [...]"""
 import json, subprocess, sys, time
 from pathlib import Path
@@ -152,5 +152,6 @@ if __name__ == "__main__":
         for c in O["peaks"]: pks.append(dict(c, d24=look24(B, c, (0., 0.))))
         T4 = {y: L["ways"][y]["T24"] for y in WAYS}; w = {y: passed(pks, floor25(y, T25), T4[y]) for y in WAYS}; kp = {y: keep(B, pks, x) for y, x in w.items()}; v = {y: "limit not met" if T4[y] is None else "linked" if kp[y] is not None else "ambiguous" if x else "not linked" for y, x in w.items()}; every = all(x == "linked" for x in v.values()) and len(set(kp.values())) == 1
         differs = len({(v[y], kp[y]) for y in WAYS}) > 1; more = {}
-        if not CTL: every = v["A17"] == "linked"; more = dict(differs=differs)  # A17: the verdict follows the new limit; whether the registered one gives another result is written down
+        if not CTL:  # A17: the verdict follows the new limit; whether the registered one gives another result is written down. A19: a kept link whose 2025 score is below the target's own T25 is only "possible"
+            before = v; v = {y: "possible" if x == "linked" and pks[kp[y]]["score"] < T25 else x for y, x in before.items()}; every = v["A17"] == "linked"; more = dict(verdict_before_a19=before, differs_before_a19=differs); differs = len({(v[y], kp[y]) for y in WAYS}) > 1; more["differs"] = differs
         save("open24", dict(id=oid, T25=T25, T24=T4, verdict=v, **more, accepted=every, passed=w, kept=kp, rules={y: [rules(c, c["d24"], floor25(y, T25), T4[y]) for c in pks] for y in WAYS}, peaks=pks)); print(oid, v, "ACCEPTED" if every else "NOT ACCEPTED", "| the two limits give", "DIFFERENT results" if differs else "the same result", w, [(round(c["score"], 1), round(c["d24"]["score"], 1)) for c in pks])
