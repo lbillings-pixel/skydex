@@ -10,7 +10,7 @@ evidence:
 - label: Linked in both seasons
   value: "{n} of {t} candidates brighter than AB 25; {both} of them under both limits. {ntest} had enough images to be tested."
 - label: False links expected
-  value: "At most {fl} over all {t} (95 per cent limit); 0 of {ns} shifted searches made a link."
+  value: "At most {fl} over all {t} (95 per cent limit): none in {ns} searches on shifted paths and {nsh} with the 2025 nights shuffled. Without our last rule (A19) at most {fl0}."
 - label: Controls
   value: "S084 and 2025 VG39, recovered from the Roman positions alone, lie within {ctl} arcsec (median) of their published places."
 - label: Test in a third season (2023)
@@ -35,7 +35,9 @@ Ranges in brackets. Distances, a, e and q are measured from the Solar System's b
 - **Not testable:** {notest} candidates with images on fewer than 5 nights in a season.
 
 ## How sure the links are
-- **Chance.** The same search along {ns} shifted paths made no link, which allows at most {fl} false links over all {t} candidates. With the nights of 2025 in shuffled order: @@.
+- **Chance.** No false link passed all rules in {ns} searches along shifted paths and {nsh} with the 2025 nights in shuffled order. That allows at most {fl} false links over all {t} candidates.
+- **Why the last rule (A19) matters.** Without it, {fs} of the shuffled searches count as false links and the limit is {fl0}. All {fs} end within {fd} arcsec of the target's own path in 2024: a meaningless 2025 path is often drawn to the real object. A link therefore has to beat chance in 2025 as well.
+- **2025 on its own.** Of the {nc} chance searches for each target, none scores as high in 2025 as the link itself, except for {weak25}.
 - **Controls.** S084 and 2025 VG39 were linked from the Roman positions alone before their published places were opened. This tests the method; both links were first published by @VictorLiwentao.
 - **Test objects.** Of {pl} put into the images, {pr} came back on their own orbit and {pw} on a wrong one. None of those 0.5 mag fainter than expected came back. The real links are {bmin} to {bmax} times brighter in these images than Roman's infrared brightness suggests, so the test objects understate what we can find.
 - **One orbit for both seasons.** Adding 2024 to a fit moves its path in 2025 by {mv} arcsec at most, so the 2025 signal stays on the path.
