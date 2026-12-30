@@ -320,3 +320,15 @@ The registration asks for a, e, i and q "with ranges from leaving out one night 
 - **The range on the page** is the smallest one that holds the fit's own central 95 per cent, all fits with a night left out, and the central 95 per cent of the planted errors (all of them if there are fewer than 40). The three are also given apart.
 - **Class names** (limits of Gladman et al. 2008, on the present orbit about the barycentre, without a long integration, which the page must say): *inner belt* a below 39.4 au, *main classical belt* a from 39.4 to 47.8, *outer belt* a above 47.8, each with e below 0.24 and q above 30.1 au; with e above 0.24 only "scattering or detached, not told apart".
   A range that crosses a limit gets no name. If the range of a holds the place of a resonance with Neptune (2:3, 3:5, 4:7, 1:2, 2:5, 1:3), the page says "possibly in the ... resonance", never more.
+
+---
+# Note A24 (30 December 2026; how the joint orbits are compared with the Minor Planet Center's files; before any of these files was opened and before the own path of any target in 2023 was read)
+The registered rule is "a predicted place within 3 sigma (at least 30 arcsec) and a matching motion". Fixed here (`known.py`; it refuses to run before the three 2023 results are committed), for the ten accepted targets and the two controls:
+- **Files:** MPCORB, Distant, Unusual (server date 29 December 2026) and the Isolated Tracklet File (30 December 2026), with their checksums.
+- **Orbits in the first three:** every entry is carried to the Roman date with the Sun and the giant planets. It is a **match** if it lies within 30 arcsec (or 3 sigma) of the target on all of five dates, two in each DECam season and the Roman date. That covers place and motion.
+  Every entry beyond 25 au within 10 arcmin on the Roman date is listed as well. An orbit from a single opposition can be wrong by degrees: the number of those beyond 25 au within 3 degrees is given, and no match with them can be excluded.
+- **Isolated tracklets:** a tracklet is on the path if each of its positions is within 30 arcsec (or 3 sigma; 120 arcsec for spacecraft) of the predicted place at its time. It is a **match** if it has at least two positions and its offsets from the path spread by 2 arcsec or less. Only dates since 1990 on which 3 sigma is
+  below 10 arcmin are used; the first one is given. The same search on 16 paths moved by 5 to 20 arcmin gives the number expected by chance.
+- **Positive control:** 2025 VG39 (R1400-K004) must come out as a match in MPCORB or Distant. If it does not, nothing is concluded before the cause is known.
+- **What follows:** a target with a matching orbit is that known object and is called so. A matching tracklet is reported as a possible earlier observation, with the chance number. "New" is not used for a target with either, and for the others only as "not in these files on that date".
+Tested on made-up files in the same formats (`test_known.py`): all 12 orbits and 36 tracklets put in came back, orbits 5 arcmin away and fast movers crossing the path did not.
