@@ -57,8 +57,10 @@ def plan(lst, states, mdir, cdir, out):
 
 def ukidss(tools, pf, cd, data):
     """the K image of the epoch of the change at each place: cut-out by file name and pixel range (the archive's image search answered 404 on 2026-12-31).
-    data: directory with mergelog_*.csv and multiframe_*.csv of getkdates.py; the astrometry of each image comes from the table CurrentAstrometry"""
+    data: directory with mergelog_*.csv and multiframe_*.csv of getkdates.py; the astrometry of each image comes from the table CurrentAstrometry.
+    Every request needs its own 'uniq' name: without it the archive sends its first cut-out again for every other place. It counts the detectors 1 to 4, the catalogue 2 to 5. So the date, the size and the place of each reply are checked"""
     import csv, gzip, io
+    from astropy.io import fits
     from astropy.wcs import WCS
     sys.path.insert(0, tools); import fetch
     P = json.load(open(pf)); cd = Path(cd); cd.mkdir(parents=True, exist_ok=True); rd = lambda t: [{k.strip().lower(): v.strip() for k, v in r.items()} for r in csv.DictReader(io.StringIO(t))]
@@ -79,12 +81,28 @@ def ukidss(tools, pf, cd, data):
             continue
         w = WCS(naxis=2); v = lambda k: float(r[k]); w.wcs.ctype = ["RA---ZPN", "DEC--ZPN"]; w.wcs.crval = [v("crvalx"), v("crvaly")]; w.wcs.crpix = [v("crpixx"), v("crpixy")]; w.wcs.cd = [[v("cd11"), v("cd12")], [v("cd21"), v("cd22")]]; w.wcs.set_pv([(2, 1, v("pv21")), (2, 2, v("pv22")), (2, 3, v("pv23"))])
         px, py = (int(round(float(q))) for q in w.all_world2pix(p["ra"], p["dec"], 1)); h = 45
-        try:
-            b = fetch.get("http://wsa.roe.ac.uk/cgi-bin/getFImage.cgi?" + urllib.parse.urlencode(dict(file=F[m], mfid=m, extNo=x, lx=max(px - h, 1), hx=px + h, ly=max(py - h, 1), hy=py + h), safe="/"), timeout=180); b = gzip.decompress(b) if b[:2] == b"\x1f\x8b" else b
-        except urllib.error.HTTPError as e:
-            b = b""; print("HTTP", e.code, n, flush=True)
-        if b[:6] != b"SIMPLE":
-            bad += 1; print("NO IMAGE", n, p["kind"], p["id"], b[:100], flush=True); continue
+        for k in "ab":
+            why = "ok"
+            try:
+                b = fetch.get("http://wsa.roe.ac.uk/cgi-bin/getFImage.cgi?" + urllib.parse.urlencode(dict(file=F[m], mfid=m, extNo=int(x) - 1, lx=max(px - h, 1), hx=px + h, ly=max(py - h, 1), hy=py + h, rf=0, flip=1, uniq=f"1089_{m}_{x}_{px}_{py}{k}"), safe="/"), timeout=180); b = gzip.decompress(b) if b[:2] == b"\x1f\x8b" else b
+            except urllib.error.HTTPError as e:
+                why = f"HTTP {e.code}"; continue
+            if b[:6] != b"SIMPLE":
+                why = "not a FITS file"; continue
+            with fits.open(io.BytesIO(b)) as q:
+                if q[-1].data is None:
+                    why = "no image in the file"; continue
+                H = {**dict(q[0].header), **dict(q[-1].header)}; c = WCS(q[-1].header).all_world2pix(p["ra"], p["dec"], 1); off = float(np.hypot(c[0] - (px - max(px - h, 1) + 1), c[1] - (py - max(py - h, 1) + 1)))
+                if abs(2000 + (float(H["MJD-OBS"]) - 51544.5) / 365.25 - p["year"]) > .02:
+                    why = f"wrong date {H['MJD-OBS']}"
+                elif max(q[-1].data.shape) != 2 * h + 1:
+                    why = f"wrong size {q[-1].data.shape}"
+                elif off > 3:
+                    why = f"wrong place, {off:.0f} pixels off"
+            if why == "ok":
+                break
+        if why != "ok":
+            bad += 1; print("NO IMAGE", n, p["kind"], p["id"], why, flush=True); continue
         o.write_bytes(b); time.sleep(1)
         if n % 20 == 0:
             print(n, p["kind"], len(b), "bytes", flush=True)
@@ -126,15 +144,16 @@ def roman(tools, pf, cd, rf):
 
 
 def panels(pf, cd, out, key):
-    """one figure per item: OLD (UKIDSS K of the epoch of the change), NEW blurred to the same sharpness, NEW as taken; one brightness scale for all three, set by the zero points"""
+    """one figure per item: OLD (UKIDSS K of the epoch of the change), NEW blurred to the same sharpness, NEW as taken; one brightness scale for all three, set by the zero points.
+    Roman pixels without a value (the core of a star too bright for the detector) are drawn in blue; for the blurred image they take the largest value within 0.5 arcsec, so the star shown is at least that bright (amendment A10)"""
     from astropy.io import fits
     from astropy.wcs import WCS
-    from scipy.ndimage import gaussian_filter, map_coordinates
+    from scipy.ndimage import gaussian_filter, map_coordinates, maximum_filter
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     P = json.load(open(pf)); cd, out = Path(cd), Path(out); out.mkdir(parents=True, exist_ok=True); K = {}; order = np.random.default_rng(20261231).permutation(len(P)); E, N = np.meshgrid(G, G); R = np.hypot(E, N)
     for num, n in enumerate(order, 1):
         p = P[n]
-        if not (cd / f"r{n}.npy").exists():
+        if not (cd / f"r{n}.npy").exists() or "kflux_per_unit" not in p:
             print("no Roman image for item", n, p["kind"], p["id"]); continue
         new = np.load(cd / f"r{n}.npy") * p["kflux_per_unit"]; old = None
         for f in sorted(cd.glob(f"u{n}_*.fits")):
@@ -148,11 +167,14 @@ def panels(pf, cd, out, key):
                     old = v
         if old is None:
             print("no UKIDSS image of", round(p["year"], 2), "for item", n, p["kind"]); continue
-        soft = gaussian_filter(np.nan_to_num(new, nan=np.nanmedian(new)), np.sqrt(SEE ** 2 - .1 ** 2) / 2.355 / STEP); a, b = old - np.nanmedian(old), soft - np.nanmedian(soft)
+        hole = ~np.isfinite(new); full = np.where(hole, maximum_filter(np.where(hole, -np.inf, new), size=int(1 / STEP) + 1), new); full[~np.isfinite(full)] = np.nanmedian(new); soft = gaussian_filter(full, np.sqrt(SEE ** 2 - .1 ** 2) / 2.355 / STEP); a, b = old - np.nanmedian(old), soft - np.nanmedian(soft)
         s = 1.4826 * np.nanmedian(abs(a - np.nanmedian(a))); top = max(np.nanpercentile(a[R < 5], 99.3), np.nanpercentile(b[R < 5], 99.3), 8 * s); fig, ax = plt.subplots(1, 3, figsize=(13, 4.5))
         for q, (im, t, v1) in enumerate(((a, "OLD", top), (b, "NEW, same sharpness", top), (new - np.nanmedian(new), "NEW, as taken", top * 6))):
-            ax[q].imshow(np.arcsinh(im / v1 * 5), origin="lower", extent=[-HALF, HALF, -HALF, HALF], cmap="gray_r", vmin=np.arcsinh(-2 * s / v1 * 5), vmax=np.arcsinh(5)); ax[q].add_patch(plt.Circle((0, 0), 1.0, fill=False, color="red", lw=1)); ax[q].set_title(f"item {num}: {t}", fontsize=11); ax[q].tick_params(labelsize=7)
-        fig.tight_layout(); fig.savefig(out / f"item_{num:03d}.png", dpi=75); plt.close(fig); z = R < 1.0; K[num] = dict(n=int(n), kind=p["kind"], id=p["id"], dmag_image=float(-2.5 * np.log10(max(b[z].sum(), 1e-12) / max(a[z].sum(), 1e-12))))
+            ax[q].imshow(np.arcsinh(im / v1 * 5), origin="lower", extent=[-HALF, HALF, -HALF, HALF], cmap="gray_r", vmin=np.arcsinh(-2 * s / v1 * 5), vmax=np.arcsinh(5))
+            if q and hole.any():
+                ax[q].imshow(np.where(hole, 1., np.nan), origin="lower", extent=[-HALF, HALF, -HALF, HALF], cmap="winter", vmin=1, vmax=2, alpha=1 if q == 2 else .35)
+            ax[q].add_patch(plt.Circle((0, 0), 1.0, fill=False, color="red", lw=1)); ax[q].set_title(f"item {num}: {t}", fontsize=11); ax[q].tick_params(labelsize=7)
+        fig.tight_layout(); fig.savefig(out / f"item_{num:03d}.png", dpi=75); plt.close(fig); z = R < 1.0; K[num] = dict(n=int(n), kind=p["kind"], id=p["id"], missing_core=int((hole & z).sum()), dmag_image=float(-2.5 * np.log10(max(b[z].sum(), 1e-12) / max(a[z].sum(), 1e-12))))
     json.dump(K, open(key, "w"), indent=1); print("items", len(K))
 
 

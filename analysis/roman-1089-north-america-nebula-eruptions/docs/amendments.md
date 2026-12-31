@@ -100,3 +100,9 @@ A9. After the list was opened, before any image was seen. Classes used here are 
   It removes 8, all "appeared", K 12.2 to 13.3, moving 140.5 to 279.0 mas/yr (`movers.csv`): stars that moved, not eruptions. 383 stars are left.
 - Order of the images. A2 allows 60 and says tier A first, but tier A alone has more than 60 stars and A2 gives no order within it. The claim is about likely young stars, so they come first, both tiers (45); then "appeared" sources that are point-like in at least half of their Roman exposures, brightest first (15): 60 in all.
   The other 323 are listed as "not looked at" and are in no claim. Light curves can only move a star from "likely young" to "likely giant", so they cannot add a star that was left out here.
+
+A10. After the list was opened, before any candidate's panel was seen (two control panels were looked at) and before the reviewer started.
+- UKIDSS cut-outs. The archive's image search answers 404, so the cut-out program behind it is asked directly by file name and pixels. Two faults were found and repaired before any use: it sends its first picture again unless every request has its own name,
+  and it counts the detectors 1 to 4 where the catalogue counts 2 to 5. The date, the size and the place of every reply are now checked (`images.py ukidss`).
+- Panels. The core of a star too bright for Roman has no value; the code had filled it with background, so an unchanged control looked 1 mag fainter. Such pixels are now drawn in blue and, in the blurred image, take the largest value within 0.5 arcsec. The star shown is then at least that bright.
+- Trial on the 49 controls that had arrived: brightness change measured on the images themselves within 0.2 mag of zero for 48; the other has a missing core.
