@@ -1,5 +1,5 @@
 """Pre-registered selection of K changes, and the three gates. Prints counts only, unless 'open' is given (after the gates).
-usage: select_k.py gate|open <RULES.json> <ukidss.parquet> <match dir> <2MASS dir> <young.parquet> <Lucas csv> <halo.json> <out dir>"""
+usage: select_k.py halo|xtalk|gate <RULES.json> <ukidss.parquet> <match dir> <2MASS dir> <young.parquet> <Lucas csv> <halo.json> <out dir> <Gaia proper motion csv>"""
 import sys, json, glob
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -18,7 +18,12 @@ def load(U, ufile, mdir):
     m = pd.concat([pd.read_parquet(f) for f in sorted(glob.glob(str(Path(mdir) / "r01*.parquet")))], ignore_index=True)
     f = lambda z: np.where(z > 0, 31.4 - 2.5 * np.log10(np.maximum(z, 1e-9)), np.nan)
     m["s"] = np.where(m.f1 > 0, f(m.f1) - m.zp, FAINT); m["y"] = np.minimum(np.where(m.fsum > 0, f(m.fsum) - m.zp, FAINT), FAINT); m["bad"] = (m.f1 > 0) & ((~m.psf) | (m.gof > 1000))
-    allbad = m.groupby("uid").bad.all(); g = m[~m.bad | m.uid.map(allbad)].groupby("uid"); r = pd.DataFrame(dict(n=g.size(), s=g.s.median(), y=g.y.median(), ds=g.s.max() - g.s.min(), dy=g.y.max() - g.y.min(), bad=allbad, ext=g.ext.mean(), w1=g.w1.median(), rra=g.rra.median(), rdec=g.rdec.median(), gof=g.gof.median(), nnear=g.nnear.max()))
+    m["g"] = m.g3 * 10 ** (-.4 * (31.4 - m.zp))  # Roman flux of everything within 3 arcsec, in units of a K = 0 star
+    P = xy(u.ra, u.dec); prs = cKDTree(P).query_pairs(U["group"]["radius_arcsec"], output_type="ndarray"); fs = u.fs.values; prs = prs[fs[prs[:, 0]] == fs[prs[:, 1]]]
+    for e in (1, 2):  # the same sum for UKIDSS, within one frame set
+        if f"k{e}" in u:
+            F = np.where(u[f"k{e}"].notna(), 10 ** (-.4 * u[f"k{e}"].fillna(99).values), 0.); s_ = F.copy(); np.add.at(s_, prs[:, 0], F[prs[:, 1]]); np.add.at(s_, prs[:, 1], F[prs[:, 0]]); u[f"gu{e}"] = s_
+    allbad = m.groupby("uid").bad.all(); g = m[~m.bad | m.uid.map(allbad)].groupby("uid"); r = pd.DataFrame(dict(n=g.size(), s=g.s.median(), y=g.y.median(), ds=g.s.max() - g.s.min(), dy=g.y.max() - g.y.min(), bad=allbad, ext=g.ext.mean(), w1=g.w1.median(), rra=g.rra.median(), rdec=g.rdec.median(), gof=g.gof.median(), nnear=g.nnear.max(), mv1=g.mv1.median(), mv2=g.mv2.median(), g=g.g.median()))
     return u, m, u.join(r, how="inner")
 
 
@@ -42,11 +47,24 @@ def halo_mask(ra, dec, tm, halo):
     return ok
 
 
-def change(x, e, sig, U, single=None, summ=None):
+def xtalk_hits(ra, dec, tm, lo, hi, n, U, half=0.):
+    """number of places lying n (+ half) camera steps north, south, east or west of a 2MASS star with lo <= K < hi, within the half width"""
+    c = U["crosstalk"]; q = tm[(tm.k_m >= lo) & (tm.k_m < hi)]; P = xy(ra, dec); out = np.zeros(len(P), bool)
+    if len(q):
+        # true offsets: the declination of the pair sets the cosine, not the fixed one of xy()
+        f = np.cos(np.radians(q.dec.values)) / C0; d = (n + half) * c["step_arcsec"]; Q = xy(q.ra, q.dec); w = c["half_width_arcsec"]
+        for ox, oy in ((d, 0), (-d, 0), (0, d), (0, -d)):
+            out |= cKDTree(np.c_[Q[:, 0] + ox / f, Q[:, 1] + oy]).query(P, distance_upper_bound=w)[0] < w
+    return out
+
+
+def change(x, e, sig, U, single=None, summ=None, group=None):
     """state of each source against epoch e: +1 brightened, -1 faded, 0 no change; and tier (A, B or '')"""
     k, b, err = x[f"k{e}"], x[f"b{e}"], x[f"e{e}"].fillna(.1); s = x.s if single is None else single; y = x.y if summ is None else summ
     tot = np.hypot(sig(k.clip(11.5, 19)), err); up = (s <= k - U["change_mag"]) & (s <= U["bright_side_max_k"]) & (s >= U["roman_bright_limit_k"]) & (k - s >= U["nsigma"] * tot)
     dn = (y >= k + U["change_mag"]) & k.between(U["ukidss_bright_limit_k"], U["bright_side_max_k"]) & (y - k >= U["nsigma"] * tot)
+    fl = lambda z: 10 ** (-.4 * z); dg = (x.g if group is None else group) - x[f"gu{e}"]; a, b_ = U["group"]["ratio"]; ru, rd = dg / (fl(s) - fl(k)).where(up), dg / (fl(y) - fl(k)).where(dn)  # amendment A2: the group as a whole must have changed by the same flux
+    second = x.j.notna() | x.h.notna() | x[f"k{3 - e}"].notna(); up &= ru.between(a, b_); dn &= rd.between(a, b_) & second
     st = np.where(up, 1, np.where(dn, -1, 0)); agree = np.where(up, x.ds, x.dy) <= U["exposure_agree_mag"]
     A = b.isin([0, *U["tierA_bits"]]); B = b.isin(U["tierB_bits"]); tier = np.where(~(A | B) | k.isna() | x.bad, "", np.where(A & (x.n >= 2) & agree, "A", "B"))
     return st, tier
@@ -62,11 +80,22 @@ def drop_disagreeing(x, st, tier, e, P=None):
     return st
 
 
-def run(U, x, tm, halo, sig):
-    """all sources with their state for both epochs"""
-    x = x.copy(); x["clear"] = halo_mask(x.ra, x.dec, tm, halo)
-    for e in (1, 2):
-        st, tier = change(x, e, sig[e], U); st = drop_disagreeing(x, st, tier, e); x[f"st{e}"] = np.where((tier != "") & x.clear, st, 0); x[f"t{e}"] = tier
+def gaia_fast(x, gaia, epoch, U):
+    """True where a Gaia star above the proper motion limit lay within 1 arcsec of the source at the given year"""
+    g = gaia[np.hypot(gaia.pmra, gaia.pmdec) > U["pm_max_mas_yr"]]; dt = epoch - g.ref_epoch; a = g.ra + g.pmra * dt / 3.6e6 / np.cos(np.radians(g.dec)); d = g.dec + g.pmdec * dt / 3.6e6
+    return cKDTree(xy(a, d)).query(xy(x.ra, x.dec))[0] < 1.0
+
+
+def run(U, x, tm, halo, sig, gaia, xt):
+    """all sources with their state for both epochs; movers (amendment A2) get state 0 and are counted in 'mover'"""
+    x = x.copy(); x["clear"] = halo_mask(x.ra, x.dec, tm, halo); x["xt"] = np.any([xtalk_hits(x.ra, x.dec, tm, lo, hi, n, U) for lo, hi, n in xt] + [np.zeros(len(x), bool)], axis=0); x["clear"] &= ~x.xt; P = xy(x.ra, x.dec); x["mover"] = False
+    for e, year in ((1, 2006.5), (2, 2011.0)):
+        st, tier = change(x, e, sig[e], U); st = drop_disagreeing(x, st, tier, e); st = np.where((tier != "") & x.clear, st, 0); gone = np.flatnonzero((st < 0) & x[f"mv{e}"].notna().values); mv = np.zeros(len(x), bool); mv[gone] = True; up = np.flatnonzero(st > 0)
+        if len(gone) and len(up):  # a mover that arrived on another star makes that one look brighter
+            T = cKDTree(P[gone]); kg = x[f"k{e}"].values[gone]
+            for a, J in zip(up, T.query_ball_point(P[up], U["partner_radius_arcsec"])):
+                mv[a] = any(abs(kg[b] - x.s.values[a]) <= U["partner_mag"] for b in J)
+        mv |= (st != 0) & gaia_fast(x, gaia, year, U); x["mover"] |= mv; x[f"st{e}"] = np.where(mv, 0, st); x[f"t{e}"] = tier
     return x
 
 
@@ -91,7 +120,14 @@ if __name__ == "__main__":
         for hi, r in res:
             inside |= D[hi] < r
         print("left outside halos:", (~inside).sum(), "changed", o[~inside].sum()); sys.exit()
-    halo = json.load(open(hf)); X = run(U, x, tm, halo, sig); X["prime"] = (X.prim == 0) | (X.prim == X.fs)
+    if mode == "xtalk":  # which steps from which stars leave false images: K sources of UKIDSS, clear of halos, far from listed young stars, that Roman does not show; counts only
+        halo = json.load(open(hf)); res = []; k = x.k1.fillna(x.k2); q = x[(x.dyoung > 60) & k.between(12, 17) & halo_mask(x.ra, x.dec, tm, halo)]; o = (q.y > k[q.index] + 1).values; print("sources", len(q), "without their light in Roman", int(o.sum()))
+        for lo, hi in ((-10, 6), (6, 7), (7, 8), (8, 9), (9, 10), (10, 11), (11, 12)):
+            for n in range(1, U["crosstalk"]["n_max"] + 1):
+                h, c = xtalk_hits(q.ra, q.dec, tm, lo, hi, n, U), xtalk_hits(q.ra, q.dec, tm, lo, hi, n, U, .5); a, b = o[h].mean() if h.any() else 0, o[c].mean() if c.any() else 0; use = o[h].sum() >= U["crosstalk"]["min_changed"] and a > U["crosstalk"]["rate_factor"] * max(b, o.mean())
+                res += [[lo, hi, n]] if use else []; print(f"K {lo} to {hi} step {n}: {int(o[h].sum())} of {int(h.sum())}, half-way control {int(o[c].sum())} of {int(c.sum())}", "MASK" if use else "")
+        json.dump(res, open(hf.parent / "xtalk.json", "w")); sys.exit()
+    halo = json.load(open(hf)); xt = json.load(open(hf.parent / "xtalk.json")); gaia = pd.read_csv(sys.argv[10]); X = run(U, x, tm, halo, sig, gaia, xt); X["prime"] = (X.prim == 0) | (X.prim == X.fs)
     pos = xy(X.ra, X.dec); ch = ((X.st1 != 0) | (X.st2 != 0)).values
     # G1
     T = cKDTree(pos); G1 = []
@@ -106,6 +142,8 @@ if __name__ == "__main__":
         k = X[f"k{e}"]; hk = X.h - k; q = (X[f"t{e}"] == "A") & X.clear & X.prime & k.between(*od["k"]) & (X.j - X.h < od["jh_max"]) & (hk < od["hk_max"]); o = q & (X.dyoung > od["min_sep_young_arcsec"]); n = q & (X.dyoung <= od["min_sep_young_arcsec"])
         print(f"G2 epoch {e}: ordinary {o.sum()} changed {(X[f'st{e}'][o] != 0).sum()} (up {(X[f'st{e}'][o] > 0).sum()}, down {(X[f'st{e}'][o] < 0).sum()}); within 60 arcsec of listed young stars {n.sum()} changed {(X[f'st{e}'][n] != 0).sum()}"); tot += o.sum(); bad += (X[f"st{e}"][o] != 0).sum()
     print("G2 rate %.2e of %d ->" % (bad / max(tot, 1), tot), "FAIL (too few stars)" if tot < 20000 else "PASS" if bad / tot <= U["gate"]["ordinary_false_max"] else "FAIL")
+    dt = 2008. - gaia.ref_epoch; pm = np.hypot(gaia.pmra, gaia.pmdec); dg, ig = T.query(xy(gaia.ra + gaia.pmra * dt / 3.6e6 / np.cos(np.radians(gaia.dec)), gaia.dec + gaia.pmdec * dt / 3.6e6)); sg = X.iloc[np.minimum(ig, len(X) - 1)]
+    q = (dg < .5) & (pm > 65).values & (pm < 180).values & sg.k1.between(12.5, 16).values & (sg.t1 == "A").values & sg.clear.values; print("movers set aside:", int(X.mover.sum()), "| control: Gaia stars of 65 to 180 mas/yr", int(q.sum()), "recognised", int(sg.mover.values[q].sum()), "left as a change", int((sg.st1.values[q] != 0).sum()))
     # G3: plant at listed young stars
     lo, hi = U["gate"]["planted_k"]; d, i = T.query(xy(young.ra, young.dec), distance_upper_bound=1.0); rng = np.random.default_rng(3); found = {}; near_all = T.query_ball_point(xy(young.ra, young.dec), 1.0); N = 0; F = {1: 0, -1: 0}; why = {}
     for J in near_all:
@@ -115,9 +153,9 @@ if __name__ == "__main__":
         N += 1; s = s.iloc[[int(np.argmin(s.k1.values))]]
         for sg in (1, -1):
             fk = 10 ** (-.4 * s.k1.values); fn = fk * 10 ** (.4 * sg * U["gate"]["planted_mag"]); other = np.maximum(10 ** (-.4 * s.y.values) - 10 ** (-.4 * s.s.values) * s.w1.fillna(1).values, 0)
-            ss = pd.Series(-2.5 * np.log10(fn), s.index); yy = pd.Series(-2.5 * np.log10(fn * s.w1.fillna(1).values + other), s.index); st, tier = change(s, 1, sig[1], U, ss, yy); ok = bool(st[0] == sg and tier[0] != "" and s.clear.iloc[0] and s.s.iloc[0] < FAINT); F[sg] += ok
+            ss = pd.Series(-2.5 * np.log10(fn), s.index); yy = pd.Series(-2.5 * np.log10(fn * s.w1.fillna(1).values + other), s.index); gg = s.g - 10 ** (-.4 * s.s) * (s.s < FAINT) + fn; st, tier = change(s, 1, sig[1], U, ss, yy, gg); ok = bool(st[0] == sg and tier[0] != "" and s.clear.iloc[0] and s.s.iloc[0] < FAINT); F[sg] += ok
             if not ok:
-                c = "UKIDSS flag" if tier[0] == "" else "halo" if not s.clear.iloc[0] else "no Roman source" if s.s.iloc[0] >= FAINT else "blend" if sg < 0 else "other (too bright, scatter)"; why[(sg, c)] = why.get((sg, c), 0) + 1
+                c = "UKIDSS flag" if tier[0] == "" else "halo" if not s.clear.iloc[0] else "no Roman source" if s.s.iloc[0] >= FAINT else "too bright" if sg > 0 and ss.iloc[0] < U["roman_bright_limit_k"] else "blend" if sg < 0 else "other (group, scatter)"; why[(sg, c)] = why.get((sg, c), 0) + 1
     fr = (F[1] + F[-1]) / max(2 * N, 1); print("G3 planted at", N, "young stars: brighter found %.2f, fainter found %.2f, mean %.2f ->" % (F[1] / max(N, 1), F[-1] / max(N, 1), fr), "PASS" if fr >= U["gate"]["planted_found_min"] else "FAIL", why)
     print("counts only: sources", len(X), "changed: tier A", int((((X.st1 != 0) & (X.t1 == "A")) | ((X.st2 != 0) & (X.t2 == "A"))).sum()), "any tier", int(ch.sum()))
     X.to_parquet(O / "states.parquet")

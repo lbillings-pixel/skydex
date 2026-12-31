@@ -14,6 +14,8 @@
  "ukidss_aperture_radius_arcsec": 1.0,
  "exposure_agree_mag": 0.15,
  "zp_k_range": [12.5, 16.0],
+ "group": {"radius_arcsec": 3.0, "ratio": [0.5, 2.0]},
+ "crosstalk": {"step_arcsec": 51.2, "half_width_arcsec": 3.0, "n_max": 8, "rate_factor": 3.0, "min_changed": 3},
  "partner_radius_arcsec": 4.0,
  "partner_mag": 0.5,
  "pm_max_mas_yr": 100.0,

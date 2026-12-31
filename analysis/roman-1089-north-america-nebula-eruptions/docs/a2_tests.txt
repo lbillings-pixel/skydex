@@ -1,0 +1,26 @@
+== class rules on listed young stars and ordinary field stars (classes.py test)
+{'': 3007, 'SEIP': 2528, 'GLIMPSE360': 877}
+listed young stars: 3412, inside the outline 0.761; Spitzer usable 1770, excess 0.5531; WISE usable 2221, excess 0.1031; median E(H-K) 0.19
+ordinary field stars: 3000, inside the outline 0.146; Spitzer usable 1231, excess 0.0041; WISE usable 2656, excess 0.0000; median E(H-K) 0.04
+field stars inside the outline: 437, inside the outline 1.000; Spitzer usable 366, excess 0.0000; WISE usable 384, excess 0.0000; median E(H-K) 0.18
+
+== planted changes, calibration detector, whole pipeline after matching
++1.2 K 12.6-14.0 planted 52 found 0.98 missed: new value fainter than 16.5 0
++1.2 K 14.0-15.4 planted 150 found 0.93 missed: new value fainter than 16.5 0
++1.2 K 15.4-17.4 planted 149 found 0.35 missed: new value fainter than 16.5 93
++1.5 K 12.6-14.0 planted 52 found 0.98 missed: new value fainter than 16.5 0
++1.5 K 14.0-15.4 planted 150 found 0.97 missed: new value fainter than 16.5 1
++1.5 K 15.4-17.4 planted 149 found 0.35 missed: new value fainter than 16.5 93
+-1.2 K 12.6-14.0 planted 45 found 0.98 missed: new value fainter than 16.5 0
+-1.2 K 14.0-15.4 planted 150 found 0.97 missed: new value fainter than 16.5 0
+-1.2 K 15.4-17.4 planted 149 found 0.93 missed: new value fainter than 16.5 0
+-1.5 K 12.6-14.0 planted 39 found 0.97 missed: new value fainter than 16.5 0
+-1.5 K 14.0-15.4 planted 150 found 0.97 missed: new value fainter than 16.5 0
+-1.5 K 15.4-17.4 planted 149 found 0.97 missed: new value fainter than 16.5 0
+
+== planted movers (1.2 to 3.5 arcsec), calibration detector
+moved stars in the detector 188 usable 179 called mover 41 left as change 0 neither 138
+not moved 2371 called mover 0 change 1
+Empty DataFrame
+Columns: [k1, s, y, shift, mv1, st1, b1, nnear]
+Index: []

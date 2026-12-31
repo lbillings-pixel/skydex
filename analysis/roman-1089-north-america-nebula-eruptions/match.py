@@ -53,15 +53,28 @@ for f in sorted(ROM.glob(f"*{part}*.parquet")):
             b = J[h][np.argmax(fl[J[h]])]; one[a] = b; wone[a] = w[J == b][0]
     mag = lambda z: np.where(z > 0, 31.4 - 2.5 * np.log10(np.maximum(z, 1e-9)), np.nan); has = one >= 0; f1 = np.where(has, fl[one], 0)
     M = pd.DataFrame(dict(uid=ix, f1=f1, fsum=syn, w1=wone, gof=np.where(has, r.gof.values[one], np.nan), ext=has & r.ext.values[one], psf=has & r.psf.values[one], pf=np.where(has, r.pf.values[one], 0),
-                          sep=np.where(has, np.hypot(*(pr[one] - ps).T), np.nan), rra=np.where(has, r.ra.values[one], np.nan), rdec=np.where(has, r.dec.values[one], np.nan), edge=e[s], nnear=[len(J) for J in near]))
+                          sep=np.where(has, np.hypot(*(pr[one] - ps).T), np.nan), rra=np.where(has, r.ra.values[one], np.nan), rdec=np.where(has, r.dec.values[one], np.nan), edge=e[s], nnear=[len(J) for J in near], g3=[fl[J].sum() for J in T.query_ball_point(ps, U["group"]["radius_arcsec"])]))
     zp = []
     for kk, bb in (("k1", "b1"), ("k2", "b2")):
         z = (mag(syn) - x[kk].values)[(x[kk].between(*zpr) & x[bb].isin(OK)).values & has]; z = z[np.isfinite(z)]
         md = np.median(z) if len(z) >= 15 else np.nan; zp += [md, 1.4826 * np.median(np.abs(z - md)) if len(z) >= 15 else np.nan, len(z)]
     zz = np.nanmean([zp[0], zp[3]]) if np.isfinite([zp[0], zp[3]]).any() else 1.94
+    # movers (amendment A2): for a source whose sum is fainter by 0.9 mag or more, the nearest Roman source within the partner radius, within partner_mag of the UKIDSS value,
+    # that has no UKIDSS K source of that epoch within the "single" radius of its own place: the same star, moved
+    allu = u.iloc[uo[np.searchsorted(ud, V[:, 1].min() - .01):np.searchsorted(ud, V[:, 1].max() + .01)]]; pa = P(allu.ra, allu.dec); near_b = (np.abs(pa) < 420).all(1); allu, pa = allu[near_b], pa[near_b] + off
+    for e_, kk in ((1, "k1"), (2, "k2")):
+        k_ = x[kk].values; M[f"mv{e_}"] = np.nan; h = allu[kk].notna().values; c_ = np.flatnonzero((np.where(syn > 0, mag(syn) - zz, 99) >= k_ + .9) & (k_ < U["bright_side_max_k"] + .5))
+        if len(c_) and h.any():
+            TT = cKDTree(pa[h]); mr = mag(fl) - zz; mv = np.full(n, np.nan)
+            for a in c_:
+                J = np.array(T.query_ball_point(ps[a], U["partner_radius_arcsec"]), int); J = J[np.abs(mr[J] - k_[a]) <= U["partner_mag"]] if len(J) else J
+                if len(J):
+                    J = J[TT.query(pr[J])[0] > U["single_radius_arcsec"]]
+                if len(J):
+                    mv[a] = np.hypot(*(pr[J] - ps[a]).T).min()
+            M[f"mv{e_}"] = mv
     # Roman sources bright enough to be "appeared", with their distance to the nearest UKIDSS K source of each epoch and the UKIDSS coverage around them
     B = np.flatnonzero((mag(fl) - zz < U["appeared_max_k"] + .3) & (edge(pr, P(V[:, 0], V[:, 1])) > 3)); A = r.iloc[B][["ra", "dec", "fl", "gof", "ext", "psf", "pf", "label"]].copy()
-    allu = u.iloc[uo[np.searchsorted(ud, V[:, 1].min() - .01):np.searchsorted(ud, V[:, 1].max() + .01)]]; pa = P(allu.ra, allu.dec); near_b = (np.abs(pa) < 420).all(1); allu, pa = allu[near_b], pa[near_b] + off
     for e_, kk in ((1, "k1"), (2, "k2")):
         h = allu[kk].notna().values; A[f"d{e_}"] = np.nan; A[f"cov{e_}"] = 0; A[f"kb{e_}"] = np.nan
         if h.sum() > 10 and len(B):

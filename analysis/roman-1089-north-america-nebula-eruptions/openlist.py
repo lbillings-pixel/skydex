@@ -27,7 +27,10 @@ for e in (1, 2):
     for i, j in sorted(cKDTree(P).query_pairs(.4)):
         lab[lab == lab[j]] = lab[i]
     h = q.groupby(lab).agg(ra=("ra", "median"), dec=("dec", "median"), k26=("k", "median"), dk=("k", lambda s: s.max() - s.min()), n=("k", "size"), ext=("ext", "mean"), gof=("gof", "median")).reset_index(drop=True); h["epoch"] = e; ap.append(h[h.n >= 2])
-ap = pd.concat(ap, ignore_index=True) if ap else pd.DataFrame(columns=["ra", "dec", "k26", "dk", "n", "ext", "gof", "epoch"]); ap = ap[halo_mask(ap.ra, ap.dec, tm, halo)]; ap["tier"] = np.where(ap.dk <= U["exposure_agree_mag"], "A", "B"); ap["kind"] = "appeared"
+ap = pd.concat(ap, ignore_index=True) if ap else pd.DataFrame(columns=["ra", "dec", "k26", "dk", "n", "ext", "gof", "epoch"]); ap = ap[halo_mask(ap.ra, ap.dec, tm, halo)]; mvr = X[X.mover]; Tm = cKDTree(xy(mvr.ra, mvr.dec)) if len(mvr) else None
+if Tm is not None and len(ap):  # the new place of a star already recognised as a mover
+    km = mvr[["k1", "k2"]].mean(axis=1).values; ap = ap[[not any(abs(km[b] - k) <= U["partner_mag"] for b in J) for J, k in zip(Tm.query_ball_point(xy(ap.ra, ap.dec), U["partner_radius_arcsec"]), ap.k26)]]
+ap["tier"] = np.where(ap.dk <= U["exposure_agree_mag"], "A", "B"); ap["kind"] = "appeared"
 D = pd.concat([c, ap], ignore_index=True); D["prio"] = (D.tier != "A") * 2 + (D.kind == "appeared"); D = D.sort_values("prio").reset_index(drop=True); P = xy(D.ra, D.dec); lab = np.arange(len(D))
 for i, j in sorted(cKDTree(P).query_pairs(1.0)):
     lab[lab == lab[j]] = lab[i]
