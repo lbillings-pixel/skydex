@@ -16,10 +16,10 @@ def roman(f):
     """sources of one exposure: position, magnitude (PSF, else 0.4 arcsec aperture shifted to PSF scale), quality"""
     t = pq.read_table(f); m = t.schema.metadata; r = t.to_pandas()
     a = r.ra_psf.where(np.isfinite(r.ra_psf) & np.isfinite(r.dec_psf), r.ra); d = r.dec_psf.where(np.isfinite(r.ra_psf) & np.isfinite(r.dec_psf), r.dec)
-    psf = r.psf_flux.where(np.isfinite(r.ra_psf) & (r.psf_flux > 0)); g = (psf / r.aper04_flux)[(r.aper04_flux > 5e3) & np.isfinite(psf)].median()
+    psf = r.psf_flux.where(np.isfinite(r.ra_psf) & (r.psf_flux > 0)); br = (r.aper04_flux > 5e3) & np.isfinite(psf) & (r.aper08_flux > 0); g = (psf / r.aper04_flux)[br].median(); g8 = (psf / r.aper08_flux)[br].median()
     fl = psf.where(psf.notna(), r.aper04_flux * g); k = np.isfinite(a) & np.isfinite(d) & (fl > 0)
     s = m[b"roman.meta.wcsinfo.s_region"].decode(); v = np.array(list(map(float, s.split("ICRS")[1].split()))).reshape(-1, 2)
-    return pd.DataFrame(dict(ra=a, dec=d, fl=fl, psf=psf.notna(), gof=r.psf_gof, ext=r.is_extended, pf=r.psf_flags, imf=r.image_flags, wf=r.warning_flags, label=r.label))[k].reset_index(drop=True), v
+    return pd.DataFrame(dict(ra=a, dec=d, a8=(r.aper08_flux * g8).fillna(0), fl=fl, psf=psf.notna(), gof=r.psf_gof, ext=r.is_extended, pf=r.psf_flags, imf=r.image_flags, wf=r.warning_flags, label=r.label))[k].reset_index(drop=True), v
 
 
 def edge(P, V):
@@ -44,15 +44,16 @@ for f in sorted(ROM.glob(f"*{part}*.parquet")):
     bright = np.flatnonzero(fl > 10 ** (.4 * (31.4 - 1.94 - zpr[1] - .7))); TB = cKDTree(pr[bright])
     for lim in (1.0, .4, .3):
         d, i = TB.query(pu[g] + off); m = d < lim; off = off + np.median(pr[bright[i[m]]] - (pu[g][m] + off), 0)
-    ps = pu + off; near = T.query_ball_point(ps, rs); n = len(x); one = np.full(n, -1); syn = np.zeros(n); wone = np.zeros(n)
+    ps = pu + off; near = T.query_ball_point(ps, rs); n = len(x); one = np.full(n, -1); syn = np.zeros(n); wone = np.zeros(n); a8 = np.zeros(n); ra8 = r.a8.values
     for a, J in enumerate(near):
         if not J:
             continue
-        J = np.asarray(J); dd = np.hypot(*(pr[J] - ps[a]).T); w = np.interp(dd, og, wg); syn[a] = (fl[J] * w).sum(); h = dd < U["single_radius_arcsec"]
+        J = np.asarray(J); dd = np.hypot(*(pr[J] - ps[a]).T); w = np.interp(dd, og, wg); syn[a] = (fl[J] * w).sum(); h = dd < ap; a8[a] = (ra8[J[h]] * w[h]).max() if h.any() else 0  # light in 0.8 arcsec, on the PSF scale of stars (A5)
+        h = dd < U["single_radius_arcsec"]
         if h.any():
             b = J[h][np.argmax(fl[J[h]])]; one[a] = b; wone[a] = w[J == b][0]
     mag = lambda z: np.where(z > 0, 31.4 - 2.5 * np.log10(np.maximum(z, 1e-9)), np.nan); has = one >= 0; f1 = np.where(has, fl[one], 0)
-    M = pd.DataFrame(dict(uid=ix, f1=f1, fsum=syn, w1=wone, gof=np.where(has, r.gof.values[one], np.nan), ext=has & r.ext.values[one], psf=has & r.psf.values[one], pf=np.where(has, r.pf.values[one], 0),
+    M = pd.DataFrame(dict(uid=ix, f1=f1, fsum=syn, a8=a8, w1=wone, gof=np.where(has, r.gof.values[one], np.nan), ext=has & r.ext.values[one], psf=has & r.psf.values[one], pf=np.where(has, r.pf.values[one], 0),
                           sep=np.where(has, np.hypot(*(pr[one] - ps).T), np.nan), rra=np.where(has, r.ra.values[one], np.nan), rdec=np.where(has, r.dec.values[one], np.nan), edge=e[s], nnear=[len(J) for J in near], g3=[fl[J].sum() for J in T.query_ball_point(ps, U["group"]["radius_arcsec"])]))
     zp = []
     for kk, bb in (("k1", "b1"), ("k2", "b2")):

@@ -56,3 +56,14 @@ A4. After the UKIDSS table was downloaded, before it was compared with Roman any
 - The K images are of 2005.8 to 2006.6 and of 2010.5 to 2012.8. Of 265 frame sets, 243 have both epochs, 22 only one; in 53 of them the archive's "epoch 1" is the later one. "Epoch 1" and "epoch 2" in the code are only names.
 - The selection treats each epoch by itself, so it does not change. Two steps used fixed years and now use the real date: the place of a fast Gaia star (`select_k.py`), and the choice of the UKIDSS image shown to the reviewer (`images.py`). Every date on the page comes from this table.
 - UKIDSS table used: DR11PLUS gpsSource from the Edinburgh archive, all boxes delivered; the Cape Town copy was not needed.
+
+A5. After Roman and UKIDSS were matched, before any gate was run and before the halo and crosstalk limits were fixed. Seen before writing this: grouped counts of sources more than 60 arcsec from every listed young star
+(`halo_look.py`, `rate_look.py`, outputs in `a5_tests.txt`). No single object, and nothing within 60 arcsec of a listed young star, was looked at.
+- Galaxies looked like fades. Of 3060 changes among these sources away from bright stars (each UKIDSS epoch counted by itself, here and below), 3013 were fades, red (median H-K 0.95), and in 2406 the other UKIDSS epoch agreed within 0.3 mag. They are extended: 1914 of 8917 sources that both surveys call extended "changed",
+  against 298 of 911047 that both call stars (48 of 655389 in tier A). The Roman point-source flux leaves out most of a galaxy's light. G2 would not have shown this, because its stars have H-K below 0.6.
+  Now a fade must also hold for the light within 0.8 arcsec (aper08_flux on the scale of stars, column a8 of `match.py`). Extended sources are not thrown out: a young star with a nebula is still used, but its light must really be gone. In G3 the light around the star stays when a change is planted.
+- A UKIDSS detection classed as noise (class 0) is not used: 133 of 3541 "changed".
+- Halo limits. A1 measures them from the change rate by distance. The first run gave 60 arcsec for every class from K 5 to 11 and left 229089 of 798568 stars, because the camera crosstalk of A2 (51.2 arcsec) falls in that ring.
+  Now places where crosstalk may fall (all 8 steps of every star with K below 11) are left out when the halo is measured, and "change" is the change of the rules, not the bare difference in magnitude. The thresholds of A1 (3 times the rate far away, more than 0.2%) stay.
+- Planted changes on the calibration detector (DR11, every copy of the star changed): 0.91 to 1.00 found for K 12.6 to 15.4; fades 0.94 to 1.00 over the whole range; none is lost to the 0.8 arcsec rule.
+- Also printed at the gate, not required: the change rate of red sources (H-K 0.6 or more) more than 60 arcsec from listed young stars, because the candidates are red and G2 does not cover them.
