@@ -93,3 +93,10 @@ A8. AFTER THE LIST WAS OPENED (once, after gate run 3: 622 stars, `list_opened.c
   (`appeared.py`: UKIDSS only 130, UKIDSS and 2MASS 94, 2MASS only 7). These stars did not appear; one epoch of the UKIDSS catalogue lacks them. They are set apart (`gaps.csv`, `mainlist.py`) and not counted.
   A real star that was faint only at that one epoch would be lost here; this was not followed up.
 - The other 31 "appeared" sources and all 360 brighter and fainter ones stay: 391 stars go on to the classes and the images. None of the 262 is within 1 arcsec of a listed young star.
+
+A9. After the list was opened, before any image was seen. Classes used here are preliminary (young star lists, Spitzer and WISE colours, SIMBAD; no light curves yet).
+- The remaining 31 "appeared" sources were looked up in Roman's F184 and F106 catalogues (`other_filters.py`): 31 are in all three filters, so they are real sources and not faults of the F213 images.
+- Fault in the code, not a new rule: the pre-registration excludes stars with a Gaia motion above 100 mas/yr, but the code tested only the UKIDSS places, not the Roman place of "appeared" sources. The rule is now applied at Roman's date and at both UKIDSS dates to all 391 stars (`image_order.py`).
+  It removes 8, all "appeared", K 12.2 to 13.3, moving 140.5 to 279.0 mas/yr (`movers.csv`): stars that moved, not eruptions. 383 stars are left.
+- Order of the images. A2 allows 60 and says tier A first, but tier A alone has more than 60 stars and A2 gives no order within it. The claim is about likely young stars, so they come first, both tiers (45); then "appeared" sources that are point-like in at least half of their Roman exposures, brightest first (15): 60 in all.
+  The other 323 are listed as "not looked at" and are in no claim. Light curves can only move a star from "likely young" to "likely giant", so they cannot add a star that was left out here.

@@ -1,13 +1,13 @@
 """Blind image check (prereg.md, 'After the list is opened' 2; details in amendment A2).
 usage: images.py plan <list.csv> <states.parquet> <match dir> <F213 catalogue dir> <plan.json>
-       images.py ukidss <loop/tools> <plan.json> <cutout dir>
+       images.py ukidss <loop/tools> <plan.json> <cutout dir> <data dir>
        images.py roman <loop/tools> <plan.json> <cutout dir>
        images.py panels <plan.json> <cutout dir> <out dir> <key.json>"""
-import glob, json, re, sys, time, urllib.parse
+import glob, json, re, sys, time, urllib.error, urllib.parse
 from pathlib import Path
 import numpy as np
 HALF, STEP, SEE = 6.0, .1, .85     # half side of a panel, pixel step, UKIDSS image width (arcsec)
-G = np.arange(-HALF, HALF + 1e-6, STEP); C0 = np.cos(np.radians(44.3)); WSA = "http://wsa.roe.ac.uk:8080/wsa/"
+G = np.arange(-HALF, HALF + 1e-6, STEP); C0 = np.cos(np.radians(44.3))
 
 
 def fit(c, ra, de):
@@ -45,32 +45,50 @@ def plan(lst, states, mdir, cdir, out):
         e = int(r.epoch) if r.kind == "appeared" else (1 if r.st1 != 0 else 2); b = exposure(r.ra, r.dec)
         if b is None:
             print("no exposure for", r.id); continue
-        nr = X[X[f"k{e}"].notna() & (np.hypot((X.ra - r.ra) * C0, X.dec - r.dec) < .02)]; yr = float(nr[f"y{e}"].iloc[np.argmin(np.hypot((nr.ra - r.ra) * C0, nr.dec - r.dec))])  # date of the K epoch (A4), from the nearest UKIDSS source
-        P.append(dict(kind="candidate", id=r.id, ra=float(r.ra), dec=float(r.dec), epoch=e, year=yr, file=Path(b[1]).stem, fit=b[2], zp=float(Z[Path(b[1]).name]), edge=b[0]))
+        nr = X[X[f"k{e}"].notna() & (np.hypot((X.ra - r.ra) * C0, X.dec - r.dec) < .02)]; nr = nr.iloc[np.argmin(np.hypot((nr.ra - r.ra) * C0, nr.dec - r.dec))]; yr, fs = float(nr[f"y{e}"]), int(nr.fs)  # date of the K epoch (A4), from the nearest UKIDSS source
+        P.append(dict(kind="candidate", id=r.id, ra=float(r.ra), dec=float(r.dec), epoch=e, year=yr, fs=fs, file=Path(b[1]).stem, fit=b[2], zp=float(Z[Path(b[1]).name]), edge=b[0]))
         # control: an unchanged tier A star of the same exposure area, close in magnitude to the old or the new brightness of the candidate
         old = r[f"k{e}"] if r.kind != "appeared" else np.nan; want = [v for v in (old, r.k26) if np.isfinite(v) and v < 18]; want = float(rng.choice(want)); q = X[(X[f"t{e}"] == "A") & (X[f"d{e}"] < .15) & (X.st1 == 0) & (X.st2 == 0) & (np.hypot((X.ra - r.ra) * C0, X.dec - r.dec) < .06) & ~X.index.isin(used)]
         q = q.iloc[np.argsort((q[f"k{e}"] - want).abs().values)[:8]]; j = int(rng.choice(q.index.values)); used.add(j); s = X.loc[j]; b = exposure(s.ra, s.dec)
         if b:
-            P.append(dict(kind="control", id=f"C{j}", ra=float(s.ra), dec=float(s.dec), epoch=e, year=float(s[f"y{e}"]), file=Path(b[1]).stem, fit=b[2], zp=float(Z[Path(b[1]).name]), edge=b[0]))
+            P.append(dict(kind="control", id=f"C{j}", ra=float(s.ra), dec=float(s.dec), epoch=e, year=float(s[f"y{e}"]), fs=int(s.fs), file=Path(b[1]).stem, fit=b[2], zp=float(Z[Path(b[1]).name]), edge=b[0]))
     json.dump(P, open(out, "w"), indent=1); print({k: sum(p["kind"] == k for p in P) for k in ("candidate", "control")}, "Roman images", len({p["file"] for p in P}))
 
 
-def ukidss(tools, pf, cd):
-    """every K stack at each place from the archive's own image list; raw lists kept"""
+def ukidss(tools, pf, cd, data):
+    """the K image of the epoch of the change at each place: cut-out by file name and pixel range (the archive's image search answered 404 on 2026-12-31).
+    data: directory with mergelog_*.csv and multiframe_*.csv of getkdates.py; the astrometry of each image comes from the table CurrentAstrometry"""
+    import csv, gzip, io
+    from astropy.wcs import WCS
     sys.path.insert(0, tools); import fetch
-    P = json.load(open(pf)); cd = Path(cd); cd.mkdir(parents=True, exist_ok=True)
+    P = json.load(open(pf)); cd = Path(cd); cd.mkdir(parents=True, exist_ok=True); rd = lambda t: [{k.strip().lower(): v.strip() for k, v in r.items()} for r in csv.DictReader(io.StringIO(t))]
+    G = {r["framesetid"]: r for f in glob.glob(data + "/mergelog_*.csv") for r in rd(open(f).read())}; F = {r["multiframeid"]: r["filename"].split(":")[-1] for f in glob.glob(data + "/multiframe_*.csv") for r in rd(open(f).read())}
+    ids = sorted({G[str(p["fs"])][f"k_{p['epoch']}mfid"] for p in P}); A = {}
+    for a in range(0, len(ids), 40):
+        f = Path(data) / f"astrom_{ids[a]}_{len(ids[a:a + 40])}.csv"
+        if not f.exists():
+            q = f"SELECT multiframeID,extNum,crvalX,crvalY,crpixX,crpixY,cd11,cd12,cd21,cd22,pv21,pv22,pv23 FROM UKIDSSDR11PLUS.CurrentAstrometry WHERE multiframeID IN ({','.join(ids[a:a + 40])})"; b = fetch.get("http://tap.roe.ac.uk/wsa/sync?" + urllib.parse.urlencode({"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q}), timeout=180)
+            if b"multiframeID" not in b[:200]:
+                raise SystemExit("BAD REPLY " + b[:300].decode("utf-8", "replace"))
+            f.write_bytes(b); time.sleep(1)
+        A.update({(r["multiframeid"], r["extnum"]): r for r in rd(f.read_text())})
+    bad = 0
     for n, p in enumerate(P):
-        L = cd / f"u{n}.html"
-        if not L.exists():
-            q = dict(database="UKIDSSDR11PLUS", programmeID="102", ra=f"{p['ra']:.6f}", dec=f"{p['dec']:.6f}", sys="J", filterID="5", xsize="1", ysize="1", obsType="object", frameType="stack", mfid="", rows="100")
-            L.write_bytes(fetch.get(WSA + "GetImage?" + urllib.parse.urlencode(q), timeout=180)); time.sleep(1)
-        u = sorted(set(re.findall(r'href="(http[^"]*getImage\.cgi\?[^"]+|http[^"]*getFImage[^"]+)"', L.read_text("utf-8", "replace"))))
-        for m, a in enumerate(u):
-            f = cd / f"u{n}_{m}.fits"
-            if not f.exists():
-                b = fetch.get(a.replace("&amp;", "&").replace("getImage.cgi", "getFImage.cgi"), timeout=180); f.write_bytes(b); time.sleep(1)
-        print(n, p["kind"], len(u), "K images", flush=True)
-    print("DONE", flush=True)
+        g = G[str(p["fs"])]; m, x = g[f"k_{p['epoch']}mfid"], g[f"k_{p['epoch']}enum"]; r = A[(m, x)]; o = cd / f"u{n}_0.fits"
+        if o.exists():
+            continue
+        w = WCS(naxis=2); v = lambda k: float(r[k]); w.wcs.ctype = ["RA---ZPN", "DEC--ZPN"]; w.wcs.crval = [v("crvalx"), v("crvaly")]; w.wcs.crpix = [v("crpixx"), v("crpixy")]; w.wcs.cd = [[v("cd11"), v("cd12")], [v("cd21"), v("cd22")]]; w.wcs.set_pv([(2, 1, v("pv21")), (2, 2, v("pv22")), (2, 3, v("pv23"))])
+        px, py = (int(round(float(q))) for q in w.all_world2pix(p["ra"], p["dec"], 1)); h = 45
+        try:
+            b = fetch.get("http://wsa.roe.ac.uk/cgi-bin/getFImage.cgi?" + urllib.parse.urlencode(dict(file=F[m], mfid=m, extNo=x, lx=max(px - h, 1), hx=px + h, ly=max(py - h, 1), hy=py + h), safe="/"), timeout=180); b = gzip.decompress(b) if b[:2] == b"\x1f\x8b" else b
+        except urllib.error.HTTPError as e:
+            b = b""; print("HTTP", e.code, n, flush=True)
+        if b[:6] != b"SIMPLE":
+            bad += 1; print("NO IMAGE", n, p["kind"], p["id"], b[:100], flush=True); continue
+        o.write_bytes(b); time.sleep(1)
+        if n % 20 == 0:
+            print(n, p["kind"], len(b), "bytes", flush=True)
+    print("DONE", len(P), "missing", bad, flush=True)
 
 
 def roman(tools, pf, cd):
