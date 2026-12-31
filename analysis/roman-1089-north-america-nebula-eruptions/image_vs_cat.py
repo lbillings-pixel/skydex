@@ -1,0 +1,5 @@
+"""change by the catalogues against change measured on the images, same UKIDSS epoch. usage: image_vs_cat.py <stars.csv of page_table.py> <plan.json>"""
+import sys, json, numpy as np, pandas as pd
+t = pd.read_csv(sys.argv[1]); ep = {p["id"]: p["epoch"] for p in json.load(open(sys.argv[2])) if p["kind"] == "candidate"}; t["ep"] = t.id.map(ep); assert t.ep.notna().all(); y = t[t["class"] == "likely young"].copy(); y["cat"] = y.k26 - np.where(y.ep == 1, y.k1, y.k2); y["dif"] = y.cat - y.dmag_image; b = y[y.dif.abs() > .5]
+print("likely young", len(y), "| catalogue and image agree within 0.5 mag:", len(y) - len(b), "| median difference of those", round(y[y.dif.abs() <= .5].dif.median(), 2), "| larger difference:", len(b)); print(b[["id", "known", "k1", "k2", "k26", "ep", "cat", "dmag_image"]].round(2).to_string(index=False))
+for l, q in (("all likely young", y), ("not in the variable lists", y[y.known.isna()])): print(l, len(q), "| image change of 1 mag or more:", int((q.dmag_image.abs() >= 1).sum()), "| smallest", round(q.dmag_image.abs().min(), 2), "| largest", round(q.dmag_image.abs().max(), 2), q.id[q.dmag_image.abs().idxmax()])
