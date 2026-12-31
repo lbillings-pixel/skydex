@@ -5,7 +5,7 @@ title: "Orbits for {n} of the 164 distant candidates, from ground-based images o
 kind: follow-up
 author: "@lbillings-pixel with Claude (Anthropic)"
 date: "@@"
-summary: "{n} of {t} candidates brighter than AB 25 are also in public DECam images of 2024 and 2025. Orbits: a {amin}-{amax} au. {weak} hold only under the laxer of two limits, {d31} (a {d31a}) among them. 2023 images: @@."
+summary: "{n} of {t} candidates brighter than AB 25 are also in public DECam images of 2024 and 2025. Orbits: a {amin}-{amax} au. {weak} ({d31a}) hold only under the laxer of two limits. {c23}, the only ones with images in 2023, are there too."
 evidence:
 - label: Linked in both seasons
   value: "{n} of {t} candidates brighter than AB 25; {both} of them under both limits. {ntest} had enough images to be tested."
@@ -14,9 +14,9 @@ evidence:
 - label: Controls
   value: "S084 and 2025 VG39, recovered from the Roman positions alone, lie within {ctl} arcsec (median) of their published places."
 - label: Test in a third season (2023)
-  value: "@@"
+  value: "{c23}, the only ones with images then, were seen again within {reg} arcsec of the predicted place: scores {s23}. The highest of 90 shifted paths: {h23}."
 - label: Known objects
-  value: "@@"
+  value: "None of the {n} is in the Minor Planet Center's orbit files (29 December 2026) or its Isolated Tracklet File (30 December). The control 2025 VG39 is found at {vg} arcsec."
 reproduce:
   command: "@@"
 ---
@@ -41,7 +41,7 @@ Ranges in brackets. Distances, a, e and q are measured from the Solar System's b
 - **Controls.** S084 and 2025 VG39 were linked from the Roman positions alone before their published places were opened. This tests the method; both links were first published by @VictorLiwentao.
 - **Test objects.** Of {pl} put into the images, {pr} came back on their own orbit and {pw} on a wrong one. None of those 0.5 mag fainter than expected came back. The real links are {bmin} to {bmax} times brighter in these images than Roman's infrared brightness suggests, so the test objects understate what we can find.
 - **One orbit for both seasons.** Adding 2024 to a fit moves its path in 2025 by {mv} arcsec at most, so the 2025 signal stays on the path.
-- **2023.** The orbits were fixed before any 2023 image was opened. Only {c23} have images then: @@.
+- **2023.** The orbits were fixed before any 2023 image was opened. Only {c23} have images then, and all three were seen again: scores {s23}, where their brightness in 2024 and 2025 predicts {e23}. The search was limited to the place the orbit predicts, {reg} arcsec at most. D044 was brighter than before ({a44} times what Roman's brightness suggests, {f44} in 2024 and 2025); we don't know why.
 - **{d31} is a candidate only.** It would be an extreme orbit (a {d31a}, q {d31q}). It passes one of the two limits, was partly seen before its test, sets that limit itself, and has no images in 2023.
 
 ## Orbits
@@ -56,10 +56,10 @@ The rules were written first (prereg.md), but some changed after we had seen par
 - **Rules.** All ten 2025 paths go on to 2024, not only the strongest (A4). Paths that end on the same orbit count once (A6), and two that pass on one 2024 path are settled by their scores (A7). A cut that was never registered was removed (A8).
 - **The limit.** Shifts below 40 arcsec were replaced (A17), because a slightly shifted path can meet the object itself. We found this from a high score of R1400-D030 (9.91 at a shift of 15 arcsec), so D030 was partly seen. The change lowers the limit from {tr} to {ta} and makes links easier. {weak} depend on it.
 - **A stricter rule.** A link must also beat chance in 2025 on its own (A19). It was added after a test object had come back on a wrong orbit, and removed {a19} from the links.
-
 - **What we had read.** Up to 28 December we read Skydex pages about the same candidates for another task, and @VictorLiwentao's pages on the two controls. We have not reopened them to see whether they name any of these {ntest} (A14).
 
 ## Left out
 - **No positions for single nights.** The signals are sums over many nights, so we have nothing in the form the Minor Planet Center usually takes, and sent it nothing.
 - Weak 2025 paths do not repeat exactly from run to run (A16). The committed ones are used.
-- @@ known objects, earlier claims, code line
+- **Known objects.** We compared {nk} orbits beyond 25 au and {nt} million isolated positions. The first rule missed the control 2025 VG39, whose published orbit rests on {arc} and is {off} arcsec off a year later. We then also compared each orbit on the dates of its own observations (A25). That finds the control and still none of the {n}. Isolated positions were tested with made-up entries only.
+- @@ earlier claims, code line
