@@ -1,7 +1,7 @@
 ---
 id: roman-1089-north-america-nebula-eruptions
 name: 'Brightening of the young star 2MASS J20570733+4337043 in the North America Nebula'
-short_description: 'The young star 2MASS J20570733+4337043 in the North America Nebula is about {f30} times brighter at 2.2 micron than in 2000; the cause is open'
+short_description: 'Young star 2MASS J20570733+4337043 is about {f30} times brighter at 2.2 micron than in 2000; the cause is open'
 claim: 'The young star 2MASS J20570733+4337043 in the North America Nebula was about {f30} times brighter at 2.2 micron in 2025-2026 than in 2000. Its K magnitude was {k00} in 2000 (2MASS), {k06} in 2006 and {k11} in 2011 (UKIDSS), and {k26} between {sp0} and {sp1} ({nk} SPHEREx exposures). In Roman images of December 2026 its core is too bright to measure (K {kr} or brighter). At 3.4 micron (WISE) it rose by {dw1} mag from 2010 to 2018-2024. It was already a published WISE variable (VarWISE); we found no earlier report of the rise in K. The cause is open, an eruption or clearing dust: its coarse SPHEREx spectrum does not decide it, and we have no K measurement between 2011 and 2025. It does not meet the rule we had set beforehand for a "long eruption candidate", and it was noticed in our image check, not by our selection. In the same search {ny} other likely young stars changed by about 1 mag or more in K between 2006 or 2011 and December 2026; {nnone} of them are in none of the variability lists we checked.'
 claim_type: candidate
 status: candidate
