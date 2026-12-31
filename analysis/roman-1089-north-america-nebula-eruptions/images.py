@@ -1,5 +1,5 @@
 """Blind image check (prereg.md, 'After the list is opened' 2; details in amendment A2).
-usage: images.py plan <list.csv> <states.parquet> <match dir> <F213 catalogue dir> <plan.json>
+usage: images.py plan <list.csv> <states.parquet> <match dir> <F213 catalogue dir> <plan.json> [refused.json: exposures whose image is refused are not used]
        images.py ukidss <loop/tools> <plan.json> <cutout dir> <data dir>
        images.py roman <loop/tools> <plan.json> <cutout dir> <refused.json>
        images.py panels <plan.json> <cutout dir> <out dir> <key.json>"""
@@ -21,9 +21,9 @@ def fit(c, ra, de):
     return o
 
 
-def plan(lst, states, mdir, cdir, out):
+def plan(lst, states, mdir, cdir, out, rf=None):
     import pandas as pd
-    E, X = pd.read_csv(lst), pd.read_parquet(states); rng = np.random.default_rng(1089); P = []; box = {}; cat = {}; used = set()
+    E, X = pd.read_csv(lst), pd.read_parquet(states); rng = np.random.default_rng(1089); P = []; box = {}; cat = {}; used = set(); no = set(json.load(open(rf))) if rf else set()
     for f in sorted(glob.glob(cdir + "/r01*.parquet")):
         t = pd.read_parquet(f, columns=["ra", "dec"]); box[f] = (t.ra.min(), t.ra.max(), t.dec.min(), t.dec.max())
     Z = {Path(f).name: pd.read_parquet(f, columns=["zp"]).zp.iloc[0] for f in sorted(glob.glob(mdir + "/r01*.parquet"))}
@@ -32,7 +32,7 @@ def plan(lst, states, mdir, cdir, out):
         """the exposure in which the place lies farthest from an edge"""
         best = None
         for f, b in box.items():
-            if b[0] < ra < b[1] and b[2] < de < b[3] and Path(f).name in Z:
+            if b[0] < ra < b[1] and b[2] < de < b[3] and Path(f).name in Z and Path(f).stem + "_cal" not in no:
                 if f not in cat:
                     cat[f] = pd.read_parquet(f, columns=["ra", "dec", "x_centroid", "y_centroid", "aper04_flux", "aper04_flux_err"])
                 a, b_ = fit(cat[f], ra, de); e = min(a[0], b_[0], 4087 - a[0], 4087 - b_[0])
