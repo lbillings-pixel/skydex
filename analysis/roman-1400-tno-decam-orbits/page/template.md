@@ -19,7 +19,7 @@ evidence:
 - label: Test in a third season (2023)
   value: "{c23} were seen again within {reg} arcsec of the predicted place: scores {s23}; the highest of 90 shifted paths {h23}. D026 and S126 have no images then."
 - label: Two limits
-  value: "{weak} pass only the looser one ({ta}, after a change of rule, A17); the other {both} also pass the one from the shifts first planned ({tr}). Both were fixed before any candidate's own path in 2024 was scored."
+  value: "{weak} pass only the looser one ({ta}, after a change of rule, A17); the other {both} also pass the one from the shifts first planned ({tr}). Both were fixed before the own path in 2024 of any of the {t} candidates was scored."
 - label: Known objects
   value: "None of the {n} is in the Minor Planet Center's orbit files ({mpcorb}) or its Isolated Tracklet File ({mpcitf})."
 reproduce:

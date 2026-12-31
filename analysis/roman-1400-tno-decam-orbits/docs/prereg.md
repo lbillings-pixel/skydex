@@ -385,3 +385,4 @@ A28 announced the search turned round for all five new links. The owner of the r
 # Note A32 (31 December 2026 UTC; two sentences corrected after the final review of the page; no rule, limit, verdict or orbit changed)
 - *S019* is "not linked" by the rules and stays so, but it was not simply "not found": like S068 it has a path that beats every chance search of 2025 and fails only the limits of 2024. The page now says this and does not claim it.
 - *The two limits.* Both were measured from shifted searches and committed together before any target's own path in 2024 was read; only the shifts behind 10.0 were planned from the start. The page had called 10.0 "set beforehand".
+- *S084.* The page now says that the 23 candidates are those brighter than AB 25 besides S084, the control. The control's own path in 2024 was scored before the limits were fixed, as the plan's gate asks; the 23 candidates' were scored after.
