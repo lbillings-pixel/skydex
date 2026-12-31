@@ -87,3 +87,9 @@ A7. THE FIRST FULL RUN OF THE GATES FAILED AT G3; this is the one documented rep
 - Repair: the Roman bright limit is K = 11.0. "Appeared" sources keep K = 12.0 (new key "appeared_min_k"), because UKIDSS itself has no good values for stars brighter than about 11.5 to 12.
 - The requirement of G3 stays, and the planted stars that stay above the limit still count as not found. G3 becomes stricter in one point: a planted brightening counts only by the share of real stars of its new brightness that have a usable Roman value, relative to its old one (`bright_usable.json`), because a planted flux does not saturate.
 - A star called brighter whose Roman value is brighter than K = 12.0 is marked on the page as measured in the range opened by this repair. If the gates fail again, the run stops and the owner is told.
+
+A8. AFTER THE LIST WAS OPENED (once, after gate run 3: 622 stars, `list_opened.csv`, kept unchanged). This cut was made with the list in view; that is said here and on the page.
+- "Appeared" (a Roman source without a UKIDSS K source of one epoch at its place) was not covered by any gate, and 262 stars had that label. For 231 of them the star is in UKIDSS K at its other epoch or in another frame set, or in 2MASS, within 1 mag of the Roman value
+  (`appeared.py`: UKIDSS only 130, UKIDSS and 2MASS 94, 2MASS only 7). These stars did not appear; one epoch of the UKIDSS catalogue lacks them. They are set apart (`gaps.csv`, `mainlist.py`) and not counted.
+  A real star that was faint only at that one epoch would be lost here; this was not followed up.
+- The other 31 "appeared" sources and all 360 brighter and fainter ones stay: 391 stars go on to the classes and the images. None of the 262 is within 1 arcsec of a listed young star.
