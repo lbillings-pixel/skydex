@@ -19,7 +19,7 @@ evidence:
 - label: Test in a third season (2023)
   value: "{c23} were seen again within {reg} arcsec of the predicted place: scores {s23}; the highest of 90 shifted paths {h23}. D026 and S126 have no images then."
 - label: Two limits
-  value: "{weak} pass only the looser one ({ta}); the other {both} also pass the one set beforehand ({tr})."
+  value: "{weak} pass only the looser one ({ta}, after a change of rule, A17); the other {both} also pass the one from the shifts first planned ({tr}). Both were fixed before any candidate's own path in 2024 was scored."
 - label: Known objects
   value: "None of the {n} is in the Minor Planet Center's orbit files ({mpcorb}) or its Isolated Tracklet File ({mpcitf})."
 reproduce:
@@ -51,7 +51,7 @@ reproduce:
 ---
 
 ## Credit and what is new
-James Guillochon (@guillochon) published the orbits on the main page first, that of S084 after Wentao Li (@VictorLiwentao). We searched the same public archive with our own code, from the Roman positions alone, for the {t} candidates of [our first list](https://skydex.org/roman-1400-xmm-lss-tnos) brighter than AB 25; {ntest} had enough images. All our 2025 paths were committed on {tour} UTC, before the first DECam orbit of S117 or S140 was merged here (#4964, {tthe} UTC). The analysis read the main page only when all its results were committed.
+James Guillochon (@guillochon) published the orbits on the main page first, that of S084 after Wentao Li (@VictorLiwentao). We searched the same public archive with our own code, from the Roman positions alone, for the {t} candidates of [our first list](https://skydex.org/roman-1400-xmm-lss-tnos) brighter than AB 25, besides S084; {ntest} had enough images. All our 2025 paths were committed on {tour} UTC, before the first DECam orbit of S117 or S140 was merged here (#4964, {tthe} UTC). The analysis read the main page only when all its results were committed.
 
 ## Five new orbits
 Each object is too faint for single images. We added the images along every orbit that the Roman positions allow, first in June 2025 to February 2026. The ten best paths were then tested in images of June 2024 to February 2025, which had no part in finding them.
@@ -102,7 +102,7 @@ The rules were written first; prereg.md has every change with its reason. These 
 
 ## Left out
 - **Older images.** The main page follows its objects back to between {yf0} and {yf1}. We have not tried this for the five new orbits; it is the obvious next test, above all for D026 and S126.
-- **Not claimed.** {poss} is possible: its 2024 match passes, but its 2025 match is no better than chance often gives. {nl_ids} were not found, and are not excluded.
+- **Not claimed.** {poss} is possible: its 2024 match passes, but its 2025 match is no better than chance often gives. {short} fell just short, like S068: its best path scores {sh25} in 2025, above all {nc} chance searches, and {sh24} in 2024, where we asked for {ta}. We do not claim it. {nl_ids} were not found, and are not excluded.
 - **No positions for single nights.** The signals are sums over many nights. We sent nothing to the Minor Planet Center.
 - **Known objects.** We compared {nk} orbits beyond 25 au and {nt} million isolated positions. The control 2025 VG39 was found only by a second rule, added because its published orbit rests on {arc} (A25). {Onn} distant orbits within 3 degrees rest on one opposition each; none fits ours on its own dates. Isolated positions were tested with made-up entries only.
 - **Earlier claims** (31 December 2026, UTC). For the five new orbits we found no earlier one on Skydex (pages, follow-ups and pull requests, also closed ones, among them #4964, #5008, #5671 and DSO0764), in JPL's database, SkyBoT or arXiv, or in public lists on Zenodo, Hugging Face and GitHub. One restricted Zenodo list of 78 Roman objects in this field can't be seen. Positions published without an orbit were compared only in Skydex's own tables.

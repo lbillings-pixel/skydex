@@ -380,3 +380,8 @@ A28 announced the search turned round for all five new links. The owner of the r
 # Note A31 (31 December 2026 UTC; wording after an audit of the page by the owner's supervising session; no rule, limit, verdict or orbit changed)
 - *S126.* A23 and A29 take 30.07 au for Neptune and test the exact place of each resonance. S126 is 0.02 au from 3:5. `neptune.py` gives Neptune's barycentric semi-major axis over the years of the images (30.07 to 30.12 au): 3:5 then lies between 42.27 and 42.34 au, and S126's range is inside that. The page no longer counts S126 simply as main classical belt. For the other four new orbits no such overlap with one of the six.
 - *Chance.* The page also gives the limit from the shuffled searches alone.
+
+---
+# Note A32 (31 December 2026 UTC; two sentences corrected after the final review of the page; no rule, limit, verdict or orbit changed)
+- *S019* is "not linked" by the rules and stays so, but it was not simply "not found": like S068 it has a path that beats every chance search of 2025 and fails only the limits of 2024. The page now says this and does not claim it.
+- *The two limits.* Both were measured from shifted searches and committed together before any target's own path in 2024 was read; only the shifts behind 10.0 were planned from the start. The page had called 10.0 "set beforehand".
