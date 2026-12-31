@@ -364,3 +364,10 @@ Both were run by the reviewer before this note, so their outcome was known for D
 - *The search turned round* (`reversed.py`), for the five new links: the 2024 images are searched first, over every orbit the Roman positions allow, and the best orbit is then carried to 2025 as the 2024 test was. Reported: whether the best 2024 orbit is the committed one (within 2 arcsec in every exposure), its score, the highest of 40 shifted searches, and the same for 2025 against 40 shifted places.
 - *Why D021's orbit differs* (`clipcheck.py`): the score of our orbit and of the main page's orbit in our own maps, with our limits per exposure and per night and without them.
 **The 2025 scores quoted (A9):** A9 says that the 2025 score quoted for a link is taken on the final orbit; the page drafts gave the first peak's. The page now gives the final orbit's scores (`*_final.json`); the verdicts rest on the first peak's, as the rules say.
+
+---
+# Note A29 (31 December 2026 UTC; wording and small checks after the red team's and the prior-claim report; no rule, limit, verdict or orbit changed)
+- *Class of D044.* A23 allows only "scattering or detached, not told apart" for every orbit with e above 0.24. For D044 that is wrong: its perihelion range (25.5 au) lies inside Neptune's distance, and a detached orbit does not come there. Such an orbit is now called "scattering, or protected by a resonance". D026, D031 and S117 keep the wording of A23.
+- *Resonances.* A23 tests six (2:3, 3:5, 4:7, 1:2, 2:5, 1:3). The page names them. D026's range also holds the exact place of a weaker one, 2:15 (115.2 au), which the six do not include; the page says so.
+- *S140 and an asteroid.* The prior-claim check found asteroid 1997 TM (V 21.3) 7 arcsec from S140's place on 20 November 2024, 03:50 UTC. `nightshare.py` gives the score of that night (60633 by our count) and the 2024 score without it. Written before either number was seen.
+- *Order of dates.* `times.py` reads from git when our 2025 paths were committed and when the first page with a DECam orbit of one of these objects was merged. The red team gave both times.
