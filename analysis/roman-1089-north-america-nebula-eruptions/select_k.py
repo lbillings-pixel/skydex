@@ -164,7 +164,7 @@ if __name__ == "__main__":
     dt = 2008. - gaia.ref_epoch; pm = np.hypot(gaia.pmra, gaia.pmdec); dg, ig = T.query(xy(gaia.ra + gaia.pmra * dt / 3.6e6 / np.cos(np.radians(gaia.dec)), gaia.dec + gaia.pmdec * dt / 3.6e6)); sg = X.iloc[np.minimum(ig, len(X) - 1)]
     q = (dg < .5) & (pm > 65).values & (pm < 180).values & sg.k1.between(12.5, 16).values & (sg.t1 == "A").values & sg.clear.values; print("movers set aside:", int(X.mover.sum()), "| control: Gaia stars of 65 to 180 mas/yr", int(q.sum()), "recognised", int(sg.mover.values[q].sum()), "left as a change", int((sg.st1.values[q] != 0).sum()))
     # G3: plant at listed young stars; the light around the star stays (A5)
-    lo, hi = U["gate"]["planted_k"]; d, i = T.query(xy(young.ra, young.dec), distance_upper_bound=1.0); rng = np.random.default_rng(3); found = {}; near_all = T.query_ball_point(xy(young.ra, young.dec), 1.0); N = 0; F = {1: 0, -1: 0}; why = {}
+    lo, hi = U["gate"]["planted_k"]; d, i = T.query(xy(young.ra, young.dec), distance_upper_bound=1.0); rng = np.random.default_rng(3); found = {}; near_all = T.query_ball_point(xy(young.ra, young.dec), 1.0); N = 0; F = {1: 0, -1: 0}; why = {}; B = json.load(open(Path(__file__).resolve().parent / "bright_usable.json")); ub = lambda k: next((v for a, b, v in B if a < k <= b), B[-1][2])  # A7: share of real stars of that K with a usable Roman value
     for J in near_all:
         s = X.iloc[J]; s = s[s.k1.between(lo, hi)]
         if not len(s):
@@ -172,7 +172,7 @@ if __name__ == "__main__":
         N += 1; s = s.iloc[[int(np.argmin(s.k1.values))]]
         for sg in (1, -1):
             fk = 10 ** (-.4 * s.k1.values); fn = fk * 10 ** (.4 * sg * U["gate"]["planted_mag"]); other = np.maximum(10 ** (-.4 * s.y.values) - 10 ** (-.4 * s.s.values) * s.w1.fillna(1).values, 0)
-            ss = pd.Series(-2.5 * np.log10(fn), s.index); yy = pd.Series(-2.5 * np.log10(fn * s.w1.fillna(1).values + other), s.index); f0 = 10 ** (-.4 * s.s) * (s.s < FAINT); gg = s.g - f0 + fn; ap = np.minimum(-2.5 * np.log10(np.maximum(10 ** (-.4 * s.ya) - f0, 0) + fn), yy); st, tier = change(s, 1, sig[1], U, ss, yy, gg, ap); ok = bool(st[0] == sg and tier[0] != "" and s.clear.iloc[0] and s.s.iloc[0] < FAINT); F[sg] += ok
+            ss = pd.Series(-2.5 * np.log10(fn), s.index); yy = pd.Series(-2.5 * np.log10(fn * s.w1.fillna(1).values + other), s.index); f0 = 10 ** (-.4 * s.s) * (s.s < FAINT); gg = s.g - f0 + fn; ap = np.minimum(-2.5 * np.log10(np.maximum(10 ** (-.4 * s.ya) - f0, 0) + fn), yy); st, tier = change(s, 1, sig[1], U, ss, yy, gg, ap); ok = bool(st[0] == sg and tier[0] != "" and s.clear.iloc[0] and s.s.iloc[0] < FAINT); F[sg] += ok * min(1., ub(ss.iloc[0]) / ub(s.k1.iloc[0]))
             if not ok:
                 c = "UKIDSS flag" if tier[0] == "" else "halo" if not s.clear.iloc[0] else "no Roman source" if s.s.iloc[0] >= FAINT else "too bright" if sg > 0 and ss.iloc[0] < U["roman_bright_limit_k"] else "blend" if sg < 0 else "other (group, scatter)"; why[(sg, c)] = why.get((sg, c), 0) + 1
     fr = (F[1] + F[-1]) / max(2 * N, 1); print("G3 planted at", N, "young stars: brighter found %.2f, fainter found %.2f, mean %.2f ->" % (F[1] / max(N, 1), F[-1] / max(N, 1), fr), "PASS" if fr >= U["gate"]["planted_found_min"] else "FAIL", why)

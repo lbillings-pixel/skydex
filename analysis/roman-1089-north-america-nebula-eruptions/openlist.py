@@ -18,7 +18,7 @@ c["tier"] = np.where(((c.st1 != 0) & (c.t1 == "A")) | ((c.st2 != 0) & (c.t2 == "
 A = pd.concat([pd.read_parquet(f).assign(file=Path(f).stem[4:]) for f in sorted(glob.glob(sys.argv[4] + "/app_*.parquet"))], ignore_index=True); zp = {}
 for f in sorted(glob.glob(sys.argv[4] + "/r01*.parquet")):
     z = pd.read_parquet(f, columns=["file", "zp"]); zp[z.file.iloc[0]] = z.zp.iloc[0]
-A["k"] = 31.4 - 2.5 * np.log10(A.fl) - A.file.map(zp); A = A[A.psf & (A.gof <= 1000) & A.k.between(U["roman_bright_limit_k"], U["appeared_max_k"])]
+A["k"] = 31.4 - 2.5 * np.log10(A.fl) - A.file.map(zp); A = A[A.psf & (A.gof <= 1000) & A.k.between(U["appeared_min_k"], U["appeared_max_k"])]
 ap = []
 for e in (1, 2):
     q = A[(A[f"d{e}"] > U["appeared_radius_arcsec"]) & (A[f"cov{e}"] >= 3) & ~(A[f"kb{e}"] <= A.k + 1)].reset_index(drop=True)
