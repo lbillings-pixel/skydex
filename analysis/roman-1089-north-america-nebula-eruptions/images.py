@@ -45,12 +45,13 @@ def plan(lst, states, mdir, cdir, out):
         e = int(r.epoch) if r.kind == "appeared" else (1 if r.st1 != 0 else 2); b = exposure(r.ra, r.dec)
         if b is None:
             print("no exposure for", r.id); continue
-        P.append(dict(kind="candidate", id=r.id, ra=float(r.ra), dec=float(r.dec), epoch=e, file=Path(b[1]).stem, fit=b[2], zp=float(Z[Path(b[1]).name]), edge=b[0]))
+        nr = X[X[f"k{e}"].notna() & (np.hypot((X.ra - r.ra) * C0, X.dec - r.dec) < .02)]; yr = float(nr[f"y{e}"].iloc[np.argmin(np.hypot((nr.ra - r.ra) * C0, nr.dec - r.dec))])  # date of the K epoch (A4), from the nearest UKIDSS source
+        P.append(dict(kind="candidate", id=r.id, ra=float(r.ra), dec=float(r.dec), epoch=e, year=yr, file=Path(b[1]).stem, fit=b[2], zp=float(Z[Path(b[1]).name]), edge=b[0]))
         # control: an unchanged tier A star of the same exposure area, close in magnitude to the old or the new brightness of the candidate
         old = r[f"k{e}"] if r.kind != "appeared" else np.nan; want = [v for v in (old, r.k26) if np.isfinite(v) and v < 18]; want = float(rng.choice(want)); q = X[(X[f"t{e}"] == "A") & (X[f"d{e}"] < .15) & (X.st1 == 0) & (X.st2 == 0) & (np.hypot((X.ra - r.ra) * C0, X.dec - r.dec) < .06) & ~X.index.isin(used)]
         q = q.iloc[np.argsort((q[f"k{e}"] - want).abs().values)[:8]]; j = int(rng.choice(q.index.values)); used.add(j); s = X.loc[j]; b = exposure(s.ra, s.dec)
         if b:
-            P.append(dict(kind="control", id=f"C{j}", ra=float(s.ra), dec=float(s.dec), epoch=e, file=Path(b[1]).stem, fit=b[2], zp=float(Z[Path(b[1]).name]), edge=b[0]))
+            P.append(dict(kind="control", id=f"C{j}", ra=float(s.ra), dec=float(s.dec), epoch=e, year=float(s[f"y{e}"]), file=Path(b[1]).stem, fit=b[2], zp=float(Z[Path(b[1]).name]), edge=b[0]))
     json.dump(P, open(out, "w"), indent=1); print({k: sum(p["kind"] == k for p in P) for k in ("candidate", "control")}, "Roman images", len({p["file"] for p in P}))
 
 
@@ -104,14 +105,14 @@ def panels(pf, cd, out, key):
         for f in sorted(cd.glob(f"u{n}_*.fits")):
             with fits.open(f) as h:
                 x = next(q for q in h if q.data is not None and getattr(q.data, "ndim", 0) == 2); H = {**{k: v for k, v in h[0].header.items()}, **{k: v for k, v in x.header.items()}}; year = 2000 + (float(H["MJD-OBS"]) - 51544.5) / 365.25
-                if (1 if year < 2009 else 2) != p["epoch"]:
+                if abs(year - p["year"]) > .02:  # A4: the image of that very epoch, by its date
                     continue
                 d = np.asarray(x.data, np.float64); w = WCS(x.header); px, py = w.all_world2pix(p["ra"] + E.ravel() / 3600 / np.cos(np.radians(p["dec"])), p["dec"] + N.ravel() / 3600, 0); v = map_coordinates(d, [py, px], order=1, cval=np.nan).reshape(E.shape)
                 pix = abs(np.linalg.det(w.pixel_scale_matrix)) * 3600 ** 2; zp = float(H["MAGZPT"]) + 2.5 * np.log10(float(H["EXP_TIME"])) - float(H.get("EXTINCT", 0)) * ((float(H.get("AMSTART", 1)) + float(H.get("AMEND", 1))) / 2 - 1); v = v / pix * 10 ** (-.4 * zp)
                 if old is None or np.isfinite(v).sum() > np.isfinite(old).sum():
                     old = v
         if old is None:
-            print("no UKIDSS image of epoch", p["epoch"], "for item", n, p["kind"]); continue
+            print("no UKIDSS image of", round(p["year"], 2), "for item", n, p["kind"]); continue
         soft = gaussian_filter(np.nan_to_num(new, nan=np.nanmedian(new)), np.sqrt(SEE ** 2 - .1 ** 2) / 2.355 / STEP); a, b = old - np.nanmedian(old), soft - np.nanmedian(soft)
         s = 1.4826 * np.nanmedian(abs(a - np.nanmedian(a))); top = max(np.nanpercentile(a[R < 5], 99.3), np.nanpercentile(b[R < 5], 99.3), 8 * s); fig, ax = plt.subplots(1, 3, figsize=(13, 4.5))
         for q, (im, t, v1) in enumerate(((a, "OLD", top), (b, "NEW, same sharpness", top), (new - np.nanmedian(new), "NEW, as taken", top * 6))):

@@ -81,9 +81,11 @@ def drop_disagreeing(x, st, tier, e, P=None):
 
 
 def gaia_fast(x, gaia, epoch, U):
-    """True where a Gaia star above the proper motion limit lay within 1 arcsec of the source at the given year"""
-    g = gaia[np.hypot(gaia.pmra, gaia.pmdec) > U["pm_max_mas_yr"]]; dt = epoch - g.ref_epoch; a = g.ra + g.pmra * dt / 3.6e6 / np.cos(np.radians(g.dec)); d = g.dec + g.pmdec * dt / 3.6e6
-    return cKDTree(xy(a, d)).query(xy(x.ra, x.dec))[0] < 1.0
+    """True where a Gaia star above the proper motion limit lay within 1 arcsec of the source at the date of its K epoch (one year per source, amendment A4)"""
+    g = gaia[np.hypot(gaia.pmra, gaia.pmdec) > U["pm_max_mas_yr"]]; epoch = np.broadcast_to(np.asarray(epoch, float), len(x)); P = xy(x.ra, x.dec); out = np.zeros(len(x), bool)
+    for y in np.unique(np.round(epoch[np.isfinite(epoch)], 1)):
+        s = np.round(epoch, 1) == y; dt = y - g.ref_epoch; a = g.ra + g.pmra * dt / 3.6e6 / np.cos(np.radians(g.dec)); d = g.dec + g.pmdec * dt / 3.6e6; out[s] = cKDTree(xy(a, d)).query(P[s])[0] < 1.0
+    return out
 
 
 def run(U, x, tm, halo, sig, gaia, xt):
@@ -95,7 +97,7 @@ def run(U, x, tm, halo, sig, gaia, xt):
             T = cKDTree(P[gone]); kg = x[f"k{e}"].values[gone]
             for a, J in zip(up, T.query_ball_point(P[up], U["partner_radius_arcsec"])):
                 mv[a] = any(abs(kg[b] - x.s.values[a]) <= U["partner_mag"] for b in J)
-        mv |= (st != 0) & gaia_fast(x, gaia, year, U); x["mover"] |= mv; x[f"st{e}"] = np.where(mv, 0, st); x[f"t{e}"] = tier
+        mv |= (st != 0) & gaia_fast(x, gaia, x[f"y{e}"].fillna(year) if f"y{e}" in x else year, U); x["mover"] |= mv; x[f"st{e}"] = np.where(mv, 0, st); x[f"t{e}"] = tier
     return x
 
 

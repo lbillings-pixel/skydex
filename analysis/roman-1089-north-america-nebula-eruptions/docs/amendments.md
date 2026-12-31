@@ -50,3 +50,9 @@ All outputs are in `a3_tests.txt`. The limits were set on these test stars, so t
   long-period variable look like long eruptions. Now the fainter of the two levels must be fainter than W1 = 7.0 or W2 = 6.0 (key "faint_level_min"). After that: brighter for long 0 Miras, 0 other long-period variables, 0 ordinary stars; the known eruption HBC 722 is still found.
 - Gaia. The stars with a large proper motion come from Gaia DR3 at IRSA (`gaia_irsa.py`), not DR4 as A2 says: the DR4 service at ESA was overloaded, and the VizieR copy in Cape Town (`gaia_pm.py`) stopped answering for the northern boxes.
   The stars Cape Town had delivered are all in the IRSA list, with the same motions (`a3_tests.txt`). The limits are unchanged.
+
+A4. After the UKIDSS table was downloaded, before it was compared with Roman anywhere outside the calibration detector, and before any gate was run. Reason: the dates of the UKIDSS K epochs, which the pre-registration gives wrongly
+("epoch 1 in 2005-2007, epoch 2 in 2010-2012"), were read from the archive (`getkdates.py`: date of each K image).
+- The K images are of 2005.8 to 2006.6 and of 2010.5 to 2012.8. Of 265 frame sets, 243 have both epochs, 22 only one; in 53 of them the archive's "epoch 1" is the later one. "Epoch 1" and "epoch 2" in the code are only names.
+- The selection treats each epoch by itself, so it does not change. Two steps used fixed years and now use the real date: the place of a fast Gaia star (`select_k.py`), and the choice of the UKIDSS image shown to the reviewer (`images.py`). Every date on the page comes from this table.
+- UKIDSS table used: DR11PLUS gpsSource from the Edinburgh archive, all boxes delivered; the Cape Town copy was not needed.

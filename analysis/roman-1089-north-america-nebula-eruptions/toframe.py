@@ -1,4 +1,4 @@
-"""UKIDSS box replies -> one table in the common column names. usage: toframe.py <box dir> <out parquet>"""
+"""UKIDSS box replies -> one table in the common column names. usage: toframe.py <box dir> <out parquet> [K dates csv of getkdates.py]"""
 import sys, glob
 import numpy as np, pandas as pd
 n = {"sourceID": "sid", "ra": "ra", "dec": "dec", "epoch": "ep", "priOrSec": "prim", "frameSetID": "fs", "jAperMag3": "j", "jAperMag3Err": "ej", "jppErrBits": "bj", "hAperMag3": "h", "hAperMag3Err": "eh", "hppErrBits": "bh",
@@ -11,5 +11,8 @@ for c in u.columns:
         u[c] = pd.to_numeric(u[c], errors="coerce").where(lambda s: s > -9e7).astype("float64" if c in ("ra", "dec") else "float32")
 if u.ra.max() < 7:  # WSA gives radians in some replies
     u["ra"], u["dec"] = np.degrees(u.ra), np.degrees(u.dec)
-d = u.duplicated("sid").sum(); u = u.drop_duplicates("sid").reset_index(drop=True); u.to_parquet(sys.argv[2])
+d = u.duplicated("sid").sum(); u = u.drop_duplicates("sid").reset_index(drop=True)
+if len(sys.argv) > 3:  # real date of each K epoch (amendment A4)
+    D = pd.read_csv(sys.argv[3]).set_index("fs"); u["y1"], u["y2"] = u.fs.map(D.y1), u.fs.map(D.y2); print("K value without a date:", int((u.k1.notna() & u.y1.isna()).sum() + (u.k2.notna() & u.y2.isna()).sum()))
+u.to_parquet(sys.argv[2])
 print("sources", len(u), "repeated", d, "K1", u.k1.notna().sum(), "K2", u.k2.notna().sum(), "both", (u.k1.notna() & u.k2.notna()).sum(), "primary", ((u.prim == 0) | (u.prim == u.fs)).sum(), "RA", u.ra.min(), u.ra.max(), "Dec", u.dec.min(), u.dec.max())
