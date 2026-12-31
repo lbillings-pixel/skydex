@@ -357,3 +357,10 @@ Not computed yet: any comparison of positions or states. No rule, limit, verdict
 - *Shared data:* the number of our DECam exposures that are also in his lists. The archive is the same, so the agreement tests the searches and the fits, not the sky twice.
 - *Correction after the first run:* the tables of the Sun and planets started in January 2022, so every distance for an earlier image was meaningless (50,000 arcsec and more, for his own orbit too). They were carried back to 2013 (`getobs13.py`) and the script now stops at a date outside them.
   The first run's other numbers had been read: five of the six orbits agree by the rule above, D021 does not (chi-squared 41, largest distance 0.5 arcsec, all four elements inside our published ranges), and S068's best path is his object. The rule is not changed.
+
+---
+# Note A28 (31 December 2026 UTC; two checks after all results, proposed and first made by the red team of the page; no rule, limit, verdict or orbit changed)
+Both were run by the reviewer before this note, so their outcome was known for D026, D044 and S126 (first) and for D021 (second). They are repeated here with committed code for all objects concerned and given on the page as checks made after the results.
+- *The search turned round* (`reversed.py`), for the five new links: the 2024 images are searched first, over every orbit the Roman positions allow, and the best orbit is then carried to 2025 as the 2024 test was. Reported: whether the best 2024 orbit is the committed one (within 2 arcsec in every exposure), its score, the highest of 40 shifted searches, and the same for 2025 against 40 shifted places.
+- *Why D021's orbit differs* (`clipcheck.py`): the score of our orbit and of the main page's orbit in our own maps, with our limits per exposure and per night and without them.
+**The 2025 scores quoted (A9):** A9 says that the 2025 score quoted for a link is taken on the final orbit; the page drafts gave the first peak's. The page now gives the final orbit's scores (`*_final.json`); the verdicts rest on the first peak's, as the rules say.
