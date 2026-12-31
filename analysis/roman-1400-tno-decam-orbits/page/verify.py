@@ -1,8 +1,9 @@
 """Recompute every number of the page from the tables beside this file (standard library only) and compare the page with them word for word. The rules are applied again to the stored measurements; the images are not read.
-usage: python verify.py [entry.md] [--write]     --write fills template.md into entry.md instead of comparing"""
+The link to the code is checked for its form only.
+usage: python verify.py [entry.md] [--write [commit of the public copy]]     --write fills template.md into entry.md instead of comparing"""
 import csv, datetime, json, math, re, sys
 from pathlib import Path
-H = Path(__file__).resolve().parent; bad = []; ARG = [a for a in sys.argv[1:] if not a.startswith("--")]
+H = Path(__file__).resolve().parent; bad = []; ARG = [a for a in sys.argv[1:] if not a.startswith("--")]; TREE = "Code and history: https://github.com/lbillings-pixel/skydex/tree/%s/analysis/roman-1400-tno-decam-orbits"
 def table(n): return list(csv.DictReader(open(H / n, encoding="utf8")))
 def J(n): return json.loads((H / n).read_text("utf8"))
 def check(what, ok): print("PASS" if ok else "FAIL", what); bad.append(what) if not ok else None
@@ -96,7 +97,7 @@ hi = [r for r in P if counted("A17", r) and passes(r, 8.)]; check("only D031's o
 D.update(ntest=len(ids), tour=when(TI["our_paths_2025"]), tthe=when(TI["first_page"]), p44n=G[a4, "a"]["planted_n"], s26=f"{F(O['R1400-D026']['final2025']):.1f}", c26=f"{max(chance['R1400-D026']):.1f}", r26=f"{f146 + .70 - 2.5 * math.log10(bright['R1400-D026']):.1f}", s44p=f"{F(link[a4]['s25']):.1f}", n44f=fin44, rvoff=f"{math.ceil(100 * max(F(r['from_joint_orbit_arcsec']) for r in RV if r['kind'] == 'own')) / 100:.2f}", rv24=f"{math.floor(10 * min(w('2024', 'own'))) / 10:.1f}", rv25=f"{math.floor(10 * min(w('2025', 'own'))) / 10:.1f}", rvs24=f"{math.ceil(10 * max(w('2024', 'shifted'))) / 10:.1f}", rvs25=f"{math.ceil(10 * max(w('2025', 'shifted'))) / 10:.1f}",
     scat5=names([i for i in new if cls(i) == "scattering or detached, not told apart"]), nep5=names([i for i in new if cls(i).startswith("scattering or resonant")]), r215=f"{R215:.1f}", cap5=cap["nights_above_5"], capn=cap["nights"], pr0=right0, pw0=wrong0, zero5=names([i for i in new if not back[i]]), some5=" and ".join(f"{sh(i)} in {back[i]}" for i in some), bmin5=f"{min(bright[i] for i in new):.1f}", bmax5=f"{max(bright[i] for i in new):.1f}", d31max=f"{max(F(r['s24']) for r in hi):.2f}", yf0=min(year(z["first_mjd"]) for z in EA.values()), yf1=max(year(z["first_mjd"]) for z in EA.values()), Onn={3: "Three"}[max(one_opp)])
 check("classes of the new five as the page words them", (D["main5"], D["scat5"], D["nep5"]) == ("D032, S126 and S146", "D026", "D044"))
-text = re.sub(r"\{(\w+)\}", lambda k: str(D[k[1]]), (H / "template.md").read_text("utf8"))
+pin = ARG[1] if "--write" in sys.argv and len(ARG) > 1 else (re.findall("^" + re.escape(TREE).replace("%s", "([0-9a-f]{40})") + "$", Path(ARG[0]).read_text("utf8"), re.M) or ["@@"])[0] if ARG and "--write" not in sys.argv else "@@"; D["code_line"] = TREE % pin; text = re.sub(r"\{(\w+)\}", lambda k: str(D[k[1]]), (H / "template.md").read_text("utf8"))
 if "--write" in sys.argv: Path(ARG[0]).write_text(text, "utf8", newline="\n"); print("wrote", len(text), "characters; open gaps", text.count("@@"))
 elif ARG: page = Path(ARG[0]).read_text("utf8"); check("the page says the same, word for word", page == text); [print("  page:", a, "\n  here:", b) for a, b in zip(page.splitlines(), text.splitlines()) if a != b]
 print("ALL PASS" if not bad else f"{len(bad)} FAILED"); sys.exit(bool(bad))

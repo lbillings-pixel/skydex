@@ -106,4 +106,7 @@ The rules were written first; prereg.md has every change with its reason. These 
 - **No positions for single nights.** The signals are sums over many nights. We sent nothing to the Minor Planet Center.
 - **Known objects.** We compared {nk} orbits beyond 25 au and {nt} million isolated positions. The control 2025 VG39 was found only by a second rule, added because its published orbit rests on {arc} (A25). {Onn} distant orbits within 3 degrees rest on one opposition each; none fits ours on its own dates. Isolated positions were tested with made-up entries only.
 - **Earlier claims** (31 December 2026, UTC). For the five new orbits we found no earlier one on Skydex (pages, follow-ups and pull requests, also closed ones, among them #4964, #5008, #5671 and DSO0764), in JPL's database, SkyBoT or arXiv, or in public lists on Zenodo, Hugging Face and GitHub. One restricted Zenodo list of 78 Roman objects in this field can't be seen. Positions published without an orbit were compared only in Skydex's own tables.
-- @@ code line
+
+Commit hashes quoted in prereg.md are those of our private copy.
+
+{code_line}
