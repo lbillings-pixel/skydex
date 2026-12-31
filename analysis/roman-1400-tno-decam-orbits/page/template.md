@@ -43,7 +43,7 @@ reproduce:
   - path: findings/followups/four-distant-worlds-roman-1400-orbits/code/orbits-d026-d044-and-check/test2023.csv
     label: "The 2023 test: own, shifted and planted scores"
   - path: findings/followups/four-distant-worlds-roman-1400-orbits/code/orbits-d026-d044-and-check/reversed.csv
-    label: "The search turned round: 2024 first, then 2025"
+    label: "The search turned round for {rvids}: 2024 first, then 2025"
   - path: findings/followups/four-distant-worlds-roman-1400-orbits/code/orbits-d026-d044-and-check/verdicts.json
     label: "Verdict for each of the {ntest} tested candidates under both limits"
   - path: findings/followups/four-distant-worlds-roman-1400-orbits/code/orbits-d026-d044-and-check/prereg.md
@@ -66,7 +66,7 @@ Barycentric, for {epoch}. The score is the added signal divided by its noise, on
 - **D044** has the weakest match of 2025: {n44} of {nc} chance searches score as high as its first match ({s44p}), {n44f} as high as its final orbit; for the other four none does. But it was seen again in 2023, at {t44} against {h44} on the best shifted path. It was brighter then ({a44} times what Roman's brightness suggests, {f44} in 2024 and 2025); we don't know why.
 - **S126** has no 2023 test either, but passes both limits.
 - **{c23}** were seen again in 2023, on orbits fixed before any 2023 image was opened. They score {s23}, where their earlier brightness predicts {e23}.
-- **Turned round** (a check made after the results): searching 2024 first gives the same orbit for all five, within {rvoff} arcsec. All score at least {rv24} there and then {rv25} in 2025; 40 shifted paths each reach at most {rvs24} and {rvs25}.
+- **Turned round** (a check made after the results, for {rvids} only): searching 2024 first gives the same orbit for all three, within {rvoff} arcsec. They score at least {rv24} there and then {rv25} in 2025; 40 shifted paths each reach at most {rvs24} and {rvs25}. We left out D032 and S146, which have the 2023 test, to save time.
 
 By the limits of Gladman et al. (2008), on today's orbits without a long integration, {main5} are in the main classical belt. {scat5} is scattering or detached; we can't tell which. {nep5} comes inside Neptune's distance, so it is scattering, or protected by a resonance. No range of a holds the exact place of the six resonances we tested (2:3, 3:5, 4:7, 1:2, 2:5 and 1:3), but resonances have a width and some are close ({res5}). D026's range holds the weaker 2:15 ({r215} au).
 

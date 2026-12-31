@@ -371,3 +371,7 @@ Both were run by the reviewer before this note, so their outcome was known for D
 - *Resonances.* A23 tests six (2:3, 3:5, 4:7, 1:2, 2:5, 1:3). The page names them. D026's range also holds the exact place of a weaker one, 2:15 (115.2 au), which the six do not include; the page says so.
 - *S140 and an asteroid.* The prior-claim check found asteroid 1997 TM (V 21.3) 7 arcsec from S140's place on 20 November 2024, 03:50 UTC. `nightshare.py` gives the score of that night (60633 by our count) and the 2024 score without it. Written before either number was seen.
 - *Order of dates.* `times.py` reads from git when our 2025 paths were committed and when the first page with a DECam orbit of one of these objects was merged. The red team gave both times.
+
+---
+# Note A30 (31 December 2026 UTC; the search turned round is made for three links, not five; no rule, limit, verdict or orbit changed)
+A28 announced the search turned round for all five new links. The owner of the run decided, to save time, to make it for D026, D044 and S126 only and to leave out D032 and S146, which already have the test in 2023; D026 and S126 have none. When this was decided the repeats of D026 and D044 were finished, S126 was running (the reviewer's own run of all three was known), and nothing had been run or seen for D032 and S146. The page says which three were searched and why the other two were not.

@@ -30,7 +30,7 @@ for z in J("ranges.json"):
     for k in "aeiq": v = z["ranges"][k]; G.append([i, k, f(z["joint"][k], 10), *(f(x, 9) for x in v["fit95"]), *([""] * 2 if not v["planted"] else (f(x, 9) for x in v["planted"])), z["planted_right"]])
 orb.append(row("R1400-S084", J("R1400-S084_final.json"))); N23 = {m[1]: int(m[2] or 0) for m in re.finditer(r"^(R1400-\w+) .*?(?:nights (\d+) bands|no detectors)", (R / "coverage_2023.txt").read_text("utf8"), re.M)}; write("targets.csv", "id AB tested nights_2023", [[i, O[i]["mag_median"], "yes" if i in ids else "no", N23.get(i, "") if i in acc else ""] for i in sorted(TG)])
 RV = []
-for i in ("D026", "D032", "D044", "S126", "S146"):
+for i in ("D026", "D044", "S126"):  # note A30
     q = J(f"R1400-{i}_reversed.json"); b = q["peaks2024"][0]; RV += [[q["id"], 2024, "own", "", f(b["score"]), f(b["from_joint_orbit"])], [q["id"], 2025, "own", "", f(q["s2025"]["score"]), f(q["s2025"]["from_joint_orbit"])]] + [[q["id"], y, "shifted", f(r["shift"]), f(r["score"]), ""] for y in (2024, 2025) for r in q[f"shifted{y}"]]
 write("reversed.csv", "id season kind shift score from_joint_orbit_arcsec", RV)
 for i in ("R1400-D032", "R1400-D044", "R1400-S146"):
