@@ -11,6 +11,7 @@ for n in ("G1", "G2", "G3"):
     if not re.search(rf"^{n}.*PASS", g, re.M):
         raise SystemExit(f"{n} has not passed: the list stays closed")
 X = pd.read_parquet(sys.argv[3]); tm = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(sys.argv[5] + "/s*.csv"))], ignore_index=True); halo = json.load(open(sys.argv[6]))
+X[X.once & (X.st1 == 0) & (X.st2 == 0)].to_csv(Path(sys.argv[9]).with_name("list_once.csv"), index=False)  # A6: seen in K once, nothing in Roman: listed apart, not counted
 c = X[(X.st1 != 0) | (X.st2 != 0)].copy(); c["kind"] = np.where((c.st1 > 0) | (c.st2 > 0), "brighter", "fainter"); c.loc[((c.st1 > 0) & (c.st2 < 0)) | ((c.st1 < 0) & (c.st2 > 0)), "kind"] = "both ways"
 c["tier"] = np.where(((c.st1 != 0) & (c.t1 == "A")) | ((c.st2 != 0) & (c.t2 == "A")), "A", "B"); c["k26"] = np.where(c.kind == "fainter", c.y, c.s)
 # appeared

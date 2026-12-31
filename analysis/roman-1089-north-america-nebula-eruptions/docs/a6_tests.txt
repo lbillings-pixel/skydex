@@ -1,0 +1,179 @@
+== halo run with the rule of A5 (select_k.py halo): 150 arcsec for every class
+stars 708086 far from all bright stars 222094 rate there 9.23e-04
+2MASS K < 4 radius 150 stars inside 9438 changed 423
+2MASS K < 5 radius 150 stars inside 19208 changed 514
+2MASS K < 6 radius 150 stars inside 47512 changed 897
+2MASS K < 7 radius 150 stars inside 113240 changed 1326
+2MASS K < 8 radius 150 stars inside 222341 changed 1710
+2MASS K < 9 radius 150 stars inside 406618 changed 2469
+2MASS K < 10 radius 150 stars inside 597824 changed 3402
+2MASS K < 11 radius 150 stars inside 696476 changed 3887
+left outside halos: 766 changed 1
+
+== change rate by distance, each class outside the halos of the others (halo_rings.py), rule of A5
+sources 708086 | far 222094 rate in 1000 0.92 | outside the first-guess halos 610391 rate 1.09
+   far, tier A 159041 changed 72 | outside halos 436095 changed 195
+   far, tier B 63053 changed 133 | outside halos 174296 changed 470
+   far, red 22615 changed 106 | outside halos 52491 changed 283
+   far, not red 199479 changed 99 | outside halos 557900 changed 382
+changes in 1000 (number changed / sources), others' halos taken out
+                    K<4             K<5              K<6               K<7               K<8               K<9            K<10            K<11
+0-4                                            0.0 (0/1)        0.0 (0/11)       15.6 (1/64)      12.3 (3/244)   33.5 (24/716)    3.3 (6/1795)
+4-8         142.9 (1/7)   246.6 (18/73)   322.4 (69/214)   258.9 (189/730)  218.6 (371/1697)  129.5 (345/2665)  20.7 (71/3431)   1.6 (10/6084)
+8-12      438.6 (25/57)  468.6 (82/175)  332.0 (166/500)  260.4 (276/1060)    51.3 (52/1013)      4.1 (8/1968)    1.2 (5/4272)   1.1 (10/9226)
+12-16     460.3 (29/63)  333.3 (66/198)  257.5 (129/501)     52.2 (33/632)      1.7 (2/1159)      0.4 (1/2601)    1.0 (6/5737)  1.2 (16/13018)
+16-20      228.6 (8/35)   81.1 (12/148)   107.0 (35/327)     33.4 (26/779)      3.0 (4/1326)     3.0 (10/3315)    1.2 (9/7322)  1.0 (16/16041)
+20-24      101.7 (6/59)  100.0 (20/200)   124.1 (51/411)     13.4 (12/896)      4.0 (7/1737)      1.2 (5/4045)   1.3 (11/8606)  1.3 (25/19469)
+24-28      138.5 (9/65)  114.9 (27/235)    75.2 (36/479)    14.9 (16/1071)      2.0 (4/1988)      0.8 (4/4761)  1.2 (12/10203)  1.1 (24/21826)
+28-32     156.2 (10/64)  134.8 (31/230)    30.3 (15/495)      5.9 (7/1188)      1.3 (3/2306)      1.4 (8/5620)  1.7 (20/11622)  1.1 (26/24086)
+32-36     114.6 (11/96)   92.1 (21/228)     16.9 (8/474)      3.9 (5/1269)      1.5 (4/2607)     1.8 (11/6176)  0.8 (10/13043)  1.5 (38/25762)
+36-40      59.7 (8/134)   66.4 (16/241)    18.1 (10/553)      4.8 (7/1461)      1.0 (3/3014)      1.0 (7/6831)  1.4 (20/14003)  1.1 (29/27543)
+40-50     68.7 (25/364)   37.9 (27/713)   11.5 (18/1563)      1.6 (7/4393)     1.9 (16/8463)    1.3 (26/19412)  1.4 (54/39326)  1.2 (86/71928)
+50-60     75.7 (32/423)   25.8 (21/813)    5.7 (11/1934)     2.2 (11/5101)     1.4 (14/9983)    0.9 (20/22316)  1.4 (60/43350)  1.2 (89/71509)
+60-70     56.2 (26/463)  13.4 (14/1048)     2.1 (5/2437)     2.0 (12/6098)    1.3 (17/12718)    1.2 (32/26620)  0.9 (42/47601)  0.9 (64/69407)
+70-80     45.8 (25/546)  10.4 (12/1158)     2.6 (7/2704)     1.7 (12/6883)    1.0 (15/14356)    1.0 (30/28710)  0.9 (42/48116)  1.1 (66/61655)
+80-90     38.8 (24/618)    6.2 (8/1284)     1.2 (4/3216)     1.5 (12/7747)    1.4 (22/15874)    0.8 (24/30780)  0.8 (37/47614)  1.0 (54/51473)
+90-100    30.2 (21/696)    2.2 (3/1373)     1.1 (4/3495)     1.5 (13/8418)    1.2 (21/17063)    0.9 (28/31787)  0.9 (39/45815)  0.7 (28/40452)
+100-120  19.0 (31/1628)    2.8 (9/3169)    1.9 (15/7847)    1.1 (20/18730)    1.0 (37/36983)    1.1 (75/65506)  1.2 (95/81998)  1.2 (62/52907)
+120-140  15.8 (31/1968)    1.6 (6/3782)    1.8 (17/9455)    1.4 (30/21168)    1.1 (46/40561)    1.0 (66/64328)  1.3 (83/66268)  1.1 (29/26239)
+140-160   8.0 (18/2263)    1.0 (4/4063)    0.6 (6/10348)    0.9 (20/22759)    1.3 (55/42630)    1.2 (74/59257)  1.1 (52/48170)   0.8 (9/10974)
+160-180   9.3 (24/2581)    1.1 (5/4673)   0.9 (10/11449)    1.0 (25/24534)    1.2 (50/43177)    1.0 (51/53461)  1.2 (40/32467)    0.7 (3/4102)
+180-200   4.7 (14/3007)    0.8 (4/5193)   1.0 (13/12567)    1.6 (40/25373)    0.6 (26/42580)    0.7 (34/45394)  1.1 (21/19613)    0.7 (1/1456)
+
+== what is left as a change (rest_look.py), rule of A5
+source-epochs 1083733 changed 616 up 3
+
+== tier A: 749205 changed 187
+                   n  changed  per1000
+shape                                 
+galaxy/ext      4073        1     0.25
+galaxy/point   88409      125     1.41
+star/ext        3413        0     0.00
+star/point    653310       61     0.09
+                           n  changed  per1000
+other                                         
+0.3 to 1                3498        9     2.57
+differs by 1 or more     592       34    57.43
+no other epoch         28958      137     4.73
+same within 0.3       716157        7     0.01
+                       n  changed  per1000
+roman                                     
+no source in 0.6    1498      148    98.80
+source            747707       39     0.05
+            n  changed  per1000
+mover                          
+False  748953      183     0.24
+True      252        4    15.87
+by shape and other epoch:
+other         0.3 to 1  differs by 1 or more  no other epoch  same within 0.3
+shape                                                                        
+galaxy/ext           1                     0               0                0
+galaxy/point         5                    30              84                6
+star/point           3                     4              53                1
+aperture (0.8 arcsec) fainter by: percentiles 10 50 90 [1.97 5.36 8.91] | K [15.74 16.31 16.46] | H-K [1.22 2.05 2.76]
+
+== tier B: 334528 changed 429
+                   n  changed  per1000
+shape                                 
+galaxy/ext      4476        3     0.67
+galaxy/point   62417      244     3.91
+star/ext        4687       25     5.33
+star/point    262948      157     0.60
+                           n  changed  per1000
+other                                         
+0.3 to 1                3706        7     1.89
+differs by 1 or more     504       80   158.73
+no other epoch         16741      124     7.41
+same within 0.3       313577      218     0.70
+                       n  changed  per1000
+roman                                     
+source            333260      235     0.71
+no source in 0.6    1268      194   153.00
+            n  changed  per1000
+mover                          
+False  334271      423     1.27
+True      257        6    23.35
+by shape and other epoch:
+other         0.3 to 1  differs by 1 or more  no other epoch  same within 0.3
+shape                                                                        
+galaxy/ext           0                     1               2                0
+galaxy/point         5                    73              98               68
+star/ext             0                     0               2               23
+star/point           2                     6              22              127
+aperture (0.8 arcsec) fainter by: percentiles 10 50 90 [1.24 3.76 8.91] | K [13.42 15.84 16.4 ] | H-K [0.19 0.4  2.3 ]
+
+== the same, rule of A6
+source-epochs 1083733 changed 276 up 3
+
+== tier A: 749205 changed 76
+                   n  changed  per1000
+shape                                 
+galaxy/ext      4073        1     0.25
+galaxy/point   88409       58     0.66
+star/ext        3413        0     0.00
+star/point    653310       17     0.03
+                           n  changed  per1000
+other                                         
+0.3 to 1                3498        9     2.57
+differs by 1 or more     592       34    57.43
+no other epoch         28958       26     0.90
+same within 0.3       716157        7     0.01
+                       n  changed  per1000
+roman                                     
+source            747707       39     0.05
+no source in 0.6    1498       37    24.70
+            n  changed  per1000
+mover                          
+False  748953       76      0.1
+True      252        0      0.0
+by shape and other epoch:
+other         0.3 to 1  differs by 1 or more  no other epoch  same within 0.3
+shape                                                                        
+galaxy/ext           1                     0               0                0
+galaxy/point         5                    30              17                6
+star/point           3                     4               9                1
+aperture (0.8 arcsec) fainter by: percentiles 10 50 90 [1.22 3.42 8.78] | K [15.68 16.31 16.48] | H-K [1.24 2.02 2.64]
+
+== tier B: 334528 changed 200
+                   n  changed  per1000
+shape                                 
+galaxy/ext      4476        1     0.22
+galaxy/point   62417      158     2.53
+star/ext        4687        4     0.85
+star/point    262948       37     0.14
+                           n  changed  per1000
+other                                         
+0.3 to 1                3706        6     1.62
+differs by 1 or more     504       80   158.73
+no other epoch         16741       35     2.09
+same within 0.3       313577       79     0.25
+                       n  changed  per1000
+roman                                     
+source            333260      117     0.35
+no source in 0.6    1268       83    65.46
+            n  changed  per1000
+mover                          
+False  334271      195     0.58
+True      257        5    19.46
+by shape and other epoch:
+other         0.3 to 1  differs by 1 or more  no other epoch  same within 0.3
+shape                                                                        
+galaxy/ext           0                     1               0                0
+galaxy/point         5                    73              34               46
+star/ext             0                     0               0                4
+star/point           1                     6               1               29
+aperture (0.8 arcsec) fainter by: percentiles 10 50 90 [1.2  2.28 9.19] | K [13.96 15.77 16.37] | H-K [0.21 1.09 2.62]
+
+== planted changes on the calibration detector, rule of A6 (plant_test.py)
++1.2 K 12.6-14.0 planted 76 found 1.0 missed: new value fainter than 16.5 0 | no usable value 0, light still there (0.8 arcsec) 0
++1.2 K 14.0-15.4 planted 66 found 0.91 missed: new value fainter than 16.5 0 | no usable value 2, light still there (0.8 arcsec) 0
++1.2 K 15.4-17.4 planted 72 found 0.42 missed: new value fainter than 16.5 41 | no usable value 0, light still there (0.8 arcsec) 0
++1.5 K 12.6-14.0 planted 76 found 1.0 missed: new value fainter than 16.5 0 | no usable value 0, light still there (0.8 arcsec) 0
++1.5 K 14.0-15.4 planted 66 found 0.95 missed: new value fainter than 16.5 0 | no usable value 2, light still there (0.8 arcsec) 0
++1.5 K 15.4-17.4 planted 72 found 0.43 missed: new value fainter than 16.5 41 | no usable value 0, light still there (0.8 arcsec) 0
+-1.2 K 12.6-14.0 planted 68 found 1.0 missed: new value fainter than 16.5 0 | no usable value 0, light still there (0.8 arcsec) 0
+-1.2 K 14.0-15.4 planted 66 found 0.97 missed: new value fainter than 16.5 0 | no usable value 2, light still there (0.8 arcsec) 0
+-1.2 K 15.4-17.4 planted 72 found 0.94 missed: new value fainter than 16.5 0 | no usable value 0, light still there (0.8 arcsec) 0
+-1.5 K 12.6-14.0 planted 55 found 1.0 missed: new value fainter than 16.5 0 | no usable value 0, light still there (0.8 arcsec) 0
+-1.5 K 14.0-15.4 planted 66 found 0.97 missed: new value fainter than 16.5 0 | no usable value 2, light still there (0.8 arcsec) 0
+-1.5 K 15.4-17.4 planted 72 found 1.0 missed: new value fainter than 16.5 0 | no usable value 0, light still there (0.8 arcsec) 0

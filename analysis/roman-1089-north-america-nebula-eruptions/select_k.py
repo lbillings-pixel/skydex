@@ -23,7 +23,7 @@ def load(U, ufile, mdir):
     for e in (1, 2):  # the same sum for UKIDSS, within one frame set
         if f"k{e}" in u:
             F = np.where(u[f"k{e}"].notna(), 10 ** (-.4 * u[f"k{e}"].fillna(99).values), 0.); s_ = F.copy(); np.add.at(s_, prs[:, 0], F[prs[:, 1]]); np.add.at(s_, prs[:, 1], F[prs[:, 0]]); u[f"gu{e}"] = s_
-    allbad = m.groupby("uid").bad.all(); g = m[~m.bad | m.uid.map(allbad)].groupby("uid"); r = pd.DataFrame(dict(n=g.size(), s=g.s.median(), y=g.y.median(), ya=g.ya.median(), ds=g.s.max() - g.s.min(), dy=g.y.max() - g.y.min(), bad=allbad, ext=g.ext.mean(), w1=g.w1.median(), rra=g.rra.median(), rdec=g.rdec.median(), gof=g.gof.median(), nnear=g.nnear.max(), mv1=g.mv1.median(), mv2=g.mv2.median(), g=g.g.median()))
+    allbad = m.groupby("uid").bad.all(); g = m[~m.bad | m.uid.map(allbad)].groupby("uid"); r = pd.DataFrame(dict(n=g.size(), s=g.s.median(), y=g.y.median(), ya=g.ya.min(), sx=g.s.max(), ds=g.s.max() - g.s.min(), dy=g.y.max() - g.y.min(), bad=allbad, ext=g.ext.mean(), w1=g.w1.median(), rra=g.rra.median(), rdec=g.rdec.median(), gof=g.gof.median(), nnear=g.nnear.max(), mv1=g.mv1.median(), mv2=g.mv2.median(), g=g.g.median()))
     return u, m, u.join(r, how="inner")
 
 
@@ -58,13 +58,14 @@ def xtalk_hits(ra, dec, tm, lo, hi, n, U, half=0.):
     return out
 
 
-def change(x, e, sig, U, single=None, summ=None, group=None, aper=None):
-    """state of each source against epoch e: +1 brightened, -1 faded, 0 no change; and tier (A, B or '')"""
+def change(x, e, sig, U, single=None, summ=None, group=None, aper=None, once=False):
+    """state of each source against epoch e: +1 brightened, -1 faded, 0 no change; and tier (A, B or '').
+    A6: the change must hold in the Roman exposure that shows it least (sx, ya); a source UKIDSS saw in K only once and Roman not at all is not a fade (kept with once=True)"""
     k, b, err = x[f"k{e}"], x[f"b{e}"], x[f"e{e}"].fillna(.1); s = x.s if single is None else single; y = x.y if summ is None else summ; ya = x.ya if aper is None else aper
-    tot = np.hypot(sig(k.clip(11.5, 19)), err); up = (s <= k - U["change_mag"]) & (s <= U["bright_side_max_k"]) & (s >= U["roman_bright_limit_k"]) & (k - s >= U["nsigma"] * tot)
+    tot = np.hypot(sig(k.clip(11.5, 19)), err); up = (s <= k - U["change_mag"]) & (s + (x.sx - x.s) <= k - U["change_mag"]) & (s <= U["bright_side_max_k"]) & (s >= U["roman_bright_limit_k"]) & (k - s >= U["nsigma"] * tot)
     dn = (y >= k + U["change_mag"]) & (ya >= k + U["change_mag"]) & k.between(U["ukidss_bright_limit_k"], U["bright_side_max_k"]) & (y - k >= U["nsigma"] * tot)
     fl = lambda z: 10 ** (-.4 * z); dg = (x.g if group is None else group) - x[f"gu{e}"]; a, b_ = U["group"]["ratio"]; ru, rd = dg / (fl(s) - fl(k)).where(up), dg / (fl(y) - fl(k)).where(dn)  # amendment A2: the group as a whole must have changed by the same flux
-    second = x.j.notna() | x.h.notna() | x[f"k{3 - e}"].notna(); up &= ru.between(a, b_); dn &= rd.between(a, b_) & second
+    second = x.j.notna() | x.h.notna() | x[f"k{3 - e}"].notna(); up &= ru.between(a, b_); dn &= rd.between(a, b_) & second & (once | ~(x[f"k{3 - e}"].isna() & (x.s >= FAINT)))
     st = np.where(up, 1, np.where(dn, -1, 0)); agree = np.where(up, x.ds, x.dy) <= U["exposure_agree_mag"]
     A = b.isin([0, *U["tierA_bits"]]); B = b.isin(U["tierB_bits"]); noise = x[f"c{e}"] == 0 if f"c{e}" in x else False  # A5: UKIDSS calls the detection noise
     tier = np.where(~(A | B) | k.isna() | x.bad | noise, "", np.where(A & (x.n >= 2) & agree, "A", "B"))
@@ -91,9 +92,9 @@ def gaia_fast(x, gaia, epoch, U):
 
 def run(U, x, tm, halo, sig, gaia, xt):
     """all sources with their state for both epochs; movers (amendment A2) get state 0 and are counted in 'mover'"""
-    x = x.copy(); x["clear"] = halo_mask(x.ra, x.dec, tm, halo); x["xt"] = np.any([xtalk_hits(x.ra, x.dec, tm, lo, hi, n, U) for lo, hi, n in xt] + [np.zeros(len(x), bool)], axis=0); x["clear"] &= ~x.xt; P = xy(x.ra, x.dec); x["mover"] = False
+    x = x.copy(); x["clear"] = halo_mask(x.ra, x.dec, tm, halo); x["xt"] = np.any([xtalk_hits(x.ra, x.dec, tm, lo, hi, n, U) for lo, hi, n in xt] + [np.zeros(len(x), bool)], axis=0); x["clear"] &= ~x.xt; P = xy(x.ra, x.dec); x["mover"] = False; x["once"] = False
     for e, year in ((1, 2006.5), (2, 2011.0)):
-        st, tier = change(x, e, sig[e], U); st = drop_disagreeing(x, st, tier, e); st = np.where((tier != "") & x.clear, st, 0); gone = np.flatnonzero((st < 0) & x[f"mv{e}"].notna().values); mv = np.zeros(len(x), bool); mv[gone] = True; up = np.flatnonzero(st > 0)
+        st, tier = change(x, e, sig[e], U); x["once"] |= (change(x, e, sig[e], U, once=True)[0] != 0) & (st == 0) & (tier != "") & x.clear; st = drop_disagreeing(x, st, tier, e); st = np.where((tier != "") & x.clear, st, 0); gone = np.flatnonzero((st < 0) & x[f"mv{e}"].notna().values); mv = np.zeros(len(x), bool); mv[gone] = True; up = np.flatnonzero(st > 0)
         if len(gone) and len(up):  # a mover that arrived on another star makes that one look brighter
             T = cKDTree(P[gone]); kg = x[f"k{e}"].values[gone]
             for a, J in zip(up, T.query_ball_point(P[up], U["partner_radius_arcsec"])):
@@ -111,17 +112,25 @@ if __name__ == "__main__":
         for e in (1, 2):
             k = x[f"k{e}"]; st, tier = change(x, e, sig[e], U); st = drop_disagreeing(x, st, tier, e); ok = k.between(12, 16.5).values & (tier != ""); use |= ok; o |= ok & (st != 0)
         ct = np.any([xtalk_hits(x.ra, x.dec, tm, -10, 11, n, U) for n in range(1, U["crosstalk"]["n_max"] + 1)], axis=0); q = (x.dyoung > 60).values & use & ~ct; o = o[q]; q = x[q]
-        P = xy(q.ra, q.dec); edges = [4, 5, 6, 7, 8, 9, 10, 11]; lo = -10.; far = np.ones(len(q), bool); D = {}
+        P = xy(q.ra, q.dec); edges = [4, 5, 6, 7, 8, 9, 10, 11]; lo = -10.; D = {}
         for hi in edges:
-            s = tm[(tm.k_m >= lo) & (tm.k_m < hi)]; lo = hi; d = cKDTree(xy(s.ra, s.dec)).query(P)[0] if len(s) else np.full(len(q), 1e9); D[hi] = np.where(d < 1, 1e9, d); far &= D[hi] > (150 if hi <= 8 else 40)
-        base = o[far].mean(); print("stars", len(q), "far from all bright stars", far.sum(), "rate there %.2e" % base); rad = np.r_[0:40:4, 40:160:10]
+            s = tm[(tm.k_m >= lo) & (tm.k_m < hi)]; lo = hi; d = cKDTree(xy(s.ra, s.dec)).query(P)[0] if len(s) else np.full(len(q), 1e9); D[hi] = np.where(d < 1, 1e9, d)
+        far = np.all([D[h] > (150 if h <= 8 else 40) for h in edges], axis=0); base = o[far].mean(); lim = max(3 * base, 2e-3); print("stars", len(q), "far from all bright stars", far.sum(), "rate there %.2e" % base); rad = np.r_[0:40:4, 40:100:10, 100:301:20]
+        now = dict(zip(edges, (150, 100, 60, 45, 30, 25, 15, 12)))  # A6: first guess; each class is measured outside the halos of the others, repeated until nothing changes
+        for turn in range(10):
+            new = {}
+            for hi in edges:
+                clean = np.all([D[h] >= now[h] for h in edges if h != hi], axis=0); r = 0
+                for a, b in zip(rad[:-1], rad[1:]):
+                    s = clean & (D[hi] >= a) & (D[hi] < b)
+                    if s.sum() >= 20 and o[s].mean() > lim and o[s].sum() >= 3:
+                        r = int(b)
+                new[hi] = r
+            print("turn", turn + 1, new); same = new == now; now = new
+            if same:
+                break
         for hi in edges:
-            r = 0
-            for a, b in zip(rad[:-1], rad[1:]):
-                s = (D[hi] >= a) & (D[hi] < b)
-                if s.sum() >= 20 and o[s].mean() > max(3 * base, 2e-3) and o[s].sum() >= 3:
-                    r = int(b)
-            res.append((hi, r)); print("2MASS K <", hi, "radius", r, "stars inside", int((D[hi] < r).sum()), "changed", int(o[D[hi] < r].sum()))
+            r = now[hi]; res.append((hi, r)); print("2MASS K <", hi, "radius", r, "stars inside", int((D[hi] < r).sum()), "changed", int(o[D[hi] < r].sum()))
         json.dump(res, open(hf, "w")); inside = np.zeros(len(q), bool)
         for hi, r in res:
             inside |= D[hi] < r
@@ -167,5 +176,5 @@ if __name__ == "__main__":
             if not ok:
                 c = "UKIDSS flag" if tier[0] == "" else "halo" if not s.clear.iloc[0] else "no Roman source" if s.s.iloc[0] >= FAINT else "too bright" if sg > 0 and ss.iloc[0] < U["roman_bright_limit_k"] else "blend" if sg < 0 else "other (group, scatter)"; why[(sg, c)] = why.get((sg, c), 0) + 1
     fr = (F[1] + F[-1]) / max(2 * N, 1); print("G3 planted at", N, "young stars: brighter found %.2f, fainter found %.2f, mean %.2f ->" % (F[1] / max(N, 1), F[-1] / max(N, 1), fr), "PASS" if fr >= U["gate"]["planted_found_min"] else "FAIL", why)
-    print("counts only: sources", len(X), "changed: tier A", int((((X.st1 != 0) & (X.t1 == "A")) | ((X.st2 != 0) & (X.t2 == "A"))).sum()), "any tier", int(ch.sum()))
+    print("seen in K once and not at all by Roman (listed apart):", int(X.once.sum())); print("counts only: sources", len(X), "changed: tier A", int((((X.st1 != 0) & (X.t1 == "A")) | ((X.st2 != 0) & (X.t2 == "A"))).sum()), "any tier", int(ch.sum()))
     X.to_parquet(O / "states.parquet")

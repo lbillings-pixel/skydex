@@ -67,3 +67,14 @@ A5. After Roman and UKIDSS were matched, before any gate was run and before the 
   Now places where crosstalk may fall (all 8 steps of every star with K below 11) are left out when the halo is measured, and "change" is the change of the rules, not the bare difference in magnitude. The thresholds of A1 (3 times the rate far away, more than 0.2%) stay.
 - Planted changes on the calibration detector (DR11, every copy of the star changed): 0.91 to 1.00 found for K 12.6 to 15.4; fades 0.94 to 1.00 over the whole range; none is lost to the 0.8 arcsec rule.
 - Also printed at the gate, not required: the change rate of red sources (H-K 0.6 or more) more than 60 arcsec from listed young stars, because the candidates are red and G2 does not cover them.
+
+A6. After the match was repeated for A5, before any gate was run and before the halo and crosstalk limits were fixed. Seen before writing this: grouped counts of sources more than 60 arcsec from every listed young star
+(`halo_rings.py`, `rest_look.py`, outputs in `a6_tests.txt`; each UKIDSS epoch counted by itself). No single object, and nothing within 60 arcsec of a listed young star, was looked at.
+- Halo limits. With A5 the rule gave 150 arcsec for every class and left 766 of 708086 sources, because the rings around faint stars are full of the halos of brighter ones. Now each class is measured outside the halos of all the other classes (first guess 150, 100, 60, 45, 30, 25, 15, 12 arcsec,
+  repeated until nothing changes), with rings out to 300 arcsec. The thresholds of A1 stay.
+- Seen once. Of the 187 changes left in tier A after A5, 137 were detected by UKIDSS in K at one epoch only and 148 have no Roman source within 0.6 arcsec; the median fade was 5.36 mag. Where both UKIDSS epochs agree, 7 of 716157 changed.
+  A source that UKIDSS saw in K only once and Roman does not see at all is most likely a fault of the UKIDSS image. The pre-registration counts "no Roman source at all" as a fade; now that holds only if both UKIDSS epochs saw it. The others are listed apart ("seen once", list_once.csv), with their number on the page, and are not counted.
+  This can hide a star that really disappeared after one detection.
+- One bad Roman exposure. In tier B 218 of 429 changes had the same K in both UKIDSS epochs. Now a change must hold in every usable Roman exposure, not only in their median.
+- Left after this, outside halos: 276 of 1083733 source-epochs (before: 616); star-like in both surveys and tier A: 17 of 653310. The planted changes on the calibration detector are found exactly as often as before.
+- The rules were adjusted on these counts, so G2 is not an independent measure for them; it is reported as pre-registered. No further change of the selection is made before the gates.
