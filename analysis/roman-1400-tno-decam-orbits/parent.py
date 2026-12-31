@@ -4,7 +4,7 @@ import sys, json, csv
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).parent)); import orbit as o
-D, OUT, PUB = map(Path, sys.argv[1:4]); R = o.Ref(D / "ref"); T = lambda n: list(csv.DictReader(open(PUB / n, encoding="utf8"))); J = lambda n: json.loads((OUT / n).read_text("utf8"))
+D, OUT, PUB = map(Path, sys.argv[1:4]); R = o.Ref(D / "ref13"); T = lambda n: list(csv.DictReader(open(PUB / n, encoding="utf8"))); J = lambda n: json.loads((OUT / n).read_text("utf8"))
 his = {"R1400-" + r["label"]: r for r in T("orbits.csv")}; old = T("older_images.csv"); new = T("new_images.csv") + T("images_s140_s068_s117.csv"); res = dict(commit=(PUB / "COMMIT.txt").read_text().strip(), objects={})
 def carried(r):
     """his barycentric state (ICRS) at our epoch"""
@@ -16,7 +16,7 @@ def carried(r):
 def apart(p, ph, B, ut): q = o.path(np.array([p, ph]), B, ut, R.ctio(ut), R); return np.hypot(*(q[0] - q[1]).T)
 for i in ("R1400-D021", "R1400-D030", "R1400-D031", "R1400-S117", "R1400-S140", "R1400-S084"):
     F = J(f"{i}_final.json"); p, C, B = (np.array(F[k]) for k in "pCB"); x, v = carried(his[i]); ph = o.params(x, v, B)[0]; d = ph - p; P = F["positions"]; ut = np.unique([r["mjd_utc"] for r in P]); s = apart(p, ph, B, ut)
-    eo, eh = ({k: float(a[0]) for k, a in zip("aeiq", o.elements(z, B))} for z in (p, ph)); w = [r for r in old if r["object"] == i]; t = np.array([float(r["mjd_utc_mid"]) for r in w]); ob = R.ctio(t)
+    eo, eh = ({k: float(a[0]) for k, a in zip("aeiq", o.elements(z, B))} for z in (p, ph)); w = [r for r in old if r["object"] == i]; t = np.array([float(r["mjd_utc_mid"]) for r in w]); ob = R.ctio(t); assert 56300 < t.min() and t.max() < 61500  # the tables cover 2013 to June 2027; outside them the splines would extrapolate
     h = o.tan(np.array([float(r["ra_deg"]) for r in w]), np.array([float(r["dec_deg"]) for r in w]), B); e = np.hypot(*(h - o.path(p, B, t, ob, R)[0]).T); hh = np.hypot(*(h - o.path(ph, B, t, ob, R)[0]).T); K = o.jac(p, B, t, ob, R); sg = np.sqrt(np.einsum("tki,ij,tkj->tk", K, C, K)).max(1)
     m = {r["md5"] for r in P}; g = {r["archive_md5"] for r in new if r["object"] == i}; c = float(d @ np.linalg.solve(C, d))
     res["objects"][i] = dict(chi2=c, agree=c < 20.06, ours=eo, his=eh, his_page={k: float(his[i][n]) for k, n in zip("aeiq", ("a_bary_au", "e_bary", "i_bary_deg", "q_bary_au"))}, seasons=dict(exposures=len(ut), median=float(np.median(s)), max=float(s.max())),
