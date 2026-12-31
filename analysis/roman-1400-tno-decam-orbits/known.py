@@ -19,9 +19,9 @@ def table(f):
     """orbits of a file in the MPCORB format: heliocentric elements, J2000 ecliptic"""
     L = [x for x in (gzip.open(f, "rt", encoding="latin-1") if f.suffix == ".gz" else open(f, encoding="latin-1")) if len(x) > 165]; T, bad = [], 0
     for x in L:
-        try: e = x[20:25]; T.append((int(e[0], 36) * 100 + int(e[1:3]), int(e[3], 36), int(e[4], 36), *(float(x[a:b]) for a, b in ((26, 35), (37, 46), (48, 57), (59, 68), (70, 79), (92, 103))), int(x[123:126].strip() or 0), x[166:194].strip(), x[127:136].strip(), x[8:13].strip()))
+        try: e = x[20:25]; T.append((int(e[0], 36) * 100 + int(e[1:3]), int(e[3], 36), int(e[4], 36), *(float(x[a:b]) for a, b in ((26, 35), (37, 46), (48, 57), (59, 68), (70, 79), (92, 103))), int(x[123:126].strip() or 0), x[166:194].strip(), x[127:136].strip(), x[8:13].strip(), x[194:202].strip()))
         except ValueError: bad += 1
-    E = np.array([r[:9] for r in T], float).reshape(-1, 9); return dict(ep=day(E[:, 0], E[:, 1], E[:, 2]), M=np.radians(E[:, 3]), w=np.radians(E[:, 4]), N=np.radians(E[:, 5]), i=np.radians(E[:, 6]), e=E[:, 7], a=E[:, 8], opp=np.array([r[9] for r in T]), name=np.array([r[10] for r in T]), arc=np.array([r[11] for r in T]), H=np.array([r[12] for r in T]), unread=bad)
+    E = np.array([r[:9] for r in T], float).reshape(-1, 9); return dict(ep=day(E[:, 0], E[:, 1], E[:, 2]), M=np.radians(E[:, 3]), w=np.radians(E[:, 4]), N=np.radians(E[:, 5]), i=np.radians(E[:, 6]), e=E[:, 7], a=E[:, 8], opp=np.array([r[9] for r in T]), name=np.array([r[10] for r in T]), arc=np.array([r[11] for r in T]), H=np.array([r[12] for r in T]), last=np.array([r[13] for r in T]), unread=bad)
 def helio(T, t):
     """two-body heliocentric states (equator) at t, or at each orbit's own epoch if t is None"""
     n = np.sqrt(o.K2 / T["a"] ** 3); M = T["M"] + (0 if t is None else n * (t - T["ep"])); M = (M + np.pi) % (2 * np.pi) - np.pi; e = T["e"]; E = M + e * np.sin(M)

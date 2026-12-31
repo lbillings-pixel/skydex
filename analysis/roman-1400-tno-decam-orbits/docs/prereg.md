@@ -332,3 +332,10 @@ The registered rule is "a predicted place within 3 sigma (at least 30 arcsec) an
 - **Positive control:** 2025 VG39 (R1400-K004) must come out as a match in MPCORB or Distant. If it does not, nothing is concluded before the cause is known.
 - **What follows:** a target with a matching orbit is that known object and is called so. A matching tracklet is reported as a possible earlier observation, with the chance number. "New" is not used for a target with either, and for the others only as "not in these files on that date".
 Tested on made-up files in the same formats (`test_known.py`): all 12 orbits and 36 tracklets put in came back, orbits 5 arcmin away and fast movers crossing the path did not.
+
+---
+# Amendment A25 (30 December 2026; a second comparison with the Minor Planet Center's orbits; after the output of note A24 was read)
+**What A24 gave** (be1b5a8bb): no match for any of the ten targets in any of the four files, but the control failed the rule: 2025 VG39 lies 0.8 to 36 arcsec from our orbit of R1400-K004 on the five dates, and the limit is 30.
+**Cause:** the Center's orbit of 2025 VG39 rests on 38 days in November and December 2025. In those weeks it agrees with ours to 0.05 to 0.25 arcsec; away from them it drifts by up to 47 arcsec (e 0.27, ours 0.34). So the code is right and the rule is too strict for poor orbits: a known object seen for a few weeks only could be missed.
+**Added** (`known_own.py`): every entry beyond 25 au in the three orbit files is also compared on the dates on which it was itself observed: its last observation, and the first one of an arc given in days (30 days before the last one for longer arcs). It is a match if it lies within 30 arcsec (or 3 sigma) of the target on both dates.
+Entries last seen before 1990, or on dates for which the target's own place is not known to 10 arcmin (A24), can't be compared and are counted. The control must match here. This can only add matches: the result of A24 stays. The statement on the page is "not in these files on that date" only for a target without a match in either comparison.
