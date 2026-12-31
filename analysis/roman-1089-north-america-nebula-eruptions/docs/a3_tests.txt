@@ -1,0 +1,90 @@
+== period rule as finally frozen in A3: WISE visits of the known variables (per_look.py): period, share, half amplitude, false alarm, best share of the slow and jump models
+N001 w1 23 False [1.92836e+02 4.78000e-01 4.93000e-01 1.50000e-01 4.12000e-01] 
+N001 w2 23 False [1.92111e+02 6.13000e-01 3.76000e-01 2.00000e-02 5.28000e-01] 
+N002 w1 21 False [117.124   0.486   0.28    0.525   0.46 ] 
+N002 w2 21 False [117.124   0.542   0.25    0.4     0.452] 
+N003 w1 23 False [176.215   0.831   0.623   0.      0.916] 
+N003 w2 23 False [176.215   0.853   0.526   0.      0.927] 
+N008 w1 23 False [2.12046e+02 5.86000e-01 4.89000e-01 8.50000e-02 6.04000e-01] 
+N008 w2 23 False [2.13819e+02 5.85000e-01 2.66000e-01 5.00000e-02 5.96000e-01] 
+N009 w1 23 False [177.454   0.729   0.292   0.      0.771] 
+N009 w2 23 False [177.454   0.757   0.27    0.      0.802] 
+N010 w1 23 True [248.061   0.875   1.282   0.      0.255] 
+N010 w2 23 True [6.80569e+02 8.94000e-01 1.31300e+00 0.00000e+00 1.26000e-01] 
+N012 w1 23 False [175.015   0.455   0.216   0.235   0.451] 
+N012 w2 23 False [1.75616e+02 5.24000e-01 2.12000e-01 1.05000e-01 5.29000e-01] 
+N013 w1 19 False [123.673   0.667   0.212   0.235   0.335] 
+N013 w2 19 False [169.287   0.539   0.179   0.695   0.523] 
+N014 w1 23 False [161.742   0.357   0.247   0.72    0.332] 
+N014 w2 23 False [162.256   0.375   0.192   0.62    0.374] 
+N015 w1 23 False [125.897   0.478   0.209   0.275   0.499] 
+N015 w2 23 False [1.75628e+02 5.13000e-01 2.20000e-01 1.15000e-01 6.29000e-01] 
+N018 w1 23 False [1.73316e+02 7.07000e-01 4.77000e-01 1.00000e-02 7.01000e-01] 
+N018 w2 23 False [1.7273e+02 6.9000e-01 3.8100e-01 1.5000e-02 6.2800e-01] 
+
+== the same rule on ZTF light curves: N001 to N018 = known variables, MIRA = 12 Miras of the field (ztf_test.py)
+N001 0 | 
+N002 0 | 
+N003 17 | 7n -  ; 7n - 
+N004 1427 | 22n - P201 0.27 half 0.23 slow 0.18 ; 253n - P483 0.08 half 0.12 slow 0.06 ; 63n - P363 0.44 half 0.56 slow 0.32 ; 649n - P965 0.03 half 0.07 slow 0.03 ; 96n - P102 0.02 half 0.06 slow 0.06
+N005 0 | 
+N006 0 | 
+N007 0 | 
+N008 4 | 4n - 
+N009 1844 | 418n - P724 0.12 half 0.27 slow 0.14 ; 735n - P647 0.10 half 0.20 slow 0.50 ; 96n - P170 0.05 half 0.07 slow 0.13 ; 20n - P333 0.46 half 0.31 slow 0.41 ; 40n - P366 0.36 half 0.32 slow 0.27
+N010 7 | 7n - 
+N011 35 | 24n - P83 0.29 half 0.18 slow 0.23 ; 11n - 
+N012 0 | 
+N013 0 | 
+N014 0 | 
+N015 0 | 
+N016 0 | 
+N017 0 | 
+N018 1102 | 180n - P572 0.17 half 0.17 slow 0.15 ; 209n - P691 0.10 half 0.14 slow 0.06 ; 17n - P290 0.67 half 0.27 slow 0.47 ; 336n - P709 0.13 half 0.12 slow 0.15 ; 89n - P143 0.36 half 0.20 slow 0.33 ; 13n -  ; 13n - 
+MIRA ATO J312.5220+42.7612 1187 | 193n - P159 0.60 half 1.00 slow 0.32 ; 660n REG P318 0.87 half 2.17 slow 0.17 ; 128n - P261 0.99 half 1.07 slow 0.98
+MIRA ATO J313.1412+45.8439 96 | 18n REG P92 0.88 half 1.23 slow 0.42 ; 48n REG P224 0.93 half 2.16 slow 0.47
+MIRA ATO J313.4311+45.7870 102 | 17n REG P195 0.97 half 1.56 slow 0.73 ; 48n REG P285 0.95 half 1.64 slow 0.28
+MIRA ATO J313.9436+45.9357 105 | 85n - P244 0.99 half 1.59 slow 0.98 ; 12n - 
+MIRA ATO J313.9571+42.6026 1761 | 512n REG P267 0.81 half 2.63 slow 0.20 ; 718n REG P268 0.93 half 1.71 slow 0.26 ; 106n - P301 0.77 half 1.22 slow 0.76 ; 35n REG P268 0.89 half 3.08 slow 0.57 ; 49n REG P270 0.99 half 1.69 slow 0.46
+MIRA ATO J314.4373+44.5591 169 | 87n - P301 0.95 half 1.48 slow 0.94 ; 42n REG P174 0.95 half 0.88 slow 0.25
+MIRA ATO J315.7000+42.3041 1181 | 711n REG P282 0.92 half 2.07 slow 0.16 ; 113n - P230 1.00 half 1.27 slow 0.94 ; 19n REG P145 0.90 half 1.34 slow 0.33 ; 42n REG P274 0.97 half 2.28 slow 0.29
+MIRA ATO J315.8286+43.1466 1188 | 191n REG P378 0.71 half 1.74 slow 0.33 ; 738n REG P369 0.90 half 1.47 slow 0.05
+MIRA ATO J316.0162+43.1131 1686 | 474n REG P185 0.87 half 2.14 slow 0.09 ; 739n REG P185 0.95 half 1.57 slow 0.07 ; 102n - P217 0.88 half 1.60 slow 0.87 ; 30n REG P186 0.93 half 2.02 slow 0.48
+MIRA ATO J316.4657+44.4096 1379 | 252n REG P172 0.76 half 1.52 slow 0.18 ; 663n REG P346 0.89 half 2.41 slow 0.06 ; 15n REG P169 0.97 half 1.30 slow 0.48 ; 44n REG P342 0.93 half 2.81 slow 0.39
+MIRA ATO J316.4920+44.6657 1239 | 723n REG P307 0.90 half 1.24 slow 0.16 ; 36n REG P154 0.90 half 0.67 slow 0.42 ; 47n REG P302 0.90 half 1.16 slow 0.68
+MIRA ATO J316.8043+42.7319 3822 | 626n REG P146 0.77 half 0.76 slow 0.07 ; 733n REG P147 0.80 half 0.66 slow 0.09 ; 114n REG P144 0.96 half 0.70 slow 0.50 ; 501n REG P147 0.75 half 0.70 slow 0.04 ; 635n REG P147 0.76 half 0.62 slow 0.03 ; 41n REG P146 0.88 half 0.85 slow 0.35 ; 47n REG P143 0.96 half 0.71 slow 0.36 ; 47n REG P146 0.88 half 0.75 slow 0.55 ; 55n REG P145 0.96 half 0.71 slow 0.37
+
+== WISE test set: known variables, long-period variables, Miras, ordinary stars (classes.py wisetest)
+        n  visits  blends  regular  longer  fainter
+set                                                
+FIELD  96    23.0      59        0       0        0
+KNOWN  51    23.0      34        2       2        1
+LPV    40    23.0      10        2       0        0
+MIRA   45    23.0      17       14       0        0
+                               name  visits  blend  period  regular  long    since  size band  share   half
+123                   KNOWN HBC 722      23   True     NaN    False     1  56989.8  1.31   w1    NaN    NaN
+127  KNOWN UGPS J205009.39+442652.5      23   True     NaN    False    -1  58068.6 -2.58   w1    NaN    NaN
+132  KNOWN UGPS J205338.06+445807.2      23   True   248.1     True     0      NaN   NaN       0.875  1.282
+143              KNOWN V* V2493 Cyg      23   True     NaN    False     1  56989.8  1.31   w1    NaN    NaN
+146       KNOWN ZTF 768201300090576      23  False   184.5     True     0      NaN   NaN       0.875  1.057
+
+== step between the WISE visits of 2010 and the later ones (wise_step.py)
+W1 0 to 5: 27 stars, median step -0.95, brighter by more than 0.7: 21
+W1 5 to 6: 18 stars, median step -0.52, brighter by more than 0.7: 1
+W1 6 to 7: 20 stars, median step -0.34, brighter by more than 0.7: 4
+W1 7 to 8: 12 stars, median step +0.01, brighter by more than 0.7: 0
+W1 8 to 9: 12 stars, median step +0.01, brighter by more than 0.7: 0
+W1 9 to 10: 3 stars, median step +0.01, brighter by more than 0.7: 0
+W1 10 to 12: 52 stars, median step +0.02, brighter by more than 0.7: 1
+W1 12 to 15: 78 stars, median step +0.02, brighter by more than 0.7: 0
+W2 0 to 4: 15 stars, median step -1.24, brighter by more than 0.7: 12
+W2 4 to 5: 13 stars, median step -0.27, brighter by more than 0.7: 0
+W2 5 to 6: 20 stars, median step -0.17, brighter by more than 0.7: 0
+W2 6 to 7: 17 stars, median step -0.04, brighter by more than 0.7: 2
+W2 7 to 8: 15 stars, median step +0.02, brighter by more than 0.7: 0
+W2 8 to 9: 11 stars, median step +0.02, brighter by more than 0.7: 0
+W2 9 to 12: 55 stars, median step +0.02, brighter by more than 0.7: 1
+W2 12 to 15: 76 stars, median step +0.03, brighter by more than 0.7: 1
+
+== Gaia DR3 from IRSA against the Cape Town VizieR copy (gaia_irsa.py)
+DONE 1151 stars, above 100 mas/yr 197 | Cape Town stars inside 264 missing here 0 largest motion difference 0.0

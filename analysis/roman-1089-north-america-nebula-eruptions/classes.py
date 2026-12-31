@@ -49,7 +49,7 @@ def wise_excess(j, h, k, w1, w2, A):
     e, _ = redden(j, h, k, w1, w2, A); return (w1 - w2 > A["wise"]["w1w2_min"]) & (k - w2 - e / A["reddening"]["hk_over_k45"] > A["wise"]["kw2_min"])
 
 
-def period(t, m, e, A, lo=80., hi=1000.):
+def period(t, m, e, A, lo=80., hi=1000., shuffles=None):
     """best sinusoid with a period of lo to hi days on top of a straight line; returns period, share of the scatter it removes, half amplitude, false-alarm share from shuffles"""
     t, m = np.asarray(t, float), np.asarray(m, float); w = 1 / np.maximum(np.asarray(e, float), A["period"]["min_err"]); f = np.arange(1 / hi, 1 / lo, .1 / max(np.ptp(t), 1)); x = (t - t.mean()) / max(np.ptp(t), 1)
     B = np.c_[np.ones(len(t)), x] * w[:, None]; q, _ = np.linalg.qr(B); S = []
@@ -59,27 +59,43 @@ def period(t, m, e, A, lo=80., hi=1000.):
     def best(y):
         y = y * w; y = y - q @ (q.T @ y); tot = (y ** 2).sum(); r = np.array([((u.T @ y) ** 2).sum() for u in S]); return int(np.argmax(r)), r.max() / tot if tot > 0 else 0.
 
-    i, p = best(m); rng = np.random.default_rng(7); fap = np.mean([best(rng.permutation(m))[1] >= p for _ in range(A["period"]["shuffles"])])
+    i, p = best(m); rng = np.random.default_rng(7); fap = np.mean([best(rng.permutation(m))[1] >= p for _ in range(A["period"]["shuffles"] if shuffles is None else shuffles)]) if shuffles != 0 else np.nan
     D = np.c_[np.ones(len(t)), x, np.cos(2 * np.pi * f[i] * t), np.sin(2 * np.pi * f[i] * t)]; b = np.linalg.lstsq(D * w[:, None], m * w, rcond=None)[0]; return 1 / f[i], p, float(np.hypot(*b[2:])), float(fap)
 
 
-def regular(t, m, e, A):
-    """True when the light curve has a regular period in the giants' range by the rule of A2"""
+def step_share(t, m, e, A, season=False):
+    """share of the scatter (after a straight line) that one jump at the best date removes; season: together with an offset between the two half years (WISE scan directions)"""
+    t, m = np.asarray(t, float), np.asarray(m, float); w = 1 / np.maximum(np.asarray(e, float), A["period"]["min_err"]); x = (t - t.mean()) / max(np.ptp(t), 1); q, _ = np.linalg.qr(np.c_[np.ones(len(t)), x] * w[:, None]); y = m * w; y = y - q @ (q.T @ y); tot = (y ** 2).sum(); first = 0.
+    if season:
+        h = (((t - t[0] + 91.3) % 365.25) < 182.6) * w; h = h - q @ (q.T @ h); n = (h ** 2).sum()
+        if n > 1e-9:
+            q = np.c_[q, h / np.sqrt(n)]; y = y - q @ (q.T @ y); first = tot - (y ** 2).sum()
+    best = 0.
+    for d in np.sort(t)[1:]:
+        s = (t >= d) * w; s = s - q @ (q.T @ s); n = (s ** 2).sum(); best = max(best, (s @ y) ** 2 / n if n > 1e-9 else 0.)
+    return (first + best) / tot if tot > 0 else 0.
+
+
+def regular(t, m, e, A, season=False):
+    """True when the light curve has a regular period in the giants' range by the rule of A2, and (A3) the sinusoid beats the best slow one (slow_days) and the best single jump by slow_margin:
+    visits half a year apart cannot tell a slow change, or one jump in the gap of 2011 to 2013, from a period near 180 days. season (WISE only): the light of a blend is split differently in spring and autumn scans"""
     P = A["period"]
     if len(t) < P["min_points"]:
         return False, None
-    r = period(t, m, e, A); return bool(r[1] >= P["share_min"] and r[2] >= P["half_amplitude_min"] and r[3] <= P["false_alarm_max"]), r
+    r = period(t, m, e, A); slow = max(period(t, m, e, A, *P["slow_days"], shuffles=0)[1], step_share(t, m, e, A, season))
+    return bool(r[1] >= P["share_min"] and r[2] >= P["half_amplitude_min"] and r[3] <= P["false_alarm_max"] and r[1] - slow >= P["slow_margin"]), (*r, slow)
 
 
-def long_change(t, m, A):
-    """WISE visits: +1 / -1 if every visit of the last >= min_years (to the last visit) is brighter / fainter than the median of all earlier visits by wise_mag (at least 3 earlier); start date and size of the change"""
+def long_change(t, m, A, faint_min=-99.):
+    """WISE visits: +1 / -1 if every visit of the last >= min_years (to the last visit) is brighter / fainter than the median of all earlier visits by wise_mag (at least 3 earlier); start date and size of the change.
+    A3: the fainter of the two levels must be fainter than faint_min, because saturated stars jump by up to 1 mag between the visits of 2010 and those from 2013 on"""
     t, m = np.asarray(t, float), np.asarray(m, float); o = np.argsort(t); t, m = t[o], m[o]; E = A["long_change"]
     for sg in (1, -1):
         for i in range(E["min_before"], len(t)):
             if t[-1] - t[i] < E["min_years"] * 365.25:
                 break
             b = np.median(m[:i]); d = sg * (b - m[i:])
-            if np.median(d) >= E["wise_mag"] and np.mean(d >= E["wise_mag"]) >= E["share_of_visits"]:
+            if np.median(d) >= E["wise_mag"] and np.mean(d >= E["wise_mag"]) >= E["share_of_visits"] and max(b, np.median(m[i:])) >= faint_min:
                 return sg, t[i], float(np.median(b - m[i:]))
     return 0, None, None
 
@@ -99,15 +115,15 @@ if __name__ == "__main__" and sys.argv[1] == "test":
 
 def wise_state(v, A):
     """rules on the WISE visits of one source (rows of wise.py): regular period in W1 or W2, long change in W1 or W2"""
-    out = dict(visits=len(v), period=None, regular=False, long=0, since=None, size=None, band="")
+    out = dict(visits=len(v), blend=bool(v.nb.max() > 1), period=None, regular=False, long=0, since=None, size=None, band="")
     for w in ("w1", "w2"):
         g = v[np.isfinite(v[w]) & np.isfinite(v["e" + w])].sort_values("mjd")
         if len(g) < A["long_change"]["min_before"] + 1:
             continue
-        ok, r = regular(g.mjd, g[w], g["e" + w], A)
+        ok, r = regular(g.mjd, g[w], g["e" + w], A, season=True)
         if ok and not out["regular"]:
             out.update(regular=True, period=round(r[0], 1), share=round(r[1], 3), half=round(r[2], 3))
-        sg, t0, d = long_change(g.mjd, g[w], A)
+        sg, t0, d = long_change(g.mjd, g[w], A, A["long_change"]["faint_level_min"][w])
         if sg and not out["long"]:
             out.update(long=sg, since=round(t0, 1), size=round(d, 2), band=w)
     return out
@@ -115,4 +131,4 @@ def wise_state(v, A):
 
 if __name__ == "__main__" and sys.argv[1] == "wisetest":  # classes.py wisetest <RULES_A2.json> <visits.csv>
     A = json.load(open(sys.argv[2])); V = pd.read_csv(sys.argv[3]); r = pd.DataFrame([dict(name=n, **wise_state(g, A)) for n, g in V.groupby("name")]); r["set"] = r.name.str.split(" ").str[0].where(~r.name.str.match(r"F\d"), "FIELD")
-    print(r.groupby("set").agg(n=("name", "size"), visits=("visits", "median"), regular=("regular", "sum"), longer=("long", lambda s: (s > 0).sum()), fainter=("long", lambda s: (s < 0).sum())).to_string()); print(r[(r.long != 0) | (r.regular & ~r.set.isin(["MIRA", "LPV"]))].drop(columns=["set"]).to_string())
+    print(r.groupby("set").agg(n=("name", "size"), visits=("visits", "median"), blends=("blend", "sum"), regular=("regular", "sum"), longer=("long", lambda s: (s > 0).sum()), fainter=("long", lambda s: (s < 0).sum())).to_string()); print(r[(r.long != 0) | (r.regular & ~r.set.isin(["MIRA", "LPV"]))].drop(columns=["set"]).to_string())

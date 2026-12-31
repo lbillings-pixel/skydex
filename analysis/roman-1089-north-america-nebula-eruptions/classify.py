@@ -22,7 +22,8 @@ with np.errstate(all="ignore"):
 E["spitzer_source"] = src.values; E["i1"], E["i2"] = S.m1.values, S.m2.values
 w = pd.read_csv(I / "awise.csv"); w["d"] = np.hypot((w.ra - E.ra.values[w.tid]) * c.C0, w.dec - E.dec.values[w.tid]) * 3600; w = w.sort_values("d").drop_duplicates("tid").set_index("tid").reindex(range(len(E)))
 # does one source dominate the WISE beam?
-kk = u.k1.fillna(u.k2); pr = (u.prim == 0) | (u.prim == u.fs); up = u[pr & kk.notna()]; T = cKDTree(c.xy(up.ra, up.dec)); F = 10 ** (-.4 * kk[up.index].values); own = 10 ** (-.4 * np.nanmean(np.c_[n(E.k1), n(E.k2), n(E.k26)], axis=1)); sh = []
+pr = ((u.prim == 0) | (u.prim == u.fs)) if "prim" in u else pd.Series(True, u.index)  # the Cape Town copy has no frame-set columns
+kk = u.k1.fillna(u.k2); up = u[pr & kk.notna()]; T = cKDTree(c.xy(up.ra, up.dec)); F = 10 ** (-.4 * kk[up.index].values); own = 10 ** (-.4 * np.nanmean(np.c_[n(E.k1), n(E.k2), n(E.k26)], axis=1)); sh = []
 for a, J in enumerate(T.query_ball_point(P, A["wise"]["beam_radius_arcsec"])):
     J = np.asarray(J, int); far = np.hypot(*(T.data[J] - P[a]).T) > 1 if len(J) else np.zeros(0, bool); sh.append(F[J[far]].sum() / own[a])
 E["others_in_beam"] = np.round(sh, 3); E["wise_ok"] = (E.others_in_beam < A["wise"]["others_flux_share_max"]) & (w.d.values < A["wise"]["position_max_arcsec"]); E["w1"], E["w2"] = n(w.w1mpro), n(w.w2mpro)

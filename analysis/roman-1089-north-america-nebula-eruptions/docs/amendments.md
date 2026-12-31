@@ -38,3 +38,15 @@ Images
 - One control per candidate: a tier A star without a change, within 0.06 degree of it, close to its old or new brightness. The reviewer sees the UKIDSS K image of the epoch of the change, the Roman image blurred to the same sharpness and the Roman image as taken,
   the first two on one brightness scale set by the zero points; numbers only, order at random. Question for each: is the star in the circle brighter, fainter, the same, or cannot tell.
 - More than 60 candidates: tier A first, then tier B in order of the size of the change, up to 60; the rest is listed as "not looked at".
+
+A3. Before any UKIDSS data beyond the calibration detector were read, and before any gate was run. Reason: faults of the class rules found by running the class code on known objects: the variables of Lucas+2017
+(their published K values, invented Roman values; `mock_list.py`, `per_look.py`), Miras, long-period variables and ordinary stars of the field (`ztf_test.py`, `classes.py wisetest`, `wise_step.py`); and one source of data named wrongly in A2.
+All outputs are in `a3_tests.txt`. The limits were set on these test stars, so the test numbers are not an independent measure of the error rate.
+- Regular period. WISE visits come every half year, so any slow change is also fitted by a period near 180 days: UGPS J205009.39+442652.5, a listed young star that has faded in WISE from W1 = 9.2 (2010) to 13.0 (2024), came out as "regular" and so as a "likely giant".
+  Now the sinusoid of 80 to 1,000 days must also take away at least 0.1 more of the scatter than the best sinusoid of 1,000 to 10,000 days does, and than the best single jump does (WISE: jump together with an offset between spring and autumn visits,
+  because the light of a blend is split differently in the two scan directions). Keys "slow_days", "slow_margin" of `RULES_A2.json`. Tests, WISE: regular are 14 of 45 Miras, 2 of 40 other long-period variables, 0 of 96 ordinary stars, and
+  2 of 51 known variables (both are giants). ZTF: 11 of 12 Miras, 0 of the 18 known variables. Cost: most Miras cannot be recognised from WISE alone, so "likely young" without a ZTF light curve does not exclude a giant.
+- Long change in WISE. Saturated stars jump between the visits of 2010 and those from 2013 on (median -0.95 mag for W1 brighter than 5, -0.34 for W1 6 to 7, +0.01 for 7 to 8; -1.24 for W2 brighter than 4, -0.04 for 6 to 7), which made five Miras and one other
+  long-period variable look like long eruptions. Now the fainter of the two levels must be fainter than W1 = 7.0 or W2 = 6.0 (key "faint_level_min"). After that: brighter for long 0 Miras, 0 other long-period variables, 0 ordinary stars; the known eruption HBC 722 is still found.
+- Gaia. The stars with a large proper motion come from Gaia DR3 at IRSA (`gaia_irsa.py`), not DR4 as A2 says: the DR4 service at ESA was overloaded, and the VizieR copy in Cape Town (`gaia_pm.py`) stopped answering for the northern boxes.
+  The stars Cape Town had delivered are all in the IRSA list, with the same motions (`a3_tests.txt`). The limits are unchanged.
