@@ -73,7 +73,7 @@ def ukidss(tools, pf, cd):
 
 
 def roman(tools, pf, cd):
-    import asdf
+    import asdf, warnings; warnings.filterwarnings("ignore")
     from scipy.ndimage import map_coordinates
     sys.path.insert(0, tools); import fetch
     P = json.load(open(pf)); cd = Path(cd); cd.mkdir(parents=True, exist_ok=True); need = {}
