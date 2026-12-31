@@ -375,3 +375,8 @@ Both were run by the reviewer before this note, so their outcome was known for D
 ---
 # Note A30 (31 December 2026 UTC; the search turned round is made for three links, not five; no rule, limit, verdict or orbit changed)
 A28 announced the search turned round for all five new links. The owner of the run decided, to save time, to make it for D026, D044 and S126 only and to leave out D032 and S146, which already have the test in 2023; D026 and S126 have none. When this was decided the repeats of D026 and D044 were finished, S126 was running (the reviewer's own run of all three was known), and nothing had been run or seen for D032 and S146. The page says which three were searched and why the other two were not.
+
+---
+# Note A31 (31 December 2026 UTC; wording after an audit of the page by the owner's supervising session; no rule, limit, verdict or orbit changed)
+- *S126.* A23 and A29 take 30.07 au for Neptune and test the exact place of each resonance. S126 is 0.02 au from 3:5. `neptune.py` gives Neptune's barycentric semi-major axis over the years of the images (30.07 to 30.12 au): 3:5 then lies between 42.27 and 42.34 au, and S126's range is inside that. The page no longer counts S126 simply as main classical belt. For the other four new orbits no such overlap with one of the six.
+- *Chance.* The page also gives the limit from the shuffled searches alone.

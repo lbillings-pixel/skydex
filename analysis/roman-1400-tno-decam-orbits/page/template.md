@@ -1,7 +1,7 @@
 ---
 parent: four-distant-worlds-roman-1400-orbits
 id: orbits-d026-d044-and-check
-title: "Orbits for D026 (a {a26} au), D044 (a {a44o} au) and three more candidates, and an independent check of five published ones"
+title: "Orbits for D026 (a {a26} au), D044 (a {a44o} au) and three more candidates, and a second check of five published ones"
 kind: follow-up
 author: "@lbillings-pixel with Claude (Anthropic)"
 date: "2026-12-30"
@@ -68,7 +68,7 @@ Barycentric, for {epoch}. The score is the added signal divided by its noise, on
 - **{c23}** were seen again in 2023, on orbits fixed before any 2023 image was opened. They score {s23}, where their earlier brightness predicts {e23}.
 - **Turned round** (a check made after the results, for {rvids} only): searching 2024 first gives the same orbit for all three, within {rvoff} arcsec. They score at least {rv24} there and then {rv25} in 2025; 40 shifted paths each reach at most {rvs24} and {rvs25}. We left out D032 and S146, which have the 2023 test, to save time.
 
-By the limits of Gladman et al. (2008), on today's orbits without a long integration, {main5} are in the main classical belt. {scat5} is scattering or detached; we can't tell which. {nep5} comes inside Neptune's distance, so it is scattering, or protected by a resonance. No range of a holds the exact place of the six resonances we tested (2:3, 3:5, 4:7, 1:2, 2:5 and 1:3), but resonances have a width and some are close ({res5}). D026's range holds the weaker 2:15 ({r215} au).
+By the limits of Gladman et al. (2008), on today's orbits without a long integration, {main5} are in the main classical belt. {wide5} has such an orbit too, but may be in the 3:5 resonance: the two differ by {d35} au, less than the uncertainty in the resonance's place. {scat5} is scattering or detached; we can't tell which. {nep5} comes inside Neptune's distance, so it is scattering, or protected by a resonance. Taking 30.07 au for Neptune, no range of a holds the exact place of the six resonances we tested (2:3, 3:5, 4:7, 1:2, 2:5 and 1:3), but resonances have a width and some are close ({res5}). D026's range holds the weaker 2:15 ({r215} au).
 
 ## Check of five orbits of the main page
 
@@ -80,14 +80,14 @@ Last two columns in arcsec: the largest distance between the two orbits, and the
 
 - **{agr}** agree with the main page within our formal errors.
 - **{dis}** is the same object, but the orbits differ by more than our formal errors (chi-squared {dischi} for six parameters). The likely cause is our cap on what one night may count, which {cap5} of its {capn} nights of 2025 exceed: without our caps the main page's orbit fits our own images better. It is the better orbit, with an arc of {arc21} years, and lies inside our ranges.
-- **D031** passes only our looser limit. From our images alone it would stay a candidate; the main page's images back to 2014 are the stronger evidence. @AMongolNamedFrank also has it in [single images of September 2014](https://skydex.org/dso0764-extreme-orbit-r1400-d031-2014).
-- **What the agreement tests.** {shlo} to {shhi} per cent of our exposures of the five are also in the main page's lists, so it tests the searches and fits, not the sky twice. Our orbits also predict its places of {y0} to {y1}, which we never used, within {sigmax} of our standard errors ({siglo} to {sighi} arcsec that far back).
+- **D031** passes only our looser limit. From our images alone it would stay a candidate; the main page's images back to 2014 are the stronger evidence. @AMongolNamedFrank also has it in [single images of September 2014](https://skydex.org/dso0764-extreme-orbit-r1400-d031-2014), sent to the Minor Planet Center.
+- **What the agreement tests.** {shlo} to {shhi} per cent of our exposures of the five are also in the main page's lists, so it tests the searches and fits, not the sky twice. Our orbits also predict its places of {y0} to {y1}, which we never used, within about {sigmax} of our standard errors ({siglo} to {sighi} arcsec that far back).
 - **S084** is a side fit: it was one of our two controls, and its link was already published.
 - **S068 was seen but fell below our limit.** Our best path is the main page's object, within {s68d} arcsec in every image. It scores {s68a} in 2025 but {s68b} in 2024, where we asked for {ta}, so we do not count it as found.
 - **{unt}** had images on fewer than 5 nights in one of our seasons.
 
 ## How sure the links are
-- **Chance.** Each limit is by construction the lowest that no false link passes in {ns} searches along shifted paths. A separate test, {nsh} searches with the 2025 nights in shuffled order, gives no false link either. Together they allow at most {fl} over all {t} candidates. The searches share images, so they are not fully independent.
+- **Chance.** Each limit is by construction the lowest that no false link passes in {ns} searches along shifted paths. A separate test, {nsh} searches with the 2025 nights in shuffled order, gives no false link either. Together they allow at most {fl} over all {t} candidates. The shuffled searches alone allow {flsh}. The searches share images, so they are not fully independent.
 - **A19: beating chance in 2025 too.** Without this rule {fs} of the shuffled searches count as false links and the limit is {fl0}. All end within {fd} arcsec of the target's own path in 2024: a meaningless 2025 path is often drawn to the real object.
 - **Test objects.** Of {pl} put into the images, {pr} came back on their own orbit and {pw} on a wrong one ({pr0} and {pw0} without A19). At the brightness Roman suggests, {zero5} came back in 0 of 40 cases and {some5}. The search finds such objects only if they are brighter, as these links are ({bmin5} to {bmax5} times), so a missing link means little.
 - **Controls.** S084 and 2025 VG39, found from the Roman positions alone, lie within {ctl} arcsec (median) of the places published by @VictorLiwentao.
