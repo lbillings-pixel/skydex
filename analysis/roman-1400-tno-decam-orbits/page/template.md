@@ -21,10 +21,10 @@ evidence:
 - label: Two limits
   value: "{weak} pass only the looser one ({ta}); the other {both} also pass the one set beforehand ({tr})."
 - label: Known objects
-  value: "None of the {n} is in the Minor Planet Center's orbit files (29 December 2026) or its Isolated Tracklet File (30 December)."
+  value: "None of the {n} is in the Minor Planet Center's orbit files ({mpcorb}) or its Isolated Tracklet File ({mpcitf})."
 reproduce:
   command: python3 findings/followups/four-distant-worlds-roman-1400-orbits/code/orbits-d026-d044-and-check/verify.py findings/followups/four-distant-worlds-roman-1400-orbits/orbits-d026-d044-and-check.md
-  data_inputs: "Public DECam images from the NOIRLab Astro Data Archive; public Roman WFI program 1400 detector catalogues from MAST; JPL Horizons vectors; Minor Planet Center files of 29 and 30 December 2026; orbits.csv and the image tables of the parent page"
+  data_inputs: "Public DECam images from the NOIRLab Astro Data Archive; public Roman WFI program 1400 detector catalogues from MAST; JPL Horizons vectors; Minor Planet Center files of {mpcorb} and {mpcitf}; orbits.csv and the image tables of the parent page"
   files:
   - path: findings/followups/four-distant-worlds-roman-1400-orbits/code/orbits-d026-d044-and-check/verify.py
     label: "Recomputes the links, limits, orbits and this page's numbers from the tables (Python 3, no packages)"
