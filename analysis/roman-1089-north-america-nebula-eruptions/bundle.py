@@ -12,11 +12,13 @@ def wr(name, rows, cols=None):
 
 wr("light_curve.csv", rd(R / "out/lead_star.csv"))
 S = []
-for b, d in (("K", "N189"), ("H", "N189_H"), ("J", "N189_J")):
-    for r in rd(R / f"data/spherex/{d}/spherex_k.csv"):
-        if r["K"]: S.append(dict(band=b, kind=r["kind"], mag_2mass=r["k2mass"] if r["kind"] == "control" or b == "K" else "", exposure=r["obs"], year=f"{float(r['year']):.4f}", wavelength_micron=f"{float(r['wl']):.4f}", mag=f"{float(r['K']):.4f}", err=f"{1.0857 * float(r['err']) / float(r['ratio']):.4f}"))
+for r in rd(R / "data/spherex/N189/spherex_k.csv"):
+    if r["K"]: S.append(dict(band="K", kind=r["kind"], mag_2mass=r["k2mass"], exposure=r["obs"], year=f"{float(r['year']):.4f}", wavelength_micron=f"{float(r['wl']):.4f}", mag=f"{float(r['K']):.4f}", err=f"{1.0857 * float(r['err']) / float(r['ratio']):.4f}"))
 wr("spherex.csv", S)
+Q = [dict(star={"star": n, "check": n + " neighbour"}[r["kind"]], detector=r["det"], exposure=r["obs"], year=f"{float(r['year']):.4f}", wavelength_micron=f"{float(r['wl']):.5f}", flux_mjy=f"{float(r['flux_mjy']):.5g}" if r["flux_mjy"] else "", err_mjy=f"{float(r['err']):.3g}" if r["flux_mjy"] else "") for n, d in (("2MASS J20570733+4337043", "N189"), ("HBC 722", "HBC722")) for r in rd(R / f"data/spec/{d}/spectrum.csv")]
+wr("spectrum.csv", Q); wr("allwise_neighbours.csv", rd(R / "data/dustlaw/awise_neighbour.csv"))
 A = [dict(zip(("year", "wavelength_micron", "aperture_mag", "fit_mag"), m)) for m in re.findall(r"^\s+([\d.]+)\s+([\d.]+) micron\s+aperture ([\d.]+)\s+fit ([\d.]+)", (R / "work/spherex_aper.log").read_text("utf8"), re.M)]; wr("spherex_aperture.csv", A)
+(O / "water_log.txt").write_text(re.sub(r"(?m)^(N189)", "2MASS J20570733+4337043", (R / "work/water.log").read_text("utf8")), "utf8", newline="\n")
 wr("neighbours.csv", [r for r in rd(R / "out/lead_neighbours.csv") if r["band"] == "UKIDSS K" or float(r["dx"]) ** 2 + float(r["dy"]) ** 2 < .36])
 P = {r["id"]: r for r in rd(R / "out/prior_lists.csv")}; T = rd(R / "out/stars.csv"); Y = {r["id"]: r for r in rd(R / "data/class.csv")}; E = {p["id"]: p["year"] for p in json.load(open(R / "data/plan.json")) if p["kind"] == "candidate"}
 for r in T:

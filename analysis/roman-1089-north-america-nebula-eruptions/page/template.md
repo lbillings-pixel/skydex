@@ -2,7 +2,7 @@
 id: roman-1089-north-america-nebula-eruptions
 name: 'Brightening of the young star 2MASS J20570733+4337043 in the North America Nebula'
 short_description: 'The young star 2MASS J20570733+4337043 in the North America Nebula is about {f30} times brighter at 2.2 micron than in 2000; the cause is open'
-claim: 'The young star 2MASS J20570733+4337043 in the North America Nebula was about {f30} times brighter at 2.2 micron in 2025-2026 than in 2000. Its K magnitude was {k00} in 2000 (2MASS), {k06} in 2006 and {k11} in 2011 (UKIDSS), and {k26} between {sp0} and {sp1} ({nk} SPHEREx exposures). In Roman images of December 2026 its core is too bright to measure (K {kr} or brighter). At 3.4 micron (WISE) it rose by {dw1} mag from 2010 to 2018-2024. It was already a published WISE variable (VarWISE); we found no earlier report of the rise in K. The cause is open, an eruption or clearing dust: we know of no spectrum and have no K measurement between 2011 and 2025. It does not meet the rule we had set beforehand for a "long eruption candidate", and it was noticed in our image check, not by our selection. In the same search {ny} other likely young stars changed by about 1 mag or more in K between 2006 or 2011 and December 2026; {nnone} of them are in none of the variability lists we checked.'
+claim: 'The young star 2MASS J20570733+4337043 in the North America Nebula was about {f30} times brighter at 2.2 micron in 2025-2026 than in 2000. Its K magnitude was {k00} in 2000 (2MASS), {k06} in 2006 and {k11} in 2011 (UKIDSS), and {k26} between {sp0} and {sp1} ({nk} SPHEREx exposures). In Roman images of December 2026 its core is too bright to measure (K {kr} or brighter). At 3.4 micron (WISE) it rose by {dw1} mag from 2010 to 2018-2024. It was already a published WISE variable (VarWISE); we found no earlier report of the rise in K. The cause is open, an eruption or clearing dust: its coarse SPHEREx spectrum does not decide it, and we have no K measurement between 2011 and 2025. It does not meet the rule we had set beforehand for a "long eruption candidate", and it was noticed in our image check, not by our selection. In the same search {ny} other likely young stars changed by about 1 mag or more in K between 2006 or 2011 and December 2026; {nnone} of them are in none of the variability lists we checked.'
 claim_type: candidate
 status: candidate
 kind: variable-star
@@ -28,9 +28,9 @@ summary_rows:
   value: '{r00} mag since 2000 (about {f30} times), {r11} mag since 2011'
 - label: Roman, December 2026
   value: 'K {kr} or brighter'
-  dim: 'core too bright to measure; within {offup} arcsec of the UKIDSS star in all three filters'
+  dim: 'core too bright to measure; within {offup} arcsec of the UKIDSS star'
 - label: Cause
-  value: 'Open: an eruption or clearing dust; we know of no spectrum'
+  value: 'Open: an eruption or clearing dust; its coarse SPHEREx spectrum does not decide it'
   dim: 'our own rule for a "long eruption candidate" is not met: {rule} mag in WISE, {need} needed'
 - label: Already known
   value: 'Class I young star (Rebull+ 2011); WISE variable (VarWISE, Paz+ 2026)'
@@ -56,7 +56,9 @@ reproduce:
   - path: findings/code/roman-1089-north-america-nebula-eruptions/light_curve.csv
     label: Light curve of the star (2MASS, UKIDSS, SPHEREx, Roman, WISE)
   - path: findings/code/roman-1089-north-america-nebula-eruptions/spherex.csv
-    label: Single SPHEREx exposures in J, H and K, with the comparison stars
+    label: Single SPHEREx exposures in K, with the comparison stars
+  - path: findings/code/roman-1089-north-america-nebula-eruptions/spectrum.csv
+    label: SPHEREx spectra (1.1 to 5 micron) of the star, HBC 722 and a neighbour of each
   - path: findings/code/roman-1089-north-america-nebula-eruptions/stars.csv
     label: The {nkept} changed stars kept by the image check
   - path: findings/code/roman-1089-north-america-nebula-eruptions/not_looked_at.csv
@@ -64,7 +66,7 @@ reproduce:
   - path: findings/code/roman-1089-north-america-nebula-eruptions/prereg.md
     label: Plan written before the search
   - path: findings/code/roman-1089-north-america-nebula-eruptions/amendments.md
-    label: Every later change with its reason (A1 to A13)
+    label: Every later change with its reason (A1 to A15)
 ---
 
 ## The star
@@ -73,15 +75,28 @@ reproduce:
 {ktable}
 
 - **It has stayed bright.** The four half-yearly SPHEREx values, over {spm} months, lie within {spr} mag. At 3.4 micron the star rose from {w10} (2010) to {w18} (median of {nw18} WISE visits from 2018 to 2024), with a dip to {wdip} in {wdipy}. WISE starts to saturate near this brightness, but for test stars of W1 7 to 8 its later visits agree with 2010 to {sat} mag.
-- **It is the same star.** In all three Roman filters the bright source lies within {offup} arcsec of the UKIDSS star.
-- **The SPHEREx light is its own.** The pixels are 6 arcsec wide, but the only other UKIDSS source within 9 arcsec has K {nb9}. A steady star in the same images (K {c0}) came out at {c1}. Adding up the light without our fit gives the same K (median difference {apd} mag in {nap} exposures).
-- **What was known.** Rebull+ 2011 list it as Class I, a star still deep in its envelope, in the "Gulf" cluster, where HBC 722 erupted in 2010. It is probably the far-infrared source IRS 7 of Bally+ 2014 (by position only). VarWISE gives a W1 amplitude of {vwa} mag and an automatic label "long-period variable" with {vwp} days. WISE looked only twice a year, so it can't fix such a period, and SPHEREx shows no cycle in K.
+- **It is the same star.** The Roman catalogues have a source within {offup} arcsec of the UKIDSS star in {n106} of 3 exposures in F106, {n184} of 3 in F184 and {n213} of 3 in F213, where the overexposed image breaks into pieces.
+- **The SPHEREx light is its own.** The pixels are 6 arcsec wide, but the only other UKIDSS source within 9 arcsec has K {nb9}. A steady star in the same images (K {c0}) came out at {c1}. A fainter one (K {f0}) came out at {f1}, with a scatter of {f2} mag in {f3} exposures. Adding up the light without our fit gives {ap216} instead of {k26}: the two agree at the short end of the K band and differ by {apl} mag beyond 2.14 micron.
+- **What was known.** Rebull+ 2011 list it as Class I, a star still deep in its envelope, in the "Gulf" cluster, where HBC 722 erupted in 2010. It is probably the far-infrared source IRS 7 of Bally+ 2014 (by position only). VarWISE gives a W1 amplitude of {vwa} mag and an automatic label "long-period variable" with {vwp} days. WISE looked only twice a year, so it can't fix such a period, and the few SPHEREx visits can't test it.
 
 ## The cause is open
-- **Clearing dust?** Since 2006 the star rose by {dj} mag in J, {dh} in H and {dk} in K. A larger rise at shorter wavelengths is what thinning dust does. But for that rise in K, dust alone would give {pj0} to {pj1} mag in J and {ph0} to {ph1} in H. In H the misfit is small: {hgap} mag at least, and our comparison star was {hc} mag off. In J it is clear, but J is the weakest number: it has no comparison star, and the faint J light of 2006 may have been scattered. So dust alone fits poorly but is not excluded.
+**Clearing dust?** Thinning dust brightens a star most at short wavelengths. For the measured rise in K ({dk} mag since 2006, {dk11} since 2011), two published dust laws predict:
+
+| Wavelength | Measured rise | From dust alone |
+|---|---|---|
+| J (1.25 micron), since 2006 | {dj} mag | {pj0} to {pj1} |
+| H (1.63 micron), since 2006 | {dh} mag | {ph0} to {ph1} |
+| 3.4 micron, 2010 to 2018-2024 | {dw1} mag | {p10} to {p11} |
+| 4.6 micron, since 2010 | {dw2} mag | {p20} to {p21} |
+
+Dust fits at 3.4 micron and nearly fits in H. In J and at 4.6 micron the star rose much less than predicted. The J test is weak, because the faint J light of 2006 may have been scattered. So a simple screen of thinning dust does not fit, but a more complex change in the dust is not excluded.
+
+J, H, K and 4.6 micron are read from the SPHEREx spectrum at the wavelengths of the older data; at 2.20 micron that gives K {k220}. A steady neighbour read in the same way is off by at most {emax} mag. At 3.4 micron the star is too bright for SPHEREx, so that value is from WISE. At 4.6 micron WISE was near saturation in 2010, but other stars as bright (W2 6 to 7) changed by only {sat2} mag between 2010 and its later visits.
+
+- **The spectrum decides nothing.** FU Ori outbursts show water vapour in SPHEREx spectra (arXiv 2602.07129), so we fixed a rule before reading ours (A14). The star shows the band at 1.9 micron ({d19} per cent deep). The one at 1.4 micron ({d14} per cent, error {e14}) falls just short of the five sigma we had asked for. And our test case failed: HBC 722, a known outburst, is so bright that none of its {nh} measurements is usable. Carbon dioxide ice at 4.25 micron ({dco} per cent deep) is a sign of cold dust in front of the star.
 - **An eruption?** Gas falling onto such a star can make it brighter for decades. Nothing here proves that.
 - **Our own rule is not met.** We had reserved the words "long eruption candidate" for likely young stars that rose by {ek} mag or more in K and, in WISE, are at least {need} mag brighter in every visit of the last {eyr} years or more than in the median of all earlier visits. In K the star passes ({r11}). In WISE it reaches {rule}, because the rise was gradual; every visit since {rulefrom} is at least {vs10} mag brighter than 2010. We kept the rule and don't use the words.
-- **What would settle it:** an infrared spectrum, J and H images from now, and any K image taken between 2012 and 2024. The WINTER survey observes this nebula in J and H (arXiv 2509.04560) and may have followed the rise.
+- **What would settle it:** a sharper infrared spectrum and any K image taken between 2012 and 2024. The WINTER survey observes this nebula in J and H (arXiv 2509.04560) and may have followed the rise.
 
 ## How it was found
 We compared Roman images of the whole nebula with UKIDSS K images of 2005-2006 and 2010-2012. In our list this star was a *fade*, because the Roman catalogue has no good value for its saturated core. The blind image check called it brighter. It is therefore outside every count below. A search of {ntb} UKIDSS stars for the same fault, designed after this star was seen, found no second one.
