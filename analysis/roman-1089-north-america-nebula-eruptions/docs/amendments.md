@@ -114,3 +114,10 @@ A11. After the blind review (60 controls, share called "same" or "cannot tell" 1
   Of 893725 stars, 286 qualify; with both UKIDSS epochs free of any error bit, outside the halos and saturated in F184, 1 is left: the same star. This search was designed after that star was seen, so it shows only that there is no second one like it.
 - The three "appeared" sources that the reviewer kept have no UKIDSS star at their place and are in no list of young stars. They stay "unclassified" under the rules and in no count of young stars; they are described one by one.
 - SPHEREx (2025-2026), allowed by the pre-registration for dating, is now read for these four objects and for control stars near each of them. Nothing of it had been looked at when this was written.
+
+A12. After SPHEREx was read (after A11).
+- SPHEREx was read only for 2MASS J20570733+4337043, not for the three "appeared" sources that A11 also names: at K near 15.5 to 15.8 they are too faint and too crowded for its 6 arcsec pixels.
+  Method (`spherex_k.py`): star and 2MASS neighbours fitted together in each exposure, scale from the neighbours. The K step was written and run first; H and J were added afterwards to test whether thinning dust explains the rise.
+  K 9.64 (18 exposures, controls {10.03: -0.04, 12.19: -0.18}), H 11.99 (9 exposures, control {11.33: 0.22}), J 15.24 (25 exposures, scatter 0.53, no control star: weak). The controls are listed as {2MASS magnitude: change}.
+- Dust test (`dust_test.py`): since 2006 the star rose by 4.49, 3.53 and 2.49 mag in J, H and K. Dust alone would give 6.23 in J and 3.86 in H (Indebetouw+ 2005) or 7.52 in J and 4.31 in H (Nishiyama+ 2006) for that rise in K. So thinning dust alone does not fit, but scattered light could weaken the test. The page says that the cause is not known.
+- The source at 315.94865 +45.19844, one of the three "appeared" sources kept by the reviewer, is not new: ZTF shows it steady from 2018 to 2025 and WISE had it in 2010. Why both UKIDSS K images lack it is not known. It is taken out of the description of new sources.
