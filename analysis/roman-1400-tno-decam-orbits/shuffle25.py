@@ -35,7 +35,7 @@ else:
     for i in ids: link.committed(link.name("shuffle25", i))
     for i in ids:
         R = json.load(open(link.name("shuffle25", i))); N = json.load(open(link.name("null25", i))); b = np.array([r["best"] for r in R["res"]]); T = N["T25"]; r = dict(id=i, T25=T, reach_T25=int((b >= T).sum()), median=float(np.median(b)), highest=float(b.max()), T25_shuffled=float(np.quantile(b, .9)), shifted_median=float(np.median(N["best"])), shifted_highest=float(max(N["best"])), kept=[])
-        n25 += r["reach_T25"]; m25 += int((np.array(N["best"]) >= round(T, 3)).sum()); V = json.load(open(link.name("open24", i))); S = None
+        n25 += r["reach_T25"]; m25 += int((np.array([x["best"] for x in N["res"]]) >= T).sum()); V = json.load(open(link.name("open24", i))); S = None
         for w in link.WAYS:
             for j, x in enumerate(R["res"]):
                 ok = link.passed(x["peaks"], link.floor25(w, T), L["ways"][w]["T24"])
