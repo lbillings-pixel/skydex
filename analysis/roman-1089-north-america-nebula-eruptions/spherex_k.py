@@ -1,4 +1,4 @@
-"""J, H or K brightness of one star in single SPHEREx exposures of 2025-2026 (J 1.17 to 1.33, H 1.54 to 1.63, K 2.02 to 2.31 micron), fitted together with its 2MASS neighbours, which also give the scale; bright neighbours in the same cut-outs are the control.
+"""J, H or K brightness of one star in single SPHEREx exposures of 2025-2026 (J 1.17 to 1.33, H 1.54 to 1.63, K 2.02 to 2.31 micron), fitted together with its 2MASS neighbours (flux scale of SPHEREx itself, 2MASS zero points); bright neighbours in the same cut-outs are the control.
 usage: spherex_k.py <tools dir> <ra> <dec> <name> <2MASS dir with s*.csv> <out dir> [J|H|K] [magnitude of the star to start from, if 2MASS has none in that band]"""
 import sys, csv, glob, io, json, re, urllib.parse
 from pathlib import Path
