@@ -4,7 +4,7 @@ id: two-season-orbits
 title: "Orbits for {n} of the 164 distant candidates, from ground-based images of 2024 and 2025"
 kind: follow-up
 author: "@lbillings-pixel with Claude (Anthropic)"
-date: "@@"
+date: "2026-12-30"
 summary: "{n} of {t} candidates brighter than AB 25 are also in public DECam images of 2024 and 2025. Orbits: a {amin}-{amax} au. {weak} ({d31a}) hold only under the laxer of two limits. {c23}, the only ones with images in 2023, are there too."
 evidence:
 - label: Linked in both seasons
@@ -18,7 +18,25 @@ evidence:
 - label: Known objects
   value: "None of the {n} is in the Minor Planet Center's orbit files (29 December 2026) or its Isolated Tracklet File (30 December). The control 2025 VG39 is found at {vg} arcsec."
 reproduce:
-  command: "@@"
+  command: python3 findings/followups/roman-1400-xmm-lss-tnos/code/two-season-orbits/verify.py findings/followups/roman-1400-xmm-lss-tnos/two-season-orbits.md
+  data_inputs: "Public DECam images from the NOIRLab Astro Data Archive; public Roman WFI program 1400 detector catalogues from MAST; Minor Planet Center files of 29 and 30 December 2026"
+  files:
+  - path: findings/followups/roman-1400-xmm-lss-tnos/code/two-season-orbits/verify.py
+    label: Recomputes the links, limits, orbits and this page's numbers from the tables (Python 3, no packages)
+  - path: findings/followups/roman-1400-xmm-lss-tnos/code/two-season-orbits/orbits.csv
+    label: The 10 orbits: state vectors with covariance
+  - path: findings/followups/roman-1400-xmm-lss-tnos/code/two-season-orbits/ranges.csv
+    label: Ranges of a, e, i and q from the fit and from test objects
+  - path: findings/followups/roman-1400-xmm-lss-tnos/code/two-season-orbits/nights.csv
+    label: The orbits with one night left out at a time
+  - path: findings/followups/roman-1400-xmm-lss-tnos/code/two-season-orbits/searches.csv
+    label: Every chance search with its best 2025 score
+  - path: findings/followups/roman-1400-xmm-lss-tnos/code/two-season-orbits/peaks.csv
+    label: The ten paths of each target, and every chance path that reaches 8.0 in 2024
+  - path: findings/followups/roman-1400-xmm-lss-tnos/code/two-season-orbits/test2023.csv
+    label: The 2023 test: own, shifted and planted scores
+  - path: findings/followups/roman-1400-xmm-lss-tnos/code/two-season-orbits/prereg.md
+    label: Plan written before the search, with all later amendments and notes
 ---
 
 ## Result

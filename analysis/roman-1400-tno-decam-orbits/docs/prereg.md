@@ -343,3 +343,15 @@ Entries last seen before 1990, or on dates for which the target's own place is n
 ---
 # Note A26 (30 December 2026; a rounding fault in the reading of the shuffled nights, found by the page's own check; no verdict changed)
 `shuffle25.py` counted the shifted searches that reach T25 from scores and limits rounded to three decimals. In six targets one search just below its limit was counted as reaching it: 159 of 1,530 instead of 153, the number A22 gives. With 153 the one-sided p is 0.66 instead of 0.74. The reading stays "agree"; the counts of links are not affected. Corrected in the code and in `shuffle25.json`.
+
+---
+# Note A27 (31 December 2026 UTC; the page becomes a follow-up of @guillochon's orbit page; how our orbits are compared with that page's; after all results of this run were committed)
+The owner of the run lifted A14 once every result was committed (451da01ac), and decided that the results go out as one follow-up of `four-distant-worlds-roman-1400-orbits` by James Guillochon (@guillochon), published on 29 December 2026 while this run was under way.
+**First read now:** that page, its follow-ups and pull requests. It has orbits for nine objects, among them our links D021, D030, D031, S117 and S140, the control S084, and S068, which we did not link. **Seen before this note was written:** its table of rounded elements, which agrees with ours for the five links, and the scores of S068's ten paths (the best: 12.9 in 2025, 8.8 in 2024).
+Not computed yet: any comparison of positions or states. No rule, limit, verdict or orbit of this run is changed by it.
+
+**The comparison** (`parent.py`; its tables at the commit in the output file):
+- *Orbits:* D021, D030, D031, S117, S140 and S084. His state is carried to our epoch. The two orbits **agree** if his state lies within the 3-sigma region of our joint fit (chi-squared of six parameters below 20.06), his own much smaller errors not counted. The differences in a, e, i and q, and the largest distance between the two paths over our DECam exposures, are given whatever they are.
+- *Earlier years:* his measured places in images before June 2024 (`older_images.csv`), which this run never used, against the prediction of our orbit: median and largest distance, and our 1-sigma error there. His places come from his own best path, so this compares two fits and is not a new detection.
+- *S068:* one of our ten 2025 paths is his object if the two paths agree within 2 arcsec in every exposure of both seasons, the limit of A6 and A7. Its scores are given. S068 stays "not linked" under our rules whatever comes out.
+- *Shared data:* the number of our DECam exposures that are also in his lists. The archive is the same, so the agreement tests the searches and the fits, not the sky twice.
