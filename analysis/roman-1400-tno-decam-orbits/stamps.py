@@ -1,4 +1,4 @@
-"""Picture of the new links: signal-to-noise maps of both seasons added along the joint orbit, and along the same path 20 arcsec further east. An illustration; no number of the page comes from it.
+"""Picture of the new links: signal-to-noise maps of both seasons added along the joint orbit, and along the same path 20 arcsec further east. An illustration; no number of the page comes from it. Images masked at the object's place are not counted.
 usage: stamps.py <data dir> <results dir> <out.webp> <id> [...]"""
 import sys, json
 from pathlib import Path
@@ -14,7 +14,7 @@ def stack(i, east):
             if not S.ok[j] or S.S[j] is None: continue
             p = S.to_pix(r, np.c_[(X + c[j, 0] + east).ravel(), (Y + c[j, 1]).ravel()]); a, b = np.rint(p[:, 0]).astype(int), np.rint(p[:, 1]).astype(int); m = S.S[j]; ny, nx = m.shape; k = (a >= 0) & (a < nx) & (b >= 0) & (b < ny)
             if not k.reshape(X.shape)[30, 30]: continue
-            v = np.full(X.size, np.nan); v[k] = np.asarray(m[b[k], a[k]], float); v = np.clip(v, -search.CLIP, search.CLIP).reshape(X.shape); w = np.isfinite(v); num[w] += S.a[j] * v[w]; den[w] += S.a[j] ** 2; used += 1; nights.add(search.NIGHT(r["utc"]))
+            v = np.full(X.size, np.nan); v[k] = np.asarray(m[b[k], a[k]], float); v = np.clip(v, -search.CLIP, search.CLIP).reshape(X.shape); w = np.isfinite(v); seen = bool(w[30, 30]); num[w] += S.a[j] * v[w]; den[w] += S.a[j] ** 2; used += seen; nights.update([search.NIGHT(r["utc"])] if seen else [])
     return num / np.sqrt(den), used, len(nights)
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 fig, ax = plt.subplots(2, len(ids), figsize=(2.1 * len(ids), 4.6), dpi=130)
