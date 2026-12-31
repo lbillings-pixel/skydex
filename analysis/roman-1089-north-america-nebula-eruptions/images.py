@@ -1,7 +1,7 @@
 """Blind image check (prereg.md, 'After the list is opened' 2; details in amendment A2).
 usage: images.py plan <list.csv> <states.parquet> <match dir> <F213 catalogue dir> <plan.json>
        images.py ukidss <loop/tools> <plan.json> <cutout dir> <data dir>
-       images.py roman <loop/tools> <plan.json> <cutout dir>
+       images.py roman <loop/tools> <plan.json> <cutout dir> <refused.json>
        images.py panels <plan.json> <cutout dir> <out dir> <key.json>"""
 import glob, json, re, sys, time, urllib.error, urllib.parse
 from pathlib import Path
@@ -91,24 +91,38 @@ def ukidss(tools, pf, cd, data):
     print("DONE", len(P), "missing", bad, flush=True)
 
 
-def roman(tools, pf, cd):
+def roman(tools, pf, cd, rf):
+    """Roman F213 cut-outs. A refused file is listed and skipped within the owner's limits, 3 in a row or 20 in all, counted together with the catalogues in refused.json (getcat.py); any other refusal stops it"""
     import asdf, warnings; warnings.filterwarnings("ignore")
     from scipy.ndimage import map_coordinates
     sys.path.insert(0, tools); import fetch
-    P = json.load(open(pf)); cd = Path(cd); cd.mkdir(parents=True, exist_ok=True); need = {}
+    P = json.load(open(pf)); cd = Path(cd); cd.mkdir(parents=True, exist_ok=True); need = {}; rf = Path(rf); refused = json.loads(rf.read_text()) if rf.exists() else []; row = 0
     for n, p in enumerate(P):
         need.setdefault(p["file"], []).append(n)
     for f, w in need.items():
         if all((cd / f"r{n}.npy").exists() for n in w):
             continue
-        im = cd / (f + "_cal.asdf"); fetch.download("https://mast.stsci.edu/search/roman_wfi/api/v0.1/retrieve_product?product_name=" + f + "_cal.asdf", im)
+        im = cd / (f + "_cal.asdf"); name = f + "_cal"
+        if name in refused:
+            continue
+        try:
+            fetch.download("https://mast.stsci.edu/search/roman_wfi/api/v0.1/retrieve_product?product_name=" + f + "_cal.asdf", im); row = 0
+        except fetch.HostBlocked as e:
+            ev = json.loads(fetch.FLAG_LOG.read_text(encoding="utf-8").splitlines()[-1]); im.with_name(im.name + ".part").unlink(missing_ok=True)
+            if not (ev.get("event") == "403" and ev.get("host") == "mast.stsci.edu" and name in ev.get("url", "") and ev.get("code") == "AccessDenied" and "s3" in (ev.get("refused_by") or "")):
+                print("STOPPED BY HOST BLOCK", f, repr(e)[:200], flush=True); raise SystemExit(3)
+            refused.append(name); row += 1; rf.write_text(json.dumps(refused)); print("REFUSED", name, "in a row", row, "in all", len(refused), flush=True)
+            if row >= 3 or len(refused) >= 20:
+                print("STOPPED: refusal limit", flush=True); raise SystemExit(3)
+            (fetch.FLAGS / "blocked_mast.stsci.edu").unlink(); fetch._log_flag({"host": "mast.stsci.edu", "event": "403 flag removed: one refused file skipped, within the owner's limits", "file": name}); time.sleep(30); continue
+        size = im.stat().st_size
         with asdf.open(im, memmap=False, lazy_load=True) as a:
             d = np.array(a["roman"]["data"], np.float32); mj = float(a["roman"]["meta"]["photometry"]["conversion_megajanskys"])
         for n in w:
             (a0, a1, a2), (b0, b1, b2) = P[n]["fit"]; E, N = np.meshgrid(G, G); np.save(cd / f"r{n}.npy", map_coordinates(d, [b0 + b1 * E + b2 * N, a0 + a1 * E + a2 * N], order=1, cval=np.nan))
             P[n]["kflux_per_unit"] = mj * 1e6 * 1e9 / (3600 * 180 / np.pi) ** 2 * 10 ** (-.4 * (31.4 - P[n]["zp"]))  # MJy/sr -> nJy per square arcsec -> K flux (K = 0 star) per square arcsec
-        json.dump(P, open(pf, "w"), indent=1); im.unlink(); print(f, len(w), flush=True)
-    print("DONE", flush=True)
+        json.dump(P, open(pf, "w"), indent=1); im.unlink(); print(f, len(w), round(size / 1e6), "MB", flush=True)
+    print("DONE", sum((cd / f"r{n}.npy").exists() for n in range(len(P))), "of", len(P), flush=True)
 
 
 def panels(pf, cd, out, key):
@@ -119,7 +133,10 @@ def panels(pf, cd, out, key):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     P = json.load(open(pf)); cd, out = Path(cd), Path(out); out.mkdir(parents=True, exist_ok=True); K = {}; order = np.random.default_rng(20261231).permutation(len(P)); E, N = np.meshgrid(G, G); R = np.hypot(E, N)
     for num, n in enumerate(order, 1):
-        p = P[n]; new = np.load(cd / f"r{n}.npy") * p["kflux_per_unit"]; old = None
+        p = P[n]
+        if not (cd / f"r{n}.npy").exists():
+            print("no Roman image for item", n, p["kind"], p["id"]); continue
+        new = np.load(cd / f"r{n}.npy") * p["kflux_per_unit"]; old = None
         for f in sorted(cd.glob(f"u{n}_*.fits")):
             with fits.open(f) as h:
                 x = next(q for q in h if q.data is not None and getattr(q.data, "ndim", 0) == 2); H = {**{k: v for k, v in h[0].header.items()}, **{k: v for k, v in x.header.items()}}; year = 2000 + (float(H["MJD-OBS"]) - 51544.5) / 365.25
