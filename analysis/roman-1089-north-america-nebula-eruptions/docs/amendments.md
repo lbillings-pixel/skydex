@@ -133,3 +133,14 @@ A13. After the full prior-claim check (31 December 2026), before the page was wr
 - The source at 312.70728 +44.39449 is a known embedded source (Pelican IRS 17 of Bally+ 2014), so it is not a new star. For the one at 312.56598 +44.92769 nothing was found.
 - Magnitudes on the page. For some stars in nebula light the catalogue values exaggerate the change (`image_vs_cat.py`), so the page quotes the change measured on the images. There 30 of the 37 likely young stars reach 1 mag; the smallest is 0.87.
 - Fault repaired: the star table had positions rounded to 0.001 degrees (`page_table.py`). It was used for no result before this amendment.
+
+A14. After the first red team (verdict REJECT, 31 December 2026), before the SPHEREx spectrum of any star was extracted. Seen so far of SPHEREx: the J, H and K windows of A12 for the star of the page.
+- Not logged until now: the page quotes K 9.54 for 2025-2026 and A12 quotes 9.64. Both come from the same 18 exposures. 9.64 is the plain median over 2.02 to 2.31 micron; the star's brightness changes with wavelength inside that range,
+  so `lead_star.py` fits a straight line and takes the value at 2.16 micron, the wavelength of the 2MASS K band. The change was made before the page was written, after 9.64 was known.
+- The red team points out that the SPHEREx images are themselves a spectrum (0.75 to 5 micron, resolution 40 to 130) and that arXiv 2602.07129 recognises FU Ori outbursts in such spectra by water-vapour absorption. The spectrum is now extracted (`spherex_spec.py`, detectors 2 to 6).
+  The rule for reading it, fixed here (`water.py`): depth of the bands at 1.36-1.46 and 1.80-1.98 micron below a straight line in ln(flux) against wavelength^-1.6 between neighbouring windows; pure reddening is a straight line there. "Present" = at least 10 per cent and at least 5 times its error.
+  Positive control: HBC 722 (2MASS J20581702+4353433), an FU Ori outburst in the same cluster, detectors 2 and 3, same code. Negative control: a steady neighbour of the star, fitted in the same images.
+- What will be said. If HBC 722 does not show both bands, or the steady neighbour shows both: the spectrum decides nothing, and the page says so. If the control works and the star shows both: "its SPHEREx spectrum shows water-vapour absorption, as FU Ori outbursts do; cool giants show it too".
+  If it shows neither: "no strong water-vapour absorption, unlike HBC 722". Otherwise: "undecided". The words "FU Ori star", "EX Lup star" and "confirmed" stay unused in every case.
+- Ice at 3.05 and 4.25 micron is measured by the same rule and reported as a sign of dense cold dust in front of the star; it decides nothing about an eruption.
+- The dust test is repeated with one convention: brightness in 2025-2026 read from the spectrum at the wavelengths of the UKIDSS J, H, K and WISE W1, W2 bands. This also checks W1 and W2 near saturation. The statement on the page follows the numbers, whichever way they fall.
