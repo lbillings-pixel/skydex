@@ -1,5 +1,6 @@
 """SPHEREx spectrum (1.1 to 5 micron) of one star from single exposures: flux in mJy per exposure, fitted together with its 2MASS neighbours; one steady neighbour is fitted the same way as a check. Method as in spherex_k.py, for all wavelengths.
-usage: spherex_spec.py <tools dir> <ra> <dec> <name> <2MASS dir with s*.csv> <out dir> <detectors, e.g. 2,3,4,5,6> [older dirs with cut-outs of the same star, comma separated]"""
+usage: spherex_spec.py <tools dir> <ra> <dec> <name> <2MASS dir with s*.csv> <out dir> <detectors, e.g. 2,3,4,5,6> [older dirs with cut-outs of the same star, comma separated, or -] [keep-overflow]
+keep-overflow (amendment A16, after the results of A15 were known): values with the flag OVERFLOW are kept instead of left out; written to spectrum_overflow.csv."""
 import sys, csv, glob, re, urllib.parse
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -8,7 +9,7 @@ from astropy.wcs import WCS
 from scipy.special import erf
 from scipy.interpolate import RegularGridInterpolator
 sys.path.insert(0, sys.argv[1]); import fetch
-ra, de, name = float(sys.argv[2]), float(sys.argv[3]), sys.argv[4]; O = Path(sys.argv[6]) / name; O.mkdir(parents=True, exist_ok=True); OLD = [Path(q) for q in sys.argv[8].split(",")] if len(sys.argv) > 8 else []; C = np.cos(np.radians(de))
+ra, de, name = float(sys.argv[2]), float(sys.argv[3]), sys.argv[4]; O = Path(sys.argv[6]) / name; O.mkdir(parents=True, exist_ok=True); KEEP = sys.argv[9:] == ["keep-overflow"]; OLD = [Path(q) for q in sys.argv[8].split(",")] if len(sys.argv) > 8 and sys.argv[8] != "-" else []; C = np.cos(np.radians(de))
 g1 = lambda u, c, s: .5 * (erf((u + .5 - c) / s / 2 ** .5) - erf((u - .5 - c) / s / 2 ** .5))
 
 
@@ -44,10 +45,10 @@ for det in map(int, sys.argv[7].split(",")):
             except fetch.HostBlocked: raise
             except Exception as x: print(det, e["obs_id"], "NOT READ", repr(x)[:120], flush=True); continue
         with fits.open(f) as h:
-            H = h["IMAGE"].header; im = h["IMAGE"].data - h["ZODI"].data; w = WCS(H); x, y = w.all_world2pix(np.c_[S.ra, S.dec], 0).T; sr = np.abs(np.linalg.det(w.pixel_scale_matrix)) * (np.pi / 180) ** 2; J, I = np.indices(im.shape); fg = h["FLAGS"].data; bad = ~np.isfinite(im) | (fg & ((1 << 1) | (1 << 2) | (1 << 6) | (1 << 7) | (1 << 11)) != 0)
+            H = h["IMAGE"].header; im = h["IMAGE"].data - h["ZODI"].data; w = WCS(H); x, y = w.all_world2pix(np.c_[S.ra, S.dec], 0).T; sr = np.abs(np.linalg.det(w.pixel_scale_matrix)) * (np.pi / 180) ** 2; J, I = np.indices(im.shape); fg = h["FLAGS"].data; bad = ~np.isfinite(im) | (fg & ((0 if KEEP else 1 << 1) | (1 << 2) | (1 << 6) | (1 << 7) | (1 << 11)) != 0)
             for i, kind in [(me, "star")] + [(j, "check") for j in con]:
                 if not (4 < x[i] < im.shape[1] - 5 and 4 < y[i] < im.shape[0] - 5): continue
-                wl, bw = wave(h, x[i], y[i]); c = (np.abs(I - x[i]) <= 5) & (np.abs(J - y[i]) <= 5) & ~bad; r = dict(kind=kind, k2mass=float(S.k[i]), det=det, obs=e["obs_id"], year=2000 + (float(e["t_min"]) - 51544.5) / 365.25, wl=float(wl), bw=float(bw), masked=bool(bad[int(round(y[i])), int(round(x[i]))]))
+                wl, bw = wave(h, x[i], y[i]); c = (np.abs(I - x[i]) <= 5) & (np.abs(J - y[i]) <= 5) & ~bad; r = dict(kind=kind, k2mass=float(S.k[i]), det=det, obs=e["obs_id"], year=2000 + (float(e["t_min"]) - 51544.5) / 365.25, wl=float(wl), bw=float(bw), masked=bool(bad[int(round(y[i])), int(round(x[i]))]), flag="+".join(n for b, n in ((1, "OVERFLOW"), (2, "SUR_ERROR"), (6, "NONFUNC"), (7, "DICHROIC"), (11, "COLD")) if int(fg[int(round(y[i])), int(round(x[i]))]) >> b & 1))
                 if c.sum() > 60 and not r["masked"]:
                     F = flux(wl) * 1e-9 / sr; F[i] = 1e-9 / sr; best = None  # 1 mJy in MJy/sr
                     for s in np.arange(.35, 1.15, .05):
@@ -55,5 +56,5 @@ for det in map(int, sys.argv[7].split(",")):
                         if best is None or v < best[0]: best = (v, s, a, float((np.linalg.pinv(T.T @ T)[0, 0] * q.var()) ** .5))
                     r.update(flux_mjy=float(best[2][0]), err=best[3], width=float(best[1]))
                 R.append(r)
-    pd.DataFrame(R).to_csv(O / "spectrum.csv", index=False); print("detector", det, "exposures", len(E), "values", len(R) - n0, flush=True)
-print("DONE", O / "spectrum.csv")
+    pd.DataFrame(R).to_csv(O / ("spectrum_overflow.csv" if KEEP else "spectrum.csv"), index=False); print("detector", det, "exposures", len(E), "values", len(R) - n0, flush=True)
+print("DONE", O / ("spectrum_overflow.csv" if KEEP else "spectrum.csv"))

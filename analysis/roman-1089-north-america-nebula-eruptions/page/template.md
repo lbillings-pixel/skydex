@@ -66,7 +66,7 @@ reproduce:
   - path: findings/code/roman-1089-north-america-nebula-eruptions/prereg.md
     label: Plan written before the search
   - path: findings/code/roman-1089-north-america-nebula-eruptions/amendments.md
-    label: Every later change with its reason (A1 to A15)
+    label: Every later change with its reason (A1 to A16)
 ---
 
 ## The star
@@ -76,11 +76,11 @@ reproduce:
 
 - **It has stayed bright.** The four half-yearly SPHEREx values, over {spm} months, lie within {spr} mag. At 3.4 micron the star rose from {w10} (2010) to {w18} (median of {nw18} WISE visits from 2018 to 2024), with a dip to {wdip} in {wdipy}. WISE starts to saturate near this brightness, but for test stars of W1 7 to 8 its later visits agree with 2010 to {sat} mag.
 - **It is the same star.** The Roman catalogues have a source within {offup} arcsec of the UKIDSS star in {n106} of 3 exposures in F106, {n184} of 3 in F184 and {n213} of 3 in F213, where the overexposed image breaks into pieces.
-- **The SPHEREx light is its own.** The pixels are 6 arcsec wide, but the only other UKIDSS source within 9 arcsec has K {nb9}. A steady star in the same images (K {c0}) came out at {c1}. A fainter one (K {f0}) came out at {f1}, with a scatter of {f2} mag in {f3} exposures. Adding up the light without our fit gives {ap216} instead of {k26}: the two agree at the short end of the K band and differ by {apl} mag beyond 2.14 micron.
+- **The SPHEREx light is its own.** The pixels are 6 arcsec wide, but the only other UKIDSS source within 9 arcsec has K {nb9}. A steady star in the same images (K {c0}) came out at {c1}. A fainter one (K {f0}) came out at {f1}, with a scatter of {f2} mag in {f3} exposures. Adding up the light without our fit gives {ap216} (possible in {nap} of the {nk} exposures); beyond 2.14 micron it is {apl} mag fainter than the fit.
 - **What was known.** Rebull+ 2011 list it as Class I, a star still deep in its envelope, in the "Gulf" cluster, where HBC 722 erupted in 2010. It is probably the far-infrared source IRS 7 of Bally+ 2014 (by position only). VarWISE gives a W1 amplitude of {vwa} mag and an automatic label "long-period variable" with {vwp} days. WISE looked only twice a year, so it can't fix such a period, and the few SPHEREx visits can't test it.
 
 ## The cause is open
-**Clearing dust?** Thinning dust brightens a star most at short wavelengths. For the measured rise in K ({dk} mag since 2006, {dk11} since 2011), two published dust laws predict:
+**Clearing dust?** Thinning dust brightens a star most at short wavelengths. Two published dust laws (Indebetouw+ 2005, Nishiyama+ 2009) predict these rises for the one measured in K:
 
 | Wavelength | Measured rise | From dust alone |
 |---|---|---|
@@ -91,9 +91,10 @@ reproduce:
 
 Dust fits at 3.4 micron and nearly fits in H. In J and at 4.6 micron the star rose much less than predicted. The J test is weak, because the faint J light of 2006 may have been scattered. So a simple screen of thinning dust does not fit, but a more complex change in the dust is not excluded.
 
-J, H, K and 4.6 micron are read from the SPHEREx spectrum at the wavelengths of the older data; at 2.20 micron that gives K {k220}. A steady neighbour read in the same way is off by at most {emax} mag. At 3.4 micron the star is too bright for SPHEREx, so that value is from WISE. At 4.6 micron WISE was near saturation in 2010, but other stars as bright (W2 6 to 7) changed by only {sat2} mag between 2010 and its later visits.
+The rise in K used here is {dk} mag since 2006 and {dk11} since 2011. The {r11} above is for 2.16 micron; at 2.20 micron, the wavelength of the UKIDSS filter, the star has K {k220}. J, H and 4.6 micron are read from the SPHEREx spectrum in the same way, and a steady neighbour so read is off by at most {emax} mag. The rise at 3.4 micron is from WISE, because SPHEREx flags the star as overflowing there; with those values kept it agrees with WISE ({w1s} against {w18}). At 4.6 micron WISE was near saturation in 2010, but other stars as bright (W2 6 to 7) changed by only {sat2} mag between 2010 and its later visits.
 
-- **The spectrum decides nothing.** FU Ori outbursts show water vapour in SPHEREx spectra (arXiv 2602.07129), so we fixed a rule before reading ours (A14). The star shows the band at 1.9 micron ({d19} per cent deep). The one at 1.4 micron ({d14} per cent, error {e14}) falls just short of the five sigma we had asked for. And our test case failed: HBC 722, a known outburst, is so bright that none of its {nh} measurements is usable. Carbon dioxide ice at 4.25 micron ({dco} per cent deep) is a sign of cold dust in front of the star.
+- **The spectrum does not decide it.** FU Ori outbursts show water vapour in SPHEREx spectra (arXiv 2602.07129), so we fixed a rule before reading ours (A14). The star shows the band at 1.9 micron ({d19} per cent deep). The one at 1.4 micron ({d14} per cent, error {e14}) is at the limit of the rule: we asked for 5 sigma, our first run gave {s500}, and one with more random draws gives {s30k}. Our test case, the outburst HBC 722, could not be used: all its {nh} measurements carry an error flag ({nho} of them for overflow), and our code leaves those out. So by the plan we draw no conclusion. Seen only afterwards (A16): with the overflow values kept, HBC 722 shows both bands and a steady neighbour of our star shows neither. Cool giants show them too, so they would not prove an eruption.
+- **Ice.** A dip at 4.25 micron ({dco} per cent) fits carbon dioxide ice in cold dust in front of the star. The steady neighbour shows a weaker one ({dcon} per cent, error {econ}), so part of it may come from the cloud or from our method.
 - **An eruption?** Gas falling onto such a star can make it brighter for decades. Nothing here proves that.
 - **Our own rule is not met.** We had reserved the words "long eruption candidate" for likely young stars that rose by {ek} mag or more in K and, in WISE, are at least {need} mag brighter in every visit of the last {eyr} years or more than in the median of all earlier visits. In K the star passes ({r11}). In WISE it reaches {rule}, because the rise was gradual; every visit since {rulefrom} is at least {vs10} mag brighter than 2010. We kept the rule and don't use the words.
 - **What would settle it:** a sharper infrared spectrum and any K image taken between 2012 and 2024. The WINTER survey observes this nebula in J and H (arXiv 2509.04560) and may have followed the rise.
@@ -109,6 +110,8 @@ By our plan the stars below would lead this page, because no star earned the wor
 | Star (J2000 position) | K 2006 | K 2011 | Change from 2006 to December 2026, on the images |
 |---|---|---|---|
 {ntable}
+
+WISE cannot separate stars closer than about 6 arcsec: {nw} lies {nws} arcsec from a VarWISE source.
 
 - **Long fade:** {fade} faded by {faded} mag in K and by {fadew} mag in WISE, where it has stayed faint since {fadey}. It is a published WISE variable (Petrosky+ 2021); we found no description of the fade. It is the only star besides the known {fade2} (Lucas+ 2017) that meets our words "long fade".
 - **Not classified:** {u1} and {u2} have no UKIDSS star at their place. The second is Pelican IRS 17 of Bally+ 2014; we found nothing on the first. A third such source is an ordinary steady star that UKIDSS missed, and {giant} is likely a giant.
