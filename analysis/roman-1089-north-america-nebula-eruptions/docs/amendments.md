@@ -106,3 +106,11 @@ A10. After the list was opened, before any candidate's panel was seen (two contr
   and it counts the detectors 1 to 4 where the catalogue counts 2 to 5. The date, the size and the place of every reply are now checked (`images.py ukidss`).
 - Panels. The core of a star too bright for Roman has no value; the code had filled it with background, so an unchanged control looked 1 mag fainter. Such pixels are now drawn in blue and, in the blurred image, take the largest value within 0.5 arcsec. The star shown is then at least that bright.
 - Trial on the 49 controls that had arrived: brightness change measured on the images themselves within 0.2 mag of zero for 48; the other has a missing core.
+
+A11. After the blind review (60 controls, share called "same" or "cannot tell" 1.000: valid; 41 of 60 candidates kept, 38 of them likely young, 32 of those not in the lists of known variables).
+- One star that the catalogue called fainter was called brighter by the reviewer: 2MASS J20570733+4337043. Its core has no value in the Roman F213 image because the star is too bright for the detector; the catalogue value there is wrong and far too faint.
+  The pre-registration says that stars beyond the bright limit are listed apart and never counted. That stays: it is in no count. It is reported as a separate object, found by the image check and not by the pre-registered selection. Its Roman K value is a limit ("at least this bright").
+- Because the selection cannot find such stars, the whole field was searched for them once (`too_bright.py`): UKIDSS stars of K 11.5 to 16.5 without a valid F213 value that are brighter by 1 mag or more in Roman F184 than their UKIDSS H and K predict.
+  Of 893725 stars, 286 qualify; with both UKIDSS epochs free of any error bit, outside the halos and saturated in F184, 1 is left: the same star. This search was designed after that star was seen, so it shows only that there is no second one like it.
+- The three "appeared" sources that the reviewer kept have no UKIDSS star at their place and are in no list of young stars. They stay "unclassified" under the rules and in no count of young stars; they are described one by one.
+- SPHEREx (2025-2026), allowed by the pre-registration for dating, is now read for these four objects and for control stars near each of them. Nothing of it had been looked at when this was written.
